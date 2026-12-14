@@ -1,5 +1,6 @@
 import { UI } from './catalog';
 import data from './vi-data.json';
+import { formatRuntime, itemEffectText, type TextSurface } from './runtime-text';
 
 type Entry = { source: string; vi: string };
 type Group = Record<string, Entry>;
@@ -23,7 +24,7 @@ function buildIndex(simplify: (s: string) => string) {
 /** Transitional renderer for existing DOM/canvas literals. Exact labels only; no
  * substring replacement of prose, IDs, save files, or rules. Unknown prose stays
  * Chinese until reviewed translations are connected to stable story IDs. */
-export function vietnameseText(text: string, simplify: (s: string) => string): string {
+export function vietnameseText(text: string, simplify: (s: string) => string, surface: TextSurface = 'ui'): string {
   if (!/\p{Script=Han}/u.test(text)) return text;
   index ??= buildIndex(simplify);
   const raw = text.trim();
@@ -44,7 +45,7 @@ export function vietnameseText(text: string, simplify: (s: string) => string): s
   if (!vi && speed) vi = 'Tốc độ: ' + (lookup(speed[1]) ?? speed[1]);
   const list = raw.match(/^([^：]+)：(.+)$/s);
   if (!vi && list && ['道具','装备','策略'].includes(simplify(list[1]))) {
-    vi = (lookup(list[1]) ?? list[1]) + ': ' + list[2].split('、').map(s => lookup(s) ?? s).join(', ');
+    vi = (lookup(list[1]) ?? list[1]) + ': ' + list[2].split('、').map(s => lookup(s) ?? itemEffectText(simplify(s),lookup) ?? s).join(', ');
   }
   if (!vi && /[・、　]/.test(raw)) {
     const parts = raw.split(/([・、　])/);
@@ -85,6 +86,7 @@ export function vietnameseText(text: string, simplify: (s: string) => string): s
   if (!vi && done) vi = 'Đã bố trí toàn quân. ' + done[1] + '/' + done[2];
   const numName = raw.match(/^(\d+\. )(.+)$/);
   if (!vi && numName && lookup(numName[2])) vi = numName[1] + lookup(numName[2]);
+  if (!vi) vi = formatRuntime(canonical,lookup,surface);
   if (!vi) return text;
   return text.slice(0, text.indexOf(raw)) + vi + text.slice(text.indexOf(raw) + raw.length);
 }

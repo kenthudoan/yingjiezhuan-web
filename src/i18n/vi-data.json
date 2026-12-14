@@ -2732,5 +2732,129 @@
       "source": "司馬昭",
       "vi": "Tư Mã Chiêu"
     }
+  },
+  "skill": {
+    "march": {
+      "source": "疾行",
+      "vi": "Tật hành"
+    },
+    "pathfinder": {
+      "source": "踏险",
+      "vi": "Vượt hiểm"
+    },
+    "lifesteal": {
+      "source": "饮血",
+      "vi": "Ẩm huyết"
+    },
+    "double": {
+      "source": "连击",
+      "vi": "Liên kích"
+    },
+    "counter-double": {
+      "source": "反击连击",
+      "vi": "Phản kích liên hoàn"
+    },
+    "assist": {
+      "source": "同仇敌忾",
+      "vi": "Đồng cừu địch khái"
+    },
+    "guard": {
+      "source": "坚守",
+      "vi": "Kiên thủ"
+    },
+    "charge": {
+      "source": "突阵",
+      "vi": "Đột trận"
+    },
+    "recovery": {
+      "source": "整军",
+      "vi": "Chỉnh quân"
+    },
+    "focus": {
+      "source": "凝神",
+      "vi": "Ngưng thần"
+    },
+    "critical": {
+      "source": "会心一击",
+      "vi": "Bạo kích"
+    },
+    "breakthrough": {
+      "source": "突击移动",
+      "vi": "Đột phá"
+    },
+    "bodyguard": {
+      "source": "护卫",
+      "vi": "Hộ vệ"
+    },
+    "sure-hit": {
+      "source": "必中",
+      "vi": "Tất trúng"
+    },
+    "insight": {
+      "source": "洞察",
+      "vi": "Động sát"
+    }
+  },
+  "skillDescription": {
+    "march": {
+      "source": "移动力 +1。混乱仍不能下令。",
+      "vi": "Sức di chuyển +1. Khi hỗn loạn vẫn không thể ra lệnh."
+    },
+    "pathfinder": {
+      "source": "树林与山地可走可停；原能通行者不加成本。不能涉水、越墙或过火。",
+      "vi": "Có thể đi và dừng trong rừng hoặc vùng núi. Không tăng chi phí di chuyển nếu vốn đã đi được. Không thể lội nước, vượt tường hay đi qua lửa."
+    },
+    "lifesteal": {
+      "source": "首击或首次反击回复实伤的 20%，最多自身最大兵力的 8%；追加击不吸血。",
+      "vi": "Đòn đánh đầu tiên hoặc lần phản kích đầu hồi 20% sát thương thực tế, tối đa 8% binh lực tối đa của bản thân. Đòn đánh bổ sung không hút máu."
+    },
+    "double": {
+      "source": "普通攻击后若敌仍在射程，补一次 45% 伤害；不能再次续击。",
+      "vi": "Sau đòn đánh thường, nếu địch vẫn trong tầm đánh, đánh thêm một đòn gây 45% sát thương. Không thể tiếp tục kích hoạt liên kích."
+    },
+    "counter-double": {
+      "source": "合法反击后再补一次，伤害为反击基础值的 45%；不可二次触发反击。",
+      "vi": "Sau một lần phản kích hợp lệ, đánh thêm một đòn gây 45% sát thương cơ bản của lần phản kích. Không kích hoạt phản kích lần nữa."
+    },
+    "assist": {
+      "source": "同阵营队友普攻完毕，目标在自己射程时补击 40%。每回合一次；每场交锋最多一人补击。",
+      "vi": "Khi đồng đội cùng phe đánh thường xong và mục tiêu nằm trong tầm đánh của mình, hỗ trợ đánh thêm 40% sát thương. Mỗi lượt một lần; mỗi cuộc giao chiến tối đa một đơn vị hỗ trợ."
+    },
+    "guard": {
+      "source": "所受物理伤害减少 12%，最低仍受 1 点；不减策略伤害。",
+      "vi": "Giảm 12% sát thương vật lý nhận vào, tối thiểu vẫn chịu 1 điểm. Không giảm sát thương chiến thuật."
+    },
+    "charge": {
+      "source": "本回合实际移动后，主动第一击物理伤害 +15%；不加反击、连击或协击。",
+      "vi": "Sau khi thực sự di chuyển trong lượt, đòn chủ động đầu tiên tăng 15% sát thương vật lý. Không tăng sát thương phản kích, liên kích hoặc hiệp kích."
+    },
+    "recovery": {
+      "source": "本方回合开始，未混乱且尚在场时恢复最大兵力的 5%，不超上限。",
+      "vi": "Đầu lượt phe mình, nếu chưa hỗn loạn và vẫn trên chiến trường, hồi 5% binh lực tối đa, không vượt giới hạn."
+    },
+    "focus": {
+      "source": "本方回合开始，未混乱时回复 3 点策略值，不超上限。",
+      "vi": "Đầu lượt phe mình, nếu chưa hỗn loạn, hồi 3 điểm mưu lực, không vượt giới hạn."
+    },
+    "critical": {
+      "source": "仅我方可操作武将。主动普攻首击有 15% 几率造成双倍兵力伤害；不是多打一次。",
+      "vi": "Chỉ võ tướng quân ta điều khiển được. Đòn đánh thường chủ động đầu tiên có 15% xác suất gây gấp đôi sát thương binh lực; không phải đánh thêm một lần."
+    },
+    "breakthrough": {
+      "source": "移动时无视敌军邻格停步，可经过敌军格但不能在占用格停下；移动力与地形限制不变。",
+      "vi": "Khi di chuyển, bỏ qua yêu cầu dừng ở ô cạnh địch; có thể đi xuyên ô địch nhưng không được dừng trên ô đã có quân. Không thay đổi sức di chuyển hay giới hạn địa hình."
+    },
+    "bodyguard": {
+      "source": "上下左右的同阵营队友遭到主动普攻首击时，代为减免 18% 伤害，不承伤、不移动。每位护卫每回合一次，单击不叠加。",
+      "vi": "Khi đồng đội cùng phe ở bốn ô kề bị trúng đòn đánh thường chủ động đầu tiên, giảm hộ 18% sát thương, không nhận thay sát thương và không di chuyển. Mỗi hộ vệ một lần mỗi lượt; không cộng dồn cho cùng một đòn."
+    },
+    "sure-hit": {
+      "source": "自己发动的物理攻击不会被格挡，普通攻击、反击、连击和协击均有效。不改变射程、伤害或策略命中。",
+      "vi": "Đòn đánh vật lý do bản thân thực hiện không bị đỡ, áp dụng cho đánh thường, phản kích, liên kích và hiệp kích. Không đổi tầm đánh, sát thương hoặc tỷ lệ trúng chiến thuật."
+    },
+    "insight": {
+      "source": "每回合首次被攻击策略命中时减免 25% 伤害，含火药；不影响命中判定。",
+      "vi": "Mỗi lượt, lần đầu bị trúng chiến thuật tấn công, giảm 25% sát thương, bao gồm hỏa dược. Không ảnh hưởng xác suất trúng."
+    }
   }
 }

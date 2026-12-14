@@ -1,0 +1,140 @@
+/**
+ * Display-only adapters for the exact grammar emitted by the original runtime.
+ * Values are read from the original message; save/report text stays canonical.
+ * Unknown lines fall through unchanged rather than machine-translating prose.
+ */
+export type TextSurface = 'ui' | 'report' | 'forecast';
+type Lookup = (text: string) => string | undefined;
+const zhSlots = '一二三四五六七八九十';
+const slot = (s: string) => String(zhSlots.indexOf(s) + 1);
+const known = (s: string, t: Lookup) => t(s.trim()) ?? s.trim();
+
+export function itemEffectText(source: string, t: Lookup): string | undefined {
+  const parts = source.split('　');
+  const rendered = parts.map(p => {
+    const exact = t(p);
+    if (exact) return exact;
+    const n = p.match(/^(攻击|防御|移动|兵力|士气)\s*([+−-]\d+%?)$/);
+    if (n) return ({攻击:'Công',防御:'Thủ',移动:'Di chuyển',兵力:'Binh lực',士气:'Sĩ khí'} as Record<string,string>)[n[1]] + ' ' + n[2];
+    const use = p.match(/^使用「(.+)」$/);
+    if (use) return 'Dùng «' + known(use[1], t) + '»';
+    return undefined;
+  });
+  return rendered.every(p => p !== undefined) ? rendered.join(' · ') : undefined;
+}
+
+function reportLine(s: string, t: Lookup): string | undefined {
+  let m: RegExpMatchArray | null;
+  const label = (s: string) => known(s, t);
+  if ((m=s.match(/^—— 第 (\d+) 回合，(.+) ——$/))) return '— Lượt '+m[1]+' · '+label(m[2])+' —';
+  if ((m=s.match(/^(我军|友军|敌军)行动。$/))) return 'Lượt '+label(m[1])+'.';
+  if ((m=s.match(/^(.+?)移动至（([\d，]+)）。$/))) return label(m[1])+' di chuyển đến ('+m[2].replace(/，/g,', ')+').';
+  if ((m=s.match(/^(.+?)施放「(.+)」。$/))) return label(m[1])+' thi triển «'+label(m[2])+'».';
+  if (s==='战场剧情。') return 'Cốt truyện chiến trường.';
+  if ((m=s.match(/^（(\d+)，(\d+)）变为(.+)。$/))) return '('+m[1]+', '+m[2]+') đổi thành '+label(m[3])+'.';
+  if ((m=s.match(/^(.+?)与(.+?)单挑。$/))) return label(m[1])+' đấu tay đôi với '+label(m[2])+'.';
+  if ((m=s.match(/^(.+?)(反击|攻击)(.+?)：兵力 -(\d+)(?:，士气 -(\d+))?$/))) return label(m[1])+' '+(m[2]==='反击'?'phản kích':'tấn công')+' '+label(m[3])+': binh lực −'+m[4]+(m[5]?' · sĩ khí −'+m[5]:'');
+  if ((m=s.match(/^(.+?)格挡了(.+?)的(反击|攻击)。$/))) return label(m[1])+' đỡ đòn '+(m[3]==='反击'?'phản kích':'tấn công')+' của '+label(m[2])+'.';
+  if ((m=s.match(/^(.+?)使出「(.+?)」：(.+?)兵力 -(\d+)$/))) return label(m[1])+' dùng «'+label(m[2])+'»: '+label(m[3])+' binh lực −'+m[4];
+  if ((m=s.match(/^(.+?)的「(.+?)」被(.+?)识破$/))) return '«'+label(m[2])+'» của '+label(m[1])+' bị '+label(m[3])+' nhìn thấu.';
+  const changes = (s: string) => s.split('，').map(x => {
+    const n=x.match(/^(兵力|士气|经验) ([+−-]?\d+)$/);
+    return n ? ({兵力:'Binh lực',士气:'Sĩ khí',经验:'KN'} as Record<string,string>)[n[1]]+' '+n[2] : x==='毫无变化'?'Không thay đổi':x;
+  }).join(' · ');
+  if ((m=s.match(/^(.+?)使出「(.+?)」：(.+?)(兵力 \+\d+(?:，士气 [+-]?\d+)?|士气 [+-]?\d+|毫无变化)$/))) return label(m[1])+' dùng «'+label(m[2])+'»: '+label(m[3])+' · '+changes(m[4]);
+  if ((m=s.match(/^(.+?)(经验 \+\d+|升到 \d+ 级|，学会「.+」)(.*)$/))) {
+    const tail=m[2]+m[3];
+    const gain=tail.match(/经验 \+(\d+)/), level=tail.match(/升到 (\d+) 级/), learned=tail.match(/学会「(.+)」/);
+    return label(m[1])+' · '+[gain?'KN +'+gain[1]:'',level?'Lên cấp '+level[1]:'',learned?'Học «'+learned[1].split('、').map(label).join(', ')+'»':''].filter(Boolean).join(' · ');
+  }
+  if ((m=s.match(/^(.+?)休整：((?:兵力|士气) \+\d+(?:，士气 \+\d+)?)$/))) return label(m[1])+' chỉnh quân: '+changes(m[2]);
+  if ((m=s.match(/^(.+?)兵力 ([+-]?\d+)$/))) return label(m[1])+' binh lực '+m[2];
+  if ((m=s.match(/^(.+?)陷入混乱！$/))) return label(m[1])+' rơi vào hỗn loạn!';
+  if ((m=s.match(/^(.+?)恢复了秩序。$/))) return label(m[1])+' đã hồi phục trật tự.';
+  if ((m=s.match(/^(.+?)撤退。$/))) return label(m[1])+' rút lui.';
+  if ((m=s.match(/^(我军|友军|敌军)?援军赶到！$/))) return 'Viện quân'+(m[1]?' '+label(m[1]):'')+' đã tới!';
+  if ((m=s.match(/^(我军|友军|敌军)增援赶到！$/))) return 'Viện quân '+label(m[1])+' đã tới!';
+  if ((m=s.match(/^胜利条件：(.+)$/))) return 'Điều kiện thắng: '+label(m[1]);
+  if ((m=s.match(/^(.+?)触发「(.+)」。$/))) return label(m[1])+' kích hoạt «'+label(m[2])+'».';
+  if ((m=s.match(/^缴获技能书「(.+)」，获胜后入库。$/))) return 'Thu được sách kỹ năng «'+label(m[1])+'», đưa vào kho sau khi thắng.';
+  if ((m=s.match(/^(.+?)把「(.+?)」交给(.+)。$/))) return label(m[1])+' trao «'+label(m[2])+'» cho '+label(m[3])+'.';
+  if ((m=s.match(/^(.+?)丢掉了「(.+)」。$/))) return label(m[1])+' vứt bỏ «'+label(m[2])+'».';
+  return undefined;
+}
+
+function forecastLine(s: string, t: Lookup): string | undefined {
+  let m: RegExpMatchArray | null;
+  const label = (s: string) => known(s,t);
+  if ((m=s.match(/^(.+?) · 基础伤害 (\d+)$/))) return label(m[1])+' · Sát thương cơ bản '+m[2];
+  if ((m=s.match(/^士气 −(\d+) · (可能反击|无反击)$/))) return 'Sĩ khí −'+m[1]+' · '+label(m[2]);
+  if ((m=s.match(/^格挡 (\d+)% · 技能另计$/))) return 'Đỡ đòn '+m[1]+'% · Chưa tính kỹ năng';
+  if ((m=s.match(/^剩余兵力 (\d+)$/))) return 'Binh lực còn '+m[1];
+  if ((m=s.match(/^(.+?) · (消耗道具|策略值 −\d+)$/))) return label(m[1])+' · '+(m[2]==='消耗道具'?'Tiêu hao vật phẩm':m[2].replace('策略值','Mưu lực'));
+  if ((m=s.match(/^(单体|十字|群体)(.+?) · (\d+) 队(，可能被识破)?$/))) return label(m[1])+' · '+m[2].split('、').map(label).join(', ')+' · '+m[3]+' đội'+(m[4]?', có thể bị nhìn thấu':'');
+  if ((m=s.match(/^可攻击 (\d+) 队$/))) return 'Có thể tấn công '+m[1]+' đội';
+  if ((m=s.match(/^把(.+?)交给(.+)$/))) return 'Trao '+label(m[1])+' cho '+label(m[2]);
+  if ((m=s.match(/^丢弃(.+)$/))) return 'Vứt bỏ '+label(m[1]);
+  return undefined;
+}
+
+/** Exact dynamic UI messages; numbers remain sourced from the running game. */
+function uiLine(s: string, t: Lookup): string | undefined {
+  let m: RegExpMatchArray | null;
+  const label = (s: string) => known(s,t);
+  const exact = t(s);
+  if (exact) return exact;
+  if ((m=s.match(/^档 ([一二三四五六])$/))) return 'Ô '+slot(m[1]);
+  if ((m=s.match(/^已存入档([一二三四五六])。$/))) return 'Đã lưu vào ô '+slot(m[1])+'.';
+  if ((m=s.match(/^已删除档([一二三四五六])。$/))) return 'Đã xóa ô '+slot(m[1])+'.';
+  if ((m=s.match(/^备份 (\d+)$/))) return 'Bản sao '+m[1];
+  if ((m=s.match(/^读取自动档备份([一二三四五六])$/))) return 'Tải bản sao tự động '+slot(m[1]);
+  if ((m=s.match(/^自动档备份（(\d+)）· 仅限本机$/))) return 'Bản sao tự động ('+m[1]+') · Chỉ trên thiết bị';
+  if ((m=s.match(/^(.+?)\s+(\d+) 个手动档 \+ (\d+) 个自动档$/))) return label(m[1])+' · '+m[2]+' ô thủ công + '+m[3]+' tự động';
+  if ((m=s.match(/^(\d+) 金 · (\d+) 名武将\s*(.+)$/))) return m[1]+' vàng · '+m[2]+' võ tướng · '+m[3];
+  if ((m=s.match(/^(.+?) · 第(\d+)回合$/))) return label(m[1])+' · Lượt '+m[2];
+  if ((m=s.match(/^敌军演出 · (.+)$/))) return 'Diễn biến địch · '+label(m[1]);
+  if ((m=s.match(/^格挡 (\d+)%$/))) return 'Đỡ đòn '+m[1]+'%';
+  if ((m=s.match(/^被动技能：(.+)$/))) return 'Kỹ năng bị động: '+m[1].split('、').map(label).join(', ');
+  if ((m=s.match(/^购买 · (\d+) 金$/))) return 'Mua · '+m[1]+' vàng';
+  if ((m=s.match(/^研习・(\d+) 本$/))) return 'Học · '+m[1]+' quyển';
+  if ((m=s.match(/^购买 · 研习｜库存 (\d+) 本$/))) return 'Mua · Học | Kho '+m[1]+' quyển';
+  if ((m=s.match(/^已研习 (\d+)\/(\d+) 项；天赋不占名额。技能在特殊模式自动生效。$/))) return 'Đã học '+m[1]+'/'+m[2]+' kỹ năng. Thiên phú không chiếm ô học. Kỹ năng tự có hiệu lực ở chế độ đặc biệt.';
+  if ((m=s.match(/^「(.+)」已放入技能书库。$/))) return 'Đã đưa «'+label(m[1])+'» vào kho sách.';
+  if ((m=s.match(/^(.+?)已研习「(.+)」。$/))) return label(m[1])+' đã học «'+label(m[2])+'».';
+  if ((m=s.match(/^(研习|购买 · \d+ 金)：(.+)$/))) return (m[1]==='研习'?'Học':m[1].replace('购买','Mua').replace('金','vàng'))+': '+label(m[2]);
+  if ((m=s.match(/^(.+?)・攻略$/))) return label(m[1])+' · Hướng dẫn';
+  if ((m=s.match(/^(?:当前第 (\d+) 回合\s*)?回合上限：(\d+)$/))) return (m[1]?'Lượt hiện tại '+m[1]+' · ':'')+'Giới hạn: '+m[2]+' lượt';
+  if ((m=s.match(/^敌军 (\d+) 队(?:；主将：(.+))?$/))) return 'Địch: '+m[1]+' đội'+(m[2]?' · Chủ tướng: '+label(m[2]):'');
+  if ((m=s.match(/^(.+?)\s*VS\s*(.+)$/))) return label(m[1])+' VS '+label(m[2]);
+  if ((m=s.match(/^第 (\d+) 回合(我军|友军|敌军)行动开始时$/))) return 'Khi bắt đầu lượt '+m[1]+' của '+label(m[2]);
+  if ((m=s.match(/^(.+?)与(.+?)相邻时$/))) return 'Khi '+label(m[1])+' đứng cạnh '+label(m[2]);
+  if ((m=s.match(/^(.+?)进入区域（(\d+)，(\d+)）至（(\d+)，(\d+)）时$/))) return 'Khi '+label(m[1])+' vào vùng ('+m[2]+', '+m[3]+') đến ('+m[4]+', '+m[5]+')';
+  if ((m=s.match(/^(.+?)到达坐标（(\d+)，(\d+)）时$/))) return 'Khi '+label(m[1])+' đến tọa độ ('+m[2]+', '+m[3]+')';
+  if ((m=s.match(/^击破(.+)时$/))) return 'Khi đánh bại '+label(m[1]);
+  if ((m=s.match(/^胜利：(.+)。失败：主将撤退，或 (\d+) 回合内未能取胜。$/))) return 'Điều kiện thắng: '+label(m[1])+' Thua: chủ tướng rút lui hoặc không thắng trong '+m[2]+' lượt.';
+  if ((m=s.match(/^赏金 (\d+) ＋ 拾得 (\d+)$/))) return 'Thưởng '+m[1]+' + thu được '+m[2];
+  if ((m=s.match(/^历时 (\d+) 回合$/))) return 'Số lượt: '+m[1];
+  if ((m=s.match(/^上限 (\d+) 回合$/))) return 'Giới hạn '+m[1]+' lượt';
+  if ((m=s.match(/^军资 (\d+) → (\d+)$/))) return 'Quân phí '+m[1]+' → '+m[2];
+  if ((m=s.match(/^转(.+)$/)) && t(m[1])) return 'Chuyển sang '+label(m[1]);
+  if ((m=s.match(/^(.+?) \+(\d+)%$/)) && t(m[1])) return label(m[1])+' +'+m[2]+'%';
+  if ((m=s.match(/^(.+?)\s*（(.+)）$/)) && t(m[1])) {
+    const effect=itemEffectText(m[2],t);
+    if(effect) return label(m[1])+' ('+effect+')';
+  }
+  if (s.includes(' · ')) {
+    const parts=s.split(' · '), out=parts.map(p=>t(p));
+    if(out.every(x=>x!==undefined)) return out.join(' · ');
+  }
+  return itemEffectText(s,t);
+}
+
+export function formatRuntime(source: string, t: Lookup, surface: TextSurface): string | undefined {
+  if(surface==='report') return reportLine(source,t) ?? uiLine(source,t);
+  if(surface==='forecast') {
+    const lines=source.split('\n');
+    const out=lines.map(line=>forecastLine(line,t) ?? uiLine(line,t) ?? (line.split('、').every(x=>t(x))?line.split('、').map(x=>known(x,t)).join(', '):undefined) ?? line);
+    return out.some((x,i)=>x!==lines[i])?out.join('\n'):undefined;
+  }
+  return uiLine(source,t);
+}

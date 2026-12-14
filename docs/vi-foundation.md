@@ -35,3 +35,10 @@ Copyright: original game art/music/script belong to Koei and relevant rights hol
 - 133 new guarded story records: Hổ Lao Quan, dissolution of alliance, chapter one to Quảng Xuyên/Tín Đô decision, free-room talks and original duel scenes. All say/text steps in main campaign indices 0–497 now have guarded records. Chapter headers use the separate UI catalog. No branching/flags/rewards changed.
 - All 70 original battle objectives (61 distinct texts) translated, including literal ambiguous original goals. Additional original battle-unit identities translated using composite keys; no changes to unit identity or rules.
 - Known limitation: other campaign steps/scenes, guide templates and auxiliary UI still require translation and rendered acceptance. Vietnamese remains Beta.
+
+## CP05 — dynamic combat, inventory, skills and save UI
+- Added contextual, anchored formatting of canonical report/forecast messages and dynamic save, guide and item-effect strings. Canonical saved reports, rules and save schema are unchanged. Unknown text remains original; only recognized runtime grammars are formatted.
+- Added all 15 passive-skill names and source-guarded descriptions (including actual numeric balance values) without modifying skill mechanics.
+- UI dictionary now has 353 entries. Extended save/backup, battle guide, combat preview, skill ledger, training and item text.
+- Vietnamese dialogue scrolls a page before advancing when long text is clipped, includes a visible Continue control, and keeps choices and source order. Added adaptive save, inventory and skill panel styles. No source assets/rules modified.
+- New unit coverage checks source strings, numeric forecasts, item effects, report text and save slot presentation.

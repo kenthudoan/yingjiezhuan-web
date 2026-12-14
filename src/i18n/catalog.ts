@@ -884,6 +884,534 @@ export const UI = {
   "xinduPrep": [
     "信都 — 出兵準備",
     "Tín Đô — Chuẩn bị xuất quân"
+  ],
+  "autoSave": [
+    "自动",
+    "Tự động"
+  ],
+  "noAuto": [
+    "— 尚无自动存档 —",
+    "— Chưa có bản lưu tự động —"
+  ],
+  "autoHint": [
+    "每回合开始自动更新 · 不可手动覆盖或删除",
+    "Tự cập nhật đầu lượt · Không ghi đè hoặc xóa thủ công"
+  ],
+  "loadAction": [
+    "讀取",
+    "Tải"
+  ],
+  "overwrite": [
+    "覆蓋",
+    "Ghi đè"
+  ],
+  "delete": [
+    "刪除",
+    "Xóa"
+  ],
+  "confirmDelete": [
+    "確認刪除",
+    "Xác nhận xóa"
+  ],
+  "emptySlot": [
+    "— 空 —",
+    "— Trống —"
+  ],
+  "chooseSaveFile": [
+    "选择存档文件",
+    "Chọn tệp bản lưu"
+  ],
+  "exportSave": [
+    "导出存档",
+    "Xuất bản lưu"
+  ],
+  "saveStory": [
+    "出兵準備 / 劇情",
+    "Chuẩn bị xuất quân / Cốt truyện"
+  ],
+  "saveExported": [
+    "加密存档已导出。",
+    "Đã xuất bản lưu mã hóa."
+  ],
+  "saveImported": [
+    "加密存档已导入。",
+    "Đã nhập bản lưu mã hóa."
+  ],
+  "saveImportedFile": [
+    "已导入存档文件。",
+    "Đã nhập tệp bản lưu."
+  ],
+  "saveSize": [
+    "存档文件不能超过 10 MB。",
+    "Tệp bản lưu không được vượt quá 10 MB."
+  ],
+  "autoInvalid": [
+    "自动档缺少有效的战斗进度。",
+    "Bản lưu tự động không có tiến độ chiến đấu hợp lệ."
+  ],
+  "importConfirm": [
+    "导入存档会覆盖当前手动档和自动档，继续吗？",
+    "Nhập bản lưu sẽ ghi đè các bản lưu thủ công và tự động hiện có. Tiếp tục?"
+  ],
+  "noSave": [
+    "没有可用的存档。",
+    "Không có bản lưu khả dụng."
+  ],
+  "saveNotReady": [
+    "当前状态暂不可存档。",
+    "Hiện tại chưa thể lưu game."
+  ],
+  "quickSaved": [
+    "已快速存入檔一。",
+    "Đã lưu nhanh vào ô 1."
+  ],
+  "saveFailure": [
+    "存档失败，请检查浏览器本地存储。",
+    "Lưu thất bại, hãy kiểm tra bộ nhớ trình duyệt."
+  ],
+  "autoFailure": [
+    "自动存档失败：浏览器存储不可用。",
+    "Lưu tự động thất bại: bộ nhớ trình duyệt không khả dụng."
+  ],
+  "backupFailure": [
+    "自動檔已保存，本機備份更新失敗。",
+    "Đã lưu tự động, nhưng cập nhật bản sao cục bộ thất bại."
+  ],
+  "saveStorageFailure": [
+    "存档失败：浏览器本地存储不可用。",
+    "Lưu thất bại: bộ nhớ cục bộ không khả dụng."
+  ],
+  "deleteFailure": [
+    "删除失败：浏览器本地存储不可用。",
+    "Xóa thất bại: bộ nhớ cục bộ không khả dụng."
+  ],
+  "saveLoadDone": [
+    "已读档。",
+    "Đã tải bản lưu."
+  ],
+  "saveLoading": [
+    "加载中…",
+    "Đang tải…"
+  ],
+  "stageError": [
+    "场景加载失败，进度已保留。请检查网络后刷新重试。",
+    "Tải phân cảnh thất bại, tiến độ vẫn được giữ. Kiểm tra mạng rồi tải lại."
+  ],
+  "saveArchiveNote": [
+    "本地与备份文件均以 AES-GCM 加密，无需密码；密钥随游戏程序公开，主要避免直接阅读 JSON，不能防止主动解密或篡改。旧版 JSON 备份仍可导入；不同剧本的存档不能互换。",
+    "Bản lưu cục bộ và bản sao dùng AES-GCM, không cần mật khẩu. Khóa được công khai cùng game, chủ yếu tránh đọc JSON trực tiếp; không ngăn việc chủ động giải mã hay sửa đổi. Vẫn nhập được bản sao JSON cũ. Không dùng lẫn bản lưu giữa các kịch bản."
+  ],
+  "saveHintWrite": [
+    "選一個檔位寫入（已有存檔會被覆蓋）",
+    "Chọn ô lưu (bản lưu cũ sẽ bị ghi đè)"
+  ],
+  "saveHintRead": [
+    "選一個檔位讀取",
+    "Chọn ô để tải"
+  ],
+  "saveHintBackup": [
+    "可從本機備份恢復進度",
+    "Có thể khôi phục từ bản sao cục bộ"
+  ],
+  "saveHintEmpty": [
+    "暫無存檔，可匯入存檔檔案",
+    "Chưa có bản lưu; có thể nhập tệp"
+  ],
+  "allRounds": [
+    "全部回合",
+    "Tất cả lượt"
+  ],
+  "noReport": [
+    "本回合暂无对应记录。",
+    "Lượt này chưa có bản ghi phù hợp."
+  ],
+  "followMove": [
+    "跟随移动速度",
+    "Theo tốc độ di chuyển"
+  ],
+  "doubleSpeed": [
+    "二倍速",
+    "Gấp đôi"
+  ],
+  "selectUse": [
+    "选择使用对象",
+    "Chọn đối tượng sử dụng"
+  ],
+  "selectEnemy": [
+    "选择敌方目标",
+    "Chọn mục tiêu địch"
+  ],
+  "selectGive": [
+    "选择给予对象",
+    "Chọn người nhận"
+  ],
+  "noneObject": [
+    "无对象",
+    "Không có đối tượng"
+  ],
+  "unavailable": [
+    "不可用",
+    "Không sử dụng được"
+  ],
+  "confirmTarget": [
+    "再点该目标确认",
+    "Chạm lại mục tiêu để xác nhận"
+  ],
+  "confirmCommand": [
+    "再点同一指令确认",
+    "Chạm lại lệnh để xác nhận"
+  ],
+  "noMp": [
+    "策略值不足",
+    "Không đủ mưu lực"
+  ],
+  "noFire": [
+    "雨天禁火",
+    "Trời mưa, không dùng hỏa kế"
+  ],
+  "noHeal": [
+    "无人需恢复",
+    "Không có quân cần hồi phục"
+  ],
+  "badTerrain": [
+    "射程或地形不符",
+    "Tầm đánh hoặc địa hình không phù hợp"
+  ],
+  "noEnemy": [
+    "射程内无敌军",
+    "Không có địch trong tầm"
+  ],
+  "singleTarget": [
+    "单体",
+    "Đơn thể"
+  ],
+  "crossTarget": [
+    "十字",
+    "Hình chữ thập"
+  ],
+  "groupTarget": [
+    "群体",
+    "Nhiều mục tiêu"
+  ],
+  "damage": [
+    "伤害",
+    "Sát thương"
+  ],
+  "confuseEffect": [
+    "混乱",
+    "Hỗn loạn"
+  ],
+  "healEffect": [
+    "恢复兵力",
+    "Hồi binh lực"
+  ],
+  "lowerMorale": [
+    "降低士气",
+    "Giảm sĩ khí"
+  ],
+  "raiseMorale": [
+    "鼓舞士气",
+    "Tăng sĩ khí"
+  ],
+  "consumeItem": [
+    "消耗道具",
+    "Tiêu hao vật phẩm"
+  ],
+  "counterPossible": [
+    "可能反击",
+    "Có thể phản kích"
+  ],
+  "counterNone": [
+    "无反击",
+    "Không phản kích"
+  ],
+  "canRetreat": [
+    "可击退",
+    "Có thể đánh lui"
+  ],
+  "attackNoTarget": [
+    "移至此处无攻击目标",
+    "Di chuyển tới đây không có mục tiêu đánh"
+  ],
+  "attackHere": [
+    "移至此处可攻击",
+    "Có thể đánh nếu đến đây"
+  ],
+  "selectUseDot": [
+    "选择使用对象。",
+    "Chọn đối tượng sử dụng."
+  ],
+  "selectEnemyDot": [
+    "选择敌方目标。",
+    "Chọn mục tiêu địch."
+  ],
+  "unitRetreated": [
+    "已撤退",
+    "Đã rút lui"
+  ],
+  "protect": [
+    "须保护",
+    "Cần bảo vệ"
+  ],
+  "enemyCommander": [
+    "敌军主将",
+    "Chủ tướng địch"
+  ],
+  "objectiveUnit": [
+    "胜利目标",
+    "Mục tiêu thắng"
+  ],
+  "criticalHp": [
+    "兵力危急",
+    "Binh lực nguy cấp"
+  ],
+  "confusedUnit": [
+    "混乱中",
+    "Đang hỗn loạn"
+  ],
+  "lowMorale": [
+    "士气低落",
+    "Sĩ khí thấp"
+  ],
+  "retreated": [
+    "撤退",
+    "Rút lui"
+  ],
+  "continueDialogue": [
+    "繼續",
+    "Tiếp tục"
+  ],
+  "dialogueLabel": [
+    "對話",
+    "Hội thoại"
+  ],
+  "passive": [
+    "被动",
+    "Bị động"
+  ],
+  "passiveSkills": [
+    "被动技能",
+    "Kỹ năng bị động"
+  ],
+  "innate": [
+    "天赋",
+    "Thiên phú"
+  ],
+  "learn": [
+    "研习",
+    "Học"
+  ],
+  "learned": [
+    "已研习",
+    "Đã học"
+  ],
+  "learnedShort": [
+    "已学",
+    "Đã học"
+  ],
+  "playerOnly": [
+    "我军限定",
+    "Chỉ quân ta"
+  ],
+  "inactiveSkill": [
+    "当前不可发动",
+    "Chưa thể kích hoạt"
+  ],
+  "confusedBlock": [
+    "混乱中不能格挡",
+    "Hỗn loạn: không thể đỡ đòn"
+  ],
+  "blockRule": [
+    "由统率决定，必中可绕过格挡",
+    "Phụ thuộc thống lĩnh; Tất trúng bỏ qua đỡ đòn"
+  ],
+  "noPassive": [
+    "这支部队没有被动技能",
+    "Đội này không có kỹ năng bị động"
+  ],
+  "block": [
+    "格挡",
+    "Đỡ đòn"
+  ],
+  "stock": [
+    "库存",
+    "Tồn kho"
+  ],
+  "bookMax": [
+    "此书已达库存上限",
+    "Sách này đã đạt giới hạn tồn kho"
+  ],
+  "notEnoughGold": [
+    "军资不足",
+    "Không đủ quân phí"
+  ],
+  "noLearner": [
+    "没有可研习的武将",
+    "Không có võ tướng có thể học"
+  ],
+  "hasSkill": [
+    "已拥有，无需消耗技能书",
+    "Đã sở hữu, không cần dùng sách"
+  ],
+  "learnMax": [
+    "已达到研习上限",
+    "Đã đạt giới hạn học"
+  ],
+  "learnOnlyPlayer": [
+    "只有可手动指挥的我军可研习",
+    "Chỉ võ tướng quân ta điều khiển được mới có thể học"
+  ],
+  "classNotFit": [
+    "当前兵种不适用",
+    "Binh chủng hiện tại không phù hợp"
+  ],
+  "booksActions": [
+    "技能书操作",
+    "Thao tác sách kỹ năng"
+  ],
+  "learnOfficer": [
+    "研习武将",
+    "Võ tướng học"
+  ],
+  "noOfficers": [
+    "暂无武将",
+    "Chưa có võ tướng"
+  ],
+  "booksList": [
+    "技能书列表",
+    "Danh sách sách kỹ năng"
+  ],
+  "buyBookHint": [
+    "买入即入库；在「研习」中指定武将。",
+    "Mua sách để đưa vào kho; chọn võ tướng trong mục Học."
+  ],
+  "skillGuideHint": [
+    "被动由条件自动触发，不需下令；正常模式不生效。标注「我军限定」的技能不适用于敌军或 NPC 友军。",
+    "Kỹ năng bị động tự kích hoạt khi đủ điều kiện, không cần ra lệnh; không có hiệu lực ở chế độ thường. Kỹ năng ghi «Chỉ quân ta» không áp dụng cho địch hay đồng minh NPC."
+  ],
+  "emptyBooks": [
+    "书库是空的。可从商店购买，或在战斗获胜后带回掉落的技能书。",
+    "Kho sách trống. Mua tại cửa hàng hoặc thu được sách rơi sau trận thắng."
+  ],
+  "booksStored": [
+    "技能书入库",
+    "Đã đưa sách vào kho"
+  ],
+  "booksLost": [
+    "未带回技能书",
+    "Không mang sách về"
+  ],
+  "classUpgrade": [
+    "兵種升級",
+    "Nâng cấp binh chủng"
+  ],
+  "classChange": [
+    "轉職",
+    "Chuyển binh chủng"
+  ],
+  "eachHp": [
+    "每回合兵力 +150～250",
+    "Mỗi lượt binh lực +150–250"
+  ],
+  "eachMorale": [
+    "每回合士氣 +統御÷10＋1～5",
+    "Mỗi lượt sĩ khí + thống lĩnh ÷ 10 + 1–5"
+  ],
+  "battleGuide": [
+    "攻略",
+    "Hướng dẫn"
+  ],
+  "guideClose": [
+    "关闭攻略",
+    "Đóng hướng dẫn"
+  ],
+  "duels": [
+    "本关单挑",
+    "Đấu tay đôi màn này"
+  ],
+  "guideEmpty": [
+    "关卡资料未收录单挑事件；按当前胜利目标推进即可。",
+    "Dữ liệu màn này không có sự kiện đấu tay đôi; hãy tiếp tục theo mục tiêu thắng."
+  ],
+  "guideNote": [
+    "单挑按列表条件触发；让指定武将与对手相邻，或满足所列剧情条件。",
+    "Đấu tay đôi kích hoạt theo các điều kiện trong danh sách: đưa võ tướng chỉ định đến cạnh đối thủ hoặc đáp ứng điều kiện cốt truyện."
+  ],
+  "scriptTrigger": [
+    "剧情推进时",
+    "Khi cốt truyện tiến triển"
+  ],
+  "withdrawConfirm": [
+    "全军撤退，放弃这一战吗？",
+    "Rút toàn quân và bỏ trận này?"
+  ],
+  "reward": [
+    "賞金",
+    "Tiền thưởng"
+  ],
+  "foundGold": [
+    "拾得",
+    "Thu được"
+  ],
+  "goldUnit": [
+    "金",
+    "vàng"
+  ],
+  "squadRetreat": [
+    "撤退",
+    "Rút lui"
+  ],
+  "warCampaign": [
+    "戰役",
+    "Chiến dịch"
+  ],
+  "pack": [
+    "包袱",
+    "Hành trang"
+  ],
+  "carrying": [
+    "隨身",
+    "Đang mang"
+  ],
+  "heldOwner": [
+    "持有",
+    "Người giữ"
+  ],
+  "unchanged": [
+    "不變",
+    "Không đổi"
+  ],
+  "gearEffect": [
+    "裝備與效果",
+    "Trang bị và hiệu quả"
+  ],
+  "gearAfter": [
+    "帶上後",
+    "Sau khi trang bị"
+  ],
+  "gearMax": [
+    "同類取最高。",
+    "Cùng loại lấy chỉ số cao nhất."
+  ],
+  "gearFull": [
+    "隨身已滿，請先放回一件道具。",
+    "Túi cá nhân đầy, hãy cất một vật phẩm."
+  ],
+  "gearMove": [
+    "同伴的裝備須先放回包袱。",
+    "Trang bị của đồng đội phải cất về hành trang trước."
+  ],
+  "campaignProgress": [
+    "戰役進度",
+    "Tiến độ chiến dịch"
+  ],
+  "titleHint": [
+    "場景",
+    "Phân cảnh"
+  ],
+  "duelVs": [
+    "VS",
+    "VS"
   ]
 } as const;
 export type MessageKey = keyof typeof UI;

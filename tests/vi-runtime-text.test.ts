@@ -1,0 +1,45 @@
+import { describe, expect, it } from 'vitest';
+import { toSimplified } from '../src/zh';
+import { vietnameseText, dataLabel } from '../src/i18n/translate';
+import { PASSIVE_SKILLS, SKILL_IDS } from '../src/rules/skills';
+import { ITEM_SPEC, itemEffect } from '../src/data/items';
+
+describe('Vietnamese dynamic presentation',()=>{
+  const vi = (text:string, surface:'ui'|'report'|'forecast'='ui') => vietnameseText(text,toSimplified,surface);
+  it('covers every passive skill source name and actual balance description',()=>{
+    for(const id of SKILL_IDS){
+      const spec=PASSIVE_SKILLS[id];
+      expect(dataLabel('skill',id)?.source).toBe(spec.name);
+      expect(dataLabel('skillDescription',id)?.source).toBe(spec.description);
+      expect(vi(spec.name)).not.toMatch(/\p{Script=Han}/u);
+      expect(vi(spec.description)).not.toMatch(/\p{Script=Han}/u);
+    }
+  });
+  it('keeps numeric effects and translates original item-effect combinations',()=>{
+    for(const id of Object.keys(ITEM_SPEC)){
+      const source=itemEffect(Number(id));
+      expect(vi(source),source).not.toMatch(/\p{Script=Han}/u);
+    }
+    expect(vi('攻擊 +20%')).toBe('Công +20%');
+    expect(vi('每回合兵力 +150～250')).toBe('Mỗi lượt binh lực +150–250');
+  });
+  it('translates canonical combat reports without changing stored strings',()=>{
+    const text='關羽攻击華雄：兵力 -125，士气 -8';
+    expect(vi(text,'report')).toBe('Quan Vũ tấn công Hoa Hùng: binh lực −125 · sĩ khí −8');
+    expect(vi('—— 第 12 回合，雨 ——','report')).toBe('— Lượt 12 · Mưa —');
+    expect(vi('張飛经验 +25，升到 6 级，学会「焦熱」','report')).toBe('Trương Phi · KN +25 · Lên cấp 6 · Học «Tiêu Nhiệt»');
+    expect(vi('劉備恢復了秩序。','report')).toBe('Lưu Bị đã hồi phục trật tự.');
+    expect(vi('未收錄的一段劇情。','report')).toBe('未收錄的一段劇情。');
+    expect(text).toBe('關羽攻击華雄：兵力 -125，士气 -8');
+  });
+  it('preserves calculated preview damage, morale, cost and target labels',()=>{
+    expect(vi('華雄 · 基础伤害 42\n士气 −8 · 可能反击\n剩余兵力 123','forecast')).toBe('Hoa Hùng · Sát thương cơ bản 42\nSĩ khí −8 · Có thể phản kích\nBinh lực còn 123');
+    expect(vi('焦熱 · 策略值 −4\n单体伤害 · 1 队，可能被识破\n華雄','forecast')).toBe('Tiêu Nhiệt · Mưu lực −4\nĐơn thể · Sát thương · 1 đội, có thể bị nhìn thấu\nHoa Hùng');
+  });
+  it('keeps slot IDs, counts and save summary display separate from save schema',()=>{
+    expect(vi('檔 三')).toBe('Ô 3');
+    expect(vi('已存入檔六。')).toBe('Đã lưu vào ô 6.');
+    expect(vi('汜水關之戰 · 第12回合')).toBe('Trận Tỵ Thủy Quan · Lượt 12');
+    expect(vi('500 金 · 3 名武將　12/15 02:30')).toBe('500 vàng · 3 võ tướng · 12/15 02:30');
+  });
+});

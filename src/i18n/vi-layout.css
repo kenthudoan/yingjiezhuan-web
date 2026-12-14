@@ -81,3 +81,22 @@ html[data-locale="vi-VN"] #stage .card.result { width: min(560px,calc(var(--stag
 html[data-locale="vi-VN"] body.touch #screen .title-card .row .btn { min-height: var(--touch-size); }
 html[data-locale="vi-VN"] body.touch #screen .room-controls .btn { min-height: var(--touch-size); }
 html[data-locale="vi-VN"] #stage #talk:focus-within { overscroll-behavior: contain; }
+
+/* Keep long narrative readable without cutting text or skipping it on click. */
+html[data-locale="vi-VN"] #talk .talk-next { width: auto; min-width: 104px; margin: 8px 0 0 auto; text-align: center; }
+html[data-locale="vi-VN"] #talk:focus-visible { outline: 1px solid var(--gold); outline-offset: -3px; }
+html[data-locale="vi-VN"] #log p { flex: none; }
+html[data-locale="vi-VN"] #save-list .card.saves { width: min(620px,calc(var(--stage-width) - 24px)); max-height: calc(var(--stage-height) - 24px); }
+html[data-locale="vi-VN"] #save-list .slot-no { width: 76px; white-space: normal; }
+html[data-locale="vi-VN"] #save-list .archive-note { line-height: 1.25; }
+html[data-locale="vi-VN"] #save-list .save-slot .btn { min-width: 60px; text-align: center; }
+html[data-locale="vi-VN"] #save-list .slot-info { min-width: min(120px,100%); }
+html[data-locale="vi-VN"] #battle-report #report-lines { overflow-wrap: anywhere; line-height: 1.25; }
+html[data-locale="vi-VN"] #skill-books .skill-book p,html[data-locale="vi-VN"] #skill-books .skill-books-summary p { font-size: 18px; line-height: 1.25; }
+html[data-locale="vi-VN"] .skill-book h3 { font-size: 22px; line-height: 1.1; }
+html[data-locale="vi-VN"] .skill-book-title,html[data-locale="vi-VN"] .skill-book-foot { flex-wrap: wrap; }
+html[data-locale="vi-VN"] .skill-book-foot .btn { white-space: normal; }
+html[data-locale="vi-VN"] .skill-books-summary select { max-width: 100%; }
+html[data-locale="vi-VN"] .camp .info,html[data-locale="vi-VN"] .camp .buy { overflow-wrap: anywhere; }
+html[data-locale="vi-VN"] body.touch #stage #talk .talk-next { min-height: var(--touch-size); min-width: var(--touch-size); }
+html[data-locale="vi-VN"] body.touch #save-list .save-slot .btn { min-height: var(--touch-size); }

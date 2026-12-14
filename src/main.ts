@@ -377,8 +377,11 @@ function log(text: string, important = false) {
   const p = document.createElement('p');
   if (important) p.className = 'important';
   p.textContent = text;
-  $('log').append(p);
-  while ($('log').children.length > 5) $('log').firstChild!.remove();
+  const list = $('log');
+  const follow = list.scrollHeight - list.clientHeight - list.scrollTop < 8;
+  list.append(p);
+  while (list.children.length > 5) list.firstChild!.remove();
+  if (currentLocale() === 'vi-VN' && follow) requestAnimationFrame(() => { list.scrollTop = list.scrollHeight; });
 }
 
 /** 战场中央的一条短横幅：敌军增援 / 伏兵出现这类一瞬间的提示。 */
@@ -507,21 +510,31 @@ async function clash(ev: Extract<Ev, { t: 'hit' }>) {
 function talk(who: string, text: string, options: string[] = [], face = '', esc_ = options.length ? -1 : 0): Promise<number> {
   const el = $('talk');
   el.innerHTML = (who ? `<div class="face" style="${faceStyle(face)}"></div>` : '') + `<div>${who ? `<h3>${esc(who)}</h3>` : ''}<p>${esc(text)}</p>` +
-    (options.length ? `<div class="ask">${options.map((o, i) => `<button class="btn" data-i="${i}">${esc(o)}</button>`).join('')}</div>` : '') + '</div>';
+    (options.length ? `<div class="ask">${options.map((o, i) => `<button class="btn" data-i="${i}">${esc(o)}</button>`).join('')}</div>` : currentLocale() === 'vi-VN' ? '<button class="btn talk-next" data-i="0">繼續</button>' : '') + '</div>';
   el.hidden = false;
+  el.scrollTop = 0;
   onEsc = esc_;
-  (el.querySelector('button') as HTMLElement | null)?.focus();
+  if (currentLocale() === 'vi-VN') { el.tabIndex = 0; el.setAttribute('aria-label','對話'); el.focus({ preventScroll: true }); }
+  else (el.querySelector('button') as HTMLElement | null)?.focus();
   return new Promise((done) => {
     answer = (i) => ((answer = null), (el.hidden = true), done(i));
     if (autoTalk && !options.length) answer(0);
   });
 }
+function advanceTalk() {
+  const el = $('talk');
+  if (currentLocale() === 'vi-VN' && el.scrollHeight - el.clientHeight - el.scrollTop > 4) {
+    el.scrollBy({ top: Math.max(40, el.clientHeight - 30), behavior: 'instant' });
+    return;
+  }
+  answer?.(0);
+}
 $('talk').addEventListener('click', (e) => {
   if (aside) return; // 点人问话时，这一下只用来翻那一句
   const btn = (e.target as HTMLElement).closest('button');
   if ($('talk').querySelector('.ask') && !btn) return; // 有选项时必须点按钮
-  if (!btn) playSfx('cursor', 0.55); // 翻到下一句
-  answer?.(Number(btn?.dataset.i ?? 0));
+  if (!btn) { playSfx('cursor', 0.55); advanceTalk(); }
+  else answer?.(Number(btn.dataset.i ?? 0));
 });
 // 整屏点击转给当前对白，捕获阶段拦住后面的场景人物和按钮。
 document.addEventListener('click', (e) => {
@@ -3196,7 +3209,10 @@ document.addEventListener('keydown', (e) => {
     return quickSave();
   }
   if (e.key === 'Escape') cancel();
-  else if ((e.key === 'Enter' || e.key === ' ') && answer && !$('talk').querySelector('.ask')) answer(0); // 键盘翻对话
+  else if ((e.key === 'Enter' || e.key === ' ') && answer && !$('talk').querySelector('.ask')) {
+    if (currentLocale() === 'vi-VN') { e.preventDefault(); advanceTalk(); }
+    else answer(0);
+  }
   else if (e.key === 'Enter' && !answer && mode === 'idle' && !(document.activeElement instanceof HTMLButtonElement)) void endTurn();
 });
 

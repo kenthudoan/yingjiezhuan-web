@@ -19,6 +19,7 @@ const toHans = ConverterBuilder({
 import type { Locale as GameLocale } from './i18n/catalog';
 import { sourceText } from './i18n/catalog';
 import { vietnameseText } from './i18n/translate';
+import type { TextSurface } from './i18n/runtime-text';
 
 export type Script = 'hans' | 'hant' | 'vi';
 const SCRIPT_KEY = 'yjz.script';
@@ -38,9 +39,9 @@ export function setScript(s: Script): void {
 }
 export const gameFont = (): string => currentScript() === 'vi' ? '"PixelVN", "Pixel", monospace' : '"Pixel", monospace';
 
-export function convert(text: string): string {
+export function convert(text: string, surface: TextSurface = 'ui'): string {
   const script = currentScript();
-  return script === 'vi' ? vietnameseText(text, toSimplified) : script === 'hans' ? toHans(text) : text;
+  return script === 'vi' ? vietnameseText(text, toSimplified, surface) : script === 'hans' ? toHans(text) : text;
 }
 export const scriptLabel = (): string => currentScript() === 'vi' ? 'Việt (Beta)' : currentScript() === 'hans' ? '文字 简体' : '文字 繁体';
 
@@ -59,7 +60,9 @@ function applyText(node: Text): void {
   // MutationObserver also sees its own writes. Keep canonical text when it sees
   // the last rendered value, but accept genuine in-place updates by the game.
   const raw = prior && value === prior.rendered ? prior.raw : value;
-  const rendered = convert(raw);
+  const parent = node.parentElement;
+  const surface: TextSurface = parent?.closest('#log,#report-lines') ? 'report' : parent?.closest('#forecast') ? 'forecast' : 'ui';
+  const rendered = convert(raw, surface);
   rawText.set(node, { raw, rendered });
   if (rendered !== value) node.nodeValue = rendered;
 }
