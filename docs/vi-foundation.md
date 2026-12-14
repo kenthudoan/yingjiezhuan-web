@@ -57,3 +57,6 @@ Copyright: original game art/music/script belong to Koei and relevant rights hol
 
 ## CP07C — original bandit routes, Lü Bu and Huainan
 - 257 new guarded records (943 total); all main say/text steps in 1205–1765, all text-bearing original c1_s2 battle scenes, all inspected c1_s2 room talks, and four campaign options. Recruitment, rewards, quests, movement, battle triggers and flags remain native.
+
+## CP07D — original campaign against Lü Bu
+- 228 new guarded records (1171 total) cover all main say/text steps 1766–2038, all text-bearing c1_s3 battle scenes, both Hạ Khâu/Bành Thành branches, Hạ Bì persuasion events, sentencing decision and all inspected room talks. Mixed Chinese/Korean source option labels are localized without altering branch destinations.

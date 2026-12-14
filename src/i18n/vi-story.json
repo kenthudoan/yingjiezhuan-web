@@ -2283,6 +2283,418 @@
     "1755": {
       "source": "我知道，劉備最怕的是我．",
       "vi": "Ta biết, người Lưu Bị sợ nhất là ta."
+    },
+    "1768": {
+      "source": "劉備寄身於曹操之下，圖謀再起，可是劉備的這種處境，只是曹操害怕劉備和呂布聯手所策劃的一個計謀．",
+      "vi": "Lưu Bị nương thân dưới trướng Tào Tháo, mưu đồ gây dựng lại cơ nghiệp. Nhưng tình cảnh này của Lưu Bị chỉ là một mưu kế do Tào Tháo lo sợ Lưu Bị và Lữ Bố liên thủ mà bày ra."
+    },
+    "1775": {
+      "source": "敵人只剩下呂布一個了，曹操非常高興，便馬上動身討伐呂布，曹操和劉備聯軍攻克了小沛，在小沛又開始研究下一步作戰．",
+      "vi": "Địch chỉ còn một mình Lữ Bố. Tào Tháo rất vui mừng, lập tức lên đường thảo phạt Lữ Bố. Liên quân Tào Tháo và Lưu Bị công phá Tiểu Bái, rồi tại Tiểu Bái lại bàn kế tác chiến tiếp theo."
+    },
+    "1787": {
+      "source": "徐州議事廳",
+      "vi": "Nghị sự đường Từ Châu"
+    },
+    "1788": {
+      "source": "丟掉小沛的呂布，在徐州研究今後的對策．",
+      "vi": "Lữ Bố mất Tiểu Bái, ở Từ Châu bàn đối sách sau này."
+    },
+    "1789": {
+      "source": "唉，不只曹操，還有劉備也攻過來了，陳宮，如何是好？",
+      "vi": "Hầy, không chỉ Tào Tháo mà cả Lưu Bị cũng đánh tới. Trần Cung, làm thế nào đây?"
+    },
+    "1791": {
+      "source": "現在整頓兵馬，首先在通往徐州的路上布置兵馬．",
+      "vi": "Nay chỉnh đốn binh mã, trước hết bố trí quân trên đường tới Từ Châu."
+    },
+    "1792": {
+      "source": "嗯，布署在夏丘和彭城，是嗎？",
+      "vi": "Ừm, bố trí ở Hạ Khâu và Bành Thành, phải không?"
+    },
+    "1793": {
+      "source": "對，在那裡布署兵馬，我們要爭取時間．另外，徐州不適合防守，所以要把大本營移至位於徐州南面的下邳．",
+      "vi": "Đúng, bố trí binh mã ở đó để tranh thủ thời gian. Ngoài ra, Từ Châu không thích hợp phòng thủ, nên dời đại bản doanh tới Hạ Bì ở phía nam Từ Châu."
+    },
+    "1794": {
+      "source": "下邳？",
+      "vi": "Hạ Bì?"
+    },
+    "1795": {
+      "source": "是的，下邳非常堅固，四周有很深的護城河，我們在那裡對抗曹操軍．",
+      "vi": "Vâng, Hạ Bì rất kiên cố, bốn bề có hào sâu bảo vệ thành. Chúng ta sẽ chống quân Tào Tháo tại đó."
+    },
+    "1796": {
+      "source": "知道了，我們就移往下邳，還有，張遼！高順！",
+      "vi": "Hiểu rồi, chúng ta chuyển tới Hạ Bì. Còn nữa, Trương Liêu! Cao Thuận!"
+    },
+    "1797": {
+      "source": "在！",
+      "vi": "Có!"
+    },
+    "1798": {
+      "source": "在！",
+      "vi": "Có!"
+    },
+    "1801": {
+      "source": "張遼，你去夏丘，按陳宮的吩咐阻止曹操軍前進．",
+      "vi": "Trương Liêu, ngươi tới Hạ Khâu, theo lời Trần Cung ngăn quân Tào Tháo tiến lên."
+    },
+    "1802": {
+      "source": "遵令！",
+      "vi": "Tuân lệnh!"
+    },
+    "1803": {
+      "source": "高順去彭城，好，去吧．",
+      "vi": "Cao Thuận tới Bành Thành. Tốt, đi thôi."
+    },
+    "1804": {
+      "source": "遵令！",
+      "vi": "Tuân lệnh!"
+    },
+    "1809": {
+      "source": "主公，快去下邳吧．",
+      "vi": "Chủ công, mau tới Hạ Bì thôi."
+    },
+    "1810": {
+      "source": "這雖然很好，但怎麼派援軍給他們呢？",
+      "vi": "Việc này tuy tốt, nhưng phái viện quân cho họ thế nào?"
+    },
+    "1811": {
+      "source": "援軍，他們不需要援軍．",
+      "vi": "Viện quân? Họ không cần viện quân."
+    },
+    "1812": {
+      "source": "什麼？那不行，只靠他們的部隊阻擋不了曹操軍．",
+      "vi": "Cái gì? Không được, chỉ dựa vào quân của họ không cản nổi quân Tào Tháo."
+    },
+    "1813": {
+      "source": "完全正確，所以他們是被扔掉的棋子，在他們為我們贏得的時間裡，我們要轉移到下邳，否則無法瓦解曹操軍的追擊．",
+      "vi": "Hoàn toàn đúng. Vì vậy họ là những quân cờ bị bỏ đi. Trong thời gian họ tranh thủ được cho chúng ta, phải chuyển tới Hạ Bì, nếu không không thể hóa giải cuộc truy kích của quân Tào Tháo."
+    },
+    "1814": {
+      "source": "可，可是？",
+      "vi": "Nhưng, nhưng…?"
+    },
+    "1815": {
+      "source": "主公，要成為人上人就不能有私情，他們的本意也是能為主公效勞嗎？",
+      "vi": "Chủ công, muốn đứng trên người khác thì không thể có tư tình. Chẳng phải tâm nguyện của họ cũng là được phục vụ chủ công sao?"
+    },
+    "1816": {
+      "source": "哦？唉！",
+      "vi": "Ồ? Hầy!"
+    },
+    "1817": {
+      "source": "……（怎麼搞的？我怎麼會跟著他到現在？）",
+      "vi": "… (Chuyện gì thế này? Sao ta lại theo hắn đến tận bây giờ?)"
+    },
+    "1823": {
+      "source": "那麼，我們在夏丘阻止曹操軍．",
+      "vi": "Vậy chúng ta sẽ ngăn quân Tào Tháo ở Hạ Khâu."
+    },
+    "1824": {
+      "source": "我們在彭城保護主公，放心吧，肯定有援軍的．",
+      "vi": "Chúng ta bảo vệ chủ công ở Bành Thành. Yên tâm, chắc chắn có viện quân."
+    },
+    "1825": {
+      "source": "那麼，我們去下邳吧．",
+      "vi": "Vậy chúng ta tới Hạ Bì thôi."
+    },
+    "1839": {
+      "source": "小沛議事廳",
+      "vi": "Nghị sự đường Tiểu Bái"
+    },
+    "1840": {
+      "source": "哦，劉備，能奪回小沛，首先要祝賀你．",
+      "vi": "Ồ, Lưu Bị, đoạt lại được Tiểu Bái, trước hết phải chúc mừng ngươi."
+    },
+    "1841": {
+      "source": "謝謝．",
+      "vi": "Đa tạ."
+    },
+    "1842": {
+      "source": "劉備，此次進攻徐州，我想與你分路進軍．",
+      "vi": "Lưu Bị, lần này tiến công Từ Châu, ta muốn cùng ngươi chia đường tiến quân."
+    },
+    "1843": {
+      "source": "分成夏丘和彭城兩路．",
+      "vi": "Chia hai đường Hạ Khâu và Bành Thành."
+    },
+    "1844": {
+      "source": "對，敵人好像已在夏丘和彭城準備好等著我們，劉備，我分一支援軍給你，如果你攻夏丘就帶荀彧，攻彭城就帶郭嘉，我跟他倆講好了．",
+      "vi": "Đúng. Địch hình như đã chuẩn bị đợi chúng ta ở Hạ Khâu và Bành Thành. Lưu Bị, ta chia một đạo viện quân cho ngươi. Nếu đánh Hạ Khâu thì đưa Tuân Úc theo, nếu đánh Bành Thành thì đưa Quách Gia theo. Ta đã nói với hai người rồi."
+    },
+    "1846": {
+      "source": "選擇哪條路由大哥定，可是，守夏丘的是張遼，張遼可非尋常之輩．",
+      "vi": "Chọn đường nào do đại ca quyết định. Nhưng người giữ Hạ Khâu là Trương Liêu, Trương Liêu không phải hạng tầm thường."
+    },
+    "1847": {
+      "source": "哪條路都行，大哥，快奪回徐州吧．",
+      "vi": "Đường nào cũng được, đại ca, mau đoạt lại Từ Châu đi."
+    },
+    "1848": {
+      "source": "如果往夏丘進軍就帶荀彧，往彭城就帶郭嘉．",
+      "vi": "Nếu tiến quân Hạ Khâu thì đưa Tuân Úc theo, tiến quân Bành Thành thì đưa Quách Gia theo."
+    },
+    "1849": {
+      "source": "要進攻夏丘嗎？",
+      "vi": "Có tiến công Hạ Khâu không?"
+    },
+    "1850": {
+      "source": "要進攻彭城嗎？",
+      "vi": "Có tiến công Bành Thành không?"
+    },
+    "1855": {
+      "source": "請編組部隊．",
+      "vi": "Xin tổ chức đội ngũ."
+    },
+    "1862": {
+      "source": "出兵．",
+      "vi": "Xuất binh."
+    },
+    "1863": {
+      "source": "那麼我們就向彭城進軍吧，劉備，夏丘方面就交給你了．",
+      "vi": "Vậy chúng ta sẽ tiến quân Bành Thành. Lưu Bị, phía Hạ Khâu giao cho ngươi."
+    },
+    "1870": {
+      "source": "請編組部隊．",
+      "vi": "Xin tổ chức đội ngũ."
+    },
+    "1877": {
+      "source": "出兵．",
+      "vi": "Xuất binh."
+    },
+    "1878": {
+      "source": "那麼我們就向夏丘進軍，劉備，彭城方面就交給你了．",
+      "vi": "Vậy chúng ta tiến quân Hạ Khâu. Lưu Bị, phía Bành Thành giao cho ngươi."
+    },
+    "1894": {
+      "source": "張遼撤退，劉備和曹操聯軍打敗了呂布軍．",
+      "vi": "Trương Liêu rút lui, liên quân Lưu Bị và Tào Tháo đánh bại quân Lữ Bố."
+    },
+    "1895": {
+      "source": "繳獲了黃金５００．",
+      "vi": "Thu được 500 vàng."
+    },
+    "1896": {
+      "source": "劉備，主公剛派使者來，說他的部隊已占領徐州，我們去徐州吧．",
+      "vi": "Lưu Bị, chủ công vừa phái sứ giả tới báo quân của ngài đã chiếm Từ Châu. Chúng ta tới Từ Châu thôi."
+    },
+    "1905": {
+      "source": "可惡！撤退！",
+      "vi": "Đáng ghét! Rút lui!"
+    },
+    "1907": {
+      "source": "高順撤退了，劉備和曹操聯軍打敗了．",
+      "vi": "Cao Thuận rút lui, liên quân Lưu Bị và Tào Tháo giành phần thắng."
+    },
+    "1908": {
+      "source": "繳獲了黃金５００．",
+      "vi": "Thu được 500 vàng."
+    },
+    "1909": {
+      "source": "劉備，主公派來使者，說他的部隊已經占領了徐州，我們去徐州吧．",
+      "vi": "Lưu Bị, chủ công phái sứ giả tới báo quân của ngài đã chiếm Từ Châu. Chúng ta tới Từ Châu thôi."
+    },
+    "1928": {
+      "source": "劉備，果然名不虛傳啊，你辛苦了．呂布好像逃到了下邳．",
+      "vi": "Lưu Bị, quả nhiên danh bất hư truyền, ngươi vất vả rồi. Lữ Bố hình như trốn tới Hạ Bì."
+    },
+    "1929": {
+      "source": "下邳？",
+      "vi": "Hạ Bì?"
+    },
+    "1930": {
+      "source": "你大概也知道吧，此城堅固，現苦無攻城良策．",
+      "vi": "Ngươi có lẽ cũng biết, thành này kiên cố, hiện ta đang khổ vì chưa có kế hay công thành."
+    },
+    "1932": {
+      "source": "劉備，該怎麼打呀？噢，來人是誰？",
+      "vi": "Lưu Bị, nên đánh thế nào đây? Ồ, người tới là ai?"
+    },
+    "1935": {
+      "source": "劉備大人，我是陳登，是徐州的豪門之士．",
+      "vi": "Lưu Bị đại nhân, tôi là Trần Đăng, người thuộc hào môn ở Từ Châu."
+    },
+    "1936": {
+      "source": "以前在徐州議事廳見過面．",
+      "vi": "Trước kia từng gặp ngươi tại nghị sự đường Từ Châu."
+    },
+    "1937": {
+      "source": "呂布占領徐州後，屈從呂布，現在想將呂布軍的事情稟報大人．",
+      "vi": "Sau khi Lữ Bố chiếm Từ Châu, tôi phải khuất phục hắn. Nay muốn bẩm báo đại nhân chuyện quân Lữ Bố."
+    },
+    "1938": {
+      "source": "對了，陳登有話跟你說．你去聽他怎麼說．",
+      "vi": "Phải rồi, Trần Đăng có lời muốn nói với ngươi. Hãy nghe ông ấy nói."
+    },
+    "1940": {
+      "source": "其實我原是呂布的下屬，如果有人勸降順利，侯成﹑魏續﹑宋憲三人也許會倒戈獻城．",
+      "vi": "Thật ra tôi vốn là thuộc hạ Lữ Bố. Nếu có người khuyên hàng thành công, ba người Hầu Thành, Ngụy Tục và Tống Hiến có lẽ sẽ đổi phe hiến thành."
+    },
+    "1941": {
+      "source": "大概此三人都在下邳城外把守，如能與他們化敵為友，下邳城則很容易攻破．",
+      "vi": "Ba người này có lẽ đều trấn giữ ngoài thành Hạ Bì. Nếu có thể biến địch thành bạn với họ, thành Hạ Bì sẽ rất dễ công phá."
+    },
+    "1943": {
+      "source": "劉備，依計而行吧，現在我們就去攻下邳，屆時劉備勸降侯成﹑魏續﹑宋憲三人，如能成功，下邳則很快得以攻克，劉備，看你的了．",
+      "vi": "Lưu Bị, cứ theo kế mà làm. Nay chúng ta tới đánh Hạ Bì, khi đó Lưu Bị khuyên hàng ba người Hầu Thành, Ngụy Tục, Tống Hiến. Nếu thành công, Hạ Bì sẽ nhanh chóng được công phá. Lưu Bị, trông cậy vào ngươi."
+    },
+    "1945": {
+      "source": "出兵嗎？",
+      "vi": "Xuất binh chứ?"
+    },
+    "1947": {
+      "source": "列隊！",
+      "vi": "Xếp hàng!"
+    },
+    "1948": {
+      "source": "出兵！",
+      "vi": "Xuất binh!"
+    },
+    "1949": {
+      "source": "好，時機來了，除掉呂布．",
+      "vi": "Tốt, thời cơ tới rồi, trừ Lữ Bố."
+    },
+    "1956": {
+      "source": "劉備看你的了，我們把部隊埋伏好，如果你勸降成功的話，那我們就一起攻進下邳．",
+      "vi": "Lưu Bị, trông cậy vào ngươi. Chúng ta bố trí quân mai phục sẵn, nếu ngươi khuyên hàng thành công thì chúng ta cùng đánh vào Hạ Bì."
+    },
+    "1965": {
+      "source": "唉，完了，",
+      "vi": "Hầy, hết rồi,"
+    },
+    "1966": {
+      "source": "呂布被捉，劉備和曹操聯軍擊破了呂布軍．",
+      "vi": "Lữ Bố bị bắt, liên quân Lưu Bị và Tào Tháo đánh tan quân Lữ Bố."
+    },
+    "1967": {
+      "source": "繳獲了黃金５００！",
+      "vi": "Thu được 500 vàng!"
+    },
+    "1969": {
+      "source": "那就進下邳城吧．",
+      "vi": "Vậy vào thành Hạ Bì thôi."
+    },
+    "1984": {
+      "source": "下邳議事廳",
+      "vi": "Nghị sự đường Hạ Bì"
+    },
+    "1985": {
+      "source": "劉備，現在正要決定對呂布如何處置．",
+      "vi": "Lưu Bị, nay phải quyết định xử trí Lữ Bố thế nào."
+    },
+    "1986": {
+      "source": "劉備，你想一想，對他如何處置好？",
+      "vi": "Lưu Bị, ngươi nghĩ xem, nên xử trí hắn thế nào?"
+    },
+    "1988": {
+      "source": "劉備，你忘了我們在徐州曾一起相處過嗎？請你無論如何保住我的命啊！",
+      "vi": "Lưu Bị, ngài quên chúng ta từng ở cùng nhau tại Từ Châu sao? Xin ngài bằng mọi giá giữ mạng cho ta!"
+    },
+    "1989": {
+      "source": "劉備，你看怎麼辦？把你的看法講給我聽．",
+      "vi": "Lưu Bị, ngươi thấy nên làm thế nào? Nói ý kiến của ngươi cho ta nghe."
+    },
+    "1994": {
+      "source": "呂布確實反叛無常，但其所處境遇也有令人同情之處，而且，殺掉此人很可惜呀．",
+      "vi": "Lữ Bố quả thật phản trắc vô thường, nhưng cảnh ngộ hắn cũng có phần đáng thương. Hơn nữa, giết người này thật đáng tiếc."
+    },
+    "1995": {
+      "source": "啊！對！是這樣沒錯！劉備！謝謝你！曹操，饒我一命吧！",
+      "vi": "A! Đúng! Chính là như vậy! Lưu Bị! Đa tạ ngài! Tào Tháo, tha cho ta một mạng!"
+    },
+    "1996": {
+      "source": "唉，劉備，你那麼認為嗎？我卻不那麼認為，此人不可救藥，先殺義父投奔董卓，接著又背叛了董卓，還殺了他，我不想步其後塵，呂布，你死定了．",
+      "vi": "Hầy, Lưu Bị, ngươi nghĩ vậy sao? Ta lại không nghĩ thế. Người này hết thuốc chữa, trước giết nghĩa phụ theo Đổng Trác, sau lại phản bội và giết Đổng Trác. Ta không muốn theo vết xe đổ đó. Lữ Bố, ngươi chết chắc rồi."
+    },
+    "1997": {
+      "source": "等一下，我不想死！",
+      "vi": "Khoan đã, ta không muốn chết!"
+    },
+    "1998": {
+      "source": "大哥，這次我也贊成曹操的意見，呂布，我來給你行刑．",
+      "vi": "Đại ca, lần này đệ cũng tán thành ý kiến Tào Tháo. Lữ Bố, để ta hành hình ngươi."
+    },
+    "2001": {
+      "source": "呂布是個容易背叛之徒，也背叛了董卓，即便現在曹操你想留住他，不久他也將背叛你．",
+      "vi": "Lữ Bố là kẻ dễ phản bội, từng phản bội Đổng Trác. Dù Tào Tháo ngài muốn giữ hắn lại lúc này, chẳng bao lâu hắn cũng sẽ phản bội ngài."
+    },
+    "2002": {
+      "source": "唉，決定了，呂布處以死刑，拉下去砍啦．",
+      "vi": "Hầy, quyết định rồi. Lữ Bố xử tử, lôi xuống chém."
+    },
+    "2003": {
+      "source": "等一下，我不想死．",
+      "vi": "Khoan đã, ta không muốn chết."
+    },
+    "2004": {
+      "source": "死到臨頭了還這副樣子，我來行刑．",
+      "vi": "Chết đến nơi còn bộ dạng ấy, để ta hành hình."
+    },
+    "2008": {
+      "source": "喂，張飛，住手！",
+      "vi": "Này, Trương Phi, dừng tay!"
+    },
+    "2013": {
+      "source": "哎呀！",
+      "vi": "Á!"
+    },
+    "2014": {
+      "source": "好！帶下一個．",
+      "vi": "Tốt! Đưa kẻ tiếp theo lên."
+    },
+    "2017": {
+      "source": "張遼，如果不追隨呂布小兒的話，可以留住你的命，怎麼樣？今後跟隨我，來補償你以前的過錯．",
+      "vi": "Trương Liêu, nếu không đi theo tiểu tử Lữ Bố thì có thể giữ mạng ngươi. Thế nào? Từ nay theo ta, bù đắp lỗi lầm trước kia."
+    },
+    "2018": {
+      "source": "哼，我以前的過錯就是沒親手殺死你，現在既然已不能實現，活著也沒意思，快殺我吧．",
+      "vi": "Hừ, lỗi trước kia của ta là chưa tự tay giết ngươi. Nay đã không thể thực hiện thì sống cũng chẳng còn ý nghĩa. Mau giết ta đi."
+    },
+    "2019": {
+      "source": "誰聽你胡言亂語．",
+      "vi": "Ai thèm nghe ngươi nói nhảm."
+    },
+    "2022": {
+      "source": "刀下留人！",
+      "vi": "Đao hạ lưu nhân!"
+    },
+    "2023": {
+      "source": "關羽……",
+      "vi": "Quan Vũ…"
+    },
+    "2024": {
+      "source": "此人忠義，雖有愚魯之處，但實為難得人才，願以關羽自身性命相保．",
+      "vi": "Người này trung nghĩa, tuy có chỗ ngu lỗ nhưng thực là nhân tài hiếm có. Quan Vũ nguyện lấy tính mạng mình bảo đảm."
+    },
+    "2025": {
+      "source": "我是開玩笑，難道我看不出？張遼，你自由了，隨你便，去哪裡都行．",
+      "vi": "Ta nói đùa thôi, chẳng lẽ ta không nhìn ra? Trương Liêu, ngươi tự do rồi, tùy ý, đi đâu cũng được."
+    },
+    "2026": {
+      "source": "您說什麼？您寬恕我了嗎？真有氣度！呂布卻……，我過去錯了，曹操，不，曹操仁公，你寬大為懷，我感激不盡，請讓我在你麾下效勞．",
+      "vi": "Ngài nói gì? Ngài tha cho tôi sao? Thật có khí độ! Còn Lữ Bố thì… Trước kia tôi đã sai. Tào Tháo, không, Tào công nhân đức, ngài khoan dung độ lượng, tôi cảm kích vô cùng. Xin cho tôi phục vụ dưới trướng ngài."
+    },
+    "2027": {
+      "source": "你是說要跟隨我，張遼，我能得到你這樣的下屬，也是我的福氣．",
+      "vi": "Ngươi muốn đi theo ta sao? Trương Liêu, có được thuộc hạ như ngươi cũng là phúc của ta."
+    },
+    "2028": {
+      "source": "多謝！",
+      "vi": "Đa tạ!"
+    },
+    "2030": {
+      "source": "那麼，劉備，戰場也打掃完了，回許昌吧．",
+      "vi": "Vậy Lưu Bị, chiến trường cũng đã thu dọn xong, trở về Hứa Xương thôi."
+    },
+    "2031": {
+      "source": "好吧．",
+      "vi": "Được."
+    },
+    "2034": {
+      "source": "大哥，那就回許昌吧．",
+      "vi": "Đại ca, vậy trở về Hứa Xương thôi."
     }
   },
   "room:c0_s0_story4:2": {
@@ -4133,6 +4545,646 @@
     "0": {
       "source": "準備好了嗎？",
       "vi": "Đã chuẩn bị xong chưa?"
+    }
+  },
+  "campaign:yingjiezhuan:choice:1852": {
+    "0": {
+      "source": "荀彧的 뜻을 따른다",
+      "vi": "Theo kế Tuân Úc (Hạ Khâu)"
+    },
+    "1": {
+      "source": "郭嘉的 뜻을 따른다",
+      "vi": "Theo kế Quách Gia (Bành Thành)"
+    }
+  },
+  "campaign:yingjiezhuan:choice:1992": {
+    "0": {
+      "source": "寬恕呂布",
+      "vi": "Tha cho Lữ Bố"
+    },
+    "1": {
+      "source": "不寬恕呂布",
+      "vi": "Không tha Lữ Bố"
+    }
+  },
+  "scene:orig_c1_s3_b1_2": {
+    "1": {
+      "source": "好，兩面夾擊敵人．",
+      "vi": "Tốt, hai mặt giáp công địch."
+    },
+    "2": {
+      "source": "只等著開打了．",
+      "vi": "Chỉ chờ khai chiến thôi."
+    },
+    "3": {
+      "source": "敵軍大將好像是張遼，張遼是有忠義之心的一員武將．",
+      "vi": "Đại tướng địch hình như là Trương Liêu. Trương Liêu là một võ tướng có lòng trung nghĩa."
+    },
+    "4": {
+      "source": "追隨呂布看來是錯了．",
+      "vi": "Xem ra đi theo Lữ Bố là sai lầm."
+    }
+  },
+  "scene:orig_c1_s3_b1_4": {
+    "1": {
+      "source": "大哥，注意後面．",
+      "vi": "Đại ca, chú ý phía sau."
+    }
+  },
+  "scene:orig_c1_s3_b1_4_2": {
+    "1": {
+      "source": "敵人的奇襲隊出現了．",
+      "vi": "Đội kỳ tập của địch xuất hiện."
+    },
+    "2": {
+      "source": "張遼派奇襲隊抄我後路．",
+      "vi": "Trương Liêu phái đội kỳ tập cắt đường lui của ta."
+    },
+    "3": {
+      "source": "真知用兵之妙．",
+      "vi": "Quả hiểu cái diệu của dụng binh."
+    },
+    "4": {
+      "source": "好，全軍總攻．",
+      "vi": "Tốt, toàn quân tổng công kích."
+    }
+  },
+  "scene:orig_c1_s3_b1_5": {
+    "1": {
+      "source": "對面的可是張遼，你追隨呂布，難道不後悔嗎？",
+      "vi": "Đối diện có phải Trương Liêu không? Ngươi đi theo Lữ Bố, chẳng lẽ không hối hận?"
+    },
+    "2": {
+      "source": "唉！",
+      "vi": "Hầy!"
+    },
+    "3": {
+      "source": "呂布是個視背叛如同兒戲的惡棍，決不是什麼英雄，這點你不會不知吧．",
+      "vi": "Lữ Bố là tên ác ôn coi phản bội như trò trẻ con, tuyệt không phải anh hùng gì. Điều này ngươi không thể không biết."
+    },
+    "4": {
+      "source": "唉！",
+      "vi": "Hầy!"
+    },
+    "5": {
+      "source": "全軍撤退！",
+      "vi": "Toàn quân rút lui!"
+    }
+  },
+  "scene:orig_c1_s3_b2_2": {
+    "1": {
+      "source": "可惡，這樣打下去贏不了，呂布將軍還沒有回話嗎？呂布是叫我去送死．",
+      "vi": "Đáng ghét, đánh tiếp thế này không thắng được. Lữ Bố tướng quân vẫn chưa hồi âm sao? Lữ Bố bảo ta đi chịu chết."
+    },
+    "2": {
+      "source": "據說彭城由高順把守，我們不能落在曹操軍的後面．",
+      "vi": "Nghe nói Bành Thành do Cao Thuận trấn giữ, chúng ta không thể tụt sau quân Tào Tháo."
+    }
+  },
+  "scene:orig_c1_s3_b2_3": {
+    "1": {
+      "source": "城中大將，出來，我要一雪徐州之恥．",
+      "vi": "Đại tướng trong thành, ra đây! Ta muốn rửa mối nhục Từ Châu."
+    },
+    "2": {
+      "source": "張飛，我來與你單挑較量．",
+      "vi": "Trương Phi, ta tới đấu tay đôi với ngươi."
+    },
+    "4": {
+      "source": "下馬受死．",
+      "vi": "Xuống ngựa chịu chết."
+    },
+    "5": {
+      "source": "與呂布狼狽為奸，不管是誰，我都要一槍刺死他．",
+      "vi": "Cấu kết với Lữ Bố làm điều xấu, bất kể là ai, ta cũng một thương đâm chết."
+    },
+    "6": {
+      "source": "不行，實在打不過他．",
+      "vi": "Không được, thực sự không đánh lại hắn."
+    }
+  },
+  "scene:orig_c1_s3_b2_3_2": {
+    "1": {
+      "source": "媽的！撤退！",
+      "vi": "Khốn kiếp! Rút lui!"
+    }
+  },
+  "scene:orig_c1_s3_b4_2": {
+    "1": {
+      "source": "哼，不管曹操和劉備如何進攻，這座城依然固若金湯．",
+      "vi": "Hừ, bất kể Tào Tháo và Lưu Bị tiến công thế nào, thành này vẫn vững như thành đồng vách sắt."
+    },
+    "2": {
+      "source": "大哥，你看這樣行嗎？如陳登所說，說服侯成﹑魏續﹑宋憲背叛呂布，讓他們放下吊橋．",
+      "vi": "Đại ca, huynh thấy thế này được không? Như Trần Đăng nói, thuyết phục Hầu Thành, Ngụy Tục, Tống Hiến phản Lữ Bố, để họ hạ cầu treo."
+    },
+    "3": {
+      "source": "原來呂布讓我們在城外廝殺，自己待在城裡，這樣，士兵也不聽話了，怎麼辦呢？",
+      "vi": "Thì ra Lữ Bố để chúng ta chém giết ngoài thành, còn mình ở trong thành. Thế này binh sĩ cũng không nghe lời nữa, làm sao đây?"
+    },
+    "4": {
+      "source": "在這裡打敗仗的話，我們會被呂布砍頭的，這也好，可……",
+      "vi": "Nếu bại trận ở đây, chúng ta sẽ bị Lữ Bố chém đầu. Thế cũng được, nhưng…"
+    },
+    "5": {
+      "source": "呂布將軍對自己的女人和孩子挺好，卻不把我們當人看，他不值得我們追隨．",
+      "vi": "Lữ Bố tướng quân đối xử tốt với vợ con mình, lại không coi chúng ta là người. Hắn không đáng để chúng ta đi theo."
+    }
+  },
+  "scene:orig_c1_s3_b4_3": {
+    "1": {
+      "source": "吊橋放下來了．",
+      "vi": "Cầu treo đã hạ xuống."
+    },
+    "2": {
+      "source": "怎麼啦？是吊橋降下來了嗎？",
+      "vi": "Chuyện gì thế? Cầu treo đã hạ rồi sao?"
+    }
+  },
+  "scene:orig_c1_s3_b4_3_2": {
+    "1": {
+      "source": "曹操軍援兵出現．",
+      "vi": "Viện quân Tào Tháo xuất hiện."
+    },
+    "2": {
+      "source": "主公，吊橋好像放下來了．",
+      "vi": "Chủ công, cầu treo hình như đã hạ xuống."
+    },
+    "3": {
+      "source": "唉，可能劉備也成不了氣候，這點離間計也不會用，預先讓陳登潛入城內是正確的，好，必能活擒呂布．",
+      "vi": "Hầy, có lẽ Lưu Bị cũng chẳng thành khí hậu. Chút kế ly gián này cũng không biết dùng. Để Trần Đăng lẻn vào thành từ trước là đúng. Tốt, nhất định bắt sống Lữ Bố."
+    }
+  },
+  "scene:orig_c1_s3_b4_4": {
+    "1": {
+      "source": "是劉備嗎？好哇，我跟你打．",
+      "vi": "Là Lưu Bị sao? Được, ta đánh với ngươi."
+    },
+    "2": {
+      "source": "侯成，聽我說．",
+      "vi": "Hầu Thành, nghe ta nói."
+    },
+    "4": {
+      "source": "侯成，現在呂布已經孤立，軍心離散，就像你一樣．",
+      "vi": "Hầu Thành, nay Lữ Bố đã bị cô lập, quân tâm ly tán, chính như ngươi vậy."
+    },
+    "5": {
+      "source": "胡說，我不會有二心的．",
+      "vi": "Nói bậy, ta không có hai lòng."
+    },
+    "6": {
+      "source": "不要對自己撒謊，難道你甘心白白送死．",
+      "vi": "Đừng tự dối mình, chẳng lẽ ngươi cam tâm chết uổng."
+    },
+    "7": {
+      "source": "唉……",
+      "vi": "Hầy…"
+    },
+    "8": {
+      "source": "如果你看不透這點的話，就在這裡葬送自己好了．",
+      "vi": "Nếu ngươi không nhìn thấu điều này, vậy cứ chôn vùi mình ở đây đi."
+    },
+    "9": {
+      "source": "我還沒在這個世上留名，還不能死．",
+      "vi": "Ta còn chưa lưu danh trên đời, chưa thể chết."
+    },
+    "10": {
+      "source": "那麼，能否幫我們放下下邳的吊橋？",
+      "vi": "Vậy ngươi có thể giúp chúng ta hạ cầu treo Hạ Bì không?"
+    },
+    "11": {
+      "source": "明白了，那麼，你到吊橋前時我們就放下去，現在我回去著手準備．",
+      "vi": "Hiểu rồi. Khi ngươi đến trước cầu, chúng ta sẽ hạ xuống. Nay ta trở về chuẩn bị."
+    }
+  },
+  "scene:orig_c1_s3_b4_5": {
+    "2": {
+      "source": "魏續，呂布氣數已盡，不要再打無謂的仗了．",
+      "vi": "Ngụy Tục, khí số Lữ Bố đã tận, đừng đánh những trận vô nghĩa nữa."
+    },
+    "3": {
+      "source": "我等自以前就追隨呂布將軍，可是呂布只想著自己的家眷，對我等下屬毫無恩賜，現在我投靠你，這就去放吊橋．",
+      "vi": "Chúng ta từ trước đã theo Lữ Bố tướng quân. Nhưng Lữ Bố chỉ nghĩ tới gia quyến, không ban chút ân nào cho thuộc hạ. Nay ta theo ngươi, sẽ đi hạ cầu treo."
+    }
+  },
+  "scene:orig_c1_s3_b4_6": {
+    "2": {
+      "source": "……劉備，我們以前怎麼一直跟著，這樣一個人啊．",
+      "vi": "… Lưu Bị, sao trước kia chúng ta cứ theo một kẻ như thế?"
+    },
+    "3": {
+      "source": "宋憲，現在覺醒也不遲．",
+      "vi": "Tống Hiến, giờ tỉnh ngộ cũng chưa muộn."
+    },
+    "4": {
+      "source": "唉，好吧，我現在就投靠你們，劉備，我現在馬上回城去放吊橋．",
+      "vi": "Hầy, được. Nay ta theo các ngươi. Lưu Bị, ta lập tức về thành hạ cầu treo."
+    }
+  },
+  "scene:orig_c1_s3_b4_7": {
+    "1": {
+      "source": "城外士兵為何慢吞吞的，讓他們加強進攻．",
+      "vi": "Binh sĩ ngoài thành vì sao chậm chạp thế, bảo họ tăng cường tiến công."
+    },
+    "2": {
+      "source": "哪裡慢了？",
+      "vi": "Chậm ở đâu?"
+    },
+    "3": {
+      "source": "是啊，讓前線部隊進攻敵人．",
+      "vi": "Phải, bảo quân tiền tuyến tiến công địch."
+    },
+    "4": {
+      "source": "敵人很強，曹操軍還整裝待發，這些呂布將軍是應該知道的呀，他怎麼這麼說，讓我們去送命呀．",
+      "vi": "Địch rất mạnh, quân Tào Tháo còn chỉnh đốn sẵn sàng xuất phát. Những điều ấy Lữ Bố tướng quân phải biết chứ. Sao hắn lại nói vậy, bảo chúng ta đi chịu chết à."
+    }
+  },
+  "scene:orig_c1_s3_b4_8": {
+    "1": {
+      "source": "吊橋放下來了．",
+      "vi": "Cầu treo đã hạ xuống."
+    },
+    "2": {
+      "source": "劉備，快請入城．",
+      "vi": "Lưu Bị, mau mời vào thành."
+    },
+    "3": {
+      "source": "這是侯成的聲音，是他幫我們放吊橋．",
+      "vi": "Đó là tiếng Hầu Thành, chính hắn giúp chúng ta hạ cầu treo."
+    },
+    "4": {
+      "source": "什麼？侯成﹑魏續﹑宋憲三人背叛了我，放了吊橋，這幾個無義之徒，我決不饒恕他們．",
+      "vi": "Cái gì? Hầu Thành, Ngụy Tục, Tống Hiến phản bội ta, hạ cầu treo! Lũ vô nghĩa này, ta tuyệt không tha."
+    }
+  },
+  "scene:orig_c1_s3_b4_8_2": {
+    "1": {
+      "source": "出現了曹操軍援軍．",
+      "vi": "Viện quân Tào Tháo xuất hiện."
+    },
+    "2": {
+      "source": "主公，吊橋好像放下來了．",
+      "vi": "Chủ công, cầu treo hình như đã hạ."
+    },
+    "3": {
+      "source": "看來劉備的離間計奏效了，好，全軍突擊，一定要活捉呂布．",
+      "vi": "Xem ra kế ly gián của Lưu Bị có hiệu quả. Tốt, toàn quân đột kích, nhất định bắt sống Lữ Bố."
+    }
+  },
+  "scene:orig_c1_s3_b4_8_3": {
+    "1": {
+      "source": "是嗎？真的不放吊橋就沒辦法進城嗎？要想辦法放下吊橋．",
+      "vi": "Thế sao? Thật sự không hạ cầu treo thì không thể vào thành sao? Phải tìm cách hạ cầu treo."
+    }
+  },
+  "scene:orig_c1_s3_b4_10": {
+    "1": {
+      "source": "張遼，快投降，呂布氣數已盡，你已為他盡力了．",
+      "vi": "Trương Liêu, mau đầu hàng! Khí số Lữ Bố đã tận, ngươi đã tận lực vì hắn rồi."
+    },
+    "2": {
+      "source": "……現在不必多言，舉起刀來．",
+      "vi": "… Nay không cần nhiều lời, giơ đao lên."
+    },
+    "4": {
+      "source": "殺呀！",
+      "vi": "Giết!"
+    },
+    "5": {
+      "source": "殺呀！",
+      "vi": "Giết!"
+    },
+    "6": {
+      "source": "呼哧，不愧是關羽，好厲害，啊！",
+      "vi": "Hộc, không hổ là Quan Vũ, lợi hại quá, á!"
+    },
+    "7": {
+      "source": "還不是致死命的傷，殺死這個漢子有點可惜．",
+      "vi": "Vết thương chưa chí mạng. Giết hán tử này thì có chút đáng tiếc."
+    }
+  },
+  "room:c1_s3_story0:b0g4:1": {
+    "0": {
+      "source": "選擇哪條路由大哥定，可是，守夏丘的是張遼，張遼可非尋常之輩．",
+      "vi": "Chọn đường nào do đại ca quyết định. Nhưng người giữ Hạ Khâu là Trương Liêu, không phải hạng tầm thường."
+    }
+  },
+  "room:c1_s3_story0:b0g4:2": {
+    "0": {
+      "source": "哪條路都行，大哥，快奪回徐州吧．",
+      "vi": "Đường nào cũng được, đại ca, mau đoạt lại Từ Châu đi."
+    }
+  },
+  "room:c1_s3_story0:b0g4:8": {
+    "0": {
+      "source": "如果往夏丘進軍就帶荀彧，往彭城就帶郭嘉．",
+      "vi": "Nếu tiến quân Hạ Khâu thì đưa Tuân Úc theo, tiến quân Bành Thành thì đưa Quách Gia theo."
+    }
+  },
+  "room:c1_s3_story0:b0g4:61": {
+    "0": {
+      "source": "要進攻彭城嗎？",
+      "vi": "Có tiến công Bành Thành không?"
+    },
+    "2": {
+      "source": "請編組部隊．",
+      "vi": "Xin tổ chức đội ngũ."
+    },
+    "11": {
+      "source": "出兵．",
+      "vi": "Xuất binh."
+    },
+    "12": {
+      "source": "那麼我們就向夏丘進軍，劉備，彭城方面就交給你了．",
+      "vi": "Vậy chúng ta tiến quân Hạ Khâu. Lưu Bị, phía Bành Thành giao cho ngươi."
+    }
+  },
+  "room:c1_s3_story0:b0g4:68": {
+    "0": {
+      "source": "要進攻夏丘嗎？",
+      "vi": "Có tiến công Hạ Khâu không?"
+    },
+    "2": {
+      "source": "請編組部隊．",
+      "vi": "Xin tổ chức đội ngũ."
+    },
+    "11": {
+      "source": "出兵．",
+      "vi": "Xuất binh."
+    },
+    "12": {
+      "source": "那麼我們就向彭城進軍吧，劉備，夏丘方面就交給你了．",
+      "vi": "Vậy chúng ta sẽ tiến quân Bành Thành. Lưu Bị, phía Hạ Khâu giao cho ngươi."
+    }
+  },
+  "room:c1_s3_story3:b3g1:1": {
+    "0": {
+      "source": "大哥，先向曹操報告一下吧．",
+      "vi": "Đại ca, trước hết hãy báo cáo với Tào Tháo."
+    }
+  },
+  "room:c1_s3_story3:b3g1:2": {
+    "0": {
+      "source": "大哥，還是徐州好呀，好像回到家似的．",
+      "vi": "Đại ca, Từ Châu vẫn tốt hơn, như trở về nhà vậy."
+    }
+  },
+  "room:c1_s3_story3:b3g1:16": {
+    "0": {
+      "source": "剩下的只是下邳了，呂布也該完蛋了．",
+      "vi": "Chỉ còn Hạ Bì, Lữ Bố cũng sắp hết đời."
+    }
+  },
+  "room:c1_s3_story3:b3g1:17": {
+    "0": {
+      "source": "呂布很快就會完蛋，這樣社會也能安寧些．",
+      "vi": "Lữ Bố sẽ sớm hết đời, thiên hạ cũng yên ổn hơn."
+    }
+  },
+  "room:c1_s3_story3:b3g1:18": {
+    "0": {
+      "source": "呂布在下邳城，這樣會難攻些．",
+      "vi": "Lữ Bố ở thành Hạ Bì, vậy sẽ khó đánh hơn."
+    }
+  },
+  "room:c1_s3_story3:b3g1:19": {
+    "0": {
+      "source": "即使攻破下邳，呂布一個人也很難對付，必須小心．",
+      "vi": "Dù công phá Hạ Bì, một mình Lữ Bố cũng rất khó đối phó, phải cẩn thận."
+    }
+  },
+  "room:c1_s3_story3:b3g1:61": {
+    "0": {
+      "source": "呂布逃進了下邳，我們差一點就抓到這條猛虎．",
+      "vi": "Lữ Bố trốn vào Hạ Bì, chúng ta suýt bắt được con mãnh hổ này."
+    }
+  },
+  "room:c1_s3_story3:b3g1:68": {
+    "0": {
+      "source": "下邳城特別難攻，假如呂布又逃到那裡，破城就難上加難了．",
+      "vi": "Thành Hạ Bì đặc biệt khó đánh. Nếu Lữ Bố lại trốn tới đó, công phá thành sẽ càng khó."
+    }
+  },
+  "room:c1_s3_story3:b3g2:1": {
+    "0": {
+      "source": "大哥，你聽陳登講．",
+      "vi": "Đại ca, huynh nghe Trần Đăng nói."
+    }
+  },
+  "room:c1_s3_story3:b3g2:2": {
+    "0": {
+      "source": "呀，大哥，還是徐州好呀，像回到家鄉．",
+      "vi": "Ái chà, đại ca, Từ Châu vẫn tốt, như trở về quê hương."
+    }
+  },
+  "room:c1_s3_story3:b3g2:8": {
+    "0": {
+      "source": "劉備，聽陳登講．",
+      "vi": "Lưu Bị, hãy nghe Trần Đăng nói."
+    }
+  },
+  "room:c1_s3_story3:b3g2:16": {
+    "0": {
+      "source": "只剩下邳了，呂布快完蛋了．",
+      "vi": "Chỉ còn Hạ Bì, Lữ Bố sắp hết đời."
+    }
+  },
+  "room:c1_s3_story3:b3g2:17": {
+    "0": {
+      "source": "呂布馬上就完了，這樣也好安寧些．",
+      "vi": "Lữ Bố sắp hết đời, như vậy cũng yên ổn hơn."
+    }
+  },
+  "room:c1_s3_story3:b3g2:18": {
+    "0": {
+      "source": "呂布在下邳，這樣也許難攻些．",
+      "vi": "Lữ Bố ở Hạ Bì, có lẽ sẽ khó đánh hơn."
+    }
+  },
+  "room:c1_s3_story3:b3g2:19": {
+    "0": {
+      "source": "即使攻破下邳，但呂布一人也很難對付．",
+      "vi": "Dù công phá Hạ Bì, chỉ riêng Lữ Bố cũng rất khó đối phó."
+    }
+  },
+  "room:c1_s3_story3:b3g2:61": {
+    "0": {
+      "source": "呂布逃進了下邳城，我們差一點就抓住了這條猛虎．",
+      "vi": "Lữ Bố trốn vào thành Hạ Bì, chúng ta suýt bắt được con mãnh hổ ấy."
+    }
+  },
+  "room:c1_s3_story3:b3g2:68": {
+    "0": {
+      "source": "劉備，請聽陳登講．",
+      "vi": "Lưu Bị, xin nghe Trần Đăng nói."
+    }
+  },
+  "room:c1_s3_story3:b3g3:1": {
+    "0": {
+      "source": "大哥，一定要勸降此三人．",
+      "vi": "Đại ca, nhất định phải khuyên hàng ba người ấy."
+    }
+  },
+  "room:c1_s3_story3:b3g3:2": {
+    "0": {
+      "source": "遊說勸降不在行，勸降就由大哥來吧．",
+      "vi": "Đệ không giỏi du thuyết khuyên hàng, việc khuyên hàng giao đại ca vậy."
+    }
+  },
+  "room:c1_s3_story3:b3g3:16": {
+    "0": {
+      "source": "只剩下下邳了，呂布也快完蛋了．",
+      "vi": "Chỉ còn Hạ Bì, Lữ Bố cũng sắp hết đời."
+    }
+  },
+  "room:c1_s3_story3:b3g3:17": {
+    "0": {
+      "source": "呂布馬上就會完蛋，這樣這個社會也能安寧些．",
+      "vi": "Lữ Bố sắp hết đời, thiên hạ cũng sẽ yên ổn hơn."
+    }
+  },
+  "room:c1_s3_story3:b3g3:18": {
+    "0": {
+      "source": "呂布在下邳，這也許會使攻城變得難一點．",
+      "vi": "Lữ Bố ở Hạ Bì, có lẽ việc công thành sẽ khó hơn một chút."
+    }
+  },
+  "room:c1_s3_story3:b3g3:19": {
+    "0": {
+      "source": "即使攻破了下邳，只呂布也很難對付啊．",
+      "vi": "Dù công phá Hạ Bì, chỉ riêng Lữ Bố cũng rất khó đối phó."
+    }
+  },
+  "room:c1_s3_story3:b3g3:61": {
+    "0": {
+      "source": "呂布逃進了下邳，差一點我們就捉到這頭猛虎．",
+      "vi": "Lữ Bố trốn vào Hạ Bì, suýt nữa chúng ta đã bắt được con mãnh hổ này."
+    }
+  },
+  "room:c1_s3_story3:b3g3:65": {
+    "0": {
+      "source": "劉備，一定要讓侯成﹑魏續﹑宋憲倒戈，如果成功，這場仗必勝無疑．",
+      "vi": "Lưu Bị, nhất định phải khiến Hầu Thành, Ngụy Tục và Tống Hiến đổi phe. Nếu thành công, trận này chắc chắn thắng."
+    }
+  },
+  "room:c1_s3_story3:b3g3:68": {
+    "0": {
+      "source": "言之有理，陳登之言非常重要．",
+      "vi": "Nói có lý, lời Trần Đăng rất quan trọng."
+    }
+  },
+  "room:c1_s3_story3:b3g4:2": {
+    "0": {
+      "source": "遊說不在行，有勞大哥辦了．",
+      "vi": "Đệ không giỏi du thuyết, phiền đại ca làm vậy."
+    }
+  },
+  "room:c1_s3_story3:b3g4:8": {
+    "0": {
+      "source": "劉備，就看你的了．",
+      "vi": "Lưu Bị, trông cậy vào ngươi."
+    }
+  },
+  "room:c1_s3_story3:b3g4:16": {
+    "0": {
+      "source": "只剩下下邳了，呂布也快完蛋了．",
+      "vi": "Chỉ còn Hạ Bì, Lữ Bố cũng sắp hết đời."
+    }
+  },
+  "room:c1_s3_story3:b3g4:17": {
+    "0": {
+      "source": "呂布馬上就會完蛋，這樣這個社會也能安寧些．",
+      "vi": "Lữ Bố sắp hết đời, thiên hạ cũng sẽ yên ổn hơn."
+    }
+  },
+  "room:c1_s3_story3:b3g4:18": {
+    "0": {
+      "source": "呂布在下邳，這也許會使攻城困難一點．",
+      "vi": "Lữ Bố ở Hạ Bì, có lẽ khiến việc công thành khó hơn một chút."
+    }
+  },
+  "room:c1_s3_story3:b3g4:19": {
+    "0": {
+      "source": "即使攻破了下邳，只呂布也很難對付啊．",
+      "vi": "Dù công phá Hạ Bì, chỉ riêng Lữ Bố cũng rất khó đối phó."
+    }
+  },
+  "room:c1_s3_story3:b3g4:61": {
+    "0": {
+      "source": "下邳城四周有護城河，所以易守難攻，只要攻下城門吊橋，就好辦了．",
+      "vi": "Thành Hạ Bì bốn bề có hào nên dễ giữ khó công. Chỉ cần chiếm cầu treo cổng thành thì dễ xử lý."
+    }
+  },
+  "room:c1_s3_story3:b3g4:65": {
+    "0": {
+      "source": "劉備，請你一定要勸降侯成﹑魏續﹑宋憲，如能成功，則這場仗必勝無疑．",
+      "vi": "Lưu Bị, xin nhất định khuyên hàng Hầu Thành, Ngụy Tục, Tống Hiến. Nếu thành công, trận này chắc chắn thắng."
+    }
+  },
+  "room:c1_s3_story3:b3g4:68": {
+    "0": {
+      "source": "陳登說的非常重要．",
+      "vi": "Lời Trần Đăng rất quan trọng."
+    }
+  },
+  "room:c1_s3_story5:b5g1:1": {
+    "0": {
+      "source": "毫無同情的餘地，應馬上處死他．",
+      "vi": "Không có gì đáng thương, nên lập tức xử tử hắn."
+    }
+  },
+  "room:c1_s3_story5:b5g1:2": {
+    "0": {
+      "source": "快點把他砍頭吧，要不然我來行刑．",
+      "vi": "Mau chém đầu hắn đi, nếu không để đệ hành hình."
+    }
+  },
+  "room:c1_s3_story5:b5g1:4": {
+    "0": {
+      "source": "劉備，在戰場上我還不會輸的，作為武將，輔助主公，天下可定也．",
+      "vi": "Lưu Bị, trên chiến trường ta chưa thua đâu. Làm võ tướng phò tá chủ công thì thiên hạ có thể định."
+    }
+  },
+  "room:c1_s3_story5:b5g1:61": {
+    "0": {
+      "source": "可是，呂布此人相當了得，只他一人就讓我們吃了這麼多苦頭．",
+      "vi": "Nhưng Lữ Bố quả là lợi hại, một mình hắn đã khiến chúng ta chịu bao khổ sở."
+    }
+  },
+  "room:c1_s3_story5:b5g1:68": {
+    "0": {
+      "source": "留下呂布的命將留下後患．",
+      "vi": "Giữ mạng Lữ Bố sẽ để lại hậu họa."
+    }
+  },
+  "room:c1_s3_story5:b5g2:1": {
+    "0": {
+      "source": "毫無同情的餘地，應馬上處死他．",
+      "vi": "Không có gì đáng thương, nên lập tức xử tử hắn."
+    }
+  },
+  "room:c1_s3_story5:b5g2:2": {
+    "0": {
+      "source": "快點砍下他的腦袋．",
+      "vi": "Mau chém đầu hắn đi."
+    }
+  },
+  "room:c1_s3_story5:b5g2:8": {
+    "0": {
+      "source": "劉備，怎麼辦好呢？",
+      "vi": "Lưu Bị, làm thế nào thì tốt?"
+    }
+  },
+  "room:c1_s3_story5:b5g2:61": {
+    "0": {
+      "source": "呂布確實很英勇，但考慮到對主公好，還是……",
+      "vi": "Lữ Bố quả thực anh dũng, nhưng nghĩ cho lợi ích chủ công, vẫn nên…"
+    }
+  },
+  "room:c1_s3_story5:b5g2:68": {
+    "0": {
+      "source": "留下呂布的命將留下後患．",
+      "vi": "Giữ mạng Lữ Bố sẽ để lại hậu họa."
     }
   }
 }

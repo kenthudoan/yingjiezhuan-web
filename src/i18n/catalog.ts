@@ -1768,6 +1768,54 @@ export const UI = {
   "goPengCheng": [
     "去彭城",
     "Tới Bành Thành"
+  ],
+  "xiaPi": [
+    "下邳",
+    "Hạ Bì"
+  ],
+  "xiapiHall": [
+    "下邳議事廳",
+    "Nghị sự đường Hạ Bì"
+  ],
+  "gold500Dot": [
+    "繳獲了黃金５００．",
+    "Thu được 500 vàng."
+  ],
+  "gold500Bang": [
+    "繳獲了黃金５００！",
+    "Thu được 500 vàng!"
+  ],
+  "talkChenDeng": [
+    "與陳登交談",
+    "Trò chuyện với Trần Đăng"
+  ],
+  "talkLuBu": [
+    "與呂布交談",
+    "Trò chuyện với Lữ Bố"
+  ],
+  "routeXunYu": [
+    "荀彧的 뜻을 따른다",
+    "Theo kế Tuân Úc (Hạ Khâu)"
+  ],
+  "routeGuoJia": [
+    "郭嘉的 뜻을 따른다",
+    "Theo kế Quách Gia (Bành Thành)"
+  ],
+  "spareLuBu": [
+    "寬恕呂布",
+    "Tha cho Lữ Bố"
+  ],
+  "executeLuBu": [
+    "不寬恕呂布",
+    "Không tha Lữ Bố"
+  ],
+  "bridgeDown": [
+    "吊橋放下來了．",
+    "Cầu treo đã hạ xuống."
+  ],
+  "caoSupport": [
+    "曹操軍援兵出現．",
+    "Viện quân Tào Tháo xuất hiện."
   ]
 } as const;
 export type MessageKey = keyof typeof UI;
