@@ -13,6 +13,8 @@ jobs:
     timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -26,7 +28,10 @@ jobs:
         run: |
           python -m pip install fonttools brotli
           python tools/audit-font.py --report artifacts/font-cmap.json
+      - name: Preserve verified gameplay, source data and assets
+        run: git diff --exit-code bb20d0507f4c523247ce5fcee9e8c9d931ea10c3 HEAD -- src/rules src/data public/assets scripts desktop android
       - name: Localization inventory
+        shell: bash
         run: node tools/audit-localization.mjs --strict-opening | tee artifacts/localization.json
       - name: Type check
         run: npm run typecheck
@@ -50,6 +55,20 @@ jobs:
           curl -fsS http://127.0.0.1:5273/ >/dev/null
           BASE=http://127.0.0.1:5273 SHOTS=artifacts/original node tests/title-mode-layout.mjs
           BASE=http://127.0.0.1:5273 SHOTS=artifacts/vi node tests/vi-browser.mjs
+          BASE=http://127.0.0.1:5273 SHOTS=artifacts/vi-settings node tests/vi-settings-browser.mjs
+      - name: Production Vietnamese offline regression
+        shell: bash
+        run: |
+          export CHROME="$(node --input-type=module -e "import {chromium} from 'playwright-core'; console.log(chromium.executablePath())")"
+          npm run preview -- --port 5274 > artifacts/preview.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" || true' EXIT
+          for i in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:5274/ >/dev/null; then break; fi
+            sleep 2
+          done
+          curl -fsS http://127.0.0.1:5274/ >/dev/null
+          BASE=http://127.0.0.1:5274 SHOTS=artifacts/vi-production node tests/vi-prod-offline.mjs
       - name: Upload verification evidence
         if: always()
         uses: actions/upload-artifact@v4

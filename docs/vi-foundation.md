@@ -68,3 +68,8 @@ Copyright: original game art/music/script belong to Koei and relevant rights hol
 - Added 98 exact interface terms for WebDAV, support, Trainer, locale selection and accessibility; 575 catalog keys total. Added dynamic adapters for file names, HTTP errors, skill-book quantities and recruitment feedback. Actual requests, credentials, stored IDs and rules are unchanged.
 - Added direct language selector to More and responsive Vietnamese settings/Trainer controls. Native option group labels now participate in locale conversion, but values remain unchanged. Modal settings no longer trigger the hidden Trainer shortcut.
 - Audit now validates every stored translation against the original step/scene/choice/room source and gates the complete opening + first chapter narrative. Extended unit coverage; browser and production acceptance follow separately.
+
+## CP08B — real browser settings and offline production gates
+- Added desktop/portrait/landscape settings tests (direct locale selection, persistent locale, unchanged form values, local HTTPS validation, support), plus actual Trainer view in the first camp.
+- Added production-only PWA regression: install/cache original shell and Vietnamese font, disconnect, start the actual game, open shop, purchase and learn a special-mode skill, deploy, reach a real battle and save the next round. No debug hook or synthetic gameplay in this test.
+- CI checks that all original rules, canonical data, assets and packaging scripts remain identical to CP06. Bash pipeline now propagates strict audit failure. Added Vietnamese development README with explicit incomplete status and original credit.
