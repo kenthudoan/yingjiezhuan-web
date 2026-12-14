@@ -47,3 +47,7 @@ Copyright: original game art/music/script belong to Koei and relevant rights hol
 - Downloaded and inspected baseline run 49379411575 artifact 16803776618: observed cramped status and unit pane, Chinese disabled-reason pseudo-element, clipped minimap bottom and deployment auto-focus scroll. Corrected locale-specific geometry and reason attribute translation.
 - Vietnamese desktop tactical layout uses 800×560 logical minimum, 320px sidebar and 116px report/minimap band. Management screens use a separate 864×600 desktop logical minimum with independent camp content scrolling, fixed footer and preserved deployment hitboxes. Existing Chinese and mobile scale profiles remain authoritative.
 - Added browser acceptance for readable status/inspector allocation, minimap geometry, camp content and footer, disabled reasons, report and real save/load. Initial CP05 unit run 49381500234 found conflicting stat terminology (Tấn công vs Công); fixed formatter priority rather than weakening assertion. CP06 must pass CI before acceptance.
+
+## CP07A — Giới Kiều narrative and original branches
+- 228 new source-guarded records (450 total) cover campaign main steps 498–767, all text-bearing battle scenes in the original c1_s0 group, two route options and both free-room preparations. No source campaign, choices, variables, rewards or mechanics modified.
+- Added place/announcement terminology, including source typo in the 200-gold caption. Full chapter-one translation remains in progress.

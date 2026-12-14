@@ -1468,6 +1468,70 @@ export const UI = {
   "unitTip": [
     "人物",
     "Nhân vật"
+  ],
+  "guanLevel": [
+    "關羽的等級上升了！",
+    "Quan Vũ lên cấp!"
+  ],
+  "gold200": [
+    "繳獲了黃金２００！",
+    "Thu được 200 vàng!"
+  ],
+  "gold200Typo": [
+    "繳獲黃軍２００！",
+    "Thu được 200 vàng!"
+  ],
+  "gold200Short": [
+    "繳獲黃金２００！",
+    "Thu được 200 vàng!"
+  ],
+  "guangCamp": [
+    "廣川營帳",
+    "Doanh trại Quảng Xuyên"
+  ],
+  "xinduHall": [
+    "信都議事廳",
+    "Nghị sự đường Tín Đô"
+  ],
+  "hanGuoJoin": [
+    "韓英、郭適加入劉備軍！",
+    "Hàn Anh, Quách Thích gia nhập quân Lưu Bị!"
+  ],
+  "fanJoin": [
+    "藩宮加入了劉備軍！",
+    "Phiên Cung gia nhập quân Lưu Bị!"
+  ],
+  "guanGengJoin": [
+    "關純、耿武成為劉備下屬！",
+    "Quan Thuần, Cảnh Vũ gia nhập dưới trướng Lưu Bị!"
+  ],
+  "qinghe": [
+    "清河",
+    "Thanh Hà"
+  ],
+  "julu": [
+    "巨鹿",
+    "Cự Lộc"
+  ],
+  "jieqiao": [
+    "界橋",
+    "Giới Kiều"
+  ],
+  "xinduCity": [
+    "信都",
+    "Tín Đô"
+  ],
+  "guangField": [
+    "廣川戰場",
+    "Chiến trường Quảng Xuyên"
+  ],
+  "routeJulu": [
+    "通過巨鹿",
+    "Qua Cự Lộc"
+  ],
+  "routeQinghe": [
+    "通過清河",
+    "Qua Thanh Hà"
   ]
 } as const;
 export type MessageKey = keyof typeof UI;
