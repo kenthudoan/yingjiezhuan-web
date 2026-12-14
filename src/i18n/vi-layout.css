@@ -100,3 +100,53 @@ html[data-locale="vi-VN"] .skill-books-summary select { max-width: 100%; }
 html[data-locale="vi-VN"] .camp .info,html[data-locale="vi-VN"] .camp .buy { overflow-wrap: anywhere; }
 html[data-locale="vi-VN"] body.touch #stage #talk .talk-next { min-height: var(--touch-size); min-width: var(--touch-size); }
 html[data-locale="vi-VN"] body.touch #save-list .save-slot .btn { min-height: var(--touch-size); }
+
+/* CP06: reviewed actual CI screenshots, not just element geometry. The
+   management cards have their own larger logical profile; world tiles and
+   deployment coordinates are unchanged. */
+html[data-locale="vi-VN"] #side { gap: 5px; }
+html[data-locale="vi-VN"] body:not(.touch) #side { font-size: 18px; line-height: 1.15; }
+html[data-locale="vi-VN"] #turn { display: grid; grid-template-columns: minmax(0,1fr); gap: 4px; }
+html[data-locale="vi-VN"] #turn-status { grid-template-columns: minmax(0,1fr) minmax(0,1fr); width: 100%; column-gap: 8px; }
+html[data-locale="vi-VN"] #turn-status b { font-size: 21px; line-height: 1.1; }
+html[data-locale="vi-VN"] #turn-status > * { min-width: 0; }
+html[data-locale="vi-VN"] #turn-next { min-height: 26px; width: 100%; justify-self: stretch; align-self: auto; }
+html[data-locale="vi-VN"] #unit { scrollbar-gutter: stable; }
+html[data-locale="vi-VN"] #unit .head { align-items: center; gap: 8px; }
+html[data-locale="vi-VN"] #unit .head .face { width: 56px; height: 70px; }
+html[data-locale="vi-VN"] #unit dl { grid-template-columns: minmax(0,5em) minmax(0,1fr); row-gap: 3px; }
+html[data-locale="vi-VN"] #unit dl dd { flex-wrap: nowrap; min-width: 0; }
+html[data-locale="vi-VN"] #unit .stats { gap: 4px 6px; }
+html[data-locale="vi-VN"] #unit .stats > div { min-width: 0; display:flex; justify-content: space-between; gap: 2px; }
+html[data-locale="vi-VN"] #unit .stats span { margin:0; }
+html[data-locale="vi-VN"] #forecast { max-height: 24%; line-height: 1.15; }
+html[data-locale="vi-VN"] body:not(.touch) #sys { max-height: 43%; gap: 3px; scrollbar-gutter: stable; }
+html[data-locale="vi-VN"] body:not(.touch) #sys .btn { min-height: 26px; padding: 3px 5px; font-size: 17px; line-height: 1.1; }
+html[data-locale="vi-VN"] #menu .btn[data-reason]::after { font-size: .82em; color: #c9d6ed; margin-top: 2px; }
+html[data-locale="vi-VN"] body:not(.touch):not(.portrait-battle) #stage #log { height: var(--log-height); padding-right: 156px; padding-bottom: 10px; }
+html[data-locale="vi-VN"] body:not(.touch):not(.portrait-battle) #stage #minimap-box { left: calc(var(--map-width) - 144px); width: 144px; height: var(--log-height); }
+html[data-locale="vi-VN"] #report-title { font-family: var(--vi-font); font-size: 26px; }
+html[data-locale="vi-VN"] .camp .row .name { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:3px 7px; }
+html[data-locale="vi-VN"] .camp .row .name b { grid-column:1; font-size:20px; }
+html[data-locale="vi-VN"] .camp .row .name span { grid-column:1/-1; font-size:17px; }
+html[data-locale="vi-VN"] .camp .row .name i { grid-column:2; grid-row:1; font-size:15px; text-align:right; margin:0; }
+html[data-locale="vi-VN"] .camp .row .tog { align-self:stretch; font-size:18px; padding-inline:8px; }
+html[data-locale="vi-VN"] .camp h2 { font-size:20px; line-height:1.1; }
+html[data-locale="vi-VN"] .camp .info { grid-template-columns:repeat(2,minmax(0,1fr)); gap:5px 10px; }
+html[data-locale="vi-VN"] .camp .info > div { display:flex; gap:6px; align-items:baseline; justify-content:space-between; min-width:0; }
+html[data-locale="vi-VN"] .camp .info > div > span { flex:0 0 auto; }
+html[data-locale="vi-VN"] .camp .buy { padding:5px 0; gap:6px; border-bottom:1px solid #2d4370; }
+html[data-locale="vi-VN"] .camp .buy > span { min-width:0; }
+html[data-locale="vi-VN"] .camp .buy em { display:block; margin:2px 0 0; font-size:17px; }
+html[data-locale="vi-VN"] .camp .buy .btn { flex:none; }
+html[data-locale="vi-VN"] body:not(.touch) #stage .card.camp { width:min(824px,calc(var(--stage-width) - 24px)); height:min(560px,calc(var(--stage-height) - 24px)); max-height:none; overflow:hidden; display:flex; flex-direction:column; padding:14px 18px; }
+html[data-locale="vi-VN"] body:not(.touch) .camp .camp-cols { flex:1; min-height:0; overflow:auto; overscroll-behavior:contain; scrollbar-gutter:stable; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); align-items:start; padding-right:6px; }
+html[data-locale="vi-VN"] body:not(.touch) .camp .camp-progress { max-height:25%; overflow:auto; flex:0 0 auto; }
+html[data-locale="vi-VN"] body:not(.touch) .camp .end { flex:0 0 auto; border-top:1px solid var(--blue); padding-top:6px; margin-top:8px; }
+html[data-locale="vi-VN"] body:not(.touch) #stage .card.deploy { width:min(780px,calc(var(--stage-width) - 24px)); padding:12px 16px; }
+html[data-locale="vi-VN"] body:not(.touch) .deploy .queue { flex:1 1 200px; min-width:0; }
+html[data-locale="vi-VN"] .deploy h1 { letter-spacing:0; }
+html[data-locale="vi-VN"] .deploy .grid { box-sizing:border-box; }
+html[data-locale="vi-VN"] body:not(.touch) #stage .card.result { width:min(740px,calc(var(--stage-width) - 24px)); }
+html[data-locale="vi-VN"] body.touch.portrait-battle #stage #turn-next { min-height:var(--touch-size); }
+html[data-locale="vi-VN"] body.touch.compact-battle #stage #turn-next { min-height:var(--touch-size); }

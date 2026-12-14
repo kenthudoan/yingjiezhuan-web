@@ -42,3 +42,8 @@ Copyright: original game art/music/script belong to Koei and relevant rights hol
 - UI dictionary now has 353 entries. Extended save/backup, battle guide, combat preview, skill ledger, training and item text.
 - Vietnamese dialogue scrolls a page before advancing when long text is clipped, includes a visible Continue control, and keeps choices and source order. Added adaptive save, inventory and skill panel styles. No source assets/rules modified.
 - New unit coverage checks source strings, numeric forecasts, item effects, report text and save slot presentation.
+
+## CP06 — actual screenshot review and layout corrections
+- Downloaded and inspected baseline run 49379411575 artifact 16803776618: observed cramped status and unit pane, Chinese disabled-reason pseudo-element, clipped minimap bottom and deployment auto-focus scroll. Corrected locale-specific geometry and reason attribute translation.
+- Vietnamese desktop tactical layout uses 800×560 logical minimum, 320px sidebar and 116px report/minimap band. Management screens use a separate 864×600 desktop logical minimum with independent camp content scrolling, fixed footer and preserved deployment hitboxes. Existing Chinese and mobile scale profiles remain authoritative.
+- Added browser acceptance for readable status/inspector allocation, minimap geometry, camp content and footer, disabled reasons, report and real save/load. Initial CP05 unit run 49381500234 found conflicting stat terminology (Tấn công vs Công); fixed formatter priority rather than weakening assertion. CP06 must pass CI before acceptance.

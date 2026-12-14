@@ -89,6 +89,12 @@ try {
   await page.waitForSelector('.room-controls');
   await page.click('.actor[data-who="374"]');
   await page.waitForSelector('.camp');
+  await page.waitForFunction(()=>document.querySelector('.camp .camp-cols').scrollHeight>0);
+  const campGeometry=await page.evaluate(()=>{
+    const card=document.querySelector('.camp').getBoundingClientRect(), cols=document.querySelector('.camp-cols').getBoundingClientRect(), footer=document.querySelector('[data-go="camp-go"]').getBoundingClientRect();
+    return {card:card.height,body:cols.height,footer:footer.top>=card.top&&footer.bottom<=card.bottom+.6};
+  });
+  assert.ok(campGeometry.body>220&&campGeometry.footer,JSON.stringify(campGeometry));
   await page.screenshot({path:shots+'/camp.png'});
   await page.click('[data-go="camp-go"]');
   await page.waitForSelector('.room-controls');
@@ -97,6 +103,8 @@ try {
   await page.click('[data-go="deploy"]');
   await page.waitForSelector('[data-go="battle"]');
   await page.click('[data-go="auto"]');
+  assert.ok(await page.locator('.deploy h1').isVisible());
+  await page.waitForFunction(()=>document.querySelector('.deploy').scrollTop===0);
   await page.screenshot({path:shots+'/formation.png'});
   await page.click('[data-go="battle"]');
   await page.waitForFunction(()=>window.__yjz?.mode==='idle'&&document.querySelector('#screen').hidden);
@@ -113,6 +121,12 @@ try {
   await page.waitForFunction(()=>window.__yjz.mode==='menu');
   await page.getByRole('menuitem',{name:'Chờ lệnh',exact:true}).waitFor();
   await boxCheck(page,'#menu button','#menu');
+  await page.waitForFunction(()=>[...document.querySelectorAll('#menu [data-reason]')].every(e=>!/\p{Script=Han}/u.test(e.dataset.reason)));
+  const side=await page.evaluate(()=>{
+    const unit=document.querySelector('#unit').getBoundingClientRect(), head=document.querySelector('#turn').getBoundingClientRect(), map=document.querySelector('#minimap').getBoundingClientRect(), box=document.querySelector('#minimap-box').getBoundingClientRect();
+    return {unit:unit.height,head:head.height,minimap:map.bottom<=box.bottom-4};
+  });
+  assert.ok(side.unit>=180&&side.head<=160&&side.minimap,JSON.stringify(side));
   await page.screenshot({path:shots+'/battle-menu.png'});
   await page.getByRole('menuitem',{name:'Chờ lệnh',exact:true}).click();
   await page.waitForFunction(()=>window.__yjz.mode==='idle');
@@ -123,7 +137,23 @@ try {
   await page.locator('#sys .script-toggle').click();
   assert.equal(await page.locator('html').getAttribute('lang'),'vi-VN');
   assert.equal(await page.evaluate(()=>JSON.stringify(window.__yjz.b)),before);
+  await page.locator('#report-open').click();
+  await page.locator('#battle-report[open]').waitFor();
+  await page.waitForFunction(()=>document.querySelector('#report-title').textContent==='Chiến báo trận này');
+  await page.screenshot({path:shots+'/battle-report.png'});
+  await page.keyboard.press('Escape');
+  const saveButton=page.locator('#sys').getByRole('button',{name:'Lưu game',exact:true});
+  await saveButton.click();
+  await page.locator('#save-list:not([hidden])').waitFor();
+  await page.waitForFunction(()=>document.querySelector('#save-list .save-slot:not(.auto-slot) .slot-no').textContent==='Ô 1');
+  await page.screenshot({path:shots+'/save-list.png'});
+  await page.locator('#save-list [data-act="write"][data-slot="0"]').click();
+  await page.locator('#save-list').waitFor({state:'hidden'});
+  await page.locator('#sys').getByRole('button',{name:'Tải bản lưu',exact:true}).click();
+  await page.locator('#save-list [data-act="read"][data-slot="0"]').click();
+  await page.waitForFunction(()=>window.__yjz.mode==='idle'&&document.querySelector('#save-list').hidden);
+  assert.equal(await page.evaluate(()=>JSON.stringify(window.__yjz.b)),before);
   assert.deepEqual(errors,[]);
-  console.log('PASS first story, camp, deployment, real battle menu, locale roundtrip and state preservation');
+  console.log('PASS first story, camp, deployment, real battle menu, locale roundtrip, save/load and state preservation');
   await page.close();
 } finally { await browser.close(); }

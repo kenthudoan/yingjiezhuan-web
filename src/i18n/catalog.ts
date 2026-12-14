@@ -139,7 +139,7 @@ export const UI = {
   ],
   "guide": [
     "本关攻略",
-    "Hướng dẫn màn"
+    "Hướng dẫn"
   ],
   "skillGuide": [
     "技能介绍",
@@ -547,11 +547,11 @@ export const UI = {
   ],
   "cameraOn": [
     "镜头跟随 开",
-    "Bám camera: bật"
+    "Camera: bật"
   ],
   "cameraOff": [
     "镜头跟随 关",
-    "Bám camera: tắt"
+    "Camera: tắt"
   ],
   "instant": [
     "瞬时",
@@ -1412,6 +1412,62 @@ export const UI = {
   "duelVs": [
     "VS",
     "VS"
+  ],
+  "phasePlayer": [
+    "我军行动",
+    "Quân ta"
+  ],
+  "phaseAlly": [
+    "友军行动",
+    "Đồng minh"
+  ],
+  "phaseEnemy": [
+    "敌军行动",
+    "Quân địch"
+  ],
+  "mapRangeHint": [
+    "藍格：可移動。　橙格：走過去能攻擊到的範圍；移動後顯示當前射程。",
+    "Ô xanh: có thể đi. Ô cam: tầm đánh sau khi đi; khi đã di chuyển, hiện tầm đánh hiện tại."
+  ],
+  "currentGoal": [
+    "目标",
+    "Mục tiêu"
+  ],
+  "victoryConditionsChanged": [
+    "胜利条件变更",
+    "Đổi mục tiêu"
+  ],
+  "gearCompare": [
+    "裝備比較",
+    "So sánh trang bị"
+  ],
+  "historyTitle": [
+    "成長與戰績",
+    "Trưởng thành và chiến tích"
+  ],
+  "weatherNewTerrain": [
+    "新地形",
+    "Địa hình mới"
+  ],
+  "myOfficer": [
+    "我军武将",
+    "Võ tướng quân ta"
+  ],
+  "myUnit": [
+    "我方部队",
+    "Đơn vị quân ta"
+  ],
+  "enemyOfficer": [
+    "敌将",
+    "Tướng địch"
+  ],
+  "specifiedOfficer": [
+    "指定敌将",
+    "Tướng địch chỉ định"
+  ],
+  "unitTip": [
+    "人物",
+    "Nhân vật"
   ]
 } as const;
 export type MessageKey = keyof typeof UI;

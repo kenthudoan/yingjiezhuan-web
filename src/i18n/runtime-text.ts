@@ -54,7 +54,7 @@ function reportLine(s: string, t: Lookup): string | undefined {
   if ((m=s.match(/^(.+?)撤退。$/))) return label(m[1])+' rút lui.';
   if ((m=s.match(/^(我军|友军|敌军)?援军赶到！$/))) return 'Viện quân'+(m[1]?' '+label(m[1]):'')+' đã tới!';
   if ((m=s.match(/^(我军|友军|敌军)增援赶到！$/))) return 'Viện quân '+label(m[1])+' đã tới!';
-  if ((m=s.match(/^胜利条件：(.+)$/))) return 'Điều kiện thắng: '+label(m[1]);
+  if ((m=s.match(/^(胜利条件|目标)：(.+)$/))) return 'Mục tiêu: '+label(m[2]);
   if ((m=s.match(/^(.+?)触发「(.+)」。$/))) return label(m[1])+' kích hoạt «'+label(m[2])+'».';
   if ((m=s.match(/^缴获技能书「(.+)」，获胜后入库。$/))) return 'Thu được sách kỹ năng «'+label(m[1])+'», đưa vào kho sau khi thắng.';
   if ((m=s.match(/^(.+?)把「(.+?)」交给(.+)。$/))) return label(m[1])+' trao «'+label(m[2])+'» cho '+label(m[3])+'.';
@@ -105,6 +105,14 @@ function uiLine(s: string, t: Lookup): string | undefined {
   if ((m=s.match(/^(.+?)・攻略$/))) return label(m[1])+' · Hướng dẫn';
   if ((m=s.match(/^(?:当前第 (\d+) 回合\s*)?回合上限：(\d+)$/))) return (m[1]?'Lượt hiện tại '+m[1]+' · ':'')+'Giới hạn: '+m[2]+' lượt';
   if ((m=s.match(/^敌军 (\d+) 队(?:；主将：(.+))?$/))) return 'Địch: '+m[1]+' đội'+(m[2]?' · Chủ tướng: '+label(m[2]):'');
+  if ((m=s.match(/^(.+?)，(.+)$/)) && t(m[1]) && t(m[2])) return label(m[1])+': '+label(m[2]);
+  if ((m=s.match(/^战役进度(?: · (.+?))? · 已胜 (\d+) 关$/))) return 'Tiến độ chiến dịch'+(m[1]?' · '+label(m[1]):'')+' · Thắng '+m[2]+' màn';
+  if ((m=s.match(/^装备比较 · 攻 \+(\d+)%\s*防 \+(\d+)%\s*移 \+(\d+)$/))) return 'So sánh trang bị · Công +'+m[1]+'% · Thủ +'+m[2]+'% · Di chuyển +'+m[3];
+  if ((m=s.match(/^成长与战绩 · (\d+) 胜 · 击退 (\d+)$/))) return 'Trưởng thành và chiến tích · '+m[1]+' thắng · '+m[2]+' đánh lui';
+  if ((m=s.match(/^本关\s+(.+?) · 限 (\d+) 回合$/))) return 'Màn này: '+label(m[1])+' · Tối đa '+m[2]+' lượt';
+  if ((m=s.match(/^目标\s+(.+)$/))) return 'Mục tiêu: '+label(m[1]);
+  if ((m=s.match(/^最近一胜\s+(.+?) · (\d+) 回合$/))) return 'Thắng gần nhất: '+label(m[1])+' · '+m[2]+' lượt';
+  if ((m=s.match(/^(已胜|未胜)\s+(.+)$/))) return (m[1]==='已胜'?'Đã thắng: ':'Chưa thắng: ')+m[2].split('、').map(label).join(', ');
   if ((m=s.match(/^(.+?)\s*VS\s*(.+)$/))) return label(m[1])+' VS '+label(m[2]);
   if ((m=s.match(/^第 (\d+) 回合(我军|友军|敌军)行动开始时$/))) return 'Khi bắt đầu lượt '+m[1]+' của '+label(m[2]);
   if ((m=s.match(/^(.+?)与(.+?)相邻时$/))) return 'Khi '+label(m[1])+' đứng cạnh '+label(m[2]);
@@ -117,6 +125,8 @@ function uiLine(s: string, t: Lookup): string | undefined {
   if ((m=s.match(/^上限 (\d+) 回合$/))) return 'Giới hạn '+m[1]+' lượt';
   if ((m=s.match(/^军资 (\d+) → (\d+)$/))) return 'Quân phí '+m[1]+' → '+m[2];
   if ((m=s.match(/^转(.+)$/)) && t(m[1])) return 'Chuyển sang '+label(m[1]);
+  const effect = itemEffectText(s,t);
+  if (effect) return effect;
   if ((m=s.match(/^(.+?) \+(\d+)%$/)) && t(m[1])) return label(m[1])+' +'+m[2]+'%';
   if ((m=s.match(/^(.+?)\s*（(.+)）$/)) && t(m[1])) {
     const effect=itemEffectText(m[2],t);

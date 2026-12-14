@@ -1328,7 +1328,8 @@ function camp(step: Extract<Shown, { t: 'camp' }>, returnToRoom = false, shopOnl
   const render = () => {
     party = story.party.filter((id) => officers[id]);
     // 真正滚动的是营地卡片，重建卡片前保存位置。
-    const top = el.querySelector<HTMLElement>('.camp')?.scrollTop ?? 0;
+    const campScroller = () => el.querySelector<HTMLElement>(currentLocale() === 'vi-VN' && !touchLayout.matches ? '.camp-cols' : '.camp');
+    const top = campScroller()?.scrollTop ?? 0;
     const open = [...el.querySelectorAll('.camp-report[open]')].map(panel => panel.id);
     const action = el.querySelector<HTMLButtonElement>('.camp-lineup button:focus')?.dataset.go;
     el.className = '';
@@ -1341,7 +1342,9 @@ function camp(step: Extract<Shown, { t: 'camp' }>, returnToRoom = false, shopOnl
       `<button class="btn" data-go="camp-go"${story.deploy.length || returnToRoom ? '' : ' disabled'}>${returnToRoom ? '返回' : '出陣'}</button></div>`;
     el.hidden = false;
     for (const id of open) el.querySelector(`#${id}`)?.setAttribute('open', '');
-    el.querySelector<HTMLElement>('.camp')!.scrollTop = top;
+    if (currentLocale() === 'vi-VN') fit();
+    const scroller = campScroller();
+    if (scroller) scroller.scrollTop = top;
     el.querySelector<HTMLElement>(`[data-go="${action ?? 'camp-go'}"]`)?.focus({ preventScroll: true });
   };
   render();
@@ -2781,7 +2784,8 @@ function screen(html: string, veil = false, cls = '') {
   el.style.backgroundImage = '';
   el.innerHTML = `<div class="card${cls ? ` ${cls}` : ''}">${html}</div>`;
   el.hidden = false;
-  (el.querySelector('button') as HTMLElement | null)?.focus();
+  if (currentLocale() === 'vi-VN') fit();
+  (el.querySelector('button') as HTMLElement | null)?.focus({ preventScroll: currentLocale() === 'vi-VN' });
 }
 $('screen').addEventListener('click', async (e) => {
   const btn = (e.target as HTMLElement).closest('button');
@@ -2926,6 +2930,7 @@ function showDeploy(levelId: string) {
   const px = (x: number) => Number((x * size + bgx).toFixed(2));
   const py = (y: number) => Number((y * size + bgy).toFixed(2));
   const render = () => {
+    const top = el.querySelector<HTMLElement>('.deploy')?.scrollTop ?? 0;
     el.className = '';
     const marks = slots.map(([x, y]) => {
       const who = at(x, y);
@@ -2941,7 +2946,12 @@ function showDeploy(levelId: string) {
       `<div class="row end"><button class="btn" data-go="auto">自動配置</button>` +
       `<button class="btn" data-go="battle"${Object.keys(placed).length === order.length ? '' : ' disabled'}>開始</button></div>`;
     el.hidden = false;
-    (el.querySelector('[data-go="battle"]') as HTMLElement | null)?.focus();
+    if (currentLocale() === 'vi-VN') {
+      fit();
+      const card = el.querySelector<HTMLElement>('.deploy');
+      if (card) card.scrollTop = top;
+    }
+    (el.querySelector('[data-go="battle"]') as HTMLElement | null)?.focus({ preventScroll: currentLocale() === 'vi-VN' });
   };
   render();
   el.onclick = (e) => {
@@ -3342,9 +3352,11 @@ function fit() {
   const portraitHint = touch && portrait ? (vi ? 40 : 32) : 0;
   const touchBar = touch && (compact || portraitBattle) ? 56 : 0;
   const availableH = Math.max(1, height - top - bottom - portraitHint - touchBar);
-  const sideW = compact ? (vi ? 284 : 252) : (vi ? 300 : 224);
-  const baseW = vi && inBattle && !portraitBattle ? 768 : 640;
-  const baseH = vi && inBattle && !portraitBattle ? 540 : 480;
+  const management = vi && !touch && !inBattle && !!$('screen').querySelector('.camp,.deploy,.result');
+  const sideW = compact ? (vi ? 284 : 252) : (vi ? 320 : 224);
+  const baseW = management ? 864 : vi && inBattle && !portraitBattle ? 800 : 640;
+  const baseH = management ? 600 : vi && inBattle && !portraitBattle ? 560 : 480;
+  const logHeight = vi && !touch && !portraitBattle ? 116 : 96;
   const s = compact
     ? Math.min(availableH / VIEW_H, availableW / (VIEW_W + sideW))
     : Math.min(availableW / baseW, availableH / baseH);
@@ -3354,7 +3366,7 @@ function fit() {
   const mapW = portraitBattle ? stageW : stageW - sideW;
   const mapH = portraitBattle
     ? Math.max(140, Math.min(stageH - 250, stageH * 0.56))
-    : compact ? stageH : stageH - 96;
+    : compact ? stageH : stageH - logHeight;
   viewW = mapW;
   viewH = mapH;
   // 手机至少 48 个屏幕像素一格。平常只增加可见格数；当窗口长宽
@@ -3371,6 +3383,7 @@ function fit() {
   st.setProperty('--stage-height', `${stageH}px`);
   st.setProperty('--map-width', `${mapW}px`);
   st.setProperty('--side-width', `${sideW}px`);
+  st.setProperty('--log-height', `${logHeight}px`);
   st.setProperty('--map-height', `${mapH}px`);
   st.setProperty('--stage-scale', String(s));
   st.setProperty('--touch-size', `${44 / s}px`);
