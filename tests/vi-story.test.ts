@@ -33,7 +33,7 @@ describe('original script localization overlay', () => {
         expect(storyText('zh-TW','campaign:yingjiezhuan',i,step.text)).toBe(step.text);
       }
       if (step.t === 'choice' && 'options' in step) {
-        for (const [j,o] of step.options.entries()) {
+        for (const [j,o] of (step.options ?? []).entries()) {
           expect(storyText('vi-VN','campaign:yingjiezhuan:choice:'+i,j,o.label), 'choice '+i+':'+j).not.toBe(o.label);
           expect(storyText('zh-TW','campaign:yingjiezhuan:choice:'+i,j,o.label)).toBe(o.label);
         }
