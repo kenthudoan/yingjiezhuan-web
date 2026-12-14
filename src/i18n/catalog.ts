@@ -2316,6 +2316,686 @@ export const UI = {
   "duelTitle": [
     "單騎決鬥",
     "Đấu tay đôi"
+  ],
+  "nativeDisplay001": [
+    "鄴城劉備公館",
+    "Phủ Lưu Bị tại Nghiệp Thành"
+  ],
+  "nativeDisplay002": [
+    "白馬議事廳",
+    "Nghị sự đường Bạch Mã"
+  ],
+  "nativeDisplay003": [
+    "被郭圖率軍追上！",
+    "Quân do Quách Đồ chỉ huy đã đuổi kịp!"
+  ],
+  "nativeDisplay004": [
+    "古城議事廳",
+    "Nghị sự đường Cổ Thành"
+  ],
+  "nativeDisplay005": [
+    "穎川營帳",
+    "Doanh trại Dĩnh Xuyên"
+  ],
+  "nativeDisplay006": [
+    "關羽回到劉備身邊！",
+    "Quan Vũ trở về bên Lưu Bị!"
+  ],
+  "nativeDisplay007": [
+    "關平與周倉成為劉備部下．",
+    "Quan Bình và Chu Thương gia nhập quân Lưu Bị."
+  ],
+  "nativeDisplay008": [
+    "得到黃金２０００．",
+    "Nhận được 2.000 vàng."
+  ],
+  "nativeDisplay009": [
+    "汝南議事廳",
+    "Nghị sự đường Nhữ Nam"
+  ],
+  "nativeDisplay010": [
+    "襄陽議事廳",
+    "Nghị sự đường Tương Dương"
+  ],
+  "nativeDisplay011": [
+    "新野議事廳",
+    "Nghị sự đường Tân Dã"
+  ],
+  "nativeDisplay012": [
+    "伊籍成了劉備下屬．",
+    "Y Tịch gia nhập quân Lưu Bị."
+  ],
+  "nativeDisplay013": [
+    "劉封成了劉備部下．",
+    "Lưu Phong gia nhập quân Lưu Bị."
+  ],
+  "nativeDisplay014": [
+    "孔明草廬",
+    "Thảo lư Khổng Minh"
+  ],
+  "nativeDisplay015": [
+    "徐庶成為部下．",
+    "Từ Thứ gia nhập."
+  ],
+  "nativeDisplay016": [
+    "孔明的茅廬",
+    "Nhà tranh của Khổng Minh"
+  ],
+  "nativeDisplay017": [
+    "江夏議事廳",
+    "Nghị sự đường Giang Hạ"
+  ],
+  "nativeDisplay018": [
+    "吳宮殿",
+    "Cung điện nước Ngô"
+  ],
+  "nativeDisplay019": [
+    "東吳宮殿",
+    "Cung điện Đông Ngô"
+  ],
+  "nativeDisplay020": [
+    "江陵議事廳",
+    "Nghị sự đường Giang Lăng"
+  ],
+  "nativeDisplay021": [
+    "馬良成為部下．",
+    "Mã Lương gia nhập."
+  ],
+  "nativeDisplay022": [
+    "馬謖成為部下．",
+    "Mã Tốc gia nhập."
+  ],
+  "nativeDisplay023": [
+    "長沙議事廳",
+    "Nghị sự đường Trường Sa"
+  ],
+  "nativeDisplay024": [
+    "魏延成為部下！",
+    "Ngụy Diên gia nhập!"
+  ],
+  "nativeDisplay025": [
+    "長沙黃忠家",
+    "Nhà Hoàng Trung tại Trường Sa"
+  ],
+  "nativeDisplay026": [
+    "黃忠成為部下！",
+    "Hoàng Trung gia nhập!"
+  ],
+  "nativeDisplay027": [
+    "得到黃金１１００！",
+    "Nhận được 1.100 vàng!"
+  ],
+  "nativeDisplay028": [
+    "蔣琬成為部下！",
+    "Tưởng Uyển gia nhập!"
+  ],
+  "nativeDisplay029": [
+    "費禕成為部下！",
+    "Phí Y gia nhập!"
+  ],
+  "nativeDisplay030": [
+    "耒陽縣",
+    "Huyện Lỗi Dương"
+  ],
+  "nativeDisplay031": [
+    "耒陽縣議事廳",
+    "Nghị sự đường huyện Lỗi Dương"
+  ],
+  "nativeDisplay032": [
+    "龐統成為部下！",
+    "Bàng Thống gia nhập!"
+  ],
+  "nativeDisplay033": [
+    "成都宮殿",
+    "Cung điện Thành Đô"
+  ],
+  "nativeDisplay034": [
+    "法正成為部下！",
+    "Pháp Chính gia nhập!"
+  ],
+  "nativeDisplay035": [
+    "雒議事廳",
+    "Nghị sự đường Lạc Thành"
+  ],
+  "nativeDisplay036": [
+    "涪城議事廳",
+    "Nghị sự đường Phù Thành"
+  ],
+  "nativeDisplay037": [
+    "嚴顏成為部下！",
+    "Nghiêm Nhan gia nhập!"
+  ],
+  "nativeDisplay038": [
+    "與龐統交談",
+    "Nói chuyện với Bàng Thống"
+  ],
+  "nativeDisplay039": [
+    "與黃忠交談",
+    "Nói chuyện với Hoàng Trung"
+  ],
+  "nativeDisplay040": [
+    "繳獲了１２００黃金！",
+    "Thu được 1.200 vàng!"
+  ],
+  "nativeDisplay041": [
+    "漢中議事廳",
+    "Nghị sự đường Hán Trung"
+  ],
+  "nativeDisplay042": [
+    "得到了１２００黃金．",
+    "Nhận được 1.200 vàng."
+  ],
+  "nativeDisplay043": [
+    "馬超和馬岱成為部下！",
+    "Mã Siêu và Mã Đại gia nhập!"
+  ],
+  "nativeDisplay044": [
+    "鄴城宮殿",
+    "Cung điện Nghiệp Thành"
+  ],
+  "nativeDisplay045": [
+    "瓦口關營帳",
+    "Doanh trại Ngõa Khẩu Quan"
+  ],
+  "nativeDisplay046": [
+    "葭萌關營帳",
+    "Doanh trại Hà Manh Quan"
+  ],
+  "nativeDisplay047": [
+    "定軍山營帳",
+    "Doanh trại Định Quân Sơn"
+  ],
+  "nativeDisplay048": [
+    "得到黃金１３００！",
+    "Nhận được 1.300 vàng!"
+  ],
+  "nativeDisplay049": [
+    "天蕩山營帳",
+    "Doanh trại Thiên Đãng Sơn"
+  ],
+  "nativeDisplay050": [
+    "繳獲了黃金１３００！",
+    "Thu được 1.300 vàng!"
+  ],
+  "nativeDisplay051": [
+    "漢水營帳",
+    "Doanh trại Hán Thủy"
+  ],
+  "nativeDisplay052": [
+    "鄴城曹操官邸",
+    "Phủ Tào Tháo tại Nghiệp Thành"
+  ],
+  "nativeDisplay053": [
+    "成都議事廳",
+    "Nghị sự đường Thành Đô"
+  ],
+  "nativeDisplay054": [
+    "西陵議事廳",
+    "Nghị sự đường Tây Lăng"
+  ],
+  "nativeDisplay055": [
+    "成都會議廳",
+    "Nghị sự đường Thành Đô"
+  ],
+  "nativeDisplay056": [
+    "張苞、關興加入我方！",
+    "Trương Bào và Quan Hưng gia nhập quân ta!"
+  ],
+  "nativeDisplay057": [
+    "劉禪加入臣下！",
+    "Lưu Thiện gia nhập!"
+  ],
+  "nativeDisplay058": [
+    "接受了東吳２０００黃金的援助！",
+    "Nhận 2.000 vàng viện trợ từ Đông Ngô!"
+  ],
+  "nativeDisplay059": [
+    "新野營帳",
+    "Doanh trại Tân Dã"
+  ],
+  "nativeDisplay060": [
+    "甘寧、凌統、徐盛、丁奉加入！",
+    "Cam Ninh, Lăng Thống, Từ Thịnh và Đinh Phụng gia nhập!"
+  ],
+  "nativeDisplay061": [
+    "徐盛、丁奉加入！",
+    "Từ Thịnh và Đinh Phụng gia nhập!"
+  ],
+  "nativeDisplay062": [
+    "宛議事廳",
+    "Nghị sự đường Uyển Thành"
+  ],
+  "nativeDisplay063": [
+    "陽平關帥帳",
+    "Trướng chủ tướng Dương Bình Quan"
+  ],
+  "nativeDisplay064": [
+    "許昌皇宮",
+    "Hoàng cung Hứa Xương"
+  ],
+  "nativeDisplay065": [
+    "張飛的等級上升了！",
+    "Trương Phi tăng cấp!"
+  ],
+  "nativeDisplay066": [
+    "出現了敵人援軍！",
+    "Viện quân địch xuất hiện!"
+  ],
+  "nativeDisplay067": [
+    "張飛等級上升了！",
+    "Trương Phi tăng cấp!"
+  ],
+  "nativeDisplay068": [
+    "城門打開，孔融軍殺了出去！",
+    "Cổng thành mở, quân Khổng Dung xông ra!"
+  ],
+  "nativeDisplay069": [
+    "太史慈前來支援！",
+    "Thái Sử Từ tới chi viện!"
+  ],
+  "nativeDisplay070": [
+    "張飛的等級上升了．",
+    "Trương Phi tăng cấp."
+  ],
+  "nativeDisplay071": [
+    "劉備的等級上昇了．",
+    "Lưu Bị tăng cấp."
+  ],
+  "nativeDisplay072": [
+    "關羽的等級上昇了．",
+    "Quan Vũ tăng cấp."
+  ],
+  "nativeDisplay073": [
+    "趙雲等級上升．",
+    "Triệu Vân tăng cấp."
+  ],
+  "nativeDisplay074": [
+    "趙雲等級上升了．",
+    "Triệu Vân tăng cấp."
+  ],
+  "nativeDisplay075": [
+    "孫乾出現！",
+    "Tôn Càn xuất hiện!"
+  ],
+  "nativeDisplay076": [
+    "張飛佔了上風！",
+    "Trương Phi chiếm ưu thế!"
+  ],
+  "nativeDisplay077": [
+    "趙雲的等級上升了！",
+    "Triệu Vân tăng cấp!"
+  ],
+  "nativeDisplay078": [
+    "周瑜軍出現！",
+    "Quân Chu Du xuất hiện!"
+  ],
+  "nativeDisplay079": [
+    "關平的等級提高了！",
+    "Quan Bình tăng cấp!"
+  ],
+  "nativeDisplay080": [
+    "楊彥撤退了！",
+    "Dương Ngạn rút lui!"
+  ],
+  "nativeDisplay081": [
+    "吳祖撤退了！",
+    "Ngô Tổ rút lui!"
+  ],
+  "nativeDisplay082": [
+    "劉封的等級提高了！",
+    "Lưu Phong tăng cấp!"
+  ],
+  "nativeDisplay083": [
+    "關羽等級上升了！",
+    "Quan Vũ tăng cấp!"
+  ],
+  "nativeDisplay084": [
+    "敵方援軍出現了！",
+    "Viện quân địch xuất hiện!"
+  ],
+  "nativeDisplay085": [
+    "周瑜軍轉入攻勢！",
+    "Quân Chu Du chuyển sang tiến công!"
+  ],
+  "nativeDisplay086": [
+    "出現敵人伏兵！",
+    "Phục binh địch xuất hiện!"
+  ],
+  "nativeDisplay087": [
+    "吳懿成為部下！",
+    "Ngô Ý gia nhập!"
+  ],
+  "nativeDisplay088": [
+    "劉備等級上升了！",
+    "Lưu Bị tăng cấp!"
+  ],
+  "nativeDisplay089": [
+    "吳蘭成為部下！",
+    "Ngô Lan gia nhập!"
+  ],
+  "nativeDisplay090": [
+    "雷銅成為部下！",
+    "Lôi Đồng gia nhập!"
+  ],
+  "nativeDisplay091": [
+    "李嚴成為部下！",
+    "Lý Nghiêm gia nhập!"
+  ],
+  "nativeDisplay092": [
+    "費觀成為部下！",
+    "Phí Quan gia nhập!"
+  ],
+  "nativeDisplay093": [
+    "孟達成為部下！",
+    "Mạnh Đạt gia nhập!"
+  ],
+  "nativeDisplay094": [
+    "黃權成為部下！",
+    "Hoàng Quyền gia nhập!"
+  ],
+  "nativeDisplay095": [
+    "霍峻成為部下！",
+    "Hoắc Tuấn gia nhập!"
+  ],
+  "nativeDisplay096": [
+    "吳班成為部下！",
+    "Ngô Ban gia nhập!"
+  ],
+  "nativeDisplay097": [
+    "陳式成為部下！",
+    "Trần Thức gia nhập!"
+  ],
+  "nativeDisplay098": [
+    "沙摩可成為部下！",
+    "Sa Ma Kha gia nhập!"
+  ],
+  "nativeDisplay099": [
+    "出現敵軍伏兵！",
+    "Phục binh địch xuất hiện!"
+  ],
+  "nativeDisplay100": [
+    "雷銅敗退了！",
+    "Lôi Đồng bại lui!"
+  ],
+  "nativeDisplay101": [
+    "出現敵人伏兵．",
+    "Phục binh địch xuất hiện."
+  ],
+  "nativeDisplay102": [
+    "王平倒戈了．",
+    "Vương Bình đổi phe."
+  ],
+  "nativeDisplay103": [
+    "劉備的等級上升了．",
+    "Lưu Bị tăng cấp."
+  ],
+  "nativeDisplay104": [
+    "王平倒戈到這裡！",
+    "Vương Bình quy hàng quân ta!"
+  ],
+  "nativeDisplay105": [
+    "劉備的等級上升了！",
+    "Lưu Bị tăng cấp!"
+  ],
+  "nativeDisplay106": [
+    "黃忠的等級上升了！",
+    "Hoàng Trung tăng cấp!"
+  ],
+  "nativeDisplay107": [
+    "吳蘭退卻了！",
+    "Ngô Lan rút lui!"
+  ],
+  "nativeDisplay108": [
+    "劉禪、張苞、關興成為部下！",
+    "Lưu Thiện, Trương Bào và Quan Hưng gia nhập!"
+  ],
+  "nativeDisplay109": [
+    "張苞等級上升了！",
+    "Trương Bào tăng cấp!"
+  ],
+  "nativeDisplay110": [
+    "關興等級上升了！",
+    "Quan Hưng tăng cấp!"
+  ],
+  "nativeDisplay111": [
+    "敵人援軍到達！",
+    "Viện quân địch đã tới!"
+  ],
+  "nativeDisplay112": [
+    "張苞的等級上升！",
+    "Trương Bào tăng cấp!"
+  ],
+  "nativeDisplay113": [
+    "佔領北面城堡！",
+    "Chiếm thành phía bắc!"
+  ],
+  "nativeDisplay114": [
+    "佔領南面城堡！",
+    "Chiếm thành phía nam!"
+  ],
+  "nativeDisplay115": [
+    "張遼的援軍到達！",
+    "Viện quân Trương Liêu đã tới!"
+  ],
+  "nativeDisplay116": [
+    "張飛的等級上升！",
+    "Trương Phi tăng cấp!"
+  ],
+  "nativeDisplay117": [
+    "姜維加入我方！",
+    "Khương Duy gia nhập quân ta!"
+  ],
+  "nativeDisplay118": [
+    "異民族羌族加入我方！",
+    "Người Khương gia nhập quân ta!"
+  ],
+  "nativeDisplay119": [
+    "馬超的等級上升！",
+    "Mã Siêu tăng cấp!"
+  ],
+  "nativeDisplay120": [
+    "徐庶加入我方！",
+    "Từ Thứ gia nhập quân ta!"
+  ],
+  "nativeDisplay121": [
+    "趙雲的等級上升！",
+    "Triệu Vân tăng cấp!"
+  ],
+  "nativeDisplay122": [
+    "關興的等級上升！",
+    "Quan Hưng tăng cấp!"
+  ],
+  "nativeDisplay123": [
+    "張遼加入我方！",
+    "Trương Liêu gia nhập quân ta!"
+  ],
+  "nativeDisplay124": [
+    "關羽的等級上升！",
+    "Quan Vũ tăng cấp!"
+  ],
+  "nativeDisplay125": [
+    "馬超的等級上升了！",
+    "Mã Siêu tăng cấp!"
+  ],
+  "nativeDisplay126": [
+    "城內起火了！",
+    "Trong thành bốc cháy!"
+  ],
+  "nativeDisplay127": [
+    "與孫乾交談",
+    "Nói chuyện với Tôn Càn"
+  ],
+  "nativeDisplay128": [
+    "與袁紹交談",
+    "Nói chuyện với Viên Thiệu"
+  ],
+  "nativeDisplay129": [
+    "與使者交談",
+    "Nói chuyện với sứ giả"
+  ],
+  "nativeDisplay130": [
+    "兗州幕舍",
+    "Doanh trại Duyện Châu"
+  ],
+  "nativeDisplay131": [
+    "趙雲成為劉備的部下．",
+    "Triệu Vân gia nhập quân Lưu Bị."
+  ],
+  "nativeDisplay132": [
+    "張飛又回到劉備身邊．",
+    "Trương Phi trở về bên Lưu Bị."
+  ],
+  "nativeDisplay133": [
+    "與劉辟交談",
+    "Nói chuyện với Lưu Tích"
+  ],
+  "nativeDisplay134": [
+    "繳獲了黃金７００！",
+    "Thu được 700 vàng!"
+  ],
+  "nativeDisplay135": [
+    "與劉表交談",
+    "Nói chuyện với Lưu Biểu"
+  ],
+  "nativeDisplay136": [
+    "與劉封交談",
+    "Nói chuyện với Lưu Phong"
+  ],
+  "nativeDisplay137": [
+    "與伊籍交談",
+    "Nói chuyện với Y Tịch"
+  ],
+  "nativeDisplay138": [
+    "繳獲黃金８００！",
+    "Thu được 800 vàng!"
+  ],
+  "nativeDisplay139": [
+    "與劉琦交談",
+    "Nói chuyện với Lưu Kỳ"
+  ],
+  "nativeDisplay140": [
+    "與童子交談",
+    "Nói chuyện với tiểu đồng"
+  ],
+  "nativeDisplay141": [
+    "與諸葛均交談",
+    "Nói chuyện với Gia Cát Quân"
+  ],
+  "nativeDisplay142": [
+    "與徐庶交談",
+    "Nói chuyện với Từ Thứ"
+  ],
+  "nativeDisplay143": [
+    "得到黃金８００！",
+    "Nhận được 800 vàng!"
+  ],
+  "nativeDisplay144": [
+    "與武官交談",
+    "Nói chuyện với võ quan"
+  ],
+  "nativeDisplay145": [
+    "與諸葛亮交談",
+    "Nói chuyện với Gia Cát Lượng"
+  ],
+  "nativeDisplay146": [
+    "繳獲黃金９００！",
+    "Thu được 900 vàng!"
+  ],
+  "nativeDisplay147": [
+    "奪得黃金９００！",
+    "Thu được 900 vàng!"
+  ],
+  "nativeDisplay148": [
+    "與宋忠交談",
+    "Nói chuyện với Tống Trung"
+  ],
+  "nativeDisplay149": [
+    "與魯肅交談",
+    "Nói chuyện với Lỗ Túc"
+  ],
+  "nativeDisplay150": [
+    "與馬良交談",
+    "Nói chuyện với Mã Lương"
+  ],
+  "nativeDisplay151": [
+    "獲得黃金１０００！",
+    "Nhận được 1.000 vàng!"
+  ],
+  "nativeDisplay152": [
+    "鞏志成為部下．",
+    "Củng Chí gia nhập."
+  ],
+  "nativeDisplay153": [
+    "與魏延交談",
+    "Nói chuyện với Ngụy Diên"
+  ],
+  "nativeDisplay154": [
+    "與文官交談",
+    "Nói chuyện với văn quan"
+  ],
+  "nativeDisplay155": [
+    "與官差交談",
+    "Nói chuyện với quan sai"
+  ],
+  "nativeDisplay156": [
+    "與張松交談",
+    "Nói chuyện với Trương Tùng"
+  ],
+  "nativeDisplay157": [
+    "與法正交談",
+    "Nói chuyện với Pháp Chính"
+  ],
+  "nativeDisplay158": [
+    "與劉璋交談",
+    "Nói chuyện với Lưu Chương"
+  ],
+  "nativeDisplay159": [
+    "獲得黃金１２００！",
+    "Nhận được 1.200 vàng!"
+  ],
+  "nativeDisplay160": [
+    "與關平交談",
+    "Nói chuyện với Quan Bình"
+  ],
+  "nativeDisplay161": [
+    "與馬超交談",
+    "Nói chuyện với Mã Siêu"
+  ],
+  "nativeDisplay162": [
+    "得到了１２００黃金！",
+    "Nhận được 1.200 vàng!"
+  ],
+  "nativeDisplay163": [
+    "與諸葛瑾交談",
+    "Nói chuyện với Gia Cát Cẩn"
+  ],
+  "nativeDisplay164": [
+    "繳獲黃金１４００！",
+    "Thu được 1.400 vàng!"
+  ],
+  "nativeDisplay165": [
+    "繳獲了黃金１４００！",
+    "Thu được 1.400 vàng!"
+  ],
+  "nativeDisplay166": [
+    "與孫權交談",
+    "Nói chuyện với Tôn Quyền"
+  ],
+  "nativeDisplay167": [
+    "與陸遜交談",
+    "Nói chuyện với Lục Tốn"
+  ],
+  "nativeDisplay168": [
+    "得到黃金１５００！",
+    "Nhận được 1.500 vàng!"
+  ],
+  "nativeDisplay169": [
+    "得到黃金１６００！",
+    "Nhận được 1.600 vàng!"
+  ],
+  "nativeDisplay170": [
+    "司馬懿手刃了曹丕！",
+    "Tư Mã Ý tự tay giết Tào Phi!"
   ]
 } as const;
 export type MessageKey = keyof typeof UI;

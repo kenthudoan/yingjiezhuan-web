@@ -4,6 +4,8 @@ import { message, sourceText, UI } from '../src/i18n/catalog';
 import { dataLabel, vietnameseText } from '../src/i18n/translate';
 import data from '../src/i18n/vi-data.json';
 import game from '../src/data/game.json';
+import stages from '../src/data/stages.json';
+import { chapterTitle } from '../src/data/march';
 import items from '../src/data/items.json';
 import strategies from '../src/data/strategies.json';
 
@@ -47,6 +49,33 @@ describe('Vietnamese foundation', () => {
     expect(vn('道具：豆、米')).toBe('Vật phẩm: Đậu, Gạo');
     expect(vn('未知劇情的完整句子。')).toBe('未知劇情的完整句子。');
     expect(vn('liu_bei')).toBe('liu_bei');
+  });
+  it('localizes native campaign captions, room controls and chapter headings', () => {
+    const labels = new Set<string>();
+    const add = (text?: string) => { if (text?.trim()) labels.add(text); };
+    type Op = { op: string; text?: string };
+    type RoomOption = { label?: string };
+    type StageInfo = { ops?: Op[]; rooms?: Record<string, { next?: RoomOption; options?: RoomOption[] }> };
+    type MainStep = { t: string; text?: string; op?: Op; options?: RoomOption[] };
+    for (const step of game.steps as unknown as MainStep[]) {
+      if (step.t === 'action' && step.op?.op === 'caption') add(step.op.text);
+      if (step.t === 'room') for (const option of step.options ?? []) add(option.label);
+      if (step.t === 'title' && step.text) {
+        const title = chapterTitle(step.text);
+        add(title.name); add(title.sub);
+      }
+    }
+    for (const stage of Object.values(stages) as unknown as StageInfo[]) {
+      for (const op of stage.ops ?? []) if (op.op === 'caption') add(op.text);
+      for (const room of Object.values(stage.rooms ?? {})) {
+        add(room.next?.label);
+        for (const option of room.options ?? []) add(option.label);
+      }
+    }
+    expect(labels.size).toBeGreaterThan(170);
+    for (const label of labels) expect(vietnameseText(label, toSimplified), label).not.toMatch(/\p{Script=Han}/u);
+    expect(vietnameseText('與劉辟交談', toSimplified)).toBe('Nói chuyện với Lưu Tích');
+    expect(vietnameseText('得到黃金２０００．', toSimplified)).toBe('Nhận được 2.000 vàng.');
   });
   it('uses legacy persisted script value, no save/schema mutation', () => {
     for (const [stored, locale, text] of [['hans','zh-CN','刘备'],['hant','zh-TW','劉備'],['vi','vi-VN','Lưu Bị']]) {
