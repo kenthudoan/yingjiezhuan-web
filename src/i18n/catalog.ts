@@ -820,6 +820,70 @@ export const UI = {
   "chapter3p": [
     "蜀魏最後決戰",
     "Quyết chiến cuối cùng Thục - Ngụy"
+  ],
+  "gold100": [
+    "繳獲了黃金１００！",
+    "Thu được 100 vàng!"
+  ],
+  "hulaoCamp": [
+    "虎牢關營帳",
+    "Doanh trại Hổ Lao Quan"
+  ],
+  "pingyuanHall": [
+    "平原議事廳",
+    "Nghị sự đường Bình Nguyên"
+  ],
+  "jianYongJoin": [
+    "簡雍成為劉備部下！",
+    "Giản Ung gia nhập dưới trướng Lưu Bị!"
+  ],
+  "continueStory": [
+    "繼續劇情",
+    "Tiếp tục cốt truyện"
+  ],
+  "speakJianYong": [
+    "與簡雍交談",
+    "Trò chuyện với Giản Ung"
+  ],
+  "listenMessenger": [
+    "聽使者說明",
+    "Nghe sứ giả trình bày"
+  ],
+  "prepareDeparture": [
+    "準備出發",
+    "Chuẩn bị lên đường"
+  ],
+  "readyPrompt": [
+    "準備好了嗎？",
+    "Đã chuẩn bị xong chưa?"
+  ],
+  "guangchuan": [
+    "廣川",
+    "Quảng Xuyên"
+  ],
+  "xindu": [
+    "信都城",
+    "Thành Tín Đô"
+  ],
+  "routeGuangchuan": [
+    "走廣川",
+    "Đi Quảng Xuyên"
+  ],
+  "routeXindu": [
+    "走信都城",
+    "Đi thành Tín Đô"
+  ],
+  "readyDeparture": [
+    "出征！",
+    "Xuất chinh!"
+  ],
+  "guangchuanPrep": [
+    "廣川 — 出兵準備",
+    "Quảng Xuyên — Chuẩn bị xuất quân"
+  ],
+  "xinduPrep": [
+    "信都 — 出兵準備",
+    "Tín Đô — Chuẩn bị xuất quân"
   ]
 } as const;
 export type MessageKey = keyof typeof UI;

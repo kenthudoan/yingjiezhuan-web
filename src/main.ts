@@ -888,7 +888,8 @@ async function continueRoom(answer = 0) {
   const run = storyRun;
   try {
     const prompt = next.prompt;
-    const yes = !prompt || await talk(nameOf(prompt.who), prompt.text, ['是', '否'], faceOf(prompt.who) ?? '', 1) === 0;
+    const scope = step?.t === 'room' ? 'room:' + step.id + ':next:prompt' : '';
+    const yes = !prompt || await talk(nameOf(prompt.who), localizedStory(scope, 0, prompt.text), ['是', '否'], faceOf(prompt.who) ?? '', 1) === 0;
     if (run === storyRun && yes) roomDone?.(answer);
   } finally {
     if (run === storyRun) { roomBusy = false; speaking = ''; renderStoryView(); }
@@ -954,7 +955,7 @@ async function roomTalk(who: number) {
   renderStoryView();
   const run = storyRun;
   try {
-    const scope = 'room:' + story.section + ':' + who;
+    const scope = 'room:' + (step?.t === 'room' ? step.id : story.section) + ':' + who;
     await roomSteps(entry.steps, scope);
     if (run !== storyRun) return;
     if (entry.shop) {

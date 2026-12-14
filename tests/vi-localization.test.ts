@@ -28,6 +28,15 @@ describe('Vietnamese foundation', () => {
     expect(Object.keys(data.speaker).sort()).toEqual(Object.keys(game.speakers).sort());
     for (const [id, source] of Object.entries(game.speakers)) expect(dataLabel('speaker',id)?.source).toBe(source);
   });
+  it('covers all 70 battle objectives and names appearing in original units', () => {
+    for (const [id, battle] of Object.entries(game.battles)) {
+      expect(dataLabel('objective', id)?.source).toBe(battle.goal);
+      expect(dataLabel('objective', id)?.vi).toBeTruthy();
+      for (const unit of [...battle.units, ...Object.values(battle.groups).flat()]) {
+        expect(vietnameseText(unit.name, toSimplified), unit.name).not.toMatch(/\p{Script=Han}/u);
+      }
+    }
+  });
   it('localizes exact labels, numbers and names without modifying source or unknown prose', () => {
     const vn = (s: string) => vietnameseText(s, toSimplified);
     expect(vn('劉備')).toBe('Lưu Bị');

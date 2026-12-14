@@ -29,3 +29,9 @@ Copyright: original game art/music/script belong to Koei and relevant rights hol
 ## CP03 — automated acceptance
 - CI audits actual font files, inventory, typecheck, unit tests, production build and real browser interaction. First run 49379000749 passed font and inventory gates, then exposed a duplicate Locale import; corrected via GameLocale alias.
 - Exact initial coverage: 60/3052 main text steps, 20/4350 scene text steps and 9 room records. A complete campaign remains a release gate.
+
+## CP04 — prologue, chapter-one route decision and tactical glossary
+- Preserved verified baseline 473801198b27c29caa62d0048d25c835c1b4d188; workflow 49379411575 passed typecheck, all 35 unit test files, build and original/VI real-browser title/first-battle checks.
+- 133 new guarded story records: Hổ Lao Quan, dissolution of alliance, chapter one to Quảng Xuyên/Tín Đô decision, free-room talks and original duel scenes. All say/text steps in main campaign indices 0–497 now have guarded records. Chapter headers use the separate UI catalog. No branching/flags/rewards changed.
+- All 70 original battle objectives (61 distinct texts) translated, including literal ambiguous original goals. Additional original battle-unit identities translated using composite keys; no changes to unit identity or rules.
+- Known limitation: other campaign steps/scenes, guide templates and auxiliary UI still require translation and rendered acceptance. Vietnamese remains Beta.

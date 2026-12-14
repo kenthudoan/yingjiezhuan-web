@@ -2120,5 +2120,617 @@
       "source": "丁奉",
       "vi": "Đinh Phụng"
     }
+  },
+  "objective": {
+    "c0_s0_b5": {
+      "source": "一、殲滅華雄．",
+      "vi": "1. Đánh bại Hoa Hùng."
+    },
+    "c0_s0_b7": {
+      "source": "一、呂布敗退．",
+      "vi": "1. Lữ Bố bại lui."
+    },
+    "c1_s0_b11": {
+      "source": "一、殲滅麴義．",
+      "vi": "1. Đánh bại Khúc Nghĩa."
+    },
+    "c1_s0_b13": {
+      "source": "一﹑張郃敗退． / 二﹑劉備到達西面鹿砦．",
+      "vi": "1. Trương Cáp bại lui. / 2. Lưu Bị đến lũy phía tây."
+    },
+    "c1_s0_b15": {
+      "source": "一、袁紹撤退． / 二、劉備奪取兵糧庫．",
+      "vi": "1. Viên Thiệu rút lui. / 2. Lưu Bị chiếm kho lương."
+    },
+    "c1_s0_b15_f133": {
+      "source": "一、袁紹撤退． / 二、劉備奪取兵糧庫．",
+      "vi": "1. Viên Thiệu rút lui. / 2. Lưu Bị chiếm kho lương."
+    },
+    "c1_s0_b4": {
+      "source": "一、逢紀的潰敗．",
+      "vi": "1. Đánh tan Phùng Kỷ."
+    },
+    "c1_s0_b6": {
+      "source": "一、淳于瓊敗退． / 二、劉備到達城門．",
+      "vi": "1. Thuần Vu Quỳnh bại lui. / 2. Lưu Bị đến cổng thành."
+    },
+    "c1_s1_b3": {
+      "source": "一、管亥的潰敗．",
+      "vi": "1. Đánh tan Quản Hợi."
+    },
+    "c1_s1_b5": {
+      "source": "一、全數殲滅敵人． / 二、劉備進入徐州城．",
+      "vi": "1. Tiêu diệt toàn bộ quân địch. / 2. Lưu Bị vào thành Từ Châu."
+    },
+    "c1_s1_b7": {
+      "source": "一、曹操退兵",
+      "vi": "1. Tào Tháo lui quân."
+    },
+    "c1_s2_b12": {
+      "source": "一、全數殲滅敵人．",
+      "vi": "1. Tiêu diệt toàn bộ quân địch."
+    },
+    "c1_s2_b3": {
+      "source": "一、全數殲滅敵人． / 二、敵軍投降．",
+      "vi": "1. Tiêu diệt toàn bộ quân địch. / 2. Quân địch đầu hàng."
+    },
+    "c1_s2_b4": {
+      "source": "一、全數殲滅敵人． / 二、敵軍投降．",
+      "vi": "1. Tiêu diệt toàn bộ quân địch. / 2. Quân địch đầu hàng."
+    },
+    "c1_s2_b5": {
+      "source": "一、全數殲滅敵人． / 二、敵軍投降．",
+      "vi": "1. Tiêu diệt toàn bộ quân địch. / 2. Quân địch đầu hàng."
+    },
+    "c1_s3_b1": {
+      "source": "一、張遼撤退．",
+      "vi": "1. Trương Liêu rút lui."
+    },
+    "c1_s3_b2": {
+      "source": "一、高順撤退．",
+      "vi": "1. Cao Thuận rút lui."
+    },
+    "c1_s3_b4": {
+      "source": "一、放吊橋．",
+      "vi": "1. Hạ cầu treo."
+    },
+    "c1_s4_b13": {
+      "source": "一、袁術的潰敗．",
+      "vi": "1. Đánh tan Viên Thuật."
+    },
+    "c1_s4_b15": {
+      "source": "一、車冑的毀滅．",
+      "vi": "1. Tiêu diệt Xa Trụ."
+    },
+    "c2_s0_b11": {
+      "source": "一、殲滅蔡陽．",
+      "vi": "1. Đánh bại Sái Dương."
+    },
+    "c2_s0_b16": {
+      "source": "一、曹仁敗退．",
+      "vi": "1. Tào Nhân bại lui."
+    },
+    "c2_s0_b8": {
+      "source": "一﹑郭圖的敗退． / 二﹑劉備到達西南的鹿砦．",
+      "vi": "1. Quách Đồ bại lui. / 2. Lưu Bị đến lũy phía tây nam."
+    },
+    "c2_s0_b9": {
+      "source": "一、交戰？？？．",
+      "vi": "1. Giao chiến với ???."
+    },
+    "c2_s1_b16": {
+      "source": "一、曹仁敗退",
+      "vi": "1. Tào Nhân bại lui."
+    },
+    "c2_s1_b7": {
+      "source": "一、殲滅張武．",
+      "vi": "1. Đánh bại Trương Vũ."
+    },
+    "c2_s3_b2": {
+      "source": "一、夏侯惇敗退．",
+      "vi": "1. Hạ Hầu Đôn bại lui."
+    },
+    "c2_s3_b3": {
+      "source": "一、夏侯惇敗退． / 二、諸葛亮奪取糧倉．",
+      "vi": "1. Hạ Hầu Đôn bại lui. / 2. Gia Cát Lượng chiếm kho lương."
+    },
+    "c2_s3_b6": {
+      "source": "一、蔡瑁被殺．",
+      "vi": "1. Sái Mạo bị giết."
+    },
+    "c2_s3_b7": {
+      "source": "一、曹操的退兵． / 二、民眾逃至東南村．",
+      "vi": "1. Tào Tháo lui quân. / 2. Dân chúng chạy tới làng phía đông nam."
+    },
+    "c2_s3_b7_2": {
+      "source": "一、曹操的退兵． / 二、民眾逃至西北橋上．",
+      "vi": "1. Tào Tháo lui quân. / 2. Dân chúng chạy tới cầu phía tây bắc."
+    },
+    "c3_s0_b10": {
+      "source": "一、趙範的毀滅． / 二、敵軍投降．",
+      "vi": "1. Tiêu diệt Triệu Phạm. / 2. Quân địch đầu hàng."
+    },
+    "c3_s0_b13": {
+      "source": "一、韓玄的毀滅． / 二、敵軍投降．",
+      "vi": "1. Tiêu diệt Hàn Huyền. / 2. Quân địch đầu hàng."
+    },
+    "c3_s0_b2": {
+      "source": "一、陳矯的失敗",
+      "vi": "1. Đánh bại Trần Kiểu."
+    },
+    "c3_s0_b8": {
+      "source": "一、劉度的毀滅． / 二、敵軍投降．",
+      "vi": "1. Tiêu diệt Lưu Độ. / 2. Quân địch đầu hàng."
+    },
+    "c3_s0_b9": {
+      "source": "一、金旋的毀滅． / 二、敵軍投降．",
+      "vi": "1. Tiêu diệt Kim Toàn. / 2. Quân địch đầu hàng."
+    },
+    "c3_s1_b5": {
+      "source": "一、周瑜撤退． / 二、佔領四個鹿砦．",
+      "vi": "1. Chu Du rút lui. / 2. Chiếm bốn lũy."
+    },
+    "c3_s2_b10": {
+      "source": "一、劉貴的毀滅",
+      "vi": "1. Tiêu diệt Lưu Quý."
+    },
+    "c3_s2_b14": {
+      "source": "一、張魯撤退",
+      "vi": "1. Trương Lỗ rút lui."
+    },
+    "c3_s2_b16": {
+      "source": "一、劉璋投降．",
+      "vi": "1. Lưu Chương đầu hàng."
+    },
+    "c3_s2_b6": {
+      "source": "一、劉貴的退卻",
+      "vi": "1. Lưu Quý lui quân."
+    },
+    "c3_s3_b10": {
+      "source": "一、徐晃敗退",
+      "vi": "1. Từ Hoảng bại lui."
+    },
+    "c3_s3_b12": {
+      "source": "一、曹洪的敗退．",
+      "vi": "1. Tào Hồng bại lui."
+    },
+    "c3_s3_b14": {
+      "source": "一、曹操的敗退",
+      "vi": "1. Tào Tháo bại lui."
+    },
+    "c3_s3_b2": {
+      "source": "一、張郃的敗退",
+      "vi": "1. Trương Cáp bại lui."
+    },
+    "c3_s3_b2_2": {
+      "source": "一、張郃的撤退",
+      "vi": "1. Trương Cáp rút lui."
+    },
+    "c3_s3_b4": {
+      "source": "一、夏侯德的潰滅",
+      "vi": "1. Đánh tan Hạ Hầu Đức."
+    },
+    "c3_s3_b6": {
+      "source": "一、夏侯淵的潰滅",
+      "vi": "1. Đánh tan Hạ Hầu Uyên."
+    },
+    "c3_s3_b8": {
+      "source": "一、殲滅夏侯德",
+      "vi": "1. Đánh bại Hạ Hầu Đức."
+    },
+    "c3_s4_b0": {
+      "source": "一、全殲敵人． / 二、關羽到達西面鹿砦．",
+      "vi": "1. Tiêu diệt toàn bộ quân địch. / 2. Quan Vũ đến lũy phía tây."
+    },
+    "c3_s4_b4": {
+      "source": "一、孫桓敗退．",
+      "vi": "1. Tôn Hoàn bại lui."
+    },
+    "c3_s4_b6": {
+      "source": "一、陸遜敗退．",
+      "vi": "1. Lục Tốn bại lui."
+    },
+    "c4_s0_b10": {
+      "source": "一、張遼的撤退",
+      "vi": "1. Trương Liêu rút lui."
+    },
+    "c4_s0_b11": {
+      "source": "一、夏侯惇的撤退",
+      "vi": "1. Hạ Hầu Đôn rút lui."
+    },
+    "c4_s0_b5": {
+      "source": "一、曹仁的結局",
+      "vi": "1. Kết cục của Tào Nhân."
+    },
+    "c4_s0_b7": {
+      "source": "一、于禁的撤退． / 二、自軍部隊奪取糧倉．",
+      "vi": "1. Vu Cấm rút lui. / 2. Quân ta chiếm kho lương."
+    },
+    "c4_s0_b8": {
+      "source": "一、徐晃的撤退． / 二、佔領兩個鹿砦．",
+      "vi": "1. Từ Hoảng rút lui. / 2. Chiếm hai lũy."
+    },
+    "c4_s1_b2": {
+      "source": "一、郝昭的結局",
+      "vi": "1. Kết cục của Hác Chiêu."
+    },
+    "c4_s1_b2_f38": {
+      "source": "一、郝昭的結局",
+      "vi": "1. Kết cục của Hác Chiêu."
+    },
+    "c4_s1_b3": {
+      "source": "一、曹真的結局",
+      "vi": "1. Kết cục của Tào Chân."
+    },
+    "c4_s1_b3_f38": {
+      "source": "一、曹真的結局",
+      "vi": "1. Kết cục của Tào Chân."
+    },
+    "c4_s1_b5": {
+      "source": "一、曹真的結局",
+      "vi": "1. Kết cục của Tào Chân."
+    },
+    "c4_s1_b6": {
+      "source": "一、司馬懿的撤退",
+      "vi": "1. Tư Mã Ý rút lui."
+    },
+    "c4_s1_b7": {
+      "source": "一、我軍部隊到達內城城門．",
+      "vi": "1. Quân ta đến cổng nội thành."
+    },
+    "c4_s2_b2": {
+      "source": "一、曹丕的結局",
+      "vi": "1. Kết cục của Tào Phi."
+    },
+    "c4_s2_b2_f218": {
+      "source": "一、曹丕的結局",
+      "vi": "1. Kết cục của Tào Phi."
+    },
+    "c4_s2_b3": {
+      "source": "一、司馬懿的結局",
+      "vi": "1. Kết cục của Tư Mã Ý."
+    },
+    "c4_s2_b3_f218": {
+      "source": "一、司馬懿的結局",
+      "vi": "1. Kết cục của Tư Mã Ý."
+    },
+    "c4_s2_b4": {
+      "source": "一、曹操的滅亡",
+      "vi": "1. Tiêu diệt Tào Tháo."
+    },
+    "c4_s2_b4_f218": {
+      "source": "一、曹操的滅亡",
+      "vi": "1. Tiêu diệt Tào Tháo."
+    }
+  },
+  "unit": {
+    "步兵隊:步兵隊": {
+      "source": "步兵隊",
+      "vi": "Đội bộ binh"
+    },
+    "軍樂隊:軍樂隊": {
+      "source": "軍樂隊",
+      "vi": "Đội quân nhạc"
+    },
+    "騎兵隊:騎兵隊": {
+      "source": "騎兵隊",
+      "vi": "Đội kỵ binh"
+    },
+    "賊兵:賊兵": {
+      "source": "賊兵",
+      "vi": "Quân sơn tặc"
+    },
+    "person_257:步兵隊": {
+      "source": "步兵隊",
+      "vi": "Đội bộ binh"
+    },
+    "武術家:武術家": {
+      "source": "武術家",
+      "vi": "Võ thuật gia"
+    },
+    "person_348:運輸隊": {
+      "source": "運輸隊",
+      "vi": "Đội vận tải"
+    },
+    "person_292:騎兵隊": {
+      "source": "騎兵隊",
+      "vi": "Đội kỵ binh"
+    },
+    "person_293:騎兵隊": {
+      "source": "騎兵隊",
+      "vi": "Đội kỵ binh"
+    },
+    "person_329:軍樂隊": {
+      "source": "軍樂隊",
+      "vi": "Đội quân nhạc"
+    },
+    "person_310:賊兵": {
+      "source": "賊兵",
+      "vi": "Quân sơn tặc"
+    },
+    "猛獸師:猛獸師": {
+      "source": "猛獸師",
+      "vi": "Đội mãnh thú"
+    },
+    "運輸隊:運輸隊": {
+      "source": "運輸隊",
+      "vi": "Đội vận tải"
+    },
+    "person_258:步兵隊": {
+      "source": "步兵隊",
+      "vi": "Đội bộ binh"
+    },
+    "person_294:騎兵隊": {
+      "source": "騎兵隊",
+      "vi": "Đội kỵ binh"
+    },
+    "person_349:運輸隊": {
+      "source": "運輸隊",
+      "vi": "Đội vận tải"
+    },
+    "person_256:步兵隊": {
+      "source": "步兵隊",
+      "vi": "Đội bộ binh"
+    },
+    "person_328:軍樂隊": {
+      "source": "軍樂隊",
+      "vi": "Đội quân nhạc"
+    },
+    "person_336:武術家": {
+      "source": "武術家",
+      "vi": "Võ thuật gia"
+    },
+    "person_295:騎兵隊": {
+      "source": "騎兵隊",
+      "vi": "Đội kỵ binh"
+    },
+    "person_337:武術家": {
+      "source": "武術家",
+      "vi": "Võ thuật gia"
+    },
+    "person_313:賊兵": {
+      "source": "賊兵",
+      "vi": "Quân sơn tặc"
+    },
+    "person_314:賊兵": {
+      "source": "賊兵",
+      "vi": "Quân sơn tặc"
+    },
+    "person_332:猛獸師": {
+      "source": "猛獸師",
+      "vi": "Đội mãnh thú"
+    },
+    "person_333:猛獸師": {
+      "source": "猛獸師",
+      "vi": "Đội mãnh thú"
+    },
+    "person_311:賊兵": {
+      "source": "賊兵",
+      "vi": "Quân sơn tặc"
+    },
+    "person_259:步兵隊": {
+      "source": "步兵隊",
+      "vi": "Đội bộ binh"
+    },
+    "person_260:步兵隊": {
+      "source": "步兵隊",
+      "vi": "Đội bộ binh"
+    },
+    "朱靈:朱靈": {
+      "source": "朱靈",
+      "vi": "Chu Linh"
+    },
+    "路昭:路昭": {
+      "source": "路昭",
+      "vi": "Lộ Chiêu"
+    },
+    "person_172:曹純": {
+      "source": "曹純",
+      "vi": "Tào Thuần"
+    },
+    "person_170:牛金": {
+      "source": "牛金",
+      "vi": "Ngưu Kim"
+    },
+    "person_261:步兵隊": {
+      "source": "步兵隊",
+      "vi": "Đội bộ binh"
+    },
+    "person_262:步兵隊": {
+      "source": "步兵隊",
+      "vi": "Đội bộ binh"
+    },
+    "person_263:步兵隊": {
+      "source": "步兵隊",
+      "vi": "Đội bộ binh"
+    },
+    "person_312:賊兵": {
+      "source": "賊兵",
+      "vi": "Quân sơn tặc"
+    },
+    "person_340:異民族": {
+      "source": "異民族",
+      "vi": "Dị tộc"
+    },
+    "person_341:異民族": {
+      "source": "異民族",
+      "vi": "Dị tộc"
+    },
+    "person_342:異民族": {
+      "source": "異民族",
+      "vi": "Dị tộc"
+    },
+    "person_128:夏侯蘭": {
+      "source": "夏侯蘭",
+      "vi": "Hạ Hầu Lan"
+    },
+    "person_296:騎兵隊": {
+      "source": "騎兵隊",
+      "vi": "Đội kỵ binh"
+    },
+    "民眾:民眾": {
+      "source": "民眾",
+      "vi": "Dân chúng"
+    },
+    "王粲:王粲": {
+      "source": "王粲",
+      "vi": "Vương Xán"
+    },
+    "person_344:民眾": {
+      "source": "民眾",
+      "vi": "Dân chúng"
+    },
+    "person_345:民眾": {
+      "source": "民眾",
+      "vi": "Dân chúng"
+    },
+    "person_346:民眾": {
+      "source": "民眾",
+      "vi": "Dân chúng"
+    },
+    "夏侯傑:夏侯傑": {
+      "source": "夏侯傑",
+      "vi": "Hạ Hầu Kiệt"
+    },
+    "馬延:馬延": {
+      "source": "馬延",
+      "vi": "Mã Diên"
+    },
+    "person_140:夏侯傑": {
+      "source": "夏侯傑",
+      "vi": "Hạ Hầu Kiệt"
+    },
+    "異民族:異民族": {
+      "source": "異民族",
+      "vi": "Dị tộc"
+    },
+    "牛金:牛金": {
+      "source": "牛金",
+      "vi": "Ngưu Kim"
+    },
+    "person_161:蔣欽": {
+      "source": "蔣欽",
+      "vi": "Tưởng Khâm"
+    },
+    "person_173:潘璋": {
+      "source": "潘璋",
+      "vi": "Phan Chương"
+    },
+    "person_297:騎兵隊": {
+      "source": "騎兵隊",
+      "vi": "Đội kỵ binh"
+    },
+    "劉循:劉循": {
+      "source": "劉循",
+      "vi": "Lưu Tuần"
+    },
+    "person_24:閻圃": {
+      "source": "閻圃",
+      "vi": "Diêm Phố"
+    },
+    "person_22:楊昂": {
+      "source": "楊昂",
+      "vi": "Dương Ngang"
+    },
+    "杜襲:杜襲": {
+      "source": "杜襲",
+      "vi": "Đỗ Tập"
+    },
+    "person_250:楊修": {
+      "source": "楊修",
+      "vi": "Dương Tu"
+    },
+    "person_36:杜襲": {
+      "source": "杜襲",
+      "vi": "Đỗ Tập"
+    },
+    "person_299:騎兵隊": {
+      "source": "騎兵隊",
+      "vi": "Đội kỵ binh"
+    },
+    "person_300:騎兵隊": {
+      "source": "騎兵隊",
+      "vi": "Đội kỵ binh"
+    },
+    "person_301:騎兵隊": {
+      "source": "騎兵隊",
+      "vi": "Đội kỵ binh"
+    },
+    "蔣欽:蔣欽": {
+      "source": "蔣欽",
+      "vi": "Tưởng Khâm"
+    },
+    "潘璋:潘璋": {
+      "source": "潘璋",
+      "vi": "Phan Chương"
+    },
+    "朱然:朱然": {
+      "source": "朱然",
+      "vi": "Chu Nhiên"
+    },
+    "呂建:呂建": {
+      "source": "呂建",
+      "vi": "Lữ Kiến"
+    },
+    "徐商:徐商": {
+      "source": "徐商",
+      "vi": "Từ Thương"
+    },
+    "陸績:陸績": {
+      "source": "陸績",
+      "vi": "Lục Tích"
+    },
+    "嚴畯:嚴畯": {
+      "source": "嚴畯",
+      "vi": "Nghiêm Tuấn"
+    },
+    "person_107:馬忠": {
+      "source": "馬忠",
+      "vi": "Mã Trung"
+    },
+    "person_45:朱然": {
+      "source": "朱然",
+      "vi": "Chu Nhiên"
+    },
+    "person_155:顧雍": {
+      "source": "顧雍",
+      "vi": "Cố Ung"
+    },
+    "person_156:虞翻": {
+      "source": "虞翻",
+      "vi": "Ngu Phiên"
+    },
+    "步騭:步騭": {
+      "source": "步騭",
+      "vi": "Bộ Chất"
+    },
+    "薛綜:薛綜": {
+      "source": "薛綜",
+      "vi": "Tiết Tông"
+    },
+    "person_298:騎兵隊": {
+      "source": "騎兵隊",
+      "vi": "Đội kỵ binh"
+    },
+    "毛玠:毛玠": {
+      "source": "毛玠",
+      "vi": "Mao Giới"
+    },
+    "劉瞱:劉瞱": {
+      "source": "劉瞱",
+      "vi": "Lưu Diệp"
+    },
+    "曹休:曹休": {
+      "source": "曹休",
+      "vi": "Tào Hưu"
+    },
+    "司馬師:司馬師": {
+      "source": "司馬師",
+      "vi": "Tư Mã Sư"
+    },
+    "司馬昭:司馬昭": {
+      "source": "司馬昭",
+      "vi": "Tư Mã Chiêu"
+    }
   }
 }
