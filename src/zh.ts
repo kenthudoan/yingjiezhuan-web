@@ -16,7 +16,7 @@ const toHans = ConverterBuilder({
     conversionChain: Locale.configs.t2s.conversionChain.map((group) => [...group, names]),
   } },
 })({ from: 't', to: 'cn' });
-import type { Locale } from './i18n/catalog';
+import type { Locale as GameLocale } from './i18n/catalog';
 import { sourceText } from './i18n/catalog';
 import { vietnameseText } from './i18n/translate';
 
@@ -31,7 +31,7 @@ export function currentScript(): Script {
     return stored === 'hant' || stored === 'vi' || stored === 'hans' ? stored : sessionScript;
   } catch { return sessionScript; }
 }
-export const currentLocale = (): Locale => ({ hans: 'zh-CN', hant: 'zh-TW', vi: 'vi-VN' } as const)[currentScript()];
+export const currentLocale = (): GameLocale => ({ hans: 'zh-CN', hant: 'zh-TW', vi: 'vi-VN' } as const)[currentScript()];
 export function setScript(s: Script): void {
   sessionScript = s;
   try { localStorage.setItem(SCRIPT_KEY, s); } catch { /* session fallback */ }

@@ -7,7 +7,7 @@ Baseline: `6bf8a7468ea2608c243d7932f3abd96032b43781` (fork of Attiv/yingjiezhuan
 - Semantic UI dictionary, ID-based Vietnamese data overlay, transitional exact-match legacy DOM/canvas bridge. No global substring replacement and no changes to game.json or saves.
 - 149 UI keys; 129 officer, 63 item, 37 strategy, 19 class, 20 terrain, 70 battle, 189 speaker labels. Hán-Việt terminology is a first-pass editorial translation, not approved final localization.
 - Fixed stale MutationObserver cache on real in-place text/ARIA updates. Original Chinese remains available without reverse translation.
-- Locale-specific VT323 (SIL OFL) from https://github.com/google/fonts/tree/main/ofl/vt323; source Git blob afa69098f15bf64849d397f133d9467486904053, 153116 bytes; direct sfnt cmap audit 146/146 NFC Vietnamese characters, all required NFD codepoints present. Visual shaping, spacing and baseline still require rendered acceptance. Original Fusion Pixel WOFF2 audit is provided separately, no claim about its exact cmap yet.
+- Locale-specific VT323 (SIL OFL) from https://github.com/google/fonts/tree/main/ofl/vt323; source Git blob afa69098f15bf64849d397f133d9467486904053, 153116 bytes; direct sfnt cmap audit 146/146 NFC Vietnamese characters, all required NFD codepoints present. Visual shaping, spacing and baseline still require rendered acceptance. CI fontTools audit of the original Fusion Pixel WOFF2 also confirms 146/146 precomposed NFC letters, but lacks eight combining codepoints (U+0300, U+0301, U+0302, U+0303, U+0306, U+0309, U+031B, U+0323). VT323 contains the full tested NFC and NFD inventory.
 - Vietnamese-only font and adaptive CSS; existing map scale, anchors, mobile and scene retained. Desktop battle uses a larger 768×540 logical minimum and 300px side panel; touch compact side panel 284px. Chinese layout stays on original baseline.
 - Unit tests and exact font audit. Run npm ci, npm run typecheck, npm test, npm run build and python tools/audit-font.py (fonttools/brotli), then browser checks.
 
@@ -25,3 +25,7 @@ Copyright: original game art/music/script belong to Koei and relevant rights hol
 - Verified baseline game.json contains 8699 main steps and 612 scene scripts; README's earlier totals are not current source counts.
 - Translated all chapter names/subtitles, opening preparation and battle brief vocabulary. Deployment cells use numeric badges with the full names in the queue and title, so tile hitboxes stay at original coordinates.
 - Added a coverage audit `node tools/audit-localization.mjs`. Browser and packaging validation remain release gates.
+
+## CP03 — automated acceptance
+- CI audits actual font files, inventory, typecheck, unit tests, production build and real browser interaction. First run 49379000749 passed font and inventory gates, then exposed a duplicate Locale import; corrected via GameLocale alias.
+- Exact initial coverage: 60/3052 main text steps, 20/4350 scene text steps and 9 room records. A complete campaign remains a release gate.
