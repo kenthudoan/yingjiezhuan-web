@@ -17,10 +17,10 @@ describe('original script localization overlay', () => {
       }
     }
   });
-  it('covers the original main campaign up to the first route decision', () => {
-    for (let i = 0; i <= 497; i++) {
+  it('covers the original prologue and first chapter main narrative', () => {
+    for (let i = 0; i < 2610; i++) {
       const step = game.steps[i];
-      if (step.t !== 'say' && step.t !== 'text') continue;
+      if ((step.t !== 'say' && step.t !== 'text') || !step.text) continue;
       const entry = locale['campaign:yingjiezhuan'][String(i) as keyof typeof locale['campaign:yingjiezhuan']];
       expect(entry?.source, `step ${i}`).toBe(step.text);
     }

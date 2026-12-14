@@ -83,6 +83,21 @@ function uiLine(s: string, t: Lookup): string | undefined {
   const label = (s: string) => known(s,t);
   const exact = t(s);
   if (exact) return exact;
+  if ((m=s.match(/^同步文件：([a-zA-Z0-9_.%\-]+)$/))) return 'Tệp đồng bộ: '+m[1];
+  if ((m=s.match(/^WebDAV 请求失败（HTTP (\d{3})），请检查地址、账号和服务器权限。$/))) return 'Yêu cầu WebDAV thất bại (HTTP '+m[1]+'). Hãy kiểm tra địa chỉ, tài khoản và quyền trên máy chủ.';
+  if ((m=s.match(/^(.+?) 网页端请确认 WebDAV 服务器已允许当前网站跨域访问（CORS）。$/))) return label(m[1])+' '+label('网页端请确认 WebDAV 服务器已允许当前网站跨域访问（CORS）。');
+  if ((m=s.match(/^(已上传；云端同名存档已覆盖。|云端存档已取得；确认后会替换本机全部手动档和自动档。)(.+)$/))) return label(m[1])+' '+label(m[2]);
+  if ((m=s.match(/^(微信|支付宝)收款码$/))) return 'Mã thanh toán '+label(m[1]);
+  if ((m=s.match(/^武将（(\d+)）$/))) return 'Võ tướng ('+m[1]+')';
+  if ((m=s.match(/^包袱：(.+)$/))) {
+    const items=m[1].split('　').map(p=>{const qty=p.match(/^(.+?)×(\d+)$/);return qty?label(qty[1])+' ×'+qty[2]:label(p);});
+    return 'Hành trang: '+items.join(' · ');
+  }
+  if ((m=s.match(/^已研习 (\d+)\/(\d+)，天赋不占名额。(.*)$/))) return 'Đã học '+m[1]+'/'+m[2]+'; thiên phú không chiếm ô.'+(m[3]?' '+label(m[3]):'');
+  if ((m=s.match(/^「(.+)」库存已设为 (\d+) 本。$/))) return 'Đã đặt kho «'+label(m[1])+'» thành '+m[2]+' quyển.';
+  if ((m=s.match(/^「(.+)」(已加入武将的已学技能|已取消研习)。$/))) return '«'+label(m[1])+'»: '+label(m[2])+'.';
+  if ((m=s.match(/^未修改。请确认武将可研习，或输入 0–(\d+) 的整数库存。$/))) return 'Chưa sửa. Hãy kiểm tra võ tướng có thể học hoặc nhập số nguyên từ 0–'+m[1]+'.';
+  if ((m=s.match(/^(.+?) 已加入我方。(已在我军附近登场。|本关暂无法部署，可在下次出阵时编成。|可在编成中选择出阵。)$/))) return label(m[1])+' đã gia nhập quân ta. '+label(m[2]);
   if ((m=s.match(/^档 ([一二三四五六])$/))) return 'Ô '+slot(m[1]);
   if ((m=s.match(/^已存入档([一二三四五六])。$/))) return 'Đã lưu vào ô '+slot(m[1])+'.';
   if ((m=s.match(/^已删除档([一二三四五六])。$/))) return 'Đã xóa ô '+slot(m[1])+'.';

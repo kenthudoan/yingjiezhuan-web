@@ -34,7 +34,7 @@ import {
   BATTLE_HP_PLACEMENT_KEY, battleHpPlacement, DEFAULT_BATTLE_HP_PLACEMENT,
 } from './battle-display';
 import { checkScript, currentStep, nextStep, restoreStoryPosition, startStory, testFlag, type Shown, type Story, type StoryApi, type Step } from './story';
-import { currentLocale, initScript, scriptLabel, toggleScript } from './zh';
+import { currentLocale, currentScript, initScript, refreshScript, scriptLabel, setScript, toggleScript } from './zh';
 import { sourceText } from './i18n/catalog';
 import { storyText } from './i18n/story-localization';
 const localizedStory = (scope: string, pc: number, text: string) => storyText(currentLocale(), scope, pc, text);
@@ -2293,7 +2293,16 @@ function webDavError(error: unknown): string {
     : message;
 }
 
+const gameLocaleControl = $('game-locale') as HTMLSelectElement;
+gameLocaleControl.addEventListener('change', () => {
+  const value = gameLocaleControl.value;
+  if (value !== 'hans' && value !== 'hant' && value !== 'vi') return;
+  setScript(value); refreshScript(); syncScriptButton(); fit();
+  playSfx('confirm', 0.75);
+});
+
 function openMore() {
+  gameLocaleControl.value = currentScript();
   battleUnitSizeControl.value = String(preferredBattleUnitSize);
   battleAttackRateControl.value = String(preferredBattleAttackRate);
   battleHpPlacementControl.value = preferredBattleHpPlacement;
@@ -2445,7 +2454,7 @@ let uiRefresh: (() => void) | null = null;
 
 /** 左上角热区里的三下点击。挂在 document 捕获阶段，不挡战场本身的点击。 */
 document.addEventListener('pointerdown', (e) => {
-  if (gateOpen || trainerOpen || modePicker.open || skillBooksDialog.open || unitSkillDialog.open || reportDialog.open) return;
+  if (gateOpen || trainerOpen || moreDialog.open || isSupportOpen() || modePicker.open || skillBooksDialog.open || unitSkillDialog.open || reportDialog.open) return;
   const r = $('stage').getBoundingClientRect();
   if (!r.width) return;
   const s = parseFloat(getComputedStyle($('stage')).getPropertyValue('--stage-scale')) || r.width / 640;

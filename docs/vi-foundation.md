@@ -63,3 +63,8 @@ Copyright: original game art/music/script belong to Koei and relevant rights hol
 
 ## CP07E — imperial court, oath, Guangling and Xuzhou
 - 327 new guarded records (1498 total). All main say/text steps 2039–2609, all text-bearing c1_s4 original battle scenes, inspected room conversations and branching options translated. Title and location captions use the shared catalog; the underlying script, rewards and route destinations are untouched.
+
+## CP08A — auxiliary UI and source-guard audit
+- Added 98 exact interface terms for WebDAV, support, Trainer, locale selection and accessibility; 575 catalog keys total. Added dynamic adapters for file names, HTTP errors, skill-book quantities and recruitment feedback. Actual requests, credentials, stored IDs and rules are unchanged.
+- Added direct language selector to More and responsive Vietnamese settings/Trainer controls. Native option group labels now participate in locale conversion, but values remain unchanged. Modal settings no longer trigger the hidden Trainer shortcut.
+- Audit now validates every stored translation against the original step/scene/choice/room source and gates the complete opening + first chapter narrative. Extended unit coverage; browser and production acceptance follow separately.

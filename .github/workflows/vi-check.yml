@@ -27,7 +27,7 @@ jobs:
           python -m pip install fonttools brotli
           python tools/audit-font.py --report artifacts/font-cmap.json
       - name: Localization inventory
-        run: node tools/audit-localization.mjs | tee artifacts/localization.json
+        run: node tools/audit-localization.mjs --strict-opening | tee artifacts/localization.json
       - name: Type check
         run: npm run typecheck
       - name: Unit regression

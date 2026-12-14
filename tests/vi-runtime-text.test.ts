@@ -36,6 +36,15 @@ describe('Vietnamese dynamic presentation',()=>{
     expect(vi('華雄 · 基础伤害 42\n士气 −8 · 可能反击\n剩余兵力 123','forecast')).toBe('Hoa Hùng · Sát thương cơ bản 42\nSĩ khí −8 · Có thể phản kích\nBinh lực còn 123');
     expect(vi('焦熱 · 策略值 −4\n单体伤害 · 1 队，可能被识破\n華雄','forecast')).toBe('Tiêu Nhiệt · Mưu lực −4\nĐơn thể · Sát thương · 1 đội, có thể bị nhìn thấu\nHoa Hùng');
   });
+  it('localizes auxiliary controls without rewriting their values',()=>{
+    expect(vi('WebDAV 地址必须使用 HTTPS。')).toBe('Địa chỉ WebDAV bắt buộc dùng HTTPS.');
+    expect(vi('WebDAV 请求失败（HTTP 403），请检查地址、账号和服务器权限。')).toContain('HTTP 403');
+    expect(vi('同步文件：yingjiezhuan-campaign-saves.yjzsave')).toBe('Tệp đồng bộ: yingjiezhuan-campaign-saves.yjzsave');
+    expect(vi('武將（12）')).toBe('Võ tướng (12)');
+    expect(vi('包袱：（空）')).toBe('Hành trang: (Trống)');
+    expect(vi('已研习 1/3，天赋不占名额。')).toContain('1/3');
+    expect(vi('兵器')).toBe('Vũ khí');
+  });
   it('keeps slot IDs, counts and save summary display separate from save schema',()=>{
     expect(vi('檔 三')).toBe('Ô 3');
     expect(vi('已存入檔六。')).toBe('Đã lưu vào ô 6.');

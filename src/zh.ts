@@ -45,7 +45,7 @@ export function convert(text: string, surface: TextSurface = 'ui'): string {
 }
 export const scriptLabel = (): string => currentScript() === 'vi' ? 'Việt (Beta)' : currentScript() === 'hans' ? '文字 简体' : '文字 繁体';
 
-const ATTRS = ['title', 'placeholder', 'alt', 'aria-label', 'data-reason'] as const;
+const ATTRS = ['title', 'placeholder', 'alt', 'aria-label', 'data-reason', 'label'] as const;
 type AttrName = (typeof ATTRS)[number];
 type Snapshot = { raw: string; rendered: string };
 const rawText = new WeakMap<Text, Snapshot>();

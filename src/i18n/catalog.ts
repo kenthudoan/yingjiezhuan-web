@@ -1908,6 +1908,398 @@ export const UI = {
   "visitGongsunGrave": [
     "想拜謁公孫瓚的墓碑",
     "Xin viếng mộ Công Tôn Toản"
+  ],
+  "localeSetting": [
+    "语言",
+    "Ngôn ngữ"
+  ],
+  "localeHelp": [
+    "语言切换只影响显示；越南语仍在完善中，未翻译内容保留原文。",
+    "Đổi ngôn ngữ chỉ thay đổi hiển thị. Tiếng Việt đang được hoàn thiện; nội dung chưa dịch giữ nguyên bản."
+  ],
+  "reportRecords": [
+    "战斗记录",
+    "Nhật ký chiến đấu"
+  ],
+  "supportIntroTail": [
+    "：如果玩得开心，欢迎随意支持。感谢你的关注。",
+    ": Nếu thấy game thú vị, bạn có thể tùy tâm ủng hộ. Cảm ơn bạn đã quan tâm."
+  ],
+  "supportMethod": [
+    "选择收款方式",
+    "Chọn phương thức ủng hộ"
+  ],
+  "supportHelp": [
+    "用对应的支付应用扫码；手机上可保存图片后，从相册识别。",
+    "Quét mã bằng ứng dụng thanh toán tương ứng; trên điện thoại có thể lưu ảnh rồi quét từ thư viện."
+  ],
+  "wechat": [
+    "微信",
+    "WeChat"
+  ],
+  "alipay": [
+    "支付宝",
+    "Alipay"
+  ],
+  "qrLoad": [
+    "正在加载收款码…",
+    "Đang tải mã thanh toán…"
+  ],
+  "qrFailure": [
+    "收款码加载失败，请关闭后重试。",
+    "Không tải được mã thanh toán. Hãy đóng cửa sổ và thử lại."
+  ],
+  "qrPending": [
+    "收款码准备中，感谢你的关注。",
+    "Mã thanh toán đang được chuẩn bị. Cảm ơn bạn đã quan tâm."
+  ],
+  "davAutoName": [
+    "同步文件：按当前剧本自动命名",
+    "Tệp đồng bộ: đặt tên theo chiến dịch hiện tại"
+  ],
+  "davRememberTab": [
+    "在当前标签页暂记密码",
+    "Tạm nhớ mật khẩu trong thẻ này"
+  ],
+  "davTabSaved": [
+    "此标签页已暂记，密码留空即可。刷新或关闭标签页会清除。",
+    "Thẻ này đã tạm nhớ mật khẩu. Có thể để trống mật khẩu; tải lại hoặc đóng thẻ sẽ xóa."
+  ],
+  "davTabOnly": [
+    "网页版只能在此标签页暂记，刷新或关闭后需重新输入。",
+    "Bản web chỉ tạm nhớ mật khẩu trong thẻ này; tải lại hoặc đóng thẻ sẽ phải nhập lại."
+  ],
+  "davStored": [
+    "已记住此目录和账号的密码，密码留空即可。修改时输入新密码，再同步一次。",
+    "Đã nhớ mật khẩu của thư mục và tài khoản này. Có thể để trống; muốn đổi, nhập mật khẩu mới rồi đồng bộ lại."
+  ],
+  "davRememberSuccess": [
+    "勾选后，成功同步才会把密码保存在这台设备。",
+    "Sau khi chọn, mật khẩu chỉ được lưu trên thiết bị này khi đồng bộ thành công."
+  ],
+  "davNoStore": [
+    "当前版本不能记住密码，只在这次窗口打开期间使用。",
+    "Phiên bản này không thể nhớ mật khẩu; chỉ dùng trong lúc cửa sổ này đang mở."
+  ],
+  "unknownError": [
+    "未知错误。",
+    "Lỗi không xác định."
+  ],
+  "davCors": [
+    "网页端请确认 WebDAV 服务器已允许当前网站跨域访问（CORS）。",
+    "Trên bản web, hãy kiểm tra máy chủ WebDAV đã cho phép trang này truy cập khác nguồn (CORS)."
+  ],
+  "davFillLogin": [
+    "请填写用户名和密码；已记住的密码可留空，用户名不能包含冒号。",
+    "Hãy nhập tên người dùng và mật khẩu; mật khẩu đã nhớ có thể để trống. Tên người dùng không được chứa dấu hai chấm."
+  ],
+  "davUploading": [
+    "正在加密并上传…",
+    "Đang mã hóa và tải lên…"
+  ],
+  "davUploaded": [
+    "已上传；云端同名存档已覆盖。",
+    "Đã tải lên và ghi đè bản lưu cùng tên trên máy chủ."
+  ],
+  "davConfirmUpload": [
+    "确认上传并覆盖",
+    "Xác nhận tải lên và ghi đè"
+  ],
+  "davOverwriteWarn": [
+    "上传会覆盖服务器上的同名云端存档，请再次确认。",
+    "Tải lên sẽ ghi đè bản lưu cùng tên trên máy chủ. Hãy xác nhận lại."
+  ],
+  "davDownloading": [
+    "正在下载…",
+    "Đang tải xuống…"
+  ],
+  "davInvalidArchive": [
+    "云端文件不是受支持的加密存档。",
+    "Tệp trên máy chủ không phải bản lưu mã hóa được hỗ trợ."
+  ],
+  "davConfirmImport": [
+    "确认覆盖并导入",
+    "Xác nhận ghi đè và nhập"
+  ],
+  "davImportWarn": [
+    "云端存档已取得；确认后会替换本机全部手动档和自动档。",
+    "Đã nhận bản lưu từ máy chủ. Xác nhận sẽ thay thế toàn bộ bản lưu thủ công và tự động trên máy này."
+  ],
+  "davForgetFail": [
+    "暂时无法清除密码，请重试。",
+    "Tạm thời không thể xóa mật khẩu. Hãy thử lại."
+  ],
+  "davForgot": [
+    "已清除此目录和账号的密码，地址和存档仍保留。",
+    "Đã xóa mật khẩu của thư mục và tài khoản này; địa chỉ và bản lưu vẫn được giữ."
+  ],
+  "davBadUrl": [
+    "请输入有效的 WebDAV 目录地址。",
+    "Hãy nhập địa chỉ thư mục WebDAV hợp lệ."
+  ],
+  "davHttps": [
+    "WebDAV 地址必须使用 HTTPS。",
+    "Địa chỉ WebDAV bắt buộc dùng HTTPS."
+  ],
+  "davNoInlineCred": [
+    "用户名和密码请分别填写，不要放在地址里。",
+    "Hãy nhập riêng tên người dùng và mật khẩu, không đặt trong địa chỉ."
+  ],
+  "davNoQuery": [
+    "请填写不含查询参数或片段的 WebDAV 目录地址。",
+    "Địa chỉ thư mục WebDAV không được có tham số truy vấn hoặc phần neo."
+  ],
+  "davUrlLength": [
+    "WebDAV 地址不能超过 2048 个字符。",
+    "Địa chỉ WebDAV không được vượt quá 2048 ký tự."
+  ],
+  "davBadArchiveUrl": [
+    "WebDAV 存档地址无效。",
+    "Địa chỉ bản lưu WebDAV không hợp lệ."
+  ],
+  "davNoCredentials": [
+    "此设备的密码存储不可用。",
+    "Thiết bị này không hỗ trợ lưu mật khẩu."
+  ],
+  "davTimedOut": [
+    "WebDAV 操作超时，请重试。",
+    "Thao tác WebDAV hết thời gian chờ. Hãy thử lại."
+  ],
+  "davBothCredentials": [
+    "用户名和密码需同时填写，且用户名不能包含冒号。",
+    "Cần nhập cả tên người dùng và mật khẩu; tên người dùng không được chứa dấu hai chấm."
+  ],
+  "davCredentialLength": [
+    "用户名与密码合计不能超过 3000 字节。",
+    "Tổng độ dài tên người dùng và mật khẩu không được vượt quá 3000 byte."
+  ],
+  "davWebview": [
+    "当前 APK 的 WebView 不支持 WebDAV，请先更新应用。",
+    "WebView của APK hiện tại không hỗ trợ WebDAV. Hãy cập nhật ứng dụng."
+  ],
+  "davNetworkTimeout": [
+    "WebDAV 请求超时，请检查网络和服务器地址。",
+    "Yêu cầu WebDAV hết thời gian chờ. Hãy kiểm tra mạng và địa chỉ máy chủ."
+  ],
+  "davLargeDownload": [
+    "云端存档超过 10 MB，已拒绝下载。",
+    "Bản lưu trên máy chủ vượt quá 10 MB; đã từ chối tải xuống."
+  ],
+  "davPlatform": [
+    "WebDAV 只能在浏览器或 APK 中使用。",
+    "Chỉ có thể sử dụng WebDAV trên trình duyệt hoặc APK."
+  ],
+  "davLargeUpload": [
+    "存档超过 10 MB，无法上传。",
+    "Bản lưu vượt quá 10 MB, không thể tải lên."
+  ],
+  "davUnauthorized": [
+    "已记住的密码未通过验证（HTTP 401）。请重新输入密码，或清除已保存密码。",
+    "Mật khẩu đã nhớ không xác thực được (HTTP 401). Hãy nhập lại hoặc xóa mật khẩu đã lưu."
+  ],
+  "trainer": [
+    "修改器",
+    "Trainer"
+  ],
+  "trainerPassword": [
+    "請輸入密碼",
+    "Nhập mật mã"
+  ],
+  "trainerConfirm": [
+    "確定",
+    "Xác nhận"
+  ],
+  "trainerBadPassword": [
+    "密碼不對。",
+    "Mật mã không đúng."
+  ],
+  "trainerWeapon": [
+    "兵器",
+    "Vũ khí"
+  ],
+  "trainerArmor": [
+    "防具",
+    "Giáp"
+  ],
+  "trainerHorse": [
+    "馬",
+    "Ngựa"
+  ],
+  "trainerOther": [
+    "其他道具",
+    "Vật phẩm khác"
+  ],
+  "trainerWait": [
+    "等我军待命后再修改。",
+    "Chờ quân ta sẵn sàng rồi mới chỉnh sửa."
+  ],
+  "trainerNoEditable": [
+    "尚无可编辑的我军武将。",
+    "Chưa có võ tướng quân ta để chỉnh sửa."
+  ],
+  "trainerInnate": [
+    "这是武将天赋，不能覆盖或移除。",
+    "Đây là thiên phú võ tướng, không thể ghi đè hoặc xóa."
+  ],
+  "trainerForgetHint": [
+    "已研习；取消研习可腾出一个名额。",
+    "Đã học; hủy học sẽ giải phóng một ô kỹ năng."
+  ],
+  "trainerSkillCap": [
+    "已达到研习上限。",
+    "Đã đạt giới hạn kỹ năng học."
+  ],
+  "trainerCannotLearn": [
+    "当前武将不能研习此技能。",
+    "Võ tướng này không thể học kỹ năng này."
+  ],
+  "trainerSkills": [
+    "技能书与被动技能",
+    "Sách kỹ năng và kỹ năng bị động"
+  ],
+  "trainerSkillSelect": [
+    "选择技能",
+    "Chọn kỹ năng"
+  ],
+  "trainerBookCount": [
+    "书库数量",
+    "Số sách trong kho"
+  ],
+  "trainerSetCount": [
+    "设置数量",
+    "Đặt số lượng"
+  ],
+  "trainerGrant": [
+    "加入已学",
+    "Thêm kỹ năng đã học"
+  ],
+  "trainerForget": [
+    "取消研习",
+    "Hủy học"
+  ],
+  "trainerSkillNote": [
+    "只改我军或公共技能书库，不消耗书和军资，不改变兵力、策略值或其他修改器数值。",
+    "Chỉ sửa quân ta hoặc kho sách chung; không tiêu hao sách hay quân phí, không đổi binh lực, mưu lực hoặc chỉ số Trainer khác."
+  ],
+  "trainerExp": [
+    "經驗",
+    "Kinh nghiệm"
+  ],
+  "trainerEquip": [
+    "一鍵裝備",
+    "Trang bị nhanh"
+  ],
+  "trainerEquipTip": [
+    "兵器 / 防具 / 馬取最強，並補一件玉璽",
+    "Chọn vũ khí, giáp, ngựa mạnh nhất và thêm một Ngọc tỷ"
+  ],
+  "trainerStart": [
+    "先開始遊戲或讀取存檔，才有武將可改。",
+    "Hãy bắt đầu game hoặc tải bản lưu để có võ tướng chỉnh sửa."
+  ],
+  "trainerEmpty": [
+    "（空）",
+    "(Trống)"
+  ],
+  "trainerZero": [
+    "歸零",
+    "Về 0"
+  ],
+  "trainerRecruit": [
+    "加入武將",
+    "Thêm võ tướng"
+  ],
+  "trainerRecruitLabel": [
+    "選擇加入我方的武將",
+    "Chọn võ tướng gia nhập quân ta"
+  ],
+  "trainerCopy": [
+    "複製到我方",
+    "Sao chép vào quân ta"
+  ],
+  "trainerAllRecruited": [
+    "所有武將均已在我方隊伍中。",
+    "Mọi võ tướng đều đã có trong đội quân ta."
+  ],
+  "trainerRecruitNote": [
+    "保留原武將；有空位時立即登場，並可存檔、編成出陣。",
+    "Giữ võ tướng gốc; nếu còn chỗ sẽ ra trận ngay, có thể lưu và bố trí xuất trận."
+  ],
+  "trainerRecruitWait": [
+    "請在我軍待命時加入武將。",
+    "Chỉ thêm võ tướng khi quân ta đang chờ lệnh."
+  ],
+  "trainerRecruitStart": [
+    "開始遊戲或讀取存檔後可加入武將。",
+    "Có thể thêm võ tướng sau khi bắt đầu game hoặc tải bản lưu."
+  ],
+  "trainerEquipAllTip": [
+    "每人兵器 / 防具 / 馬取最強，並各補一件玉璽",
+    "Mỗi người nhận vũ khí, giáp, ngựa mạnh nhất và một Ngọc tỷ"
+  ],
+  "trainerEquipAll": [
+    "全隊一鍵裝備",
+    "Trang bị nhanh toàn đội"
+  ],
+  "trainerStatsTip": [
+    "武力、智力、統率全部設為 100",
+    "Đặt võ lực, trí lực và thống suất thành 100"
+  ],
+  "trainerStatsAll": [
+    "全隊三項能力 100",
+    "Ba thuộc tính toàn đội: 100"
+  ],
+  "trainerLevelAll": [
+    "全隊 +10 級",
+    "Toàn đội +10 cấp"
+  ],
+  "trainerHeal": [
+    "我軍補滿",
+    "Hồi đầy quân ta"
+  ],
+  "trainerGive": [
+    "放入包袱",
+    "Đưa vào hành trang"
+  ],
+  "trainerGiveAll": [
+    "全部道具各 1",
+    "Mỗi vật phẩm 1"
+  ],
+  "trainerConsum": [
+    "消耗品各 10",
+    "Mỗi vật phẩm tiêu hao 10"
+  ],
+  "trainerClearBag": [
+    "清空包袱",
+    "Dọn trống hành trang"
+  ],
+  "trainerNote": [
+    "左上角連點三下再開（密碼 1122）。改動立刻生效，存檔時一併寫入。",
+    "Bấm góc trên trái 3 lần để mở lại (mật mã 1122). Thay đổi có hiệu lực ngay và được ghi khi lưu game."
+  ],
+  "trainerRecruitFailed": [
+    "武將加入失敗。",
+    "Không thể thêm võ tướng."
+  ],
+  "trainerSpawned": [
+    "已在我軍附近登場。",
+    "Đã xuất hiện gần quân ta."
+  ],
+  "trainerDeployLater": [
+    "本關暫無法部署，可在下次出陣時編成。",
+    "Chưa thể bố trí ở màn này; có thể xếp đội hình lần xuất trận sau."
+  ],
+  "trainerDeployAvailable": [
+    "可在編成中選擇出陣。",
+    "Có thể chọn xuất trận trong đội hình."
+  ],
+  "trainerGranted": [
+    "已加入武将的已学技能",
+    "Đã thêm vào kỹ năng đã học của võ tướng"
+  ],
+  "trainerForgot": [
+    "已取消研习",
+    "Đã hủy học"
   ]
 } as const;
 export type MessageKey = keyof typeof UI;

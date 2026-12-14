@@ -103,6 +103,16 @@
         <h2 id="more-title">更多</h2>
         <button class="btn" aria-label="关闭更多选项">关闭</button>
       </form>
+      <section class="more-display locale-setting" aria-labelledby="locale-setting-title">
+        <h3 id="locale-setting-title">语言</h3>
+        <label for="game-locale">语言</label>
+        <select id="game-locale" aria-describedby="locale-help">
+          <option value="hans" data-no-localize>简体中文</option>
+          <option value="hant" data-no-localize>繁體中文</option>
+          <option value="vi" data-no-localize>Tiếng Việt (Beta)</option>
+        </select>
+        <p id="locale-help">语言切换只影响显示；越南语仍在完善中，未翻译内容保留原文。</p>
+      </section>
       <section class="more-display" aria-labelledby="battle-display-title">
         <h3 id="battle-display-title">战场显示</h3>
         <label for="battle-unit-size">人物大小</label>
