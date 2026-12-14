@@ -596,6 +596,230 @@ export const UI = {
   "selected": [
     "已选",
     "Đã chọn"
+  ],
+  "chapter0": [
+    "序章",
+    "Mở đầu"
+  ],
+  "chapter1": [
+    "第一章",
+    "Chương I"
+  ],
+  "chapter2": [
+    "第二章",
+    "Chương II"
+  ],
+  "chapter3": [
+    "第三章",
+    "Chương III"
+  ],
+  "chapter4": [
+    "第四章",
+    "Chương IV"
+  ],
+  "prologue": [
+    "群雄起兵討伐董卓",
+    "Quần hùng khởi binh thảo phạt Đổng Trác"
+  ],
+  "chapterHelp": [
+    "點擊或按 Enter 繼續",
+    "Bấm hoặc nhấn Enter để tiếp tục"
+  ],
+  "chenliuPalace": [
+    "陳留宮殿",
+    "Cung điện Trần Lưu"
+  ],
+  "chenliuCamp": [
+    "陳留營帳",
+    "Doanh trại Trần Lưu"
+  ],
+  "luoyangPalace": [
+    "洛陽宮殿",
+    "Cung điện Lạc Dương"
+  ],
+  "roomTalk": [
+    "點選人物交談",
+    "Chọn người để trò chuyện"
+  ],
+  "prepare": [
+    "出兵準備",
+    "Chuẩn bị xuất quân"
+  ],
+  "officer": [
+    "武將",
+    "Võ tướng"
+  ],
+  "formation": [
+    "編成",
+    "Đội hình"
+  ],
+  "bag": [
+    "包袱",
+    "Hành trang"
+  ],
+  "bagEmpty": [
+    "包袱里沒有道具。",
+    "Hành trang chưa có vật phẩm."
+  ],
+  "emptyHand": [
+    "空手",
+    "Không mang vật phẩm"
+  ],
+  "soldierType": [
+    "兵種",
+    "Binh chủng"
+  ],
+  "control": [
+    "統御",
+    "Thống lĩnh"
+  ],
+  "required": [
+    "（必須）",
+    " (bắt buộc)"
+  ],
+  "lastDeploy": [
+    "沿用上陣",
+    "Dùng đội trước"
+  ],
+  "autoLineup": [
+    "按等級編成",
+    "Chọn theo cấp"
+  ],
+  "firstLineup": [
+    "首次出陣後會記住陣容。",
+    "Đội hình được ghi nhớ sau trận xuất quân đầu tiên."
+  ],
+  "equipmentEmpty": [
+    "取得裝備後可在這裡比較全軍的裝備。",
+    "Có trang bị sẽ so sánh được trang bị toàn quân tại đây."
+  ],
+  "historyEmpty": [
+    "勝利後記錄出征等級和擊退數。舊檔未記錄的戰績不計。",
+    "Sau chiến thắng, ghi cấp xuất trận và số lần đánh lui địch. Không tính dữ liệu cũ chưa lưu."
+  ],
+  "objectiveSishui": [
+    "一、殲滅華雄．",
+    "1. Đánh bại Hoa Hùng."
+  ],
+  "defeatBrief": [
+    "主將撤退，或超過回合上限",
+    "Chủ tướng rút lui hoặc hết giới hạn lượt"
+  ],
+  "killBoss": [
+    "擊破敵軍主將",
+    "Đánh bại chủ tướng địch"
+  ],
+  "briefHelp": [
+    "左键选择部队、移动、下令；右键或 Esc 取消；方向键卷动地图；回车结束回合。",
+    "Chuột trái: chọn quân, di chuyển, ra lệnh. Chuột phải/Esc: hủy. Phím mũi tên: cuộn bản đồ. Enter: kết thúc lượt."
+  ],
+  "briefEnemy": [
+    "敵情",
+    "Tình hình địch"
+  ],
+  "notDeployed": [
+    "未配置",
+    "Chưa bố trí"
+  ],
+  "deployed": [
+    "全軍配置完畢。",
+    "Đã bố trí toàn quân."
+  ],
+  "defeat": [
+    "敗北",
+    "Thất bại"
+  ],
+  "earnedGold": [
+    "所得軍資",
+    "Quân phí thu được"
+  ],
+  "loseGold": [
+    "敗北不計賞金與拾得",
+    "Thất bại: không nhận thưởng hay chiến lợi phẩm"
+  ],
+  "continueGame": [
+    "續",
+    "Tiếp tục"
+  ],
+  "restart": [
+    "重新開始",
+    "Chơi lại"
+  ],
+  "titleReturn": [
+    "回標題",
+    "Về tiêu đề"
+  ],
+  "titleReturn2": [
+    "回到標題",
+    "Về tiêu đề"
+  ],
+  "firstWon": [
+    "我軍勝利了．",
+    "Quân ta thắng rồi."
+  ],
+  "chapter3a": [
+    "支援北海‧徐州",
+    "Chi viện Bắc Hải · Từ Châu"
+  ],
+  "chapter3b": [
+    "餓虎呂布來訪",
+    "Mãnh hổ Lữ Bố đến thăm"
+  ],
+  "chapter3c": [
+    "討伐呂布之戰",
+    "Thảo phạt Lữ Bố"
+  ],
+  "chapter3d": [
+    "徐州攻防戰",
+    "Công thủ Từ Châu"
+  ],
+  "chapter3e": [
+    "官渡之戰",
+    "Trận Quan Độ"
+  ],
+  "chapter3f": [
+    "隱伏新野",
+    "Ẩn mình ở Tân Dã"
+  ],
+  "chapter3g": [
+    "諸葛孔明下山",
+    "Gia Cát Khổng Minh xuống núi"
+  ],
+  "chapter3h": [
+    "曹操南征",
+    "Tào Tháo nam chinh"
+  ],
+  "chapter3i": [
+    "荊州南部征服戰",
+    "Chinh phục miền nam Kinh Châu"
+  ],
+  "chapter3j": [
+    "荊州所有權的糾紛",
+    "Tranh chấp Kinh Châu"
+  ],
+  "chapter3k": [
+    "益州攻略戰",
+    "Tiến đánh Ích Châu"
+  ],
+  "chapter3l": [
+    "漢中攻防戰",
+    "Công thủ Hán Trung"
+  ],
+  "chapter3m": [
+    "蜀漢建國",
+    "Thục Hán lập quốc"
+  ],
+  "chapter3n": [
+    "奪回荊州",
+    "Giành lại Kinh Châu"
+  ],
+  "chapter3o": [
+    "中原決死戰",
+    "Quyết chiến Trung Nguyên"
+  ],
+  "chapter3p": [
+    "蜀魏最後決戰",
+    "Quyết chiến cuối cùng Thục - Ngụy"
   ]
 } as const;
 export type MessageKey = keyof typeof UI;

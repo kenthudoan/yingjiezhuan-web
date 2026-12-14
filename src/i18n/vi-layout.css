@@ -62,3 +62,18 @@ html[data-locale="vi-VN"] body.touch.portrait #stage .title-card .row { grid-tem
 html[data-locale="vi-VN"] body.touch.portrait #stage .camp-cols { grid-template-columns: 1fr; }
 html[data-locale="vi-VN"] body.portrait-battle #stage #unit { font-size: calc(19px / var(--stage-scale)); }
 html[data-locale="vi-VN"] body.portrait-battle #stage :is(#turn,#tile) { font-size: calc(18px / var(--stage-scale)); }
+
+/* Keep deployment grid coordinates unchanged; use numbered unit markers plus
+   the full queue names and accessible title, not truncated Vietnamese labels. */
+html[data-locale="vi-VN"] #stage .card.deploy { width: min(680px,calc(var(--stage-width) - 20px)); max-height: calc(var(--stage-height) - 20px); overflow: auto; }
+html[data-locale="vi-VN"] .deploy-body { flex-wrap: wrap; }
+html[data-locale="vi-VN"] .deploy .queue { flex: 1 1 160px; width: auto; min-width: 0; }
+html[data-locale="vi-VN"] .deploy .cell b { font-size: 17px; line-height: 1; }
+html[data-locale="vi-VN"] .room-controls { flex-wrap: wrap; }
+html[data-locale="vi-VN"] #screen .room-controls span { white-space: normal; }
+html[data-locale="vi-VN"] .camp .row .name { min-width: 0; flex-wrap: wrap; }
+html[data-locale="vi-VN"] .camp .row .name i { white-space: normal; }
+html[data-locale="vi-VN"] #mode-picker .mode-choice b { font-size: 22px; }
+html[data-locale="vi-VN"] #mode-picker .mode-choice span { font: 18px/1.2 var(--vi-font); }
+html[data-locale="vi-VN"] body.touch #screen .title-card h1 { font-size: calc(26px / var(--stage-scale)); }
+html[data-locale="vi-VN"] #stage .card.result { width: min(560px,calc(var(--stage-width) - 24px)); }

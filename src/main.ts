@@ -36,6 +36,8 @@ import {
 import { checkScript, currentStep, nextStep, restoreStoryPosition, startStory, testFlag, type Shown, type Story, type StoryApi, type Step } from './story';
 import { currentLocale, initScript, scriptLabel, toggleScript } from './zh';
 import { sourceText } from './i18n/catalog';
+import { storyText } from './i18n/story-localization';
+const localizedStory = (scope: string, pc: number, text: string) => storyText(currentLocale(), scope, pc, text);
 import { compileStory } from './story-source';
 import { makeSaveArchive, parseSaveArchive } from './save-archive';
 import { decryptSaveText, encryptSaveText, EncryptedSaveStorage, isEncryptedSaveText } from './save-crypto';
@@ -893,7 +895,7 @@ async function continueRoom(answer = 0) {
   }
 }
 
-async function roomSteps(steps: Step[]) {
+async function roomSteps(steps: Step[], scope: string) {
   const script = { id: 'room-talk', title: '', steps };
   const local = { ...story, pc: -1, cast: [...story.cast] };
   let step: Shown | null;
@@ -901,8 +903,8 @@ async function roomSteps(steps: Step[]) {
   while (run === storyRun && (step = nextStep(script, local, 0, API))) {
     Object.assign(story, { flags: local.flags, gold: local.gold, roster: local.roster, party: local.party, bag: local.bag, deploy: local.deploy, bgm: local.bgm });
     playBgm(local.bgm);
-    if (step.t === 'say') await say(step.who, step.text);
-    else if (step.t === 'text') await talk('', step.text);
+    if (step.t === 'say') await say(step.who, localizedStory(scope, local.pc, step.text));
+    else if (step.t === 'text') await talk('', localizedStory(scope, local.pc, step.text));
     else if (step.t === 'action') await playStageOp(step.op);
     else if (step.t === 'wait') await storyPause(step.ms);
   }
@@ -952,7 +954,8 @@ async function roomTalk(who: number) {
   renderStoryView();
   const run = storyRun;
   try {
-    await roomSteps(entry.steps);
+    const scope = 'room:' + story.section + ':' + who;
+    await roomSteps(entry.steps, scope);
     if (run !== storyRun) return;
     if (entry.shop) {
       roomBusy = false;
@@ -960,10 +963,10 @@ async function roomTalk(who: number) {
     }
     if (entry.depart) {
       const name = info?.names?.[who] ?? '關羽';
-      const i = await talk(name, entry.prompt ?? '準備好了嗎？', ['是', '否'], faceOf('guan_yu') ?? '', 1);
+      const i = await talk(name, localizedStory(scope + ':prompt', 0, entry.prompt ?? '準備好了嗎？'), ['是', '否'], faceOf('guan_yu') ?? '', 1);
       if (run !== storyRun) return;
       if (i === 0) {
-        await roomSteps(entry.after ?? []);
+        await roomSteps(entry.after ?? [], scope + ':after');
         if (run !== storyRun) return;
         if (!story.deploy.length) story.deploy = defaultDeploy(info!.room!.battle, story.party, story.roster);
         roomDone?.();
@@ -1083,11 +1086,11 @@ async function playScene(id: string) {
       else if (st.t === 'label') { pc++; continue; }
       else if (st.t === 'picture') { st.key ? (el.innerHTML = `<img class="pic" src="/assets/pictures/${st.key}.png" alt="">`) : (el.innerHTML = ''); pc++; }
       else if (st.t === 'bgm') { playBgm(st.key); pc++; }
-      else if (st.t === 'text') { await talk('', st.text); pc++; }
+      else if (st.t === 'text') { await talk('', localizedStory('scene:' + id, pc, st.text)); pc++; }
       else if (st.t === 'title') { await chapter(st.text); pc++; }
-      else if (st.t === 'say') { await say(st.who, st.text); pc++; }
+      else if (st.t === 'say') { await say(st.who, localizedStory('scene:' + id, pc, st.text)); pc++; }
       else if (st.t === 'choice') {
-        const i = await talk(st.who ? nameOf(st.who) : '', st.text, st.options.map((o) => o.label));
+        const i = await talk(st.who ? nameOf(st.who) : '', localizedStory('scene:' + id, pc, st.text), st.options.map((o, n) => localizedStory('scene:' + id + ':choice:' + pc, n, o.label)));
         const o = st.options[i];
         for (const [k, v] of Object.entries(o?.set ?? {})) b.vars[k] = v;
         to(o?.goto);
@@ -1152,24 +1155,25 @@ async function playStory(step: Shown | null) {
         step = nextStep(CAMPAIGN, story, answer, API);
         continue;
       }
-      case 'say': await say(step.who, step.text); stageLine++; break;
+      case 'say': await say(step.who, localizedStory('campaign:' + CAMPAIGN.id, story.pc, step.text)); stageLine++; break;
       case 'text': {
         // 地名条不是台词：画面上已经写在左上角，停一下就走，不占对话框
         if (stageScript.place && step.text === stageScript.place) await captionBeat();
-        else await talk('', step.text);
+        else await talk('', localizedStory('campaign:' + CAMPAIGN.id, story.pc, step.text));
         stageLine++;
         break;
       }
       case 'title': await chapter(step.text); break;
       case 'choice': {
-        const i = await talk(step.who ? nameOf(step.who) : '', step.text, step.options.map((o) => o.label));
+        const scope = 'campaign:' + CAMPAIGN.id;
+        const i = await talk(step.who ? nameOf(step.who) : '', localizedStory(scope, story.pc, step.text), step.options.map((o, n) => localizedStory(scope + ':choice:' + story.pc, n, o.label)));
         if (run !== storyRun) return;
         step = nextStep(CAMPAIGN, story, i, API);
         continue;
       }
       case 'duel': await playDuel(step.a, step.b, step.acts); break;
       case 'camp': await camp(step); if (run !== storyRun) return; step = nextStep(CAMPAIGN, story, 0, API); continue;
-      case 'ending': return showEnding(step.text);
+      case 'ending': return showEnding(localizedStory('campaign:' + CAMPAIGN.id, story.pc, step.text));
       case 'battle': hideStoryFrame(); return showBrief(step.level);
     }
     if (run !== storyRun) return;
@@ -2912,13 +2916,13 @@ function showDeploy(levelId: string) {
     const marks = slots.map(([x, y]) => {
       const who = at(x, y);
       return `<button class="cell${who ? ' on' : ''}" data-cell="${x},${y}" style="left:${px(x)}px;top:${py(y)}px;width:${size}px;height:${size}px">` +
-        `${who ? `<b>${esc(officers[who]?.name ?? who)}</b>` : ''}</button>`;
+        `${who ? `<b title="${esc(officers[who]?.name ?? who)}">${currentLocale() === 'vi-VN' ? order.indexOf(who) + 1 : esc(officers[who]?.name ?? who)}</b>` : ''}</button>`;
     }).join('');
     const left = next();
     el.innerHTML = `<div class="card deploy"><h1 style="font-size:18px;line-height:22px">${esc(lv.name)}・部隊配置</h1>` +
       `<p class="sub">${left ? `點藍色格擺放「${esc(officers[left]?.name ?? left)}」，點已擺好的部隊收回。` : '全軍配置完畢。'}　${Object.keys(placed).length}/${order.length}</p>` +
       `<div class="deploy-body"><div class="grid" style="background-image:url(/assets/${lv.map});background-size:${lv.w * size}px ${lv.h * size}px;background-position:${bgx}px ${bgy}px">${marks}</div>` +
-      `<div class="queue">${order.map((id) => `<div class="row${placed[id] ? ' on' : ''}"><span>${esc(officers[id]?.name ?? id)}</span>` +
+      `<div class="queue">${order.map((id) => `<div class="row${placed[id] ? ' on' : ''}"><span>${currentLocale() === 'vi-VN' ? (order.indexOf(id) + 1) + '. ' : ''}${esc(officers[id]?.name ?? id)}</span>` +
         `<i>${placed[id] ? `${placed[id][0]},${placed[id][1]}` : '未配置'}</i></div>`).join('')}</div></div>` +
       `<div class="row end"><button class="btn" data-go="auto">自動配置</button>` +
       `<button class="btn" data-go="battle"${Object.keys(placed).length === order.length ? '' : ' disabled'}>開始</button></div>`;

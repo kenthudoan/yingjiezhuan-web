@@ -19,3 +19,9 @@ Baseline: `6bf8a7468ea2608c243d7932f3abd96032b43781` (fork of Attiv/yingjiezhuan
 5. Upstream uses root-relative assets and Pages workflow; project-subpath deployment requires separate verified base-path work. No production deployment in CP01.
 
 Copyright: original game art/music/script belong to Koei and relevant rights holders; preserve upstream notices and non-commercial research scope. Fork has no general source license identified.
+
+## CP02 — opening narrative and formation
+- 89 scoped original-source guarded text records: opening narration and dialogue through first battle, first room talks, first battle scenes, two post-battle lines. Other campaign prose remains source fallback.
+- Verified baseline game.json contains 8699 main steps and 612 scene scripts; README's earlier totals are not current source counts.
+- Translated all chapter names/subtitles, opening preparation and battle brief vocabulary. Deployment cells use numeric badges with the full names in the queue and title, so tile hitboxes stay at original coordinates.
+- Added a coverage audit `node tools/audit-localization.mjs`. Browser and packaging validation remain release gates.

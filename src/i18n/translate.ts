@@ -52,6 +52,39 @@ export function vietnameseText(text: string, simplify: (s: string) => string): s
       vi = parts.map((s, i) => i % 2 ? ' · ' : lookup(s)).join('');
     }
   }
+  const known = (s: string): string | undefined => {
+    const direct = lookup(s);
+    if (direct) return direct;
+    const parts = s.split(/[、・]/);
+    return parts.length > 1 && parts.every(p => lookup(p)) ? parts.map(p => lookup(p)).join(', ') : undefined;
+  };
+  const heading = canonical.match(/^(胜利|失败|出征|敌情|情报)[：・](.+)$/s);
+  if (!vi && heading) {
+    const part = known(heading[2]);
+    if (part) vi = (({胜利:'Thắng',失败:'Thua',出征:'Xuất quân',敌情:'Tình hình địch',情报:'Thông tin'} as Record<string,string>)[heading[1]]) + ': ' + part;
+  }
+  const intel = canonical.match(/^敌军\s*(\d+)\s*队(?:・主将\s*(.+?))?\s*回合上限\s*(\d+)$/);
+  if (!vi && intel) vi = 'Quân địch: ' + intel[1] + ' đội' + (intel[2] ? ' · Chủ tướng ' + (lookup(intel[2]) ?? intel[2]) : '') + ' · Giới hạn ' + intel[3] + ' lượt';
+  const intelHeading = canonical.match(/^敌情：敌军\s*(\d+)\s*队(?:・主将\s*(.+?))?\s*回合上限\s*(\d+)$/);
+  if (!vi && intelHeading) vi = 'Quân địch: ' + intelHeading[1] + ' đội' + (intelHeading[2] ? ' · Chủ tướng ' + (lookup(intelHeading[2]) ?? intelHeading[2]) : '') + ' · Giới hạn ' + intelHeading[3] + ' lượt';
+  const prep = raw.match(/^(.+) — 出兵準備$/);
+  if (!vi && prep && known(prep[1])) vi = known(prep[1]) + ' — Chuẩn bị xuất quân';
+  const gold = canonical.match(/^军资\s*(\d+)\s*金(?:\s*出征\s*(\d+)\/(\d+)\s*名)?$/);
+  if (!vi && gold) vi = 'Quân phí ' + gold[1] + ' vàng' + (gold[2] ? ' · Xuất quân ' + gold[2] + '/' + gold[3] : '');
+  const classLevel = raw.match(/^Lv(\d+)\s+(.+)$/);
+  if (!vi && classLevel && lookup(classLevel[2])) vi = 'Cấp ' + classLevel[1] + ' · ' + lookup(classLevel[2]);
+  const qty = raw.match(/^(.+?)(\s*×\s*\d+)$/);
+  if (!vi && qty && lookup(qty[1])) vi = lookup(qty[1]) + qty[2];
+  const price = canonical.match(/^(\d+)\s*金$/);
+  if (!vi && price) vi = price[1] + ' vàng';
+  const must = canonical.match(/^(出阵|待命)（必须）$/);
+  if (!vi && must) vi = (lookup(must[1]) ?? must[1]) + ' (bắt buộc)';
+  const assign = canonical.match(/^点蓝色格摆放「(.+?)」，点已摆好的部队收回。\s*(\d+)\/(\d+)$/);
+  if (!vi && assign) vi = 'Chọn ô xanh để bố trí ' + (lookup(assign[1]) ?? assign[1]) + '; bấm quân đã đặt để thu lại. ' + assign[2] + '/' + assign[3];
+  const done = canonical.match(/^全军配置完毕。\s*(\d+)\/(\d+)$/);
+  if (!vi && done) vi = 'Đã bố trí toàn quân. ' + done[1] + '/' + done[2];
+  const numName = raw.match(/^(\d+\. )(.+)$/);
+  if (!vi && numName && lookup(numName[2])) vi = numName[1] + lookup(numName[2]);
   if (!vi) return text;
   return text.slice(0, text.indexOf(raw)) + vi + text.slice(text.indexOf(raw) + raw.length);
 }
