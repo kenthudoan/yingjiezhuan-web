@@ -81,3 +81,7 @@ Copyright: original game art/music/script belong to Koei and relevant rights hol
 ### CP08D — screenshot-driven presentation corrections
 
 The CP08B production-offline screenshot revealed that the runtime table and extracted item specifications use different historical names for some IDs (23 entries). The Vietnamese lookup now binds both names to the same already-reviewed item ID translation. Added regression coverage for all 63 playable item labels, the actual round-loss summary (both UI notification and battle report), and the strategy count. No original tables, prices, item effects, rules, or saves were changed.
+
+## CP09A — Quan Độ / reunion / Nhữ Nam
+- 363 new exact-source records (1,861 total): 197 main texts, 9 route options, 53 battle scene texts, 104 room records in `c2_s0`. Original route choices include fatal admissions, reunion, Tương Dương/Nhữ Nam and Lưu Tích recruitment. No original data or save changes.
+- Section-level inventory and strict CI gate for the original main/room/battle narrative; derived scene copies and title labels remain separately inventoried. CI browser and full battle completion remain separate from localization coverage.
