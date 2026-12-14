@@ -90,3 +90,7 @@ The CP08B production-offline screenshot revealed that the runtime table and extr
 - Added 170 exact display labels from original caption operations and room controls across all chapters; 749 UI keys. Original stage script values and room IDs unchanged. Normalized Mi Trúc/Mi Phương names to the established glossary.
 - Fixed CP09A TypeScript regression (optional choice options). Added runtime catalog coverage tests for native stage and campaign labels and title components; original interpreter tests cover fatal admissions, route reward and recruitment. These are not full battle completion tests.
 - Audit derives the runtime battle scene references from actual drama events (378), separates native narrative inventory from derived scene copies, and emits a 70-definition battle coverage matrix with explicit non-certified rendered/completed/save states. Further play-through evidence is required.
+
+## CP09C — real Quan Độ browser route acceptance
+- Added a real-browser regression from original interpreter-generated chapter-two room fixtures: Bạch Mã/Nghiệp Thành choices, save and restore after a surviving choice, fatal outcomes, and Tương Dương/Nhữ Nam routes with exact gold and flag checks. Captures actual screen images from the UI. Fixtures skip earlier battles solely to reach the rooms; they do not certify victory or completion of those battles.
+- Included in the existing CI workflow. Verification result is pending until the exact commit completes.

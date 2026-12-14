@@ -57,6 +57,7 @@ jobs:
           BASE=http://127.0.0.1:5273 SHOTS=artifacts/vi node tests/vi-browser.mjs
           BASE=http://127.0.0.1:5273 SHOTS=artifacts/vi-settings node tests/vi-settings-browser.mjs
           BASE=http://127.0.0.1:5273 SHOTS=artifacts/vi-routes node tests/vi-opening-routes.mjs
+          BASE=http://127.0.0.1:5273 SHOTS=artifacts/vi-quando node tests/vi-quando-browser.mjs
       - name: Production Vietnamese offline regression
         shell: bash
         run: |
