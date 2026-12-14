@@ -2,11 +2,13 @@
 
 Bản phát triển tiếng Việt của dự án phục dựng **三國志英傑傳** (KOEI, 1995, PC DOS) từ [Attiv/yingjiezhuan-web](https://github.com/Attiv/yingjiezhuan-web). Đây là bản không chính thức, đang phát triển trên nhánh `gpt/vi-foundation`; chưa phát hành bản tiếng Việt hoàn chỉnh. Trang chơi trực tuyến trong README gốc là trang của upstream, không phải bản phát hành của fork này.
 
-## Phạm vi hiện tại (CP08)
+## Phạm vi hiện tại (CP09)
 
 - Bảo toàn dữ liệu, luật chơi, tài nguyên, hai chế độ chiến đấu và định dạng bản lưu của baseline CP06.
 - 1.498 bản ghi dịch theo định danh: 897 văn bản tuyến chính, 334 văn bản phân cảnh, 240 hội thoại/prompt phòng và 27 lựa chọn. Kiểm kê nguồn từ bước 0–2609 và các phân cảnh `orig_c0_*`/`orig_c1_*`, gồm mở đầu và Chương I. Tổng cộng 20 định nghĩa trận đấu thuộc phạm vi này; không đồng nghĩa đã chơi kiểm thử hết 20 trận.
-- 579 khóa UI, tên nhân vật, vật phẩm, chiến thuật, mục tiêu trận đấu, mô tả kỹ năng; nội dung chưa dịch giữ nguyên. Không tuyên bố 100% giao diện hoặc toàn chiến dịch.
+- 749 khóa UI, tên nhân vật, vật phẩm, chiến thuật, mục tiêu trận đấu, mô tả kỹ năng; nội dung chưa dịch giữ nguyên. Không tuyên bố 100% giao diện hoặc toàn chiến dịch.
+- Quan Độ (`c2_s0`): 363 bản ghi dịch bổ sung (tổng 1.861), gồm tuyến chính, hội thoại tự do, lựa chọn và phân cảnh chiến đấu. Chưa hoàn thành phần còn lại của Chương II–IV.
+- 170 caption và nhãn điều khiển phòng bổ sung từ các chương; ma trận kiểm kê 70 định nghĩa trận và 378 scene chiến đấu được gọi bởi event gốc. Không đồng nghĩa nghiệm thu hoàn tất các trận.
 - Font VT323, bố cục tiếng Việt riêng, bộ chọn ngôn ngữ, báo cáo chiến đấu, lưu game, cài đặt, Trainer và WebDAV. Ngôn ngữ gốc vẫn có thể chọn.
 - Công cụ kiểm kê bản dịch đối chiếu từng chuỗi nguồn và workflow kiểm thử trình duyệt. Kết quả mới nhất xem tại [Actions](https://github.com/kenthudoan/yingjiezhuan-web/actions/workflows/vi-check.yml).
 
@@ -24,7 +26,7 @@ Mở http://127.0.0.1:5273/ → chọn ngôn ngữ ở màn hình tiêu đề ho
 ```bash
 npm run typecheck
 npm test
-node tools/audit-localization.mjs --strict-opening
+node tools/audit-localization.mjs --strict-opening --strict-section=c2_s0
 npm run build
 npm run preview -- --port 5274
 ```

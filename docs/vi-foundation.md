@@ -85,3 +85,8 @@ The CP08B production-offline screenshot revealed that the runtime table and extr
 ## CP09A — Quan Độ / reunion / Nhữ Nam
 - 363 new exact-source records (1,861 total): 197 main texts, 9 route options, 53 battle scene texts, 104 room records in `c2_s0`. Original route choices include fatal admissions, reunion, Tương Dương/Nhữ Nam and Lưu Tích recruitment. No original data or save changes.
 - Section-level inventory and strict CI gate for the original main/room/battle narrative; derived scene copies and title labels remain separately inventoried. CI browser and full battle completion remain separate from localization coverage.
+
+## CP09B — shared presentation and native branch acceptance
+- Added 170 exact display labels from original caption operations and room controls across all chapters; 749 UI keys. Original stage script values and room IDs unchanged. Normalized Mi Trúc/Mi Phương names to the established glossary.
+- Fixed CP09A TypeScript regression (optional choice options). Added runtime catalog coverage tests for native stage and campaign labels and title components; original interpreter tests cover fatal admissions, route reward and recruitment. These are not full battle completion tests.
+- Audit derives the runtime battle scene references from actual drama events (378), separates native narrative inventory from derived scene copies, and emits a 70-definition battle coverage matrix with explicit non-certified rendered/completed/save states. Further play-through evidence is required.

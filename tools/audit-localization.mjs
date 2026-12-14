@@ -3,6 +3,22 @@ import { readFileSync } from 'node:fs';
 const load = p => JSON.parse(readFileSync(new URL('../' + p, import.meta.url), 'utf8'));
 const game=load('src/data/game.json'), vi=load('src/i18n/vi-story.json'), stages=load('src/data/stages.json');
 const scopeMain='campaign:yingjiezhuan';
+const dataLabels=load('src/i18n/vi-data.json');
+const references=new Map();
+function collectScenes(node, ids) {
+  if (!node||typeof node!=='object') return;
+  if(node.op==='drama'&&typeof node.scene==='string') ids.add(node.scene);
+  for(const child of Object.values(node)) collectScenes(child,ids);
+}
+for(const [id,battle] of Object.entries(game.battles)){
+  const ids=new Set(); collectScenes(battle,ids); references.set(id,ids);
+}
+const referencedScenes=new Set([...references.values()].flatMap(ids=>[...ids]));
+const missingSceneReferences=[...referencedScenes].filter(id=>!game.scenes[id]);
+function isBattleScene(scope) {
+  if(!scope.startsWith('scene:'))return false;
+  return referencedScenes.has(scope.slice(6).split(':choice:')[0]);
+}
 const campaignRooms=new Map(game.steps.filter(s=>s.t==='room').map(s=>[s.id,s]));
 const rows=new Map(), opening=new Set();
 const sections=new Map();
@@ -54,10 +70,18 @@ for(const [scope,entries] of Object.entries(vi)) for(const [i,e] of Object.entri
 }
 const count=filter=>{const selected=[...rows.entries()].filter(([k,row])=>filter(row,k));return {total:selected.length,localized:selected.filter(([k])=>valid.has(k)).length};};
 const openingMissing=[...opening].filter(k=>!valid.has(k)).map(k=>rows.get(k));
-const scoped=(section)=>[...(sections.get(section)??[])].filter(k=>{const r=rows.get(k);return !(r.scope===scopeMain&&game.steps[r.i]?.t==='title')&&(!r.scope.startsWith('scene:')||r.scope.startsWith('scene:orig_'));});
+const scoped=(section)=>[...(sections.get(section)??[])].filter(k=>{const r=rows.get(k);return !(r.scope===scopeMain&&game.steps[r.i]?.t==='title')&&(!r.scope.startsWith('scene:')||isBattleScene(r.scope));});
 const sectionReport=Object.fromEntries([...sections.keys()].sort().map(section=>{const keys=scoped(section);return [section,{total:keys.length,localized:keys.filter(k=>valid.has(k)).length,missing:keys.filter(k=>!valid.has(k)).length}];}));
 const requiredSections=process.argv.filter(a=>a.startsWith('--strict-section=')).map(a=>a.slice('--strict-section='.length));
 const sectionFailures=requiredSections.flatMap(section=>!sections.has(section)?[{section,error:'unknown section'}]:scoped(section).filter(k=>!valid.has(k)).map(k=>rows.get(k)));
-const summary={sections:sectionReport,sectionFailures,uniqueRecords:{total:rows.size,localized:valid.size},campaign:count(r=>r.scope===scopeMain),scenes:{count:Object.keys(game.scenes).length,...count(r=>r.scope.startsWith('scene:'))},choices:count(r=>r.scope.includes(':choice:')),rooms:count(r=>r.scope.startsWith('room:')),opening:{...count((r,k)=>opening.has(k)),battles:Object.keys(game.battles).filter(k=>/^c[01]_/.test(k)).length,main:count((r,k)=>opening.has(k)&&r.scope===scopeMain),scenes:count((r,k)=>opening.has(k)&&r.scope.startsWith('scene:')),choices:count((r,k)=>opening.has(k)&&r.scope.includes(':choice:')),rooms:count((r,k)=>opening.has(k)&&r.scope.startsWith('room:'))},records:valid.size,stale,openingMissing,note:'Nonempty original text and choices. Chapter titles, captions, room buttons, artwork and auxiliary UI use other surfaces and are not certified by this inventory.'};
+const nativeNarrative=count(r=>r.scope===scopeMain?game.steps[r.i]?.t!=='title':!r.scope.startsWith('scene:')||isBattleScene(r.scope));
+const derivedSceneCopies=count(r=>r.scope.startsWith('scene:')&&!isBattleScene(r.scope));
+const battleCoverage=[...references].map(([id,ids])=>{
+  const b=game.battles[id];
+  const narrative=count(r=>r.scope.startsWith('scene:')&&ids.has(r.scope.slice(6).split(':choice:')[0]));
+  return {id,chapter:id.split('_')[0],name:b.name,translatedName:dataLabels.battle[id]?.source===b.name&&!!dataLabels.battle[id]?.vi,translatedObjective:dataLabels.objective[id]?.source===b.goal&&!!dataLabels.objective[id]?.vi,eventScenes:ids.size,sceneText:narrative,scriptReferenced:game.steps.some(s=>s.t==='battle'&&s.level===id),rendered:'not certified by inventory',completed:'not certified by inventory',saveRoundTrip:'not certified by inventory'};
+});
+const battleInventoryFailures=battleCoverage.filter(b=>!b.translatedName||!b.translatedObjective||!b.scriptReferenced).map(b=>b.id);
+const summary={nativeNarrative,derivedSceneCopies,referencedBattleScenes:referencedScenes.size,missingSceneReferences,battleInventoryFailures,battleCoverage,sections:sectionReport,sectionFailures,uniqueRecords:{total:rows.size,localized:valid.size},campaign:count(r=>r.scope===scopeMain),scenes:{count:Object.keys(game.scenes).length,...count(r=>r.scope.startsWith('scene:'))},choices:count(r=>r.scope.includes(':choice:')),rooms:count(r=>r.scope.startsWith('room:')),opening:{...count((r,k)=>opening.has(k)),battles:Object.keys(game.battles).filter(k=>/^c[01]_/.test(k)).length,main:count((r,k)=>opening.has(k)&&r.scope===scopeMain),scenes:count((r,k)=>opening.has(k)&&r.scope.startsWith('scene:')),choices:count((r,k)=>opening.has(k)&&r.scope.includes(':choice:')),rooms:count((r,k)=>opening.has(k)&&r.scope.startsWith('room:'))},records:valid.size,stale,openingMissing,note:'Nonempty original text and choices. Chapter titles, captions, room buttons, artwork and auxiliary UI use other surfaces and are not certified by this inventory.'};
 console.log(JSON.stringify(summary,null,2));
-if(stale.length||sectionFailures.length||(process.argv.includes('--strict-opening')&&openingMissing.length)) process.exitCode=1;
+if(battleCoverage.length!==70||battleInventoryFailures.length||missingSceneReferences.length||stale.length||sectionFailures.length||(process.argv.includes('--strict-opening')&&openingMissing.length)) process.exitCode=1;
