@@ -901,7 +901,7 @@ async function continueRoom(answer = 0) {
   const run = storyRun;
   try {
     const prompt = next.prompt;
-    const scope = step?.t === 'room' ? 'room:' + step.id + ':next:prompt' : '';
+    const scope = step?.t === 'room' ? 'room:' + step.id + (step.options?.length ? ':option:' + answer + ':prompt' : ':next:prompt') : '';
     const yes = !prompt || await talk(nameOf(prompt.who), localizedStory(scope, 0, prompt.text), ['是', '否'], faceOf(prompt.who) ?? '', 1) === 0;
     if (run === storyRun && yes) roomDone?.(answer);
   } finally {

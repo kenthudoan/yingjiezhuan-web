@@ -1532,6 +1532,114 @@ export const UI = {
   "routeQinghe": [
     "通過清河",
     "Qua Thanh Hà"
+  ],
+  "chenliuHall": [
+    "陳留議事廳",
+    "Nghị sự đường Trần Lưu"
+  ],
+  "beipingHall": [
+    "北平議事廳",
+    "Nghị sự đường Bắc Bình"
+  ],
+  "beihaiHall": [
+    "北海議事廳",
+    "Nghị sự đường Bắc Hải"
+  ],
+  "xuzhouHall": [
+    "徐州議事廳",
+    "Nghị sự đường Từ Châu"
+  ],
+  "xiaopeiHall": [
+    "小沛議事廳",
+    "Nghị sự đường Tiểu Bái"
+  ],
+  "caoCamp": [
+    "曹操軍營帳",
+    "Doanh trại quân Tào Tháo"
+  ],
+  "zhaoJoin": [
+    "趙雲加入劉備軍！",
+    "Triệu Vân gia nhập quân Lưu Bị!"
+  ],
+  "sunJoin": [
+    "孫乾成為劉備部下！",
+    "Tôn Càn gia nhập dưới trướng Lưu Bị!"
+  ],
+  "gold300": [
+    "繳獲黃金３００！",
+    "Thu được 300 vàng!"
+  ],
+  "get300": [
+    "得到黃金３００！",
+    "Nhận được 300 vàng!"
+  ],
+  "get300Dot": [
+    "得到黃金３００．",
+    "Nhận được 300 vàng."
+  ],
+  "get500": [
+    "得到黃金５００！",
+    "Nhận được 500 vàng!"
+  ],
+  "beihai": [
+    "北海",
+    "Bắc Hải"
+  ],
+  "xuzhou": [
+    "徐州",
+    "Từ Châu"
+  ],
+  "xiaopei": [
+    "小沛",
+    "Tiểu Bái"
+  ],
+  "speakMiZhu": [
+    "與糜竺交談",
+    "Trò chuyện với Mi Trúc"
+  ],
+  "speakGuanYu": [
+    "與關羽交談",
+    "Trò chuyện với Quan Vũ"
+  ],
+  "speakOfficer": [
+    "與將領交談",
+    "Trò chuyện với tướng lĩnh"
+  ],
+  "speakGongsun": [
+    "與公孫瓚交談",
+    "Trò chuyện với Công Tôn Toản"
+  ],
+  "discussTao": [
+    "與陶謙議事",
+    "Bàn việc với Đào Khiêm"
+  ],
+  "speakTao": [
+    "與陶謙交談",
+    "Trò chuyện với Đào Khiêm"
+  ],
+  "withSunQian": [
+    "與孫乾前往小沛",
+    "Cùng Tôn Càn tới Tiểu Bái"
+  ],
+  "speakZhaoYun": [
+    "與趙雲交談",
+    "Trò chuyện với Triệu Vân"
+  ],
+  "fightGuan": [
+    "與關羽出戰",
+    "Cùng Quan Vũ xuất chiến"
+  ],
+  "peaceZhang": [
+    "派張飛求和",
+    "Phái Trương Phi cầu hòa"
+  ],
+  "fightPrompt": [
+    "哦，兄長，決定出征了嗎？",
+    "Ồ, huynh trưởng đã quyết định xuất chinh rồi sao?"
+  ],
+  "peacePrompt": [
+    "大哥，派我去向曹操軍求和嗎？",
+    "Đại ca, phái đệ tới cầu hòa với quân Tào Tháo sao?"
   ]
 } as const;
 export type MessageKey = keyof typeof UI;

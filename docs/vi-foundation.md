@@ -51,3 +51,6 @@ Copyright: original game art/music/script belong to Koei and relevant rights hol
 ## CP07A — Giới Kiều narrative and original branches
 - 228 new source-guarded records (450 total) cover campaign main steps 498–767, all text-bearing battle scenes in the original c1_s0 group, two route options and both free-room preparations. No source campaign, choices, variables, rewards or mechanics modified.
 - Added place/announcement terminology, including source typo in the 200-gold caption. Full chapter-one translation remains in progress.
+
+## CP07B — Bắc Hải / Từ Châu narrative and peace-or-battle decision
+- 236 new guarded records (686 total). All main say/text steps in 768–1204, all original c1_s1 battle scene text, free-room talks and both peace/fight prompts are localized. Route flags and rewards remain native. Room option prompts now resolve by the actual option index; previous room prompts retain next:prompt identity.
