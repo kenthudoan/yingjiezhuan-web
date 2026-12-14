@@ -98,6 +98,8 @@ function uiLine(s: string, t: Lookup): string | undefined {
   if ((m=s.match(/^「(.+)」(已加入武将的已学技能|已取消研习)。$/))) return '«'+label(m[1])+'»: '+label(m[2])+'.';
   if ((m=s.match(/^未修改。请确认武将可研习，或输入 0–(\d+) 的整数库存。$/))) return 'Chưa sửa. Hãy kiểm tra võ tướng có thể học hoặc nhập số nguyên từ 0–'+m[1]+'.';
   if ((m=s.match(/^(.+?) 已加入我方。(已在我军附近登场。|本关暂无法部署，可在下次出阵时编成。|可在编成中选择出阵。)$/))) return label(m[1])+' đã gia nhập quân ta. '+label(m[2]);
+  if ((m=s.match(/^第(\d+)回合 · 敌军造成兵力损失 (\d+)(?: · 危急：(.+))?$/))) return 'Lượt '+m[1]+' · Tổn thất binh lực do địch: '+m[2]+(m[3]?' · Nguy cấp: '+m[3].split('、').map(label).join(', '):'');
+  if ((m=s.match(/^(\d+)\s*条$/))) return m[1]+' chiến thuật';
   if ((m=s.match(/^档 ([一二三四五六])$/))) return 'Ô '+slot(m[1]);
   if ((m=s.match(/^已存入档([一二三四五六])。$/))) return 'Đã lưu vào ô '+slot(m[1])+'.';
   if ((m=s.match(/^已删除档([一二三四五六])。$/))) return 'Đã xóa ô '+slot(m[1])+'.';

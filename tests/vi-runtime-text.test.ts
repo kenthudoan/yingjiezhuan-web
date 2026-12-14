@@ -3,6 +3,7 @@ import { toSimplified } from '../src/zh';
 import { vietnameseText, dataLabel } from '../src/i18n/translate';
 import { PASSIVE_SKILLS, SKILL_IDS } from '../src/rules/skills';
 import { ITEM_SPEC, itemEffect } from '../src/data/items';
+import { itemName } from '../src/rules/core';
 
 describe('Vietnamese dynamic presentation',()=>{
   const vi = (text:string, surface:'ui'|'report'|'forecast'='ui') => vietnameseText(text,toSimplified,surface);
@@ -22,6 +23,21 @@ describe('Vietnamese dynamic presentation',()=>{
     }
     expect(vi('攻擊 +20%')).toBe('Công +20%');
     expect(vi('每回合兵力 +150～250')).toBe('Mỗi lượt binh lực +150–250');
+  });
+  it('translates every actual runtime item label, including extracted-table aliases',()=>{
+    for (const id of Object.keys(ITEM_SPEC)) {
+      const translated = dataLabel('item', id)?.vi;
+      expect(translated,id).toBeTruthy();
+      expect(vi(itemName(Number(id))),id).toBe(translated);
+    }
+    expect(vi('老酒')).toBe('Rượu Bạch Càn');
+    expect(vi('0 條')).toBe('0 chiến thuật');
+  });
+  it('translates original round-loss summaries in both report and notification surfaces',()=>{
+    const raw='第2回合 · 敌军造成兵力损失 125 · 危急：劉備、關羽';
+    expect(vi(raw)).toBe('Lượt 2 · Tổn thất binh lực do địch: 125 · Nguy cấp: Lưu Bị, Quan Vũ');
+    expect(vi(raw,'report')).toBe(vi(raw));
+    expect(vi('第2回合 · 敌军造成兵力损失 0','report')).toBe('Lượt 2 · Tổn thất binh lực do địch: 0');
   });
   it('translates canonical combat reports without changing stored strings',()=>{
     const text='關羽攻击華雄：兵力 -125，士气 -8';

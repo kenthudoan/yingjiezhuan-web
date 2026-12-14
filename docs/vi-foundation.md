@@ -77,3 +77,7 @@ Copyright: original game art/music/script belong to Koei and relevant rights hol
 ## CP08C — chapter-one branch acceptance and result presentation
 - Added actual browser save-fixture tests derived from the original SCRIPT (not a demo): Giới Kiều room/cancel, Từ Châu fight/peace with save/reload, and all three native bandit destinations. Assertions verify Vietnamese prompts, unchanged state on rejection, party and original flag IDs.
 - Completed remaining identified result/ending control labels and dynamic final campaign summary. Inventory now counts later scene choices and ending/prompt text separately rather than undercounting remaining content. Original opening location captions and room action labels were also checked against the catalog (zero exact-source misses).
+
+### CP08D — screenshot-driven presentation corrections
+
+The CP08B production-offline screenshot revealed that the runtime table and extracted item specifications use different historical names for some IDs (23 entries). The Vietnamese lookup now binds both names to the same already-reviewed item ID translation. Added regression coverage for all 63 playable item labels, the actual round-loss summary (both UI notification and battle report), and the strategy count. No original tables, prices, item effects, rules, or saves were changed.

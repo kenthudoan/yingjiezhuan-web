@@ -1,5 +1,6 @@
 import { UI } from './catalog';
 import data from './vi-data.json';
+import tables from '../data/tables.json';
 import { formatRuntime, itemEffectText, type TextSurface } from './runtime-text';
 
 type Entry = { source: string; vi: string };
@@ -18,6 +19,12 @@ function buildIndex(simplify: (s: string) => string) {
   };
   for (const [source, vi] of Object.values(UI)) add(source, vi);
   for (const group of Object.values(data)) for (const entry of Object.values(group)) add(entry.source, entry.vi);
+  // The runtime uses TB.items[id].name, while the extracted item spec may use a
+  // different historical name. Resolve both by the same original numeric ID.
+  for (const [id, entry] of Object.entries(data.item)) {
+    const runtimeName = tables.items[Number(id)]?.name;
+    if (runtimeName) add(runtimeName, entry.vi);
+  }
   return out;
 }
 
