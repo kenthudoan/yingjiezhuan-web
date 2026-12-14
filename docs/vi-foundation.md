@@ -1,0 +1,21 @@
+# Vietnamese edition — CP01 foundation
+
+Baseline: `6bf8a7468ea2608c243d7932f3abd96032b43781` (fork of Attiv/yingjiezhuan-web). The original assets, rules, 70 battle definitions and save format remain authoritative. No backend or new gameplay rules.
+
+## Implemented
+- Locale persistence and cycling zh-CN → zh-TW → vi-VN → zh-CN using existing yjz.script; Vietnamese explicitly marked Beta, unknown prose falls back to source.
+- Semantic UI dictionary, ID-based Vietnamese data overlay, transitional exact-match legacy DOM/canvas bridge. No global substring replacement and no changes to game.json or saves.
+- 149 UI keys; 129 officer, 63 item, 37 strategy, 19 class, 20 terrain, 70 battle, 189 speaker labels. Hán-Việt terminology is a first-pass editorial translation, not approved final localization.
+- Fixed stale MutationObserver cache on real in-place text/ARIA updates. Original Chinese remains available without reverse translation.
+- Locale-specific VT323 (SIL OFL) from https://github.com/google/fonts/tree/main/ofl/vt323; source Git blob afa69098f15bf64849d397f133d9467486904053, 153116 bytes; direct sfnt cmap audit 146/146 NFC Vietnamese characters, all required NFD codepoints present. Visual shaping, spacing and baseline still require rendered acceptance. Original Fusion Pixel WOFF2 audit is provided separately, no claim about its exact cmap yet.
+- Vietnamese-only font and adaptive CSS; existing map scale, anchors, mobile and scene retained. Desktop battle uses a larger 768×540 logical minimum and 300px side panel; touch compact side panel 284px. Chinese layout stays on original baseline.
+- Unit tests and exact font audit. Run npm ci, npm run typecheck, npm test, npm run build and python tools/audit-font.py (fonttools/brotli), then browser checks.
+
+## Not complete / release gates
+1. Full story translation keyed by campaign/scene/step and event identity, preserving branching, names and placeholders. No automatic substring translation of dialogues.
+2. Remaining UI/ARIA, combat report templates, save dialog, trainer, passive skills, independent stories, artwork-baked lettering and OS metadata.
+3. Measure real rendered glyphs, line boxes, control size (44 CSS px touch), overflow, scrolling and focus on desktop/phone portrait/landscape. Verify title → story → camp → formation → battle → result → save/load, original Chinese regression, Windows/Android/macOS packages. No production acceptance until these pass.
+4. Review terminology against original context and establish complete translation coverage before making vi-VN default.
+5. Upstream uses root-relative assets and Pages workflow; project-subpath deployment requires separate verified base-path work. No production deployment in CP01.
+
+Copyright: original game art/music/script belong to Koei and relevant rights holders; preserve upstream notices and non-commercial research scope. Fork has no general source license identified.

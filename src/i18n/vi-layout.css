@@ -1,0 +1,64 @@
+/* Vietnamese-only presentation. Never scale the tile/actor assets independently.
+   VT323 is a verified NFC/NFD-capable OFL font; original CJK artwork is unchanged. */
+@font-face {
+  font-family: PixelVN;
+  src: url('/assets/font/vt323/VT323-Regular.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+html[data-locale="vi-VN"] { --vi-font: PixelVN, Pixel, monospace; }
+html[data-locale="vi-VN"] body { font: 20px/1.2 var(--vi-font); }
+html[data-locale="vi-VN"] :is(button,select,input,textarea) { font-family: var(--vi-font); }
+html[data-locale="vi-VN"] :is(#side,#unit,.card,#talk,#menu,#forecast,#turn,#clash) { overflow-wrap: anywhere; }
+html[data-locale="vi-VN"] .btn { white-space: normal; min-width: 0; line-height: 1.15; }
+html[data-locale="vi-VN"] #turn { flex-wrap: wrap; white-space: normal; }
+html[data-locale="vi-VN"] #turn-status { grid-template-columns: minmax(0,1fr) auto; min-width: 0; flex: 1 1 150px; }
+html[data-locale="vi-VN"] #turn-next { min-width: 72px; flex: 0 1 auto; }
+html[data-locale="vi-VN"] #unit .head > div:last-child { min-width: 0; }
+html[data-locale="vi-VN"] #unit h2 { font-size: 25px; line-height: 1.15; }
+html[data-locale="vi-VN"] #unit dl { grid-template-columns: minmax(4em,max-content) minmax(0,1fr); }
+html[data-locale="vi-VN"] #unit dd { white-space: normal; flex-wrap: wrap; }
+html[data-locale="vi-VN"] #unit .stats { grid-template-columns: repeat(2,minmax(0,1fr)); }
+html[data-locale="vi-VN"] #unit .unit-skill-button b { white-space: normal; }
+html[data-locale="vi-VN"] body:not(.touch) #sys { grid-template-columns: repeat(2,minmax(0,1fr)); max-height: 46%; overflow-y: auto; flex: 0 0 auto; }
+html[data-locale="vi-VN"] #stage #menu { width: min(172px,calc(var(--map-width) - 16px)); max-height: calc(var(--map-height) - 8px); overflow: auto; overscroll-behavior: contain; }
+html[data-locale="vi-VN"] #stage #menu.list { width: min(290px,calc(var(--map-width) - 16px)); }
+html[data-locale="vi-VN"] body.touch #stage #menu { width: min(calc(200px / var(--stage-scale)),calc(var(--map-width) - 16px)); }
+html[data-locale="vi-VN"] body.touch #stage #menu.list { width: min(calc(260px / var(--stage-scale)),calc(var(--map-width) - 16px)); }
+html[data-locale="vi-VN"] #stage #talk { left: max(8px,calc((var(--map-width) - 520px)/2)); width: min(520px,calc(var(--map-width) - 16px)); top: auto;
+  bottom: calc(var(--stage-height) - var(--map-height) + 8px); min-height: 0; max-height: calc(var(--map-height) - 16px); overflow-y: auto; overscroll-behavior: contain; }
+html[data-locale="vi-VN"] #stage.story #talk { left: max(8px,calc((var(--stage-width) - 580px)/2)); width: min(580px,calc(var(--stage-width) - 16px)); top: auto; bottom: 10px; max-height: min(45%,calc(var(--stage-height) - 20px)); }
+html[data-locale="vi-VN"] #talk > div:last-child { min-width: 0; flex: 1; }
+html[data-locale="vi-VN"] #talk p { white-space: pre-wrap; }
+html[data-locale="vi-VN"] #talk .ask { flex-wrap: wrap; }
+html[data-locale="vi-VN"] #log p { white-space: normal; overflow: visible; text-overflow: clip; }
+html[data-locale="vi-VN"] #log { overflow-y: auto; justify-content: flex-start; }
+html[data-locale="vi-VN"] #minimap-box .map-label { font-size: 16px; line-height: 18px; }
+html[data-locale="vi-VN"] :is(#banner,.chapter-band b,.chapter-band span) { letter-spacing: .04em; text-indent: 0; }
+html[data-locale="vi-VN"] #screen .title-card { width: min(570px,calc(100% - 28px)); max-height: calc(var(--stage-height) - 24px); overflow: auto; }
+html[data-locale="vi-VN"] #screen .title-card h1 { font-size: clamp(26px,5vw,38px); line-height: 1.05; letter-spacing: 0; }
+html[data-locale="vi-VN"] #screen .title-card .seal { width: auto; max-width: 90px; height: auto; min-height: 44px; padding: 3px; font-size: 14px; line-height: 1; }
+html[data-locale="vi-VN"] #screen .title-card .row .btn { white-space: normal; min-height: 32px; }
+html[data-locale="vi-VN"] #screen .title-card .title-extras { grid-template-columns: repeat(2,minmax(0,1fr)); }
+html[data-locale="vi-VN"] #stage .card:not(.deploy) { max-width: calc(var(--stage-width) - 24px); max-height: calc(var(--stage-height) - 24px); overflow: auto; }
+html[data-locale="vi-VN"] .card .row { flex-wrap: wrap; }
+html[data-locale="vi-VN"] .card .camp-cols { grid-template-columns: repeat(2,minmax(0,1fr)); }
+html[data-locale="vi-VN"] .camp .row .tog { width: auto; min-width: 70px; }
+html[data-locale="vi-VN"] #save-list .save-slot { flex-wrap: wrap; }
+html[data-locale="vi-VN"] #save-list .slot-info { flex-basis: 40%; line-height: 1.2; }
+html[data-locale="vi-VN"] #save-list .slot-info span { font-size: 17px; }
+html[data-locale="vi-VN"] :is(#mode-picker,#support,#more,#battle-report,#skill-books,#unit-skill) { font-family: var(--vi-font); font-size: 20px; line-height: 1.25; }
+html[data-locale="vi-VN"] :is(.skill-books-head h2,.skill-book h3,#unit-skill-name) { font-family: var(--vi-font); }
+html[data-locale="vi-VN"] #mode-picker .mode-choice[aria-pressed=true]::after { content: 'Đã chọn'; }
+html[data-locale="vi-VN"] .skill-books-tabs .btn { white-space: normal; }
+html[data-locale="vi-VN"] body.touch #stage { font-size: calc(20px / var(--stage-scale)); line-height: 1.2; }
+html[data-locale="vi-VN"] body.touch #stage .btn { min-height: var(--touch-size); font-size: var(--touch-font); }
+html[data-locale="vi-VN"] body.touch #touch-controls .btn { font: 18px/1.1 var(--vi-font); flex: 1 1 0; min-width: 44px; width: auto; padding-inline: 3px; }
+html[data-locale="vi-VN"] body.touch #touch-controls #touch-rotate { width: auto; white-space: normal; }
+html[data-locale="vi-VN"] body.touch #rotate-hint { font: 18px/19px var(--vi-font); }
+html[data-locale="vi-VN"] body.touch.compact-battle #stage :is(#side,#minimap-box) { width: var(--side-width); }
+html[data-locale="vi-VN"] body.touch.portrait #stage .title-card .row { grid-template-columns: repeat(2,minmax(0,1fr)); }
+html[data-locale="vi-VN"] body.touch.portrait #stage .camp-cols { grid-template-columns: 1fr; }
+html[data-locale="vi-VN"] body.portrait-battle #stage #unit { font-size: calc(19px / var(--stage-scale)); }
+html[data-locale="vi-VN"] body.portrait-battle #stage :is(#turn,#tile) { font-size: calc(18px / var(--stage-scale)); }

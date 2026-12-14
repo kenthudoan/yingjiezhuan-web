@@ -16,85 +16,107 @@ const toHans = ConverterBuilder({
     conversionChain: Locale.configs.t2s.conversionChain.map((group) => [...group, names]),
   } },
 })({ from: 't', to: 'cn' });
-export type Script = 'hans' | 'hant';
-const SCRIPT_KEY = 'yjz.script';
+import type { Locale } from './i18n/catalog';
+import { sourceText } from './i18n/catalog';
+import { vietnameseText } from './i18n/translate';
 
-/** 纯转换函数，不读设置，方便单独测试。 */
+export type Script = 'hans' | 'hant' | 'vi';
+const SCRIPT_KEY = 'yjz.script';
+let sessionScript: Script = 'hans';
 export const toSimplified = (text: string): string => toHans(text);
 
 export function currentScript(): Script {
-  try { return localStorage.getItem(SCRIPT_KEY) === 'hant' ? 'hant' : 'hans'; }
-  catch { return 'hans'; }
+  try {
+    const stored = localStorage.getItem(SCRIPT_KEY);
+    return stored === 'hant' || stored === 'vi' || stored === 'hans' ? stored : sessionScript;
+  } catch { return sessionScript; }
 }
+export const currentLocale = (): Locale => ({ hans: 'zh-CN', hant: 'zh-TW', vi: 'vi-VN' } as const)[currentScript()];
 export function setScript(s: Script): void {
-  try { localStorage.setItem(SCRIPT_KEY, s); } catch { /* 隐私模式记不住也照常显示 */ }
+  sessionScript = s;
+  try { localStorage.setItem(SCRIPT_KEY, s); } catch { /* session fallback */ }
 }
-/** 当前模式下这段文本该怎么显示；繁体模式原样返回。 */
+export const gameFont = (): string => currentScript() === 'vi' ? '"PixelVN", "Pixel", monospace' : '"Pixel", monospace';
+
 export function convert(text: string): string {
-  return currentScript() === 'hans' ? toHans(text) : text;
+  const script = currentScript();
+  return script === 'vi' ? vietnameseText(text, toSimplified) : script === 'hans' ? toHans(text) : text;
 }
-/** 按钮标签统一用简体写法，免得自己也被转换。 */
-export const scriptLabel = (): string => (currentScript() === 'hans' ? '文字 简体' : '文字 繁体');
+export const scriptLabel = (): string => currentScript() === 'vi' ? 'Việt (Beta)' : currentScript() === 'hans' ? '文字 简体' : '文字 繁体';
 
 const ATTRS = ['title', 'placeholder', 'alt', 'aria-label'] as const;
 type AttrName = (typeof ATTRS)[number];
-const rawText = new WeakMap<Text, string>();
-const rawAttrs = new WeakMap<Element, Partial<Record<AttrName, string>>>();
-const SKIP = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT']);
+type Snapshot = { raw: string; rendered: string };
+const rawText = new WeakMap<Text, Snapshot>();
+const rawAttrs = new WeakMap<Element, Partial<Record<AttrName, Snapshot>>>();
+const SKIP = 'script,style,noscript,textarea,[contenteditable]:not([contenteditable="false"]),[data-no-localize],[data-script-label],[data-script]';
+function skipped(el: Element | null): boolean { return !!el?.closest(SKIP); }
 
 function applyText(node: Text): void {
-  if (node.parentElement && SKIP.has(node.parentElement.tagName)) return;
-  if (!rawText.has(node)) rawText.set(node, node.nodeValue ?? '');
-  const out = convert(rawText.get(node)!);
-  if (out !== node.nodeValue) node.nodeValue = out;
+  if (skipped(node.parentElement)) return;
+  const value = node.nodeValue ?? '';
+  const prior = rawText.get(node);
+  // MutationObserver also sees its own writes. Keep canonical text when it sees
+  // the last rendered value, but accept genuine in-place updates by the game.
+  const raw = prior && value === prior.rendered ? prior.raw : value;
+  const rendered = convert(raw);
+  rawText.set(node, { raw, rendered });
+  if (rendered !== value) node.nodeValue = rendered;
 }
-
 function applyAttrs(el: Element): void {
+  if (skipped(el)) return;
   let saved = rawAttrs.get(el);
   if (!saved) { saved = {}; rawAttrs.set(el, saved); }
   for (const name of ATTRS) {
-    if (!el.hasAttribute(name)) continue;
-    if (!(name in saved)) saved[name] = el.getAttribute(name) ?? '';
-    const out = convert(saved[name]!);
-    if (out !== el.getAttribute(name)) el.setAttribute(name, out);
+    const value = el.getAttribute(name);
+    if (value === null) { delete saved[name]; continue; }
+    const prior = saved[name];
+    const raw = prior && value === prior.rendered ? prior.raw : value;
+    const rendered = convert(raw);
+    saved[name] = { raw, rendered };
+    if (rendered !== value) el.setAttribute(name, rendered);
   }
 }
-
 function applyNode(node: Node): void {
   if (node.nodeType === Node.TEXT_NODE) return applyText(node as Text);
   if (node.nodeType !== Node.ELEMENT_NODE) return;
   const el = node as Element;
-  if (SKIP.has(el.tagName)) return;
+  if (skipped(el)) return;
   applyAttrs(el);
-  const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT);
+  const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT, {
+    acceptNode(n) {
+      return n.nodeType === Node.ELEMENT_NODE && skipped(n as Element)
+        ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
+    },
+  });
   let n: Node | null;
   while ((n = tw.nextNode())) {
     if (n.nodeType === Node.TEXT_NODE) applyText(n as Text);
-    else if (!SKIP.has((n as Element).tagName)) applyAttrs(n as Element);
+    else applyAttrs(n as Element);
   }
 }
-
-/** 切换后把已经显示出来的文字按新模式重算一遍。 */
 export function refreshScript(): void {
+  document.documentElement.lang = currentLocale();
+  document.documentElement.dataset.locale = currentLocale();
   applyNode(document.body);
-  document.title = convert('三國志英傑傳');
+  document.title = convert(sourceText('title'));
 }
-
-/** 启动时挂一次：此后对白、菜单、状态栏、浮层等任何 DOM 更新都会自动套用当前模式。 */
+let observer: MutationObserver | undefined;
 export function initScript(): void {
-  const mo = new MutationObserver((records) => {
+  if (observer) return;
+  observer = new MutationObserver(records => {
     for (const r of records) {
       if (r.type === 'characterData') applyText(r.target as Text);
       else if (r.type === 'attributes') applyAttrs(r.target as Element);
       else for (const n of r.addedNodes) applyNode(n);
     }
   });
-  mo.observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: [...ATTRS] });
+  observer.observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: [...ATTRS] });
   refreshScript();
 }
-
 export function toggleScript(): Script {
-  const next: Script = currentScript() === 'hans' ? 'hant' : 'hans';
+  const current = currentScript();
+  const next: Script = current === 'hans' ? 'hant' : current === 'hant' ? 'vi' : 'hans';
   setScript(next);
   refreshScript();
   return next;

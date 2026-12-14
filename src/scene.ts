@@ -18,7 +18,7 @@ import { strategySpec } from './data/strategies';
 import { TB, bySlot, maxHp } from './rules/core';
 import { PASSIVE_SKILLS } from './rules/skills';
 import { levelOf } from './rules/turn';
-import { convert } from './zh';
+import { convert, gameFont } from './zh';
 import type { Battle, Ev, Unit } from './rules/types';
 
 /** 画布像素与舞台单位之比：战场按 3 倍分辨率画，再缩回舞台里的 416×384，放大后仍然清晰。 */
@@ -893,7 +893,7 @@ export class BattleScene extends Phaser.Scene {
   private async float(u: Unit, text: string, color: string) {
     if (this.attackMotion === 0) return;
     const s = this.tk(u.slot);
-    const t = this.add.text(s.x, s.y - 30, convert(text), { ...FONT, color }).setOrigin(0.5, 1).setDepth(9).setScale(0.6);
+    const t = this.add.text(s.x, s.y - 30, convert(text), { ...FONT, fontFamily: gameFont(), color }).setOrigin(0.5, 1).setDepth(9).setScale(0.6);
     await this.tween({ targets: t, y: t.y - 44, scale: 1, duration: 420, ease: 'Back.easeOut' });
     await this.tween({ targets: t, alpha: 0, duration: 260, delay: 180 });
     t.destroy();
@@ -990,7 +990,7 @@ export class BattleScene extends Phaser.Scene {
   private async contactCaption(u: Unit, label: string, blocked: boolean) {
     const s = this.tk(u.slot), cam = this.cameras.main;
     const t = this.add.text(s.x, s.y, convert(label), {
-      ...FONT, color: blocked ? '#c4f2ff' : '#ffe1a0', stroke: '#291c22',
+      ...FONT, fontFamily: gameFont(), color: blocked ? '#c4f2ff' : '#ffe1a0', stroke: '#291c22',
     }).setName('grid-contact:caption').setOrigin(.5, 1).setDepth(9).setScale(.82);
     const margin = t.width * .54 + 8;
     const outline = this.gridStanding.get(u.slot) ?? this.boardSilhouette(u, s);

@@ -3,6 +3,7 @@ import './style.css';
 import './campaign-ui.css';
 import './backup.css';
 import './battle-ui.css';
+import './i18n/vi-layout.css';
 import './pwa';
 import { playSfx, preloadSfx, sfxDiagnostics, sfxEnabled, sfxLog, toggleSfx, unlockSfx } from './audio';
 import { sfxOf } from './sfx-map';
@@ -33,7 +34,8 @@ import {
   BATTLE_HP_PLACEMENT_KEY, battleHpPlacement, DEFAULT_BATTLE_HP_PLACEMENT,
 } from './battle-display';
 import { checkScript, currentStep, nextStep, restoreStoryPosition, startStory, testFlag, type Shown, type Story, type StoryApi, type Step } from './story';
-import { initScript, scriptLabel, toggleScript } from './zh';
+import { currentLocale, initScript, scriptLabel, toggleScript } from './zh';
+import { sourceText } from './i18n/catalog';
 import { compileStory } from './story-source';
 import { makeSaveArchive, parseSaveArchive } from './save-archive';
 import { decryptSaveText, encryptSaveText, EncryptedSaveStorage, isEncryptedSaveText } from './save-crypto';
@@ -1483,6 +1485,7 @@ function anchorBattleMenu() {
   el.style.left = `${Math.max(8, Math.min(viewW - w - 8, left + w > viewW ? left - cell - w - 4 : left))}px`;
   el.style.top = `${Math.max(0, Math.min(viewH - el.offsetHeight, (u.y * CELL - cam.scrollY) / RES * mapScale))}px`;
 }
+new ResizeObserver(anchorBattleMenu).observe($('menu'));
 const closeMenu = () => { menuAnchor = menuBack = undefined; $('menu').hidden = true; forecast(); };
 $('menu').addEventListener('keydown', (e) => {
   if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
@@ -1586,10 +1589,10 @@ function openCommand() {
     return { label: st ? `${itemName(id)}・${st.name}` : itemName(id), on: () => openItemMenu(u, id, openBag) };
   });
   openMenu([
-    { label: '攻击', on: foes.length ? () => aimAttack(u, foes) : undefined, reason: range.length ? '无目标' : '无射程' },
-    { label: '策略', on: casts.length ? openCasts : undefined, reason: '未习得' },
-    { label: '道具', on: bag.length ? openBag : undefined, reason: '未携带' },
-    { label: '待命', on: () => act(doWait(b, u.slot)) },
+    { label: sourceText('attack'), on: foes.length ? () => aimAttack(u, foes) : undefined, reason: range.length ? '无目标' : '无射程' },
+    { label: sourceText('strategy'), on: casts.length ? openCasts : undefined, reason: '未习得' },
+    { label: sourceText('item'), on: bag.length ? openBag : undefined, reason: '未携带' },
+    { label: sourceText('wait'), on: () => act(doWait(b, u.slot)) },
   ], u);
   if (foes.length) forecast(`可攻击 ${foes.length} 队\n${foes.map(t => t.name).join('、')}`);
   renderTurn();
@@ -1922,7 +1925,7 @@ const hasSaves = () => !!readAutoSave() || readSaveList().slots.some(Boolean);
 const hasLoadableSaves = () => autoBackups.entries.length > 0 || hasSaves();
 const saveSummary = (e: SaveEntry) => {
   const where = e.battle ? `${esc(lvOf(e.battle.level)?.name ?? e.battle.level)} · 第${esc(e.battle.round)}回合` : '出兵準備 / 劇情';
-  const when = new Date(e.at).toLocaleString('zh-CN', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' });
+  const when = new Date(e.at).toLocaleString(currentLocale(), { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' });
   return `${where}<br><span>${esc(e.story.gold)} 金 · ${e.story.party.length} 名武將　${esc(when)}</span>`;
 };
 
@@ -2424,7 +2427,7 @@ document.addEventListener('pointerdown', (e) => {
   if (gateOpen || trainerOpen || modePicker.open || skillBooksDialog.open || unitSkillDialog.open || reportDialog.open) return;
   const r = $('stage').getBoundingClientRect();
   if (!r.width) return;
-  const s = r.width / 640;
+  const s = parseFloat(getComputedStyle($('stage')).getPropertyValue('--stage-scale')) || r.width / 640;
   const x = (e.clientX - r.left) / s;
   const y = (e.clientY - r.top) / s;
   if (x < 0 || y < 0 || x > TRAINER_ZONE || y > TRAINER_ZONE) return;
@@ -2799,7 +2802,7 @@ function showTitle(note = '') {
   bgmKey = '';
   playBgm(TITLE_BGM, true);
   screen(
-    '<div class="seal">非官方<br>復刻</div><h1>三國志英傑傳</h1>' +
+    '<div class="seal">非官方<br>復刻</div><h1>' + sourceText('title') + '</h1>' +
     `<p class="sub">${selectedStory ? `獨立劇情：${esc(CAMPAIGN.title)}` : 'PC DOS 繁體中文版 全流程復刻'}</p>` +
     '<p class="credit">正常模式採用原版 DOS 戰場；特殊模式改用格子交戰。詳見 docs/assets.md。</p>' +
     '<div class="row title-primary"><button class="btn" data-go="start">開始新遊戲</button>' +
@@ -3101,7 +3104,7 @@ const syncScriptButton = () => {
   if (scriptBtn) scriptBtn.textContent = scriptLabel();
   document.querySelectorAll<HTMLElement>('[data-script-label]').forEach((el) => (el.textContent = scriptLabel()));
 };
-const toggleScriptMode = () => { toggleScript(); syncScriptButton(); playSfx('confirm', 0.75); };
+const toggleScriptMode = () => { toggleScript(); syncScriptButton(); fit(); playSfx('confirm', 0.75); };
 const cycleAnimSpeed = () => {
   animSpeedIndex = (animSpeedIndex + 1) % ANIM_SPEEDS.length;
   localStorage.setItem(ANIM_SPEED_KEY, String(ANIM_SPEEDS[animSpeedIndex].v));
@@ -3166,7 +3169,7 @@ $('sys').replaceChildren(...sysButtons.map(([label, cls, on]) => {
     btn.setAttribute('aria-haspopup', 'dialog');
     btn.setAttribute('aria-controls', 'skill-books');
   }
-  if (label.startsWith('文字')) (btn.dataset.script = '1'), (scriptBtn = btn);
+  if (cls === 'script-toggle') (btn.dataset.script = '1'), (scriptBtn = btn);
   return btn;
 }));
 
@@ -3314,16 +3317,20 @@ function fit() {
   if (touch && sys.parentElement !== document.body) document.body.append(sys);
   else if (!touch && sys.parentElement !== $('side')) { $('side').append(sys); closeTouchSystem(); }
   const availableW = Math.max(1, width - left - right);
-  const portraitHint = touch && portrait ? 32 : 0;
+  const vi = currentLocale() === 'vi-VN';
+  const portraitHint = touch && portrait ? (vi ? 40 : 32) : 0;
   const touchBar = touch && (compact || portraitBattle) ? 56 : 0;
   const availableH = Math.max(1, height - top - bottom - portraitHint - touchBar);
+  const sideW = compact ? (vi ? 284 : 252) : (vi ? 300 : 224);
+  const baseW = vi && inBattle && !portraitBattle ? 768 : 640;
+  const baseH = vi && inBattle && !portraitBattle ? 540 : 480;
   const s = compact
-    ? Math.min(availableH / VIEW_H, availableW / (VIEW_W + 252))
-    : Math.min(availableW / 640, availableH / 480);
+    ? Math.min(availableH / VIEW_H, availableW / (VIEW_W + sideW))
+    : Math.min(availableW / baseW, availableH / baseH);
   // The DOS scale is uniform. Aspect-ratio slack becomes real map viewport
   // and panel space instead of a pair of opaque strips outside the stage.
   const stageH = availableH / s, stageW = availableW / s;
-  const mapW = portraitBattle ? stageW : stageW - (compact ? 252 : 224);
+  const mapW = portraitBattle ? stageW : stageW - sideW;
   const mapH = portraitBattle
     ? Math.max(140, Math.min(stageH - 250, stageH * 0.56))
     : compact ? stageH : stageH - 96;
@@ -3342,10 +3349,11 @@ function fit() {
   st.setProperty('--stage-width', `${stageW}px`);
   st.setProperty('--stage-height', `${stageH}px`);
   st.setProperty('--map-width', `${mapW}px`);
+  st.setProperty('--side-width', `${sideW}px`);
   st.setProperty('--map-height', `${mapH}px`);
   st.setProperty('--stage-scale', String(s));
   st.setProperty('--touch-size', `${44 / s}px`);
-  st.setProperty('--touch-font', `${14 / s}px`);
+  st.setProperty('--touch-font', `${(vi ? 18 : 14) / s}px`);
   st.transform = `scale(${s})`;
   st.left = `${x + left}px`;
   st.top = `${y + top + portraitHint}px`;
@@ -3477,7 +3485,7 @@ game.events.once('ready', () => {
     void scene.setBattle(b);
     renderUnit(null);
     fit();
-    void Promise.all([document.fonts.load('12px Pixel'), initializeSaveStorage()])
+    void Promise.all([document.fonts.load('12px Pixel'), document.fonts.load('20px PixelVN').catch(() => []), initializeSaveStorage()])
       .then(() => showTitle(saveStorage.invalidKeys.length ? '检测到无法解密的本地存档；可尝试导入备份。' : ''))
       .catch((error) => showTitle(error instanceof Error ? `存档加密初始化失败：${error.message}` : '存档加密初始化失败。'));
   };

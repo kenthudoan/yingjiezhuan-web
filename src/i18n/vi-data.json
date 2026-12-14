@@ -1,0 +1,2124 @@
+{
+  "officer": {
+    "cao_cao": {
+      "source": "曹操",
+      "vi": "Tào Tháo"
+    },
+    "cao_hong": {
+      "source": "曹洪",
+      "vi": "Tào Hồng"
+    },
+    "cao_ren": {
+      "source": "曹仁",
+      "vi": "Tào Nhân"
+    },
+    "chang_xi": {
+      "source": "昌豨",
+      "vi": "Xương Hy"
+    },
+    "che_zhou": {
+      "source": "車冑",
+      "vi": "Xa Trụ"
+    },
+    "chen_gong": {
+      "source": "陳宮",
+      "vi": "Trần Cung"
+    },
+    "chen_ji": {
+      "source": "陳紀",
+      "vi": "Trần Kỷ"
+    },
+    "chen_lin": {
+      "source": "陳琳",
+      "vi": "Trần Lâm"
+    },
+    "chen_shi": {
+      "source": "陳式",
+      "vi": "Trần Thức"
+    },
+    "chen_zhen": {
+      "source": "陳震",
+      "vi": "Trần Chấn"
+    },
+    "cheng_yu": {
+      "source": "程昱",
+      "vi": "Trình Dục"
+    },
+    "chunyu_qiong": {
+      "source": "淳于瓊",
+      "vi": "Thuần Vu Quỳnh"
+    },
+    "ding_feng": {
+      "source": "丁奉",
+      "vi": "Đinh Phụng"
+    },
+    "fa_zheng": {
+      "source": "法正",
+      "vi": "Pháp Chính"
+    },
+    "fei_guan": {
+      "source": "費觀",
+      "vi": "Phí Quan"
+    },
+    "fei_yi": {
+      "source": "費禕",
+      "vi": "Phí Y"
+    },
+    "feng_ji": {
+      "source": "逢紀",
+      "vi": "Phùng Kỷ"
+    },
+    "gan_ning": {
+      "source": "甘寧",
+      "vi": "Cam Ninh"
+    },
+    "gao_lan": {
+      "source": "高覽",
+      "vi": "Cao Lãm"
+    },
+    "gao_shun": {
+      "source": "高順",
+      "vi": "Cao Thuận"
+    },
+    "geng_wu": {
+      "source": "耿武",
+      "vi": "Cảnh Vũ"
+    },
+    "gong_zhi": {
+      "source": "鞏志",
+      "vi": "Củng Chí"
+    },
+    "gongsun_zan": {
+      "source": "公孫瓚",
+      "vi": "Công Tôn Toản"
+    },
+    "guan_chun": {
+      "source": "關純",
+      "vi": "Quan Thuần"
+    },
+    "guan_hai": {
+      "source": "管亥",
+      "vi": "Quản Hợi"
+    },
+    "guan_ping": {
+      "source": "關平",
+      "vi": "Quan Bình"
+    },
+    "guan_xing": {
+      "source": "關興",
+      "vi": "Quan Hưng"
+    },
+    "guan_yu": {
+      "source": "關羽",
+      "vi": "Quan Vũ"
+    },
+    "guo_jia": {
+      "source": "郭嘉",
+      "vi": "Quách Gia"
+    },
+    "guo_tu": {
+      "source": "郭圖",
+      "vi": "Quách Đồ"
+    },
+    "hou_cheng": {
+      "source": "侯成",
+      "vi": "Hầu Thành"
+    },
+    "hu_zhen": {
+      "source": "胡軫",
+      "vi": "Hồ Chẩn"
+    },
+    "hua_xiong": {
+      "source": "華雄",
+      "vi": "Hoa Hùng"
+    },
+    "huang_quan": {
+      "source": "黃權",
+      "vi": "Hoàng Quyền"
+    },
+    "huang_zhong": {
+      "source": "黃忠",
+      "vi": "Hoàng Trung"
+    },
+    "huo_jun": {
+      "source": "霍峻",
+      "vi": "Hoắc Tuấn"
+    },
+    "ji_ling": {
+      "source": "紀靈",
+      "vi": "Kỷ Linh"
+    },
+    "jian_yong": {
+      "source": "簡雍",
+      "vi": "Giản Ung"
+    },
+    "jiang_wan": {
+      "source": "蔣琬",
+      "vi": "Tưởng Uyển"
+    },
+    "jiang_wei": {
+      "source": "姜維",
+      "vi": "Khương Duy"
+    },
+    "jiao_chu": {
+      "source": "焦觸",
+      "vi": "Tiêu Xúc"
+    },
+    "ju_shou": {
+      "source": "沮授",
+      "vi": "Thư Thụ"
+    },
+    "kong_rong": {
+      "source": "孔融",
+      "vi": "Khổng Dung"
+    },
+    "lei_tong": {
+      "source": "雷銅",
+      "vi": "Lôi Đồng"
+    },
+    "li_dian": {
+      "source": "李典",
+      "vi": "Lý Điển"
+    },
+    "li_feng": {
+      "source": "李豐",
+      "vi": "Lý Phong"
+    },
+    "li_su": {
+      "source": "李肅",
+      "vi": "Lý Túc"
+    },
+    "li_yan": {
+      "source": "李嚴",
+      "vi": "Lý Nghiêm"
+    },
+    "lian_biao": {
+      "source": "廉彪",
+      "vi": "Liêm Bưu"
+    },
+    "liao_hua": {
+      "source": "廖化",
+      "vi": "Liêu Hóa"
+    },
+    "ling_tong": {
+      "source": "淩統",
+      "vi": "Lăng Thống"
+    },
+    "liu_bei": {
+      "source": "劉備",
+      "vi": "Lưu Bị"
+    },
+    "liu_feng": {
+      "source": "劉封",
+      "vi": "Lưu Phong"
+    },
+    "liu_pi": {
+      "source": "劉辟",
+      "vi": "Lưu Tích"
+    },
+    "liu_shan": {
+      "source": "劉禪",
+      "vi": "Lưu Thiện"
+    },
+    "lu_bu": {
+      "source": "呂布",
+      "vi": "Lữ Bố"
+    },
+    "ma_chao": {
+      "source": "馬超",
+      "vi": "Mã Siêu"
+    },
+    "ma_dai": {
+      "source": "馬岱",
+      "vi": "Mã Đại"
+    },
+    "ma_liang": {
+      "source": "馬良",
+      "vi": "Mã Lương"
+    },
+    "ma_su": {
+      "source": "馬謖",
+      "vi": "Mã Tốc"
+    },
+    "meng_da": {
+      "source": "孟達",
+      "vi": "Mạnh Đạt"
+    },
+    "mi_fang": {
+      "source": "糜芳",
+      "vi": "Mi Phương"
+    },
+    "mi_zhu": {
+      "source": "糜竺",
+      "vi": "Mi Trúc"
+    },
+    "pang_tong": {
+      "source": "龐統",
+      "vi": "Bàng Thống"
+    },
+    "qu_yi": {
+      "source": "麴義",
+      "vi": "Khúc Nghĩa"
+    },
+    "shamoke": {
+      "source": "沙摩柯",
+      "vi": "Sa Ma Kha"
+    },
+    "shan_jing": {
+      "source": "單經",
+      "vi": "Đan Kinh"
+    },
+    "shen_pei": {
+      "source": "審配",
+      "vi": "Thẩm Phối"
+    },
+    "shi_meng": {
+      "source": "石猛",
+      "vi": "Thạch Mãnh"
+    },
+    "song_xian": {
+      "source": "宋憲",
+      "vi": "Tống Hiến"
+    },
+    "sun_qian": {
+      "source": "孫乾",
+      "vi": "Tôn Càn"
+    },
+    "taishi_ci": {
+      "source": "太史慈",
+      "vi": "Thái Sử Từ"
+    },
+    "tao_qian": {
+      "source": "陶謙",
+      "vi": "Đào Khiêm"
+    },
+    "tian_feng": {
+      "source": "田豐",
+      "vi": "Điền Phong"
+    },
+    "tian_kai": {
+      "source": "田楷",
+      "vi": "Điền Khải"
+    },
+    "tian_yu": {
+      "source": "田豫",
+      "vi": "Điền Dự"
+    },
+    "wang_fu": {
+      "source": "王甫",
+      "vi": "Vương Phủ"
+    },
+    "wang_kai": {
+      "source": "王楷",
+      "vi": "Vương Khải"
+    },
+    "wang_ping": {
+      "source": "王平",
+      "vi": "Vương Bình"
+    },
+    "wei_xu": {
+      "source": "魏續",
+      "vi": "Ngụy Tục"
+    },
+    "wei_yan": {
+      "source": "魏延",
+      "vi": "Ngụy Diên"
+    },
+    "wen_chou": {
+      "source": "文醜",
+      "vi": "Văn Xú"
+    },
+    "wu_ban": {
+      "source": "吳班",
+      "vi": "Ngô Ban"
+    },
+    "wu_lan": {
+      "source": "吳蘭",
+      "vi": "Ngô Lan"
+    },
+    "wu_yi": {
+      "source": "吳懿",
+      "vi": "Ngô Ý"
+    },
+    "xia_kun": {
+      "source": "夏昆",
+      "vi": "Hạ Côn"
+    },
+    "xiahou_dun": {
+      "source": "夏侯惇",
+      "vi": "Hạ Hầu Đôn"
+    },
+    "xiahou_yuan": {
+      "source": "夏侯淵",
+      "vi": "Hạ Hầu Uyên"
+    },
+    "xu_chu": {
+      "source": "許褚",
+      "vi": "Hứa Chử"
+    },
+    "xu_dan": {
+      "source": "許耽",
+      "vi": "Hứa Đam"
+    },
+    "xu_sheng": {
+      "source": "徐盛",
+      "vi": "Từ Thịnh"
+    },
+    "xu_shu": {
+      "source": "徐庶",
+      "vi": "Từ Thứ"
+    },
+    "xu_si": {
+      "source": "許汜",
+      "vi": "Hứa Dĩ"
+    },
+    "xu_you": {
+      "source": "許攸",
+      "vi": "Hứa Du"
+    },
+    "xun_you": {
+      "source": "荀攸",
+      "vi": "Tuân Du"
+    },
+    "xun_yu": {
+      "source": "荀彧",
+      "vi": "Tuân Úc"
+    },
+    "yan_gang": {
+      "source": "嚴綱",
+      "vi": "Nghiêm Cương"
+    },
+    "yan_liang": {
+      "source": "顏良",
+      "vi": "Nhan Lương"
+    },
+    "yan_yan": {
+      "source": "嚴顏",
+      "vi": "Nghiêm Nhan"
+    },
+    "yi_ji": {
+      "source": "伊籍",
+      "vi": "Y Tịch"
+    },
+    "yu_jin": {
+      "source": "于禁",
+      "vi": "Vu Cấm"
+    },
+    "yuan_shao": {
+      "source": "袁紹",
+      "vi": "Viên Thiệu"
+    },
+    "yuan_shu": {
+      "source": "袁術",
+      "vi": "Viên Thuật"
+    },
+    "yuan_yin": {
+      "source": "袁胤",
+      "vi": "Viên Dận"
+    },
+    "yue_jin": {
+      "source": "樂進",
+      "vi": "Nhạc Tiến"
+    },
+    "yue_jiu": {
+      "source": "樂就",
+      "vi": "Nhạc Tựu"
+    },
+    "yue_lin": {
+      "source": "岳麟",
+      "vi": "Nhạc Lân"
+    },
+    "zhang_bao": {
+      "source": "張苞",
+      "vi": "Trương Bào"
+    },
+    "zhang_fei": {
+      "source": "張飛",
+      "vi": "Trương Phi"
+    },
+    "zhang_he": {
+      "source": "張郃",
+      "vi": "Trương Cáp"
+    },
+    "zhang_liao": {
+      "source": "張遼",
+      "vi": "Trương Liêu"
+    },
+    "zhang_nan": {
+      "source": "張南",
+      "vi": "Trương Nam"
+    },
+    "zhao_cen": {
+      "source": "趙岑",
+      "vi": "Triệu Sầm"
+    },
+    "zhao_lei": {
+      "source": "趙累",
+      "vi": "Triệu Lũy"
+    },
+    "zhao_yun": {
+      "source": "趙雲",
+      "vi": "Triệu Vân"
+    },
+    "zhou_cang": {
+      "source": "周倉",
+      "vi": "Chu Thương"
+    },
+    "zhuge_liang": {
+      "source": "諸葛亮",
+      "vi": "Gia Cát Lượng"
+    },
+    "zong_bao": {
+      "source": "宗寶",
+      "vi": "Tông Bảo"
+    },
+    "orig_p34": {
+      "source": "沙摩可",
+      "vi": "Sa Ma Kha"
+    },
+    "orig_p166": {
+      "source": "凌統",
+      "vi": "Lăng Thống"
+    },
+    "orig_p220": {
+      "source": "藩宮",
+      "vi": "Phiên Cung"
+    },
+    "orig_p223": {
+      "source": "趙何",
+      "vi": "Triệu Hà"
+    },
+    "orig_p228": {
+      "source": "董梁",
+      "vi": "Đổng Lương"
+    },
+    "orig_p234": {
+      "source": "程德",
+      "vi": "Trình Đức"
+    },
+    "orig_p235": {
+      "source": "張獲",
+      "vi": "Trương Hoạch"
+    },
+    "orig_p236": {
+      "source": "高蒼",
+      "vi": "Cao Thương"
+    },
+    "orig_p244": {
+      "source": "韓英",
+      "vi": "Hàn Anh"
+    },
+    "orig_p245": {
+      "source": "郭適",
+      "vi": "Quách Thích"
+    },
+    "orig_p375": {
+      "source": "李明",
+      "vi": "Lý Minh"
+    }
+  },
+  "item": {
+    "0": {
+      "source": "遁甲天書",
+      "vi": "Độn Giáp Thiên Thư"
+    },
+    "1": {
+      "source": "靑囊書",
+      "vi": "Thanh Nang Thư"
+    },
+    "2": {
+      "source": "鼓吹具",
+      "vi": "Nhạc cụ quân đội"
+    },
+    "3": {
+      "source": "孫子兵法",
+      "vi": "Tôn Tử Binh Pháp"
+    },
+    "4": {
+      "source": "孟德新書",
+      "vi": "Mạnh Đức Tân Thư"
+    },
+    "5": {
+      "source": "爪黃飛電",
+      "vi": "Trảo Hoàng Phi Điện"
+    },
+    "6": {
+      "source": "的盧",
+      "vi": "Đích Lô"
+    },
+    "7": {
+      "source": "赤兎馬",
+      "vi": "Xích Thố"
+    },
+    "8": {
+      "source": "玉璽",
+      "vi": "Ngọc tỷ"
+    },
+    "9": {
+      "source": "倚天劍",
+      "vi": "Ỷ Thiên Kiếm"
+    },
+    "10": {
+      "source": "靑釭劍",
+      "vi": "Thanh Công Kiếm"
+    },
+    "11": {
+      "source": "七星劍",
+      "vi": "Thất Tinh Kiếm"
+    },
+    "12": {
+      "source": "靑龍偃月刀",
+      "vi": "Thanh Long Yển Nguyệt Đao"
+    },
+    "13": {
+      "source": "三尖刀",
+      "vi": "Tam Tiêm Đao"
+    },
+    "14": {
+      "source": "方天畫戟",
+      "vi": "Phương Thiên Họa Kích"
+    },
+    "15": {
+      "source": "蛇矛",
+      "vi": "Xà Mâu"
+    },
+    "16": {
+      "source": "弓術指針書",
+      "vi": "Sách cung thuật"
+    },
+    "17": {
+      "source": "馬術指針書",
+      "vi": "Sách kỵ thuật"
+    },
+    "18": {
+      "source": "劍術指針書",
+      "vi": "Sách kiếm thuật"
+    },
+    "19": {
+      "source": "長槍",
+      "vi": "Trường thương"
+    },
+    "20": {
+      "source": "步兵車",
+      "vi": "Chiến xa bộ binh"
+    },
+    "21": {
+      "source": "連弩",
+      "vi": "Liên nỏ"
+    },
+    "22": {
+      "source": "投石機",
+      "vi": "Máy ném đá"
+    },
+    "23": {
+      "source": "馬鎧",
+      "vi": "Giáp ngựa"
+    },
+    "24": {
+      "source": "近衛鎧",
+      "vi": "Giáp cận vệ"
+    },
+    "25": {
+      "source": "武術敎本",
+      "vi": "Sách võ thuật"
+    },
+    "26": {
+      "source": "義俠敎本",
+      "vi": "Sách nghĩa hiệp"
+    },
+    "27": {
+      "source": "酒",
+      "vi": "Rượu"
+    },
+    "28": {
+      "source": "特級酒",
+      "vi": "Rượu thượng hạng"
+    },
+    "29": {
+      "source": "白乾兒",
+      "vi": "Rượu Bạch Càn"
+    },
+    "30": {
+      "source": "豆",
+      "vi": "Đậu"
+    },
+    "31": {
+      "source": "麥",
+      "vi": "Lúa mì"
+    },
+    "32": {
+      "source": "米",
+      "vi": "Gạo"
+    },
+    "33": {
+      "source": "爆彈",
+      "vi": "Bom"
+    },
+    "34": {
+      "source": "落石書",
+      "vi": "Sách Lạc Thạch"
+    },
+    "35": {
+      "source": "山崩書",
+      "vi": "Sách Sơn Băng"
+    },
+    "36": {
+      "source": "山津波書",
+      "vi": "Sách Sơn Hồng"
+    },
+    "37": {
+      "source": "渦潮書",
+      "vi": "Sách Oa Triều"
+    },
+    "38": {
+      "source": "濁流書",
+      "vi": "Sách Trọc Lưu"
+    },
+    "39": {
+      "source": "津波書",
+      "vi": "Sách Tân Ba"
+    },
+    "40": {
+      "source": "焦熱書",
+      "vi": "Sách Tiêu Nhiệt"
+    },
+    "41": {
+      "source": "火龍書",
+      "vi": "Sách Hỏa Long"
+    },
+    "42": {
+      "source": "業火書",
+      "vi": "Sách Nghiệp Hỏa"
+    },
+    "43": {
+      "source": "濃霧書",
+      "vi": "Sách Sương Mù"
+    },
+    "44": {
+      "source": "氣象書",
+      "vi": "Sách Khí Tượng"
+    },
+    "45": {
+      "source": "豪雨書",
+      "vi": "Sách Mưa Lớn"
+    },
+    "46": {
+      "source": "援隊書",
+      "vi": "Sách Viện Đội"
+    },
+    "47": {
+      "source": "援部書",
+      "vi": "Sách Viện Bộ"
+    },
+    "48": {
+      "source": "援軍書",
+      "vi": "Sách Viện Quân"
+    },
+    "49": {
+      "source": "平氣書",
+      "vi": "Sách Bình Khí"
+    },
+    "50": {
+      "source": "活氣書",
+      "vi": "Sách Hoạt Khí"
+    },
+    "51": {
+      "source": "勇氣書",
+      "vi": "Sách Dũng Khí"
+    },
+    "52": {
+      "source": "傷藥",
+      "vi": "Thuốc trị thương"
+    },
+    "53": {
+      "source": "漢方藥",
+      "vi": "Thuốc thảo dược"
+    },
+    "54": {
+      "source": "茶",
+      "vi": "Trà"
+    },
+    "55": {
+      "source": "勅命書",
+      "vi": "Chiếu thư"
+    },
+    "56": {
+      "source": "援軍報告",
+      "vi": "Báo cáo viện quân"
+    },
+    "57": {
+      "source": "雌雄一對劍",
+      "vi": "Song kiếm thư hùng"
+    },
+    "58": {
+      "source": "英傑劍",
+      "vi": "Anh Kiệt Kiếm"
+    },
+    "59": {
+      "source": "霸者劍",
+      "vi": "Bá Giả Kiếm"
+    },
+    "60": {
+      "source": "六韜",
+      "vi": "Lục Thao"
+    },
+    "61": {
+      "source": "三略",
+      "vi": "Tam Lược"
+    },
+    "62": {
+      "source": "吳子兵法",
+      "vi": "Ngô Tử Binh Pháp"
+    }
+  },
+  "strategy": {
+    "0": {
+      "source": "焦熱",
+      "vi": "Tiêu Nhiệt"
+    },
+    "1": {
+      "source": "火龍",
+      "vi": "Hỏa Long"
+    },
+    "2": {
+      "source": "猛火",
+      "vi": "Mãnh Hỏa"
+    },
+    "3": {
+      "source": "大焦熱",
+      "vi": "Đại Tiêu Nhiệt"
+    },
+    "4": {
+      "source": "大火龍",
+      "vi": "Đại Hỏa Long"
+    },
+    "5": {
+      "source": "漩渦",
+      "vi": "Xoáy nước"
+    },
+    "6": {
+      "source": "濁流",
+      "vi": "Trọc Lưu"
+    },
+    "7": {
+      "source": "海嘯",
+      "vi": "Hải Khiếu"
+    },
+    "8": {
+      "source": "大漩渦",
+      "vi": "Đại Xoáy Nước"
+    },
+    "9": {
+      "source": "大濁流",
+      "vi": "Đại Trọc Lưu"
+    },
+    "10": {
+      "source": "落石",
+      "vi": "Lạc Thạch"
+    },
+    "11": {
+      "source": "山崩",
+      "vi": "Sơn Băng"
+    },
+    "12": {
+      "source": "山洪",
+      "vi": "Sơn Hồng"
+    },
+    "13": {
+      "source": "大落石",
+      "vi": "Đại Lạc Thạch"
+    },
+    "14": {
+      "source": "大山崩",
+      "vi": "Đại Sơn Băng"
+    },
+    "15": {
+      "source": "假情報",
+      "vi": "Tin giả"
+    },
+    "16": {
+      "source": "偽兵",
+      "vi": "Nghi binh"
+    },
+    "17": {
+      "source": "偽裝",
+      "vi": "Ngụy trang"
+    },
+    "18": {
+      "source": "牽制",
+      "vi": "Kiềm chế"
+    },
+    "19": {
+      "source": "挑撥",
+      "vi": "Khiêu khích"
+    },
+    "20": {
+      "source": "欺壓",
+      "vi": "Áp chế"
+    },
+    "21": {
+      "source": "激勵",
+      "vi": "Khích lệ"
+    },
+    "22": {
+      "source": "支援",
+      "vi": "Chi viện"
+    },
+    "23": {
+      "source": "鼓舞",
+      "vi": "Cổ vũ"
+    },
+    "24": {
+      "source": "援助",
+      "vi": "Viện trợ"
+    },
+    "25": {
+      "source": "補給",
+      "vi": "Tiếp tế"
+    },
+    "26": {
+      "source": "救濟",
+      "vi": "Cứu tế"
+    },
+    "27": {
+      "source": "看護",
+      "vi": "Chăm sóc"
+    },
+    "28": {
+      "source": "治癒",
+      "vi": "Trị liệu"
+    },
+    "29": {
+      "source": "救命",
+      "vi": "Cứu mạng"
+    },
+    "30": {
+      "source": "大激勵",
+      "vi": "Đại Khích Lệ"
+    },
+    "31": {
+      "source": "大支援",
+      "vi": "Đại Chi Viện"
+    },
+    "32": {
+      "source": "大鼓舞",
+      "vi": "Đại Cổ Vũ"
+    },
+    "33": {
+      "source": "大援助",
+      "vi": "Đại Viện Trợ"
+    },
+    "34": {
+      "source": "大補給",
+      "vi": "Đại Tiếp Tế"
+    },
+    "35": {
+      "source": "大救濟",
+      "vi": "Đại Cứu Tế"
+    },
+    "36": {
+      "source": "爆發",
+      "vi": "Bộc phát"
+    }
+  },
+  "class": {
+    "0": {
+      "source": "短兵",
+      "vi": "Đoản binh"
+    },
+    "1": {
+      "source": "长兵",
+      "vi": "Trường binh"
+    },
+    "2": {
+      "source": "战车",
+      "vi": "Chiến xa"
+    },
+    "3": {
+      "source": "弓兵",
+      "vi": "Cung binh"
+    },
+    "4": {
+      "source": "连弩兵",
+      "vi": "Liên nỏ binh"
+    },
+    "5": {
+      "source": "发石车",
+      "vi": "Xe ném đá"
+    },
+    "6": {
+      "source": "轻骑兵",
+      "vi": "Khinh kỵ binh"
+    },
+    "7": {
+      "source": "重骑兵",
+      "vi": "Trọng kỵ binh"
+    },
+    "8": {
+      "source": "近卫队",
+      "vi": "Cận vệ"
+    },
+    "9": {
+      "source": "山贼",
+      "vi": "Sơn tặc"
+    },
+    "10": {
+      "source": "恶贼",
+      "vi": "Ác tặc"
+    },
+    "11": {
+      "source": "义贼",
+      "vi": "Nghĩa tặc"
+    },
+    "12": {
+      "source": "军乐队",
+      "vi": "Quân nhạc"
+    },
+    "13": {
+      "source": "猛兽兵团",
+      "vi": "Mãnh thú binh"
+    },
+    "14": {
+      "source": "武术家",
+      "vi": "Võ thuật gia"
+    },
+    "15": {
+      "source": "妖术师",
+      "vi": "Yêu thuật sư"
+    },
+    "16": {
+      "source": "异民族",
+      "vi": "Dị tộc"
+    },
+    "17": {
+      "source": "民众",
+      "vi": "Dân chúng"
+    },
+    "18": {
+      "source": "运输队",
+      "vi": "Đội vận tải"
+    }
+  },
+  "terrain": {
+    "0": {
+      "source": "平原",
+      "vi": "Đồng bằng"
+    },
+    "1": {
+      "source": "树林",
+      "vi": "Rừng"
+    },
+    "2": {
+      "source": "山地",
+      "vi": "Núi"
+    },
+    "3": {
+      "source": "河流",
+      "vi": "Sông"
+    },
+    "4": {
+      "source": "桥梁",
+      "vi": "Cầu"
+    },
+    "5": {
+      "source": "城墙",
+      "vi": "Tường thành"
+    },
+    "6": {
+      "source": "城内",
+      "vi": "Nội thành"
+    },
+    "7": {
+      "source": "草地",
+      "vi": "Đồng cỏ"
+    },
+    "8": {
+      "source": "村庄",
+      "vi": "Thôn làng"
+    },
+    "9": {
+      "source": "悬崖",
+      "vi": "Vách đá"
+    },
+    "10": {
+      "source": "城门",
+      "vi": "Cổng thành"
+    },
+    "11": {
+      "source": "荒地",
+      "vi": "Đất hoang"
+    },
+    "12": {
+      "source": "栅栏",
+      "vi": "Hàng rào"
+    },
+    "13": {
+      "source": "鹿砦",
+      "vi": "Chướng ngại"
+    },
+    "14": {
+      "source": "兵营",
+      "vi": "Doanh trại"
+    },
+    "15": {
+      "source": "粮仓",
+      "vi": "Kho lương"
+    },
+    "16": {
+      "source": "宝物库",
+      "vi": "Kho báu"
+    },
+    "17": {
+      "source": "房舍",
+      "vi": "Nhà"
+    },
+    "18": {
+      "source": "火",
+      "vi": "Lửa"
+    },
+    "19": {
+      "source": "水",
+      "vi": "Nước"
+    }
+  },
+  "battle": {
+    "c0_s0_b5": {
+      "source": "汜水關之戰",
+      "vi": "Trận Tỵ Thủy Quan"
+    },
+    "c0_s0_b7": {
+      "source": "虎牢關之戰",
+      "vi": "Trận Hổ Lao Quan"
+    },
+    "c1_s0_b11": {
+      "source": "清河之戰",
+      "vi": "Trận Thanh Hà"
+    },
+    "c1_s0_b13": {
+      "source": "巨鹿之戰",
+      "vi": "Trận Cự Lộc"
+    },
+    "c1_s0_b15": {
+      "source": "界橋之戰",
+      "vi": "Trận Giới Kiều"
+    },
+    "c1_s0_b15_f133": {
+      "source": "界橋之戰",
+      "vi": "Trận Giới Kiều"
+    },
+    "c1_s0_b4": {
+      "source": "廣川之戰",
+      "vi": "Trận Quảng Xuyên"
+    },
+    "c1_s0_b6": {
+      "source": "信都之戰",
+      "vi": "Trận Tín Đô"
+    },
+    "c1_s1_b3": {
+      "source": "北海之戰",
+      "vi": "Trận Bắc Hải"
+    },
+    "c1_s1_b5": {
+      "source": "徐州之戰",
+      "vi": "Trận Từ Châu"
+    },
+    "c1_s1_b7": {
+      "source": "小沛之戰",
+      "vi": "Trận Tiểu Bái"
+    },
+    "c1_s2_b12": {
+      "source": "淮南之戰",
+      "vi": "Trận Hoài Nam"
+    },
+    "c1_s2_b3": {
+      "source": "泰山之戰",
+      "vi": "Trận Thái Sơn"
+    },
+    "c1_s2_b4": {
+      "source": "彭城之戰",
+      "vi": "Trận Bành Thành"
+    },
+    "c1_s2_b5": {
+      "source": "夏丘之戰",
+      "vi": "Trận Hạ Khâu"
+    },
+    "c1_s3_b1": {
+      "source": "夏丘之戰",
+      "vi": "Trận Hạ Khâu"
+    },
+    "c1_s3_b2": {
+      "source": "彭城之戰",
+      "vi": "Trận Bành Thành"
+    },
+    "c1_s3_b4": {
+      "source": "下邳之戰",
+      "vi": "Trận Hạ Bì"
+    },
+    "c1_s4_b13": {
+      "source": "廣陵之戰",
+      "vi": "Trận Quảng Lăng"
+    },
+    "c1_s4_b15": {
+      "source": "徐州之戰",
+      "vi": "Trận Từ Châu"
+    },
+    "c2_s0_b11": {
+      "source": "穎川之戰",
+      "vi": "Trận Dĩnh Xuyên"
+    },
+    "c2_s0_b16": {
+      "source": "汝南之戰",
+      "vi": "Trận Nhữ Nam"
+    },
+    "c2_s0_b8": {
+      "source": "兗州之戰",
+      "vi": "Trận Duyện Châu"
+    },
+    "c2_s0_b9": {
+      "source": "古城之戰",
+      "vi": "Trận Cổ Thành"
+    },
+    "c2_s1_b16": {
+      "source": "南陽之戰",
+      "vi": "Trận Nam Dương"
+    },
+    "c2_s1_b7": {
+      "source": "江夏之戰",
+      "vi": "Trận Giang Hạ"
+    },
+    "c2_s3_b2": {
+      "source": "博望坡之戰",
+      "vi": "Trận Bác Vọng Pha"
+    },
+    "c2_s3_b3": {
+      "source": "新野之戰",
+      "vi": "Trận Tân Dã"
+    },
+    "c2_s3_b6": {
+      "source": "襄陽之戰",
+      "vi": "Trận Tương Dương"
+    },
+    "c2_s3_b7": {
+      "source": "長阪坡Ⅰ之戰",
+      "vi": "Trận Trường Bản I"
+    },
+    "c2_s3_b7_2": {
+      "source": "長阪坡Ⅱ之戰",
+      "vi": "Trận Trường Bản II"
+    },
+    "c3_s0_b10": {
+      "source": "桂陽之戰",
+      "vi": "Trận Quế Dương"
+    },
+    "c3_s0_b13": {
+      "source": "長沙之戰",
+      "vi": "Trận Trường Sa"
+    },
+    "c3_s0_b2": {
+      "source": "江陵之戰",
+      "vi": "Trận Giang Lăng"
+    },
+    "c3_s0_b8": {
+      "source": "零陵之戰",
+      "vi": "Trận Linh Lăng"
+    },
+    "c3_s0_b9": {
+      "source": "武陵之戰",
+      "vi": "Trận Vũ Lăng"
+    },
+    "c3_s1_b5": {
+      "source": "公安之戰",
+      "vi": "Trận Công An"
+    },
+    "c3_s2_b10": {
+      "source": "雒之戰",
+      "vi": "Trận Lạc Thành"
+    },
+    "c3_s2_b14": {
+      "source": "葭萌關Ⅰ之戰",
+      "vi": "Trận Hà Manh Quan I"
+    },
+    "c3_s2_b16": {
+      "source": "成都之戰",
+      "vi": "Trận Thành Đô"
+    },
+    "c3_s2_b6": {
+      "source": "雒之戰",
+      "vi": "Trận Lạc Thành"
+    },
+    "c3_s3_b10": {
+      "source": "天蕩山之戰",
+      "vi": "Trận Thiên Đãng Sơn"
+    },
+    "c3_s3_b12": {
+      "source": "漢水之戰",
+      "vi": "Trận Hán Thủy"
+    },
+    "c3_s3_b14": {
+      "source": "陽平關之戰",
+      "vi": "Trận Dương Bình Quan"
+    },
+    "c3_s3_b2": {
+      "source": "瓦口關Ⅰ之戰",
+      "vi": "Trận Ngõa Khẩu Quan I"
+    },
+    "c3_s3_b2_2": {
+      "source": "瓦口關Ⅱ之戰",
+      "vi": "Trận Ngõa Khẩu Quan II"
+    },
+    "c3_s3_b4": {
+      "source": "葭萌關Ⅱ之戰",
+      "vi": "Trận Hà Manh Quan II"
+    },
+    "c3_s3_b6": {
+      "source": "定軍山之戰",
+      "vi": "Trận Định Quân Sơn"
+    },
+    "c3_s3_b8": {
+      "source": "天蕩山之戰",
+      "vi": "Trận Thiên Đãng Sơn"
+    },
+    "c3_s4_b0": {
+      "source": "麥之戰",
+      "vi": "Trận Mạch Thành"
+    },
+    "c3_s4_b4": {
+      "source": "西陵之戰",
+      "vi": "Trận Tây Lăng"
+    },
+    "c3_s4_b6": {
+      "source": "彝陵之戰",
+      "vi": "Trận Di Lăng"
+    },
+    "c4_s0_b10": {
+      "source": "宛Ⅰ之戰",
+      "vi": "Trận Uyển Thành I"
+    },
+    "c4_s0_b11": {
+      "source": "宛Ⅱ之戰",
+      "vi": "Trận Uyển Thành II"
+    },
+    "c4_s0_b5": {
+      "source": "襄陽之戰",
+      "vi": "Trận Tương Dương"
+    },
+    "c4_s0_b7": {
+      "source": "新野之戰",
+      "vi": "Trận Tân Dã"
+    },
+    "c4_s0_b8": {
+      "source": "南郡之戰",
+      "vi": "Trận Nam Quận"
+    },
+    "c4_s1_b2": {
+      "source": "陳倉之戰",
+      "vi": "Trận Trần Thương"
+    },
+    "c4_s1_b2_f38": {
+      "source": "陳倉之戰",
+      "vi": "Trận Trần Thương"
+    },
+    "c4_s1_b3": {
+      "source": "長安之戰",
+      "vi": "Trận Trường An"
+    },
+    "c4_s1_b3_f38": {
+      "source": "長安之戰",
+      "vi": "Trận Trường An"
+    },
+    "c4_s1_b5": {
+      "source": "洛陽之戰",
+      "vi": "Trận Lạc Dương"
+    },
+    "c4_s1_b6": {
+      "source": "許昌Ⅰ之戰",
+      "vi": "Trận Hứa Xương I"
+    },
+    "c4_s1_b7": {
+      "source": "許昌Ⅱ之戰",
+      "vi": "Trận Hứa Xương II"
+    },
+    "c4_s2_b2": {
+      "source": "鄴Ⅰ之戰",
+      "vi": "Trận Nghiệp Thành I"
+    },
+    "c4_s2_b2_f218": {
+      "source": "鄴Ⅰ之戰",
+      "vi": "Trận Nghiệp Thành I"
+    },
+    "c4_s2_b3": {
+      "source": "鄴Ⅱ之戰",
+      "vi": "Trận Nghiệp Thành II"
+    },
+    "c4_s2_b3_f218": {
+      "source": "鄴Ⅱ之戰",
+      "vi": "Trận Nghiệp Thành II"
+    },
+    "c4_s2_b4": {
+      "source": "鄴Ⅲ之戰",
+      "vi": "Trận Nghiệp Thành III"
+    },
+    "c4_s2_b4_f218": {
+      "source": "鄴Ⅲ之戰",
+      "vi": "Trận Nghiệp Thành III"
+    }
+  },
+  "speaker": {
+    "hua_xiong": {
+      "source": "華雄",
+      "vi": "Hoa Hùng"
+    },
+    "li_su": {
+      "source": "李肅",
+      "vi": "Lý Túc"
+    },
+    "zhang_fei": {
+      "source": "張飛",
+      "vi": "Trương Phi"
+    },
+    "guan_yu": {
+      "source": "關羽",
+      "vi": "Quan Vũ"
+    },
+    "liu_bei": {
+      "source": "劉備",
+      "vi": "Lưu Bị"
+    },
+    "lu_bu": {
+      "source": "呂布",
+      "vi": "Lữ Bố"
+    },
+    "hou_cheng": {
+      "source": "侯成",
+      "vi": "Hầu Thành"
+    },
+    "jian_yong": {
+      "source": "簡雍",
+      "vi": "Giản Ung"
+    },
+    "feng_ji": {
+      "source": "逢紀",
+      "vi": "Phùng Kỷ"
+    },
+    "orig_p220": {
+      "source": "藩宮",
+      "vi": "Phiên Cung"
+    },
+    "chunyu_qiong": {
+      "source": "淳于瓊",
+      "vi": "Thuần Vu Quỳnh"
+    },
+    "yan_gang": {
+      "source": "嚴綱",
+      "vi": "Nghiêm Cương"
+    },
+    "qu_yi": {
+      "source": "麴義",
+      "vi": "Khúc Nghĩa"
+    },
+    "yan_liang": {
+      "source": "顏良",
+      "vi": "Nhan Lương"
+    },
+    "zhang_he": {
+      "source": "張郃",
+      "vi": "Trương Cáp"
+    },
+    "公孫越": {
+      "source": "公孫越",
+      "vi": "Công Tôn Việt"
+    },
+    "guan_chun": {
+      "source": "關純",
+      "vi": "Quan Thuần"
+    },
+    "geng_wu": {
+      "source": "耿武",
+      "vi": "Cảnh Vũ"
+    },
+    "yuan_shao": {
+      "source": "袁紹",
+      "vi": "Viên Thiệu"
+    },
+    "wen_chou": {
+      "source": "文醜",
+      "vi": "Văn Xú"
+    },
+    "gongsun_zan": {
+      "source": "公孫瓚",
+      "vi": "Công Tôn Toản"
+    },
+    "陳蔣": {
+      "source": "陳蔣",
+      "vi": "Trần Tưởng"
+    },
+    "zhao_yun": {
+      "source": "趙雲",
+      "vi": "Triệu Vân"
+    },
+    "ju_shou": {
+      "source": "沮授",
+      "vi": "Thư Thụ"
+    },
+    "tian_feng": {
+      "source": "田豐",
+      "vi": "Điền Phong"
+    },
+    "guo_tu": {
+      "source": "郭圖",
+      "vi": "Quách Đồ"
+    },
+    "guan_hai": {
+      "source": "管亥",
+      "vi": "Quản Hợi"
+    },
+    "kong_rong": {
+      "source": "孔融",
+      "vi": "Khổng Dung"
+    },
+    "taishi_ci": {
+      "source": "太史慈",
+      "vi": "Thái Sử Từ"
+    },
+    "孟肅": {
+      "source": "孟肅",
+      "vi": "Mạnh Túc"
+    },
+    "yu_jin": {
+      "source": "于禁",
+      "vi": "Vu Cấm"
+    },
+    "xiahou_yuan": {
+      "source": "夏侯淵",
+      "vi": "Hạ Hầu Uyên"
+    },
+    "cao_cao": {
+      "source": "曹操",
+      "vi": "Tào Tháo"
+    },
+    "orig_p375": {
+      "source": "李明",
+      "vi": "Lý Minh"
+    },
+    "sun_qian": {
+      "source": "孫乾",
+      "vi": "Tôn Càn"
+    },
+    "orig_p223": {
+      "source": "趙何",
+      "vi": "Triệu Hà"
+    },
+    "orig_p228": {
+      "source": "董梁",
+      "vi": "Đổng Lương"
+    },
+    "ji_ling": {
+      "source": "紀靈",
+      "vi": "Kỷ Linh"
+    },
+    "mi_zhu": {
+      "source": "糜竺",
+      "vi": "Mi Trúc"
+    },
+    "chen_gong": {
+      "source": "陳宮",
+      "vi": "Trần Cung"
+    },
+    "zhang_liao": {
+      "source": "張遼",
+      "vi": "Trương Liêu"
+    },
+    "xun_yu": {
+      "source": "荀彧",
+      "vi": "Tuân Úc"
+    },
+    "gao_shun": {
+      "source": "高順",
+      "vi": "Cao Thuận"
+    },
+    "wei_xu": {
+      "source": "魏續",
+      "vi": "Ngụy Tục"
+    },
+    "song_xian": {
+      "source": "宋憲",
+      "vi": "Tống Hiến"
+    },
+    "yuan_shu": {
+      "source": "袁術",
+      "vi": "Viên Thuật"
+    },
+    "che_zhou": {
+      "source": "車冑",
+      "vi": "Xa Trụ"
+    },
+    "mi_fang": {
+      "source": "糜芳",
+      "vi": "Mi Phương"
+    },
+    "蔡陽": {
+      "source": "蔡陽",
+      "vi": "Sái Dương"
+    },
+    "guan_ping": {
+      "source": "關平",
+      "vi": "Quan Bình"
+    },
+    "zhou_cang": {
+      "source": "周倉",
+      "vi": "Chu Thương"
+    },
+    "cao_ren": {
+      "source": "曹仁",
+      "vi": "Tào Nhân"
+    },
+    "liu_pi": {
+      "source": "劉辟",
+      "vi": "Lưu Tích"
+    },
+    "xu_chu": {
+      "source": "許褚",
+      "vi": "Hứa Chử"
+    },
+    "張武": {
+      "source": "張武",
+      "vi": "Trương Vũ"
+    },
+    "陳孫": {
+      "source": "陳孫",
+      "vi": "Trần Tôn"
+    },
+    "呂曠": {
+      "source": "呂曠",
+      "vi": "Lữ Khoáng"
+    },
+    "xu_shu": {
+      "source": "徐庶",
+      "vi": "Từ Thứ"
+    },
+    "呂翔": {
+      "source": "呂翔",
+      "vi": "Lữ Tường"
+    },
+    "zhuge_liang": {
+      "source": "諸葛亮",
+      "vi": "Gia Cát Lượng"
+    },
+    "li_dian": {
+      "source": "李典",
+      "vi": "Lý Điển"
+    },
+    "韓浩": {
+      "source": "韓浩",
+      "vi": "Hàn Hạo"
+    },
+    "xiahou_dun": {
+      "source": "夏侯惇",
+      "vi": "Hạ Hầu Đôn"
+    },
+    "徐晃": {
+      "source": "徐晃",
+      "vi": "Từ Hoảng"
+    },
+    "蔡瑁": {
+      "source": "蔡瑁",
+      "vi": "Sái Mạo"
+    },
+    "張允": {
+      "source": "張允",
+      "vi": "Trương Doãn"
+    },
+    "夏侯恩": {
+      "source": "夏侯恩",
+      "vi": "Hạ Hầu Ân"
+    },
+    "陳矯": {
+      "source": "陳矯",
+      "vi": "Trần Kiểu"
+    },
+    "周瑜": {
+      "source": "周瑜",
+      "vi": "Chu Du"
+    },
+    "gan_ning": {
+      "source": "甘寧",
+      "vi": "Cam Ninh"
+    },
+    "呂蒙": {
+      "source": "呂蒙",
+      "vi": "Lữ Mông"
+    },
+    "劉度": {
+      "source": "劉度",
+      "vi": "Lưu Độ"
+    },
+    "劉賢": {
+      "source": "劉賢",
+      "vi": "Lưu Hiền"
+    },
+    "邢道榮": {
+      "source": "邢道榮",
+      "vi": "Hình Đạo Vinh"
+    },
+    "gong_zhi": {
+      "source": "鞏志",
+      "vi": "Củng Chí"
+    },
+    "金旋": {
+      "source": "金旋",
+      "vi": "Kim Toàn"
+    },
+    "楊彥": {
+      "source": "楊彥",
+      "vi": "Dương Ngạn"
+    },
+    "吳祖": {
+      "source": "吳祖",
+      "vi": "Ngô Tổ"
+    },
+    "趙範": {
+      "source": "趙範",
+      "vi": "Triệu Phạm"
+    },
+    "陳應": {
+      "source": "陳應",
+      "vi": "Trần Ứng"
+    },
+    "鮑龍": {
+      "source": "鮑龍",
+      "vi": "Bào Long"
+    },
+    "liu_feng": {
+      "source": "劉封",
+      "vi": "Lưu Phong"
+    },
+    "韓玄": {
+      "source": "韓玄",
+      "vi": "Hàn Huyền"
+    },
+    "huang_zhong": {
+      "source": "黃忠",
+      "vi": "Hoàng Trung"
+    },
+    "wei_yan": {
+      "source": "魏延",
+      "vi": "Ngụy Diên"
+    },
+    "楊齡": {
+      "source": "楊齡",
+      "vi": "Dương Linh"
+    },
+    "孫瑜": {
+      "source": "孫瑜",
+      "vi": "Tôn Du"
+    },
+    "劉貴": {
+      "source": "劉貴",
+      "vi": "Lưu Quý"
+    },
+    "wu_yi": {
+      "source": "吳懿",
+      "vi": "Ngô Ý"
+    },
+    "pang_tong": {
+      "source": "龐統",
+      "vi": "Bàng Thống"
+    },
+    "張任": {
+      "source": "張任",
+      "vi": "Trương Nhiệm"
+    },
+    "冷苞": {
+      "source": "冷苞",
+      "vi": "Lãnh Bao"
+    },
+    "wu_lan": {
+      "source": "吳蘭",
+      "vi": "Ngô Lan"
+    },
+    "lei_tong": {
+      "source": "雷銅",
+      "vi": "Lôi Đồng"
+    },
+    "楊懷": {
+      "source": "楊懷",
+      "vi": "Dương Hoài"
+    },
+    "高沛": {
+      "source": "高沛",
+      "vi": "Cao Bái"
+    },
+    "li_yan": {
+      "source": "李嚴",
+      "vi": "Lý Nghiêm"
+    },
+    "fei_guan": {
+      "source": "費觀",
+      "vi": "Phí Quan"
+    },
+    "張魯": {
+      "source": "張魯",
+      "vi": "Trương Lỗ"
+    },
+    "ma_chao": {
+      "source": "馬超",
+      "vi": "Mã Siêu"
+    },
+    "劉璋": {
+      "source": "劉璋",
+      "vi": "Lưu Chương"
+    },
+    "meng_da": {
+      "source": "孟達",
+      "vi": "Mạnh Đạt"
+    },
+    "fa_zheng": {
+      "source": "法正",
+      "vi": "Pháp Chính"
+    },
+    "huang_quan": {
+      "source": "黃權",
+      "vi": "Hoàng Quyền"
+    },
+    "huo_jun": {
+      "source": "霍峻",
+      "vi": "Hoắc Tuấn"
+    },
+    "wu_ban": {
+      "source": "吳班",
+      "vi": "Ngô Ban"
+    },
+    "chen_shi": {
+      "source": "陳式",
+      "vi": "Trần Thức"
+    },
+    "orig_p34": {
+      "source": "沙摩可",
+      "vi": "Sa Ma Kha"
+    },
+    "夏侯德": {
+      "source": "夏侯德",
+      "vi": "Hạ Hầu Đức"
+    },
+    "yan_yan": {
+      "source": "嚴顏",
+      "vi": "Nghiêm Nhan"
+    },
+    "wang_ping": {
+      "source": "王平",
+      "vi": "Vương Bình"
+    },
+    "cao_hong": {
+      "source": "曹洪",
+      "vi": "Tào Hồng"
+    },
+    "曹彰": {
+      "source": "曹彰",
+      "vi": "Tào Chương"
+    },
+    "龐德": {
+      "source": "龐德",
+      "vi": "Bàng Đức"
+    },
+    "司馬懿": {
+      "source": "司馬懿",
+      "vi": "Tư Mã Ý"
+    },
+    "zhao_lei": {
+      "source": "趙累",
+      "vi": "Triệu Lũy"
+    },
+    "wang_fu": {
+      "source": "王甫",
+      "vi": "Vương Phủ"
+    },
+    "孫桓": {
+      "source": "孫桓",
+      "vi": "Tôn Hoàn"
+    },
+    "guan_xing": {
+      "source": "關興",
+      "vi": "Quan Hưng"
+    },
+    "zhang_bao": {
+      "source": "張苞",
+      "vi": "Trương Bào"
+    },
+    "liu_shan": {
+      "source": "劉禪",
+      "vi": "Lưu Thiện"
+    },
+    "謝旌": {
+      "source": "謝旌",
+      "vi": "Tạ Tinh"
+    },
+    "李異": {
+      "source": "李異",
+      "vi": "Lý Dị"
+    },
+    "陸遜": {
+      "source": "陸遜",
+      "vi": "Lục Tốn"
+    },
+    "韓當": {
+      "source": "韓當",
+      "vi": "Hàn Đương"
+    },
+    "ma_liang": {
+      "source": "馬良",
+      "vi": "Mã Lương"
+    },
+    "周泰": {
+      "source": "周泰",
+      "vi": "Chu Thái"
+    },
+    "夏侯尚": {
+      "source": "夏侯尚",
+      "vi": "Hạ Hầu Thượng"
+    },
+    "yue_jin": {
+      "source": "樂進",
+      "vi": "Nhạc Tiến"
+    },
+    "郝昭": {
+      "source": "郝昭",
+      "vi": "Hác Chiêu"
+    },
+    "jiang_wei": {
+      "source": "姜維",
+      "vi": "Khương Duy"
+    },
+    "orig_p235": {
+      "source": "張獲",
+      "vi": "Trương Hoạch"
+    },
+    "orig_p234": {
+      "source": "程德",
+      "vi": "Trình Đức"
+    },
+    "orig_p236": {
+      "source": "高蒼",
+      "vi": "Cao Thương"
+    },
+    "曹真": {
+      "source": "曹真",
+      "vi": "Tào Chân"
+    },
+    "曹丕": {
+      "source": "曹丕",
+      "vi": "Tào Phi"
+    },
+    "弓兵隊": {
+      "source": "弓兵隊",
+      "vi": "Đội cung binh"
+    },
+    "曹植": {
+      "source": "曹植",
+      "vi": "Tào Thực"
+    },
+    "董卓": {
+      "source": "董卓",
+      "vi": "Đổng Trác"
+    },
+    "獻帝": {
+      "source": "獻帝",
+      "vi": "Hiến Đế"
+    },
+    "李儒": {
+      "source": "李儒",
+      "vi": "Lý Nho"
+    },
+    "董承": {
+      "source": "董承",
+      "vi": "Đổng Thừa"
+    },
+    "tao_qian": {
+      "source": "陶謙",
+      "vi": "Đào Khiêm"
+    },
+    "武官": {
+      "source": "武官",
+      "vi": "Võ quan"
+    },
+    "使者": {
+      "source": "使者",
+      "vi": "Sứ giả"
+    },
+    "orig_p244": {
+      "source": "韓英",
+      "vi": "Hàn Anh"
+    },
+    "orig_p245": {
+      "source": "郭適",
+      "vi": "Quách Thích"
+    },
+    "道具屋": {
+      "source": "道具屋",
+      "vi": "Cửa hàng vật phẩm"
+    },
+    "文官": {
+      "source": "文官",
+      "vi": "Văn quan"
+    },
+    "農民": {
+      "source": "農民",
+      "vi": "Nông dân"
+    },
+    "yuan_yin": {
+      "source": "袁胤",
+      "vi": "Viên Dận"
+    },
+    "cheng_yu": {
+      "source": "程昱",
+      "vi": "Trình Dục"
+    },
+    "guo_jia": {
+      "source": "郭嘉",
+      "vi": "Quách Gia"
+    },
+    "陳登": {
+      "source": "陳登",
+      "vi": "Trần Đăng"
+    },
+    "宮吏": {
+      "source": "宮吏",
+      "vi": "Cung lại"
+    },
+    "滿寵": {
+      "source": "滿寵",
+      "vi": "Mãn Sủng"
+    },
+    "shen_pei": {
+      "source": "審配",
+      "vi": "Thẩm Phối"
+    },
+    "劉表": {
+      "source": "劉表",
+      "vi": "Lưu Biểu"
+    },
+    "蒯越": {
+      "source": "蒯越",
+      "vi": "Khoái Việt"
+    },
+    "yi_ji": {
+      "source": "伊籍",
+      "vi": "Y Tịch"
+    },
+    "孫權": {
+      "source": "孫權",
+      "vi": "Tôn Quyền"
+    },
+    "劉琦": {
+      "source": "劉琦",
+      "vi": "Lưu Kỳ"
+    },
+    "司馬徽": {
+      "source": "司馬徽",
+      "vi": "Tư Mã Huy"
+    },
+    "童子": {
+      "source": "童子",
+      "vi": "Đồng tử"
+    },
+    "諸葛均": {
+      "source": "諸葛均",
+      "vi": "Gia Cát Quân"
+    },
+    "宋忠": {
+      "source": "宋忠",
+      "vi": "Tống Trung"
+    },
+    "xun_you": {
+      "source": "荀攸",
+      "vi": "Tuân Du"
+    },
+    "魯肅": {
+      "source": "魯肅",
+      "vi": "Lỗ Túc"
+    },
+    "ma_su": {
+      "source": "馬謖",
+      "vi": "Mã Tốc"
+    },
+    "jiang_wan": {
+      "source": "蔣琬",
+      "vi": "Tưởng Uyển"
+    },
+    "fei_yi": {
+      "source": "費禕",
+      "vi": "Phí Y"
+    },
+    "官差": {
+      "source": "官差",
+      "vi": "Quan sai"
+    },
+    "商人": {
+      "source": "商人",
+      "vi": "Thương nhân"
+    },
+    "張松": {
+      "source": "張松",
+      "vi": "Trương Tùng"
+    },
+    "liao_hua": {
+      "source": "廖化",
+      "vi": "Liêu Hóa"
+    },
+    "張衛": {
+      "source": "張衛",
+      "vi": "Trương Vệ"
+    },
+    "楊松": {
+      "source": "楊松",
+      "vi": "Dương Tùng"
+    },
+    "ma_dai": {
+      "source": "馬岱",
+      "vi": "Mã Đại"
+    },
+    "賈詡": {
+      "source": "賈詡",
+      "vi": "Giả Hủ"
+    },
+    "諸葛瑾": {
+      "source": "諸葛瑾",
+      "vi": "Gia Cát Cẩn"
+    },
+    "orig_p166": {
+      "source": "凌統",
+      "vi": "Lăng Thống"
+    },
+    "xu_sheng": {
+      "source": "徐盛",
+      "vi": "Từ Thịnh"
+    },
+    "person_372": {
+      "source": "？？？",
+      "vi": "???"
+    },
+    "劉琮": {
+      "source": "劉琮",
+      "vi": "Lưu Tông"
+    },
+    "旅客": {
+      "source": "旅客",
+      "vi": "Lữ khách"
+    },
+    "文聘": {
+      "source": "文聘",
+      "vi": "Văn Sính"
+    },
+    "王威": {
+      "source": "王威",
+      "vi": "Vương Uy"
+    },
+    "鄧賢": {
+      "source": "鄧賢",
+      "vi": "Đặng Hiền"
+    },
+    "ding_feng": {
+      "source": "丁奉",
+      "vi": "Đinh Phụng"
+    }
+  }
+}
