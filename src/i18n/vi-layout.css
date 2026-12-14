@@ -77,3 +77,7 @@ html[data-locale="vi-VN"] #mode-picker .mode-choice b { font-size: 22px; }
 html[data-locale="vi-VN"] #mode-picker .mode-choice span { font: 18px/1.2 var(--vi-font); }
 html[data-locale="vi-VN"] body.touch #screen .title-card h1 { font-size: calc(26px / var(--stage-scale)); }
 html[data-locale="vi-VN"] #stage .card.result { width: min(560px,calc(var(--stage-width) - 24px)); }
+
+html[data-locale="vi-VN"] body.touch #screen .title-card .row .btn { min-height: var(--touch-size); }
+html[data-locale="vi-VN"] body.touch #screen .room-controls .btn { min-height: var(--touch-size); }
+html[data-locale="vi-VN"] #stage #talk:focus-within { overscroll-behavior: contain; }

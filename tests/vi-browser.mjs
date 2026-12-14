@@ -1,0 +1,129 @@
+// Real frontend acceptance on title and first battle (no fake game state).
+import assert from 'node:assert/strict';
+import { mkdirSync } from 'node:fs';
+import { chromium } from 'playwright-core';
+import { executablePath } from '../tools/browser.mjs';
+import { boardPoint } from './board-point.mjs';
+const base = process.env.BASE ?? 'http://127.0.0.1:5273';
+const browser = await chromium.launch({ executablePath, args:['--no-sandbox','--use-gl=swiftshader','--enable-unsafe-swiftshader'] });
+const shots = process.env.SHOTS ?? 'artifacts/vi';
+mkdirSync(shots,{recursive:true});
+const ready = async page => {
+  await page.locator('#screen .title-card').waitFor();
+  await page.evaluate(() => document.fonts.ready);
+};
+const boxCheck = async (page, selector, parentSelector, touch=false) => {
+  const rows = await page.evaluate(({selector,parentSelector}) => {
+    const parent=document.querySelector(parentSelector).getBoundingClientRect();
+    return [...document.querySelectorAll(selector)].filter(e=>e.getClientRects().length).map(e=>{
+      const b=e.getBoundingClientRect(), range=new Range();
+      range.selectNodeContents(e);
+      return {name:e.innerText, inside:b.left>=parent.left-.6&&b.right<=parent.right+.6&&b.top>=parent.top-.6&&b.bottom<=parent.bottom+.6,
+        visible:b.left>=-.6&&b.right<=innerWidth+.6&&b.top>=-.6&&b.bottom<=innerHeight+.6,
+        width:b.width,height:b.height,
+        textFits:[...range.getClientRects()].every(t=>t.left>=b.left-.6&&t.right<=b.right+.6&&t.top>=b.top-.6&&t.bottom<=b.bottom+.6)};
+    });
+  },{selector,parentSelector});
+  assert.ok(rows.length,selector);
+  for (const row of rows) {
+    assert.ok(row.inside&&row.visible&&row.textFits,JSON.stringify(row));
+    if(touch) assert.ok(row.width>=43.5&&row.height>=43.5,JSON.stringify(row));
+  }
+};
+try {
+  for (const [tag,width,height,touch,dpr] of [['desktop',1280,800,false,1],['wide',1920,1080,false,1],['portrait',390,844,true,2],['small',320,568,true,2],['landscape',844,390,true,2]]) {
+    const context=await browser.newContext({viewport:{width,height},hasTouch:touch,isMobile:touch,deviceScaleFactor:dpr});
+    const page=await context.newPage();
+    await page.goto(base);
+    await ready(page);
+    const language=page.locator('[data-go=script]');
+    await language.click();
+    await language.click();
+    await page.waitForFunction(()=>document.documentElement.lang==='vi-VN');
+    await page.locator('#screen h1').filter({hasText:'Tam Quốc Chí Anh Kiệt Truyện'}).waitFor();
+    await page.reload();
+    await ready(page);
+    assert.equal(await page.locator('html').getAttribute('lang'),'vi-VN');
+    assert.ok(await page.evaluate(()=>document.fonts.check('20px PixelVN','Tiếng Việt đầy đủ dấu: Ắ Ề Ỡ Ự')));
+    const cdp=await context.newCDPSession(page);
+    await cdp.send('DOM.enable');
+    await cdp.send('CSS.enable');
+    const {root}=await cdp.send('DOM.getDocument');
+    const {nodeId}=await cdp.send('DOM.querySelector',{nodeId:root.nodeId,selector:'#screen h1'});
+    const {fonts}=await cdp.send('CSS.getPlatformFontsForNode',{nodeId});
+    assert.ok(fonts.length&&fonts.every(f=>f.isCustomFont&&/VT323/i.test(f.familyName)),JSON.stringify(fonts));
+    await cdp.detach();
+    await boxCheck(page,'#screen .title-card button','#screen .title-card',touch);
+    await page.screenshot({path:shots+'/'+tag+'-title.png'});
+    await page.locator('[data-go=mode]').click();
+    await page.getByRole('dialog',{name:'Chế độ',exact:true}).waitFor();
+    await boxCheck(page,'#mode-picker .mode-choice','#mode-picker',touch);
+    await page.screenshot({path:shots+'/'+tag+'-mode.png'});
+    await page.keyboard.press('Escape');
+    await language.click();
+    assert.equal(await page.locator('html').getAttribute('lang'),'zh-CN');
+    assert.equal(await page.locator('#screen h1').textContent(),'三国志英杰传');
+    console.log('PASS title / VT323 / persistence / mode / original fallback',tag);
+    await context.close();
+  }
+
+  // A visible original opening dialogue, not fast mode or a synthetic panel.
+  const narrative=await browser.newPage({viewport:{width:1280,height:800}});
+  await narrative.addInitScript(()=>localStorage.setItem('yjz.script','vi'));
+  await narrative.goto(base+'/?seed=3');
+  await ready(narrative);
+  await narrative.locator('[data-go=start]').click();
+  await narrative.locator('.chapter-band').waitFor();
+  await narrative.keyboard.press('Enter');
+  await narrative.locator('#talk p').filter({hasText:'Bấy giờ là cuối thời Đông Hán'}).waitFor();
+  await narrative.screenshot({path:shots+'/opening.png'});
+  await narrative.close();
+
+  const page=await browser.newPage({viewport:{width:1280,height:800}});
+  const errors=[];
+  page.on('pageerror',e=>errors.push(String(e)));
+  await page.addInitScript(()=>localStorage.setItem('yjz.script','vi'));
+  await page.goto(base+'/?fast&seed=3');
+  await ready(page);
+  await page.locator('[data-go=start]').click();
+  await page.waitForSelector('.room-controls');
+  await page.click('.actor[data-who="374"]');
+  await page.waitForSelector('.camp');
+  await page.screenshot({path:shots+'/camp.png'});
+  await page.click('[data-go="camp-go"]');
+  await page.waitForSelector('.room-controls');
+  await page.click('.actor[data-who="1"]');
+  await page.locator('#talk .ask button').first().click();
+  await page.click('[data-go="deploy"]');
+  await page.waitForSelector('[data-go="battle"]');
+  await page.click('[data-go="auto"]');
+  await page.screenshot({path:shots+'/formation.png'});
+  await page.click('[data-go="battle"]');
+  await page.waitForFunction(()=>window.__yjz?.mode==='idle'&&document.querySelector('#screen').hidden);
+  await page.locator('#turn-next').click();
+  await page.waitForFunction(()=>window.__yjz.mode==='unit');
+  const u=await page.evaluate(async()=>{
+    const { canCommand }=await import('/src/rules/turn.ts');
+    const b=window.__yjz.b;
+    const u=b.units.find(u=>canCommand(b,u));
+    return {x:u.x,y:u.y};
+  });
+  const point=await boardPoint(page,u.x,u.y);
+  await page.mouse.click(point.x,point.y);
+  await page.waitForFunction(()=>window.__yjz.mode==='menu');
+  await page.getByRole('menuitem',{name:'Chờ lệnh',exact:true}).waitFor();
+  await boxCheck(page,'#menu button','#menu');
+  await page.screenshot({path:shots+'/battle-menu.png'});
+  await page.getByRole('menuitem',{name:'Chờ lệnh',exact:true}).click();
+  await page.waitForFunction(()=>window.__yjz.mode==='idle');
+  const before=await page.evaluate(()=>JSON.stringify(window.__yjz.b));
+  await page.locator('#sys .script-toggle').click();
+  assert.equal(await page.locator('html').getAttribute('lang'),'zh-CN');
+  await page.locator('#sys .script-toggle').click();
+  await page.locator('#sys .script-toggle').click();
+  assert.equal(await page.locator('html').getAttribute('lang'),'vi-VN');
+  assert.equal(await page.evaluate(()=>JSON.stringify(window.__yjz.b)),before);
+  assert.deepEqual(errors,[]);
+  console.log('PASS first story, camp, deployment, real battle menu, locale roundtrip and state preservation');
+  await page.close();
+} finally { await browser.close(); }

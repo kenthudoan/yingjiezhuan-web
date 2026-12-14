@@ -1,0 +1,59 @@
+name: Vietnamese foundation checks
+on:
+  push:
+    branches: [gpt/vi-foundation]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install dependencies
+        run: npm ci
+      - name: Original and Vietnamese font cmap
+        run: |
+          python -m pip install fonttools brotli
+          python tools/audit-font.py --report artifacts/font-cmap.json
+      - name: Localization inventory
+        run: node tools/audit-localization.mjs | tee artifacts/localization.json
+      - name: Type check
+        run: npm run typecheck
+      - name: Unit regression
+        run: npm test
+      - name: Production build
+        run: npm run build
+      - name: Browser dependencies
+        run: npx playwright-core install --with-deps chromium
+      - name: Original and Vietnamese UI regression
+        shell: bash
+        run: |
+          export CHROME="$(node --input-type=module -e "import {chromium} from 'playwright-core'; console.log(chromium.executablePath())")"
+          npm run dev -- --port 5273 > artifacts/vite.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" || true' EXIT
+          for i in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:5273/ >/dev/null; then break; fi
+            sleep 2
+          done
+          curl -fsS http://127.0.0.1:5273/ >/dev/null
+          BASE=http://127.0.0.1:5273 SHOTS=artifacts/original node tests/title-mode-layout.mjs
+          BASE=http://127.0.0.1:5273 SHOTS=artifacts/vi node tests/vi-browser.mjs
+      - name: Upload verification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: vietnamese-verification
+          path: artifacts/
+          if-no-files-found: warn
