@@ -54,3 +54,6 @@ Copyright: original game art/music/script belong to Koei and relevant rights hol
 
 ## CP07B — Bắc Hải / Từ Châu narrative and peace-or-battle decision
 - 236 new guarded records (686 total). All main say/text steps in 768–1204, all original c1_s1 battle scene text, free-room talks and both peace/fight prompts are localized. Route flags and rewards remain native. Room option prompts now resolve by the actual option index; previous room prompts retain next:prompt identity.
+
+## CP07C — original bandit routes, Lü Bu and Huainan
+- 257 new guarded records (943 total); all main say/text steps in 1205–1765, all text-bearing original c1_s2 battle scenes, all inspected c1_s2 room talks, and four campaign options. Recruitment, rewards, quests, movement, battle triggers and flags remain native.

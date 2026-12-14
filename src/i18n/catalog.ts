@@ -1640,6 +1640,134 @@ export const UI = {
   "peacePrompt": [
     "大哥，派我去向曹操軍求和嗎？",
     "Đại ca, phái đệ tới cầu hòa với quân Tào Tháo sao?"
+  ],
+  "taishan": [
+    "泰山",
+    "Thái Sơn"
+  ],
+  "xiaQiu": [
+    "夏丘",
+    "Hạ Khâu"
+  ],
+  "pengCheng": [
+    "彭城",
+    "Bành Thành"
+  ],
+  "huaiNan": [
+    "淮南",
+    "Hoài Nam"
+  ],
+  "huainanHall": [
+    "淮南議事廳",
+    "Nghị sự đường Hoài Nam"
+  ],
+  "xuChangHall": [
+    "許昌議事廳",
+    "Nghị sự đường Hứa Xương"
+  ],
+  "taoResidence": [
+    "徐州陶謙官邸",
+    "Quan đệ Đào Khiêm tại Từ Châu"
+  ],
+  "get500Dot": [
+    "得到了黃金５００．",
+    "Nhận được 500 vàng."
+  ],
+  "gold400Dot": [
+    "繳獲了黃金４００．",
+    "Thu được 400 vàng."
+  ],
+  "gold400Bang": [
+    "繳獲黃金４００！",
+    "Thu được 400 vàng!"
+  ],
+  "gold400ShortDot": [
+    "繳獲黃金４００．",
+    "Thu được 400 vàng."
+  ],
+  "miJoin": [
+    "糜竺和糜芳加入．",
+    "Mi Trúc và Mi Phương gia nhập."
+  ],
+  "liMingJoin": [
+    "李明加入劉備軍！",
+    "Lý Minh gia nhập quân Lưu Bị!"
+  ],
+  "zhaoHeJoin": [
+    "趙何加入劉備軍！",
+    "Triệu Hà gia nhập quân Lưu Bị!"
+  ],
+  "dongLiangJoin": [
+    "董梁加入劉備軍！",
+    "Đổng Lương gia nhập quân Lưu Bị!"
+  ],
+  "listenJianYong": [
+    "聽簡雍彙報",
+    "Nghe Giản Ung báo cáo"
+  ],
+  "prepareMarch": [
+    "準備出征",
+    "Chuẩn bị xuất chinh"
+  ],
+  "listenUrgent": [
+    "聽快使說明",
+    "Nghe sứ giả cấp báo"
+  ],
+  "visitTao": [
+    "前往徐州陶謙官邸",
+    "Tới quan đệ Đào Khiêm"
+  ],
+  "inviteLuBu": [
+    "請呂布進來",
+    "Mời Lữ Bố vào"
+  ],
+  "listenLuBu": [
+    "聽呂布說明",
+    "Nghe Lữ Bố trình bày"
+  ],
+  "answerLuBu": [
+    "答覆呂布",
+    "Trả lời Lữ Bố"
+  ],
+  "inviteSunQian": [
+    "讓孫乾進來",
+    "Mời Tôn Càn vào"
+  ],
+  "listenSunQian": [
+    "聽孫乾說明",
+    "Nghe Tôn Càn trình bày"
+  ],
+  "imperialEdict": [
+    "聽欽差宣旨",
+    "Nghe khâm sai tuyên chỉ"
+  ],
+  "consultMiZhu": [
+    "與糜竺商議",
+    "Bàn bạc với Mi Trúc"
+  ],
+  "talkCaoCao": [
+    "與曹操交談",
+    "Trò chuyện với Tào Tháo"
+  ],
+  "visitResidence": [
+    "前往官邸",
+    "Tới quan đệ"
+  ],
+  "returnXiaopei": [
+    "回小沛城",
+    "Về thành Tiểu Bái"
+  ],
+  "goTaishan": [
+    "去泰山",
+    "Tới Thái Sơn"
+  ],
+  "goXiaQiu": [
+    "去夏丘",
+    "Tới Hạ Khâu"
+  ],
+  "goPengCheng": [
+    "去彭城",
+    "Tới Bành Thành"
   ]
 } as const;
 export type MessageKey = keyof typeof UI;
