@@ -1816,6 +1816,98 @@ export const UI = {
   "caoSupport": [
     "曹操軍援兵出現．",
     "Viện quân Tào Tháo xuất hiện."
+  ],
+  "xuLiuHome": [
+    "許昌劉備官邸",
+    "Quan đệ Lưu Bị tại Hứa Xương"
+  ],
+  "xuCaoHome": [
+    "許昌曹操官邸",
+    "Quan đệ Tào Tháo tại Hứa Xương"
+  ],
+  "xuPalace": [
+    "許昌宮殿",
+    "Cung điện Hứa Xương"
+  ],
+  "courtYard": [
+    "庭院",
+    "Sân trong"
+  ],
+  "guangLing": [
+    "廣陵",
+    "Quảng Lăng"
+  ],
+  "yeHall": [
+    "鄴城議事廳",
+    "Nghị sự đường Nghiệp Thành"
+  ],
+  "gold600Dot": [
+    "繳獲黃金６００．",
+    "Thu được 600 vàng."
+  ],
+  "gold600Full": [
+    "繳獲了黃金６００．",
+    "Thu được 600 vàng."
+  ],
+  "talkZhangFei": [
+    "與張飛交談",
+    "Trò chuyện với Trương Phi"
+  ],
+  "talkEmperor": [
+    "與獻帝交談",
+    "Yết kiến Hiến Đế"
+  ],
+  "proceed": [
+    "前往",
+    "Đi tiếp"
+  ],
+  "talkDongCheng": [
+    "與董承交談",
+    "Trò chuyện với Đổng Thừa"
+  ],
+  "talkManChong": [
+    "與滿寵交談",
+    "Trò chuyện với Mãn Sủng"
+  ],
+  "talkMiFang": [
+    "與糜芳交談",
+    "Trò chuyện với Mi Phương"
+  ],
+  "giveBelt": [
+    "讓",
+    "Nhường đai ngọc"
+  ],
+  "keepBelt": [
+    "不讓",
+    "Không nhường"
+  ],
+  "selfHero": [
+    "自己",
+    "Bản thân"
+  ],
+  "unknownHero": [
+    "不知道",
+    "Không biết"
+  ],
+  "showBelt": [
+    "讓他看",
+    "Cho xem"
+  ],
+  "hideBelt": [
+    "不讓他看",
+    "Không cho xem"
+  ],
+  "requestYuanShao": [
+    "為了討伐袁紹想出征",
+    "Xin xuất chinh thảo phạt Viên Thiệu"
+  ],
+  "requestYuanShu": [
+    "為討伐袁術想出征",
+    "Xin xuất chinh thảo phạt Viên Thuật"
+  ],
+  "visitGongsunGrave": [
+    "想拜謁公孫瓚的墓碑",
+    "Xin viếng mộ Công Tôn Toản"
   ]
 } as const;
 export type MessageKey = keyof typeof UI;

@@ -60,3 +60,6 @@ Copyright: original game art/music/script belong to Koei and relevant rights hol
 
 ## CP07D — original campaign against Lü Bu
 - 228 new guarded records (1171 total) cover all main say/text steps 1766–2038, all text-bearing c1_s3 battle scenes, both Hạ Khâu/Bành Thành branches, Hạ Bì persuasion events, sentencing decision and all inspected room talks. Mixed Chinese/Korean source option labels are localized without altering branch destinations.
+
+## CP07E — imperial court, oath, Guangling and Xuzhou
+- 327 new guarded records (1498 total). All main say/text steps 2039–2609, all text-bearing c1_s4 original battle scenes, inspected room conversations and branching options translated. Title and location captions use the shared catalog; the underlying script, rewards and route destinations are untouched.
