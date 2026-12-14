@@ -73,3 +73,7 @@ Copyright: original game art/music/script belong to Koei and relevant rights hol
 - Added desktop/portrait/landscape settings tests (direct locale selection, persistent locale, unchanged form values, local HTTPS validation, support), plus actual Trainer view in the first camp.
 - Added production-only PWA regression: install/cache original shell and Vietnamese font, disconnect, start the actual game, open shop, purchase and learn a special-mode skill, deploy, reach a real battle and save the next round. No debug hook or synthetic gameplay in this test.
 - CI checks that all original rules, canonical data, assets and packaging scripts remain identical to CP06. Bash pipeline now propagates strict audit failure. Added Vietnamese development README with explicit incomplete status and original credit.
+
+## CP08C — chapter-one branch acceptance and result presentation
+- Added actual browser save-fixture tests derived from the original SCRIPT (not a demo): Giới Kiều room/cancel, Từ Châu fight/peace with save/reload, and all three native bandit destinations. Assertions verify Vietnamese prompts, unchanged state on rejection, party and original flag IDs.
+- Completed remaining identified result/ending control labels and dynamic final campaign summary. Inventory now counts later scene choices and ending/prompt text separately rather than undercounting remaining content. Original opening location captions and room action labels were also checked against the catalog (zero exact-source misses).

@@ -44,6 +44,7 @@ describe('Vietnamese dynamic presentation',()=>{
     expect(vi('包袱：（空）')).toBe('Hành trang: (Trống)');
     expect(vi('已研习 1/3，天赋不占名额。')).toContain('1/3');
     expect(vi('兵器')).toBe('Vũ khí');
+    expect(vi('歷時 12345 金軍資，17 名武將。')).toBe('Quân phí cuối chiến dịch: 12345 vàng · 17 võ tướng.');
   });
   it('keeps slot IDs, counts and save summary display separate from save schema',()=>{
     expect(vi('檔 三')).toBe('Ô 3');

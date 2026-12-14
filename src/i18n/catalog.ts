@@ -2300,6 +2300,22 @@ export const UI = {
   "trainerForgot": [
     "已取消研习",
     "Đã hủy học"
+  ],
+  "levelTraditional": [
+    "等級",
+    "Cấp"
+  ],
+  "endingComplete": [
+    "全劇終。",
+    "Hết truyện."
+  ],
+  "endTitle": [
+    "三國志英傑傳 完",
+    "Tam Quốc Chí Anh Kiệt Truyện — Hết"
+  ],
+  "duelTitle": [
+    "單騎決鬥",
+    "Đấu tay đôi"
   ]
 } as const;
 export type MessageKey = keyof typeof UI;

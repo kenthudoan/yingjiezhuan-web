@@ -14,10 +14,14 @@ function add(scope,i,source,required=false) {
   if(required) opening.add(k);
 }
 for(const [i,s] of game.steps.entries()){
-  if(s.t==='say'||s.t==='text'||s.t==='title') add(scopeMain,i,s.text,i<2610&&s.t!=='title');
+  if(['say','text','title','choice','ending'].includes(s.t)) add(scopeMain,i,s.text,i<2610&&s.t!=='title');
   if(s.t==='choice') for(const [j,o] of (s.options??[]).entries()) add(scopeMain+':choice:'+i,j,o.label,i<2610);
 }
-for(const [id,steps] of Object.entries(game.scenes)) for(const [i,s] of steps.entries()) add('scene:'+id,i,s.text,/^orig_c[01]_/.test(id));
+for(const [id,steps] of Object.entries(game.scenes)) for(const [i,s] of steps.entries()){
+  const required=/^orig_c[01]_/.test(id);
+  add('scene:'+id,i,s.text,required);
+  if(s.t==='choice') for(const [j,o] of (s.options??[]).entries()) add('scene:'+id+':choice:'+i,j,o.label,required);
+}
 for(const [id,stage] of Object.entries(stages)){
   const required=/^c[01]_/.test(id);
   for(const [who,e] of Object.entries(stage.room?.talks??{})){

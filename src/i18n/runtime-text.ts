@@ -136,6 +136,8 @@ function uiLine(s: string, t: Lookup): string | undefined {
   if ((m=s.match(/^击破(.+)时$/))) return 'Khi đánh bại '+label(m[1]);
   if ((m=s.match(/^胜利：(.+)。失败：主将撤退，或 (\d+) 回合内未能取胜。$/))) return 'Điều kiện thắng: '+label(m[1])+' Thua: chủ tướng rút lui hoặc không thắng trong '+m[2]+' lượt.';
   if ((m=s.match(/^赏金 (\d+) ＋ 拾得 (\d+)$/))) return 'Thưởng '+m[1]+' + thu được '+m[2];
+  if ((m=s.match(/^历时 (\d+) 金军资，(\d+) 名武将。$/))) return 'Quân phí cuối chiến dịch: '+m[1]+' vàng · '+m[2]+' võ tướng.';
+  if ((m=s.match(/^(.+?) 完$/)) && t(m[1])) return label(m[1])+' — Hết';
   if ((m=s.match(/^历时 (\d+) 回合$/))) return 'Số lượt: '+m[1];
   if ((m=s.match(/^上限 (\d+) 回合$/))) return 'Giới hạn '+m[1]+' lượt';
   if ((m=s.match(/^军资 (\d+) → (\d+)$/))) return 'Quân phí '+m[1]+' → '+m[2];
