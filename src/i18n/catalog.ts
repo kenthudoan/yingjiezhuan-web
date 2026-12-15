@@ -3126,7 +3126,19 @@ export const UI = {
   "nativeExitSaveReminder": ["退出前请确认已存档。","Hãy kiểm tra đã lưu game trước khi thoát."],
   "nativeContinueGame": ["继续游戏","Tiếp tục chơi"],
   "nativeStartupFailed": ["游戏启动失败","Không thể khởi động game"],
-  "storyChoiceMissing": ["选择没有选项","Lựa chọn không có phương án"]
+  "storyChoiceMissing": ["选择没有选项","Lựa chọn không có phương án"],
+  "stageLiJue": ["李傕","Lý Thôi"],
+  "stageGuoSi": ["郭汜","Quách Dĩ"],
+  "stageMadam": ["夫人","Phu nhân"],
+  "stageYoungWoman": ["少女","Thiếu nữ"],
+  "stageYanShuang": ["嚴雙","Nghiêm Song"],
+  "stageCaoBao": ["曹豹","Tào Báo"],
+  "stageDongZhao": ["董昭","Đổng Chiêu"],
+  "stageZhangXiu": ["張繡","Trương Tú"],
+  "stageChengPu": ["程普","Trình Phổ"],
+  "stageZhangZhao": ["張昭","Trương Chiêu"],
+  "stageWangLei": ["王累","Vương Lũy"],
+  "stageYangRen": ["楊任","Dương Nhậm"]
 } as const;
 export type MessageKey = keyof typeof UI;
 export const sourceText = (key: MessageKey): string => UI[key][0];

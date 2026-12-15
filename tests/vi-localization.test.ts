@@ -88,6 +88,30 @@ describe('Vietnamese foundation', () => {
     expect(vietnameseText('與劉辟交談', toSimplified)).toBe('Nói chuyện với Lưu Tích');
     expect(vietnameseText('得到黃金２０００．', toSimplified)).toBe('Nhận được 2.000 vàng.');
   });
+  it('localizes every stage actor name, not only speakers and battle units', () => {
+    // renderScene consumes StageInfo.names directly for actor titles and
+    // accessible names; some people never speak or appear as battle units.
+    const all = new Map<string, string[]>();
+    for (const [stageId, stage] of Object.entries(stages) as unknown as [string, {names?: Record<string,string>}][]) {
+      for (const [who, name] of Object.entries(stage.names ?? {})) {
+        if (!name.trim()) continue;
+        const refs = all.get(name) ?? [];
+        refs.push(stageId + ':' + who);
+        all.set(name, refs);
+      }
+    }
+    expect(Object.keys(stages)).toHaveLength(417);
+    expect(all.size).toBe(173);
+    const missing = [...all].flatMap(([source, refs]) => {
+      const rendered = vietnameseText(source, toSimplified);
+      return !rendered.trim() || /\p{Script=Han}/u.test(rendered) ? [{source, rendered, refs}] : [];
+    });
+    expect(missing, JSON.stringify(missing)).toEqual([]);
+    for (const [source, expected] of [["李傕","Lý Thôi"],["郭汜","Quách Dĩ"],["夫人","Phu nhân"],["少女","Thiếu nữ"],["嚴雙","Nghiêm Song"],["曹豹","Tào Báo"],["董昭","Đổng Chiêu"],["張繡","Trương Tú"],["程普","Trình Phổ"],["張昭","Trương Chiêu"],["王累","Vương Lũy"],["楊任","Dương Nhậm"]]) {
+      expect(vietnameseText(source,toSimplified),source).toBe(expected);
+      expect(vietnameseText(toSimplified(source),toSimplified),source).toBe(expected);
+    }
+  });
   it('distinguishes deployment state from the battle wait command and the roster action', () => {
     expect(vietnameseText('待命',toSimplified)).toBe('Chờ lệnh');
     expect(vietnameseText('待命',toSimplified,'camp-status')).toBe('Dự bị');

@@ -30,6 +30,7 @@ try {
     await page.locator('#mode-picker [data-mode-choice="special"]').click();
     await page.locator('#screen [data-go="start"]').click();
     await page.locator('.room-controls').waitFor();
+    await assertVietnameseSurface(page,'#screen .scene',shots,tag+'-opening-room-actors');
     await page.locator('.actor[data-who="374"]').click();
     await page.locator('.camp').waitFor();
     await assertVietnameseSurface(page,'.camp',shots,tag+'-camp');

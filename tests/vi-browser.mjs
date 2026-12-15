@@ -150,6 +150,8 @@ try {
   await ready(page);
   await page.locator('[data-go=start]').click();
   await page.waitForSelector('.room-controls');
+  // Stage-only actors can have localized accessible names even if they never speak.
+  await assertVietnameseSurface(page,'#screen .scene',shots,'opening-room-actors');
   await page.click('.actor[data-who="374"]');
   await page.waitForSelector('.camp');
   await page.waitForFunction(()=>document.querySelector('.camp .camp-cols').scrollHeight>0);
