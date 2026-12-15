@@ -138,3 +138,6 @@ The CP08B production-offline screenshot revealed that the runtime table and extr
 
 ## CP12B — Central Plains campaign
 - All 272 c4_s1 records localized (124 campaign lines, 139 battle scenes, 9 room conversations), covering task-force commander variants, Chencang/Chang'an, Jiang Wei and Xu Shu recruitment, reunion, Luoyang/Xuchang, Zhang Liao persuasion and the two veteran generals. Strict c4_s1 inventory gate enabled.
+
+## CP12C — Nghiệp Thành and all campaign endings
+- All 235 c4_s2 records localized (134 campaign lines/ending labels and 101 battle-scene lines), including alternate final battles, defeat ending, Cao Cao revelation, and Han restoration ending. All 5,351 native narrative records now localized with exact-source guards. This is narrative coverage, not yet full graphical/audio/gameplay playthrough acceptance. Strict c4_s2 inventory gate enabled.
