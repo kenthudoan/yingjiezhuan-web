@@ -17,6 +17,17 @@ describe('Vietnamese foundation', () => {
       expect(message(key, 'vi-VN', toSimplified)).not.toBe('');
     }
   });
+  it('enforces consistent exact-source terminology and NFC throughout the UI and data catalog', () => {
+    const rows = [...Object.entries(UI).map(([key,[source,vi]])=>({key,source,vi})),
+      ...Object.entries(data).flatMap(([group,entries])=>Object.entries(entries).map(([key,entry])=>({key:group+'.'+key,...entry})))];
+    const sourceIndex = new Map<string,string>();
+    for (const row of rows) {
+      expect(row.vi,row.key).not.toMatch(/\p{Script=Han}/u);
+      expect(row.vi,row.key).toBe(row.vi.normalize('NFC'));
+      expect(sourceIndex.get(row.source) ?? row.vi,row.key+' / '+row.source).toBe(row.vi);
+      sourceIndex.set(row.source,row.vi);
+    }
+  });
   it('covers all original officer, item, strategy, battle and speaker IDs', () => {
     for (const [group, original] of [['officer',game.officers], ['item',items.items],
       ['strategy',strategies.strategies], ['battle',game.battles]] as const) {

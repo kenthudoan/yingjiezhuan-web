@@ -378,3 +378,20 @@ html[data-locale="vi-VN"] #report-recent { display: block; flex: none; border: 1
 #report-recent-lines p.important { color: var(--gold); }
 html[data-locale="vi-VN"] #report-lines { flex: 1 1 48dvh; }
 html[data-locale="vi-VN"] #save-notice.battle-notice { left: calc(var(--map-width) / 2); max-width: calc(var(--map-width) - 28px); }
+
+/* Touch acceptance: keep explicit controls reachable in both orientations.
+   Do not change the existing board/camera scale or engine geometry. */
+html[data-locale="vi-VN"] body.touch #report-recent summary {
+  min-height: 44px; padding: 10px 0; box-sizing: border-box;
+}
+html[data-locale="vi-VN"] body.touch #unit-details {
+  max-height: calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+}
+html[data-locale="vi-VN"] body.touch #stage #unit .unit-detail-open {
+  min-width: var(--touch-size); min-height: var(--touch-size);
+}
+@media (max-height: 460px) {
+  html[data-locale="vi-VN"] #battle-report { padding: 10px; gap: 6px; }
+  html[data-locale="vi-VN"] #report-recent-lines { max-height: 16dvh; }
+  html[data-locale="vi-VN"] #unit-details { padding: 10px; gap: 6px; }
+}

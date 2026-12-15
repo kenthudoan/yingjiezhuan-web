@@ -1,0 +1,105 @@
+// Actual Vietnamese special-mode battle, portrait and landscape touch.
+// Test-only reads locate the original units and verify state; no game-state
+// injection, forced translation, or bypass of the original campaign controls.
+import assert from 'node:assert/strict';
+import { mkdirSync } from 'node:fs';
+import { chromium } from 'playwright-core';
+import { executablePath } from '../tools/browser.mjs';
+import { boardPoint } from './board-point.mjs';
+import { assertVietnameseSurface } from './vi-dom-audit.mjs';
+const base=process.env.BASE??'http://127.0.0.1:5273';
+const shots=process.env.SHOTS??'artifacts/vi-mobile';
+mkdirSync(shots,{recursive:true});
+const browser=await chromium.launch({executablePath,args:['--no-sandbox','--use-gl=swiftshader','--enable-unsafe-swiftshader']});
+const state=p=>p.evaluate(()=>({battle:JSON.stringify(window.__yjz.b),mode:window.__yjz.mode}));
+const bounds=async (p,selector,touch=false)=>{
+  const r=await p.locator(selector).boundingBox(), v=p.viewportSize();
+  assert.ok(r&&r.x>=-.6&&r.y>=-.6&&r.x+r.width<=v.width+.6&&r.y+r.height<=v.height+.6,selector+' '+JSON.stringify(r));
+  if(touch)assert.ok(r.width>=43.5&&r.height>=43.5,selector+' '+JSON.stringify(r));
+};
+try {
+  for(const [tag,width,height] of [['portrait',390,844],['landscape',844,390]]){
+    const context=await browser.newContext({viewport:{width,height},hasTouch:true,isMobile:true,deviceScaleFactor:2,reducedMotion:'reduce'});
+    const page=await context.newPage(), errors=[];
+    page.on('pageerror',e=>errors.push(String(e)));
+    await page.addInitScript(()=>localStorage.setItem('yjz.script','vi'));
+    await page.goto(base+'/?fast&seed=3');
+    await page.locator('#screen [data-open-mode]').click();
+    await page.locator('#mode-picker [data-mode-choice="special"]').click();
+    await page.locator('#screen [data-go="start"]').click();
+    await page.locator('.room-controls').waitFor();
+    await page.locator('.actor[data-who="1"]').click();
+    await page.locator('#talk .ask button').first().click();
+    await page.locator('[data-go="deploy"]').click();
+    await page.locator('[data-go="auto"]').click();
+    await page.locator('[data-go="battle"]').click();
+    await page.waitForFunction(()=>window.__yjz.mode==='idle'&&document.querySelector('#screen').hidden);
+    await page.locator('#turn-next').tap();
+    await page.waitForFunction(()=>window.__yjz.mode==='unit');
+    await page.locator('#unit h2').filter({hasText:'Quan Vũ'}).waitFor();
+    await assertVietnameseSurface(page,'#side,#touch-controls',shots,tag+'-hud');
+    assert.equal(await page.locator('#unit .stats > div').count(),6);
+    assert.ok(await page.locator('#unit').evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+    for(const stat of await page.locator('#unit .stats > div').all()){
+      await stat.scrollIntoViewIfNeeded();
+      assert.ok(await stat.evaluate(el=>{
+        const r=el.getBoundingClientRect(),p=el.closest('#unit').getBoundingClientRect();
+        return r.top>=p.top-1&&r.bottom<=p.bottom+1;
+      }));
+    }
+    const details=page.locator('#unit [data-unit-details]');
+    await details.scrollIntoViewIfNeeded();
+    await bounds(page,'#unit [data-unit-details]',true);
+    await page.screenshot({path:shots+'/'+tag+'-hud.png'});
+    const before=await state(page);
+    await details.tap();
+    await page.locator('#unit-details[open]').waitFor();
+    await bounds(page,'#unit-details');
+    await assertVietnameseSurface(page,'#unit-details',shots,tag+'-details');
+    await page.screenshot({path:shots+'/'+tag+'-details.png'});
+    const skill='#unit-details [data-unit-skill="counter-double"]';
+    await page.locator(skill).scrollIntoViewIfNeeded();
+    await bounds(page,skill,true);
+    await page.locator(skill).tap();
+    await page.locator('#unit-skill[open]').waitFor();
+    await bounds(page,'#unit-skill');
+    await assertVietnameseSurface(page,'#unit-skill',shots,tag+'-skill');
+    await page.locator('#unit-skill form button').tap();
+    await page.locator('#unit-skill').waitFor({state:'hidden'});
+    await page.locator('#unit-details form button').tap();
+    await page.locator('#unit-details').waitFor({state:'hidden'});
+    assert.deepEqual(await state(page),before);
+    await page.locator('#touch-log').tap();
+    await page.locator('#battle-report[open]').waitFor();
+    await page.locator('#report-recent summary').tap();
+    await bounds(page,'#battle-report');
+    await assertVietnameseSurface(page,'#battle-report',shots,tag+'-report');
+    await page.screenshot({path:shots+'/'+tag+'-report.png'});
+    await page.locator('#battle-report form button').tap();
+    assert.deepEqual(await state(page),before);
+    const guan=await page.evaluate(()=>{const u=window.__yjz.b.units.find(u=>u.key==='guan_yu');return {x:u.x,y:u.y};});
+    const point=await boardPoint(page,guan.x,guan.y);
+    await page.touchscreen.tap(point.x,point.y);
+    await page.waitForFunction(()=>window.__yjz.mode==='menu');
+    await assertVietnameseSurface(page,'#menu',shots,tag+'-menu');
+    await page.locator('#menu').getByRole('menuitem',{name:'Vật phẩm',exact:true}).tap();
+    await page.locator('#menu').getByRole('menuitem',{name:'Thanh Long Yển Nguyệt Đao',exact:true}).tap();
+    await assertVietnameseSurface(page,'#menu',shots,tag+'-item-actions');
+    await page.screenshot({path:shots+'/'+tag+'-item-actions.png'});
+    await page.locator('#touch-cancel').tap();
+    await page.locator('#touch-cancel').tap();
+    await page.locator('#menu').getByRole('menuitem',{name:'Chờ lệnh',exact:true}).tap();
+    await page.waitForFunction(()=>window.__yjz.mode==='idle');
+    assert.equal(await page.evaluate(()=>window.__yjz.b.units.find(u=>u.key==='guan_yu').acted),true);
+    await page.locator('#touch-system').tap();
+    await assertVietnameseSurface(page,'#sys',shots,tag+'-system');
+    await page.locator('#sys').getByRole('button',{name:'Kết thúc lượt',exact:true}).tap();
+    await page.locator('#talk .ask button').first().tap();
+    await page.waitForFunction(()=>window.__yjz.mode==='idle'&&window.__yjz.b.round===2,{},{timeout:90000});
+    await assertVietnameseSurface(page,'#side,#touch-controls',shots,tag+'-round2');
+    await page.screenshot({path:shots+'/'+tag+'-round2.png'});
+    assert.deepEqual(errors,[]);
+    console.log('PASS Vietnamese actual touch battle, detail/skill/report, item menu, wait and second round',tag);
+    await context.close();
+  }
+} finally {await browser.close();}

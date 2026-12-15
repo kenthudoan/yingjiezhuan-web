@@ -10,7 +10,7 @@ import { battleSpawnTitle, describeBattleEvent } from '../src/battle-event-text'
 import { unitWarnings } from '../src/battle-report';
 import { TB, attackTargets, knownStrategies, weatherName } from '../src/rules/core';
 import { PASSIVE_SKILLS, SKILL_IDS } from '../src/rules/skills';
-import { aiStep, autoPhase, canCommand, castTargets, endPhase, newBattle } from '../src/rules/turn';
+import { aiStep, autoPhase, canCommand, castTargets, doDrop, doGive, endPhase, giveTargets, newBattle, script } from '../src/rules/turn';
 import type { Battle, CombatMode, Ev, Roster } from '../src/rules/types';
 import type { TextSurface } from '../src/i18n/runtime-text';
 import { vietnameseText } from '../src/i18n/translate';
@@ -112,6 +112,30 @@ describe('Native gameplay Vietnamese presentation inventory',()=>{
         cases.push({id,mode,round:b.round,stage:b.stage,batches,events:nEvents});
       }
     }
+    // Exercise actual inventory and script APIs on the original opening
+    // battlefield. Early-turn passive sampling alone does not cover these.
+    const rareActions: {mode:CombatMode;events:number;types:string[]}[]=[];
+    for(const mode of modes){
+      const lv=level(ids[0])!;
+      const {b}=newBattle(lv,7,roster,{deploy:['guan_yu','zhang_fei','liu_bei'],combatMode:mode});
+      const guan=b.units.find(u=>u.key==='guan_yu')!,zhang=b.units.find(u=>u.key==='zhang_fei')!,liu=b.units.find(u=>u.key==='liu_bei')!;
+      expect(giveTargets(b,guan,12).map(u=>u.slot)).toContain(zhang.slot);
+      const given=doGive(b,guan.slot,12,zhang.slot);
+      expect(guan.items).not.toContain(12);
+      expect(zhang.items).toContain(12);
+      const dropped=doDrop(b,zhang.slot,12);
+      expect(zhang.items).not.toContain(12);
+      const gains:Ev[]=[];
+      for(let i=0;i<8;i++)script.item(liu,30,gains);
+      script.item(liu,31,gains);
+      script.gold(b,liu,100,gains);
+      expect(liu.items).toHaveLength(8);
+      expect(liu.items).not.toContain(31);
+      expect(gains.some(ev=>ev.t==='gain'&&ev.text.includes('道具已满'))).toBe(true);
+      const rare=[...given,...dropped,...gains];
+      events(b,rare);
+      rareActions.push({mode,events:rare.length,types:[...new Set(rare.map(ev=>ev.t))]});
+    }
     // Original battle data uses guarded drama scenes rather than raw
     // legacy direct-talk triggers. Inventory this instead of assuming.
     let directTalkOps=0;
@@ -122,7 +146,7 @@ describe('Native gameplay Vietnamese presentation inventory',()=>{
       for(const child of Object.values(value))visit(child);
     };
     visit(raw.battles);
-    const result={battleDefinitions:ids.length,modeCases:cases.length,eventTypes:[...eventTypes].sort(),checkedUniqueStrings:seen.size,bySurface,directTalkOps,missing,cases,
+    const result={battleDefinitions:ids.length,modeCases:cases.length,eventTypes:[...eventTypes].sort(),checkedUniqueStrings:seen.size,bySurface,directTalkOps,rareActions,missing,cases,
       limitations:'Source and deterministic early-turn sampling only. Does not certify all reachable script paths, all possible combat outcomes, embedded artwork or full browser/canvas visual playthrough.'};
     mkdirSync('artifacts',{recursive:true});
     writeFileSync('artifacts/gameplay-localization.json',JSON.stringify(result,null,2));

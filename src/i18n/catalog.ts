@@ -1415,15 +1415,15 @@ export const UI = {
   ],
   "phasePlayer": [
     "我军行动",
-    "Quân ta"
+    "Lượt quân ta"
   ],
   "phaseAlly": [
     "友军行动",
-    "Đồng minh"
+    "Lượt đồng minh"
   ],
   "phaseEnemy": [
     "敌军行动",
-    "Quân địch"
+    "Lượt quân địch"
   ],
   "mapRangeHint": [
     "藍格：可移動。　橙格：走過去能攻擊到的範圍；移動後顯示當前射程。",
@@ -1435,7 +1435,7 @@ export const UI = {
   ],
   "victoryConditionsChanged": [
     "胜利条件变更",
-    "Đổi mục tiêu"
+    "Mục tiêu chiến đấu thay đổi"
   ],
   "gearCompare": [
     "裝備比較",
