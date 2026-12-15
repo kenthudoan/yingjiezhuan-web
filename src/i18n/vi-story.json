@@ -9379,6 +9379,854 @@
     "6736": {
       "source": "劉備從曹操手裡奪取了漢中．這樣，劉備據有了荊州、益州和漢中，成為強大的蜀之主．孔明在隆中為劉備設計的魏、蜀、吳三分天下之計成功了．從此，劉備做了漢中王．",
       "vi": "Lưu Bị đoạt Hán Trung từ tay Tào Tháo. Như vậy ông đã có Kinh Châu, Ích Châu và Hán Trung, trở thành chủ nhân nước Thục hùng mạnh. Kế chia ba thiên hạ thành Ngụy, Thục, Ngô mà Khổng Minh hoạch định cho Lưu Bị tại Long Trung đã thành công. Từ đó Lưu Bị làm Hán Trung Vương."
+    },
+    "6748": {
+      "source": "曹操在聽說劉備自立為漢中王後，馬上派使者拜見吳主孫權，想與東吳共同出兵奪取關羽守衛的荊州．\n孫權接受了曹操的建議．這就是魏吳同盟．",
+      "vi": "Sau khi nghe tin Lưu Bị tự lập làm Hán Trung Vương, Tào Tháo lập tức phái sứ giả đến gặp Ngô chủ Tôn Quyền, muốn cùng Đông Ngô xuất binh đoạt Kinh Châu do Quan Vũ trấn giữ.\nTôn Quyền chấp nhận đề nghị của Tào Tháo. Đó chính là liên minh Ngụy–Ngô."
+    },
+    "6750": {
+      "source": "曹操的動向很快被孔明知道了．根據孔明的策畫，關羽去攻打曹仁把守的樊城．\n然而就在關羽即將拿下樊城時，東吳的呂蒙和陸遜趁虛佔領了荊州和江陵．",
+      "vi": "Động tĩnh của Tào Tháo nhanh chóng bị Khổng Minh biết được. Theo kế hoạch của Khổng Minh, Quan Vũ đi đánh Phàn Thành do Tào Nhân trấn giữ.\nNhưng đúng lúc Quan Vũ sắp lấy được Phàn Thành, Lã Mông và Lục Tốn của Đông Ngô thừa cơ chiếm Kinh Châu và Giang Lăng."
+    },
+    "6751": {
+      "source": "關羽想奪回江陵，但在遭到呂蒙和曹仁的兩面夾擊後，連襄陽也被曹仁奪走了．\n無立身之地的關羽在襄陽附近的麥城處於極端危險的境地．",
+      "vi": "Quan Vũ muốn đoạt lại Giang Lăng, nhưng sau khi bị Lã Mông và Tào Nhân giáp công, đến cả Tương Dương cũng bị Tào Nhân đoạt mất.\nKhông còn chỗ dung thân, Quan Vũ lâm vào tình thế vô cùng nguy hiểm tại Mạch Thành gần Tương Dương."
+    },
+    "6760": {
+      "source": "兄長，自從桃園結義以來，我一直跟隨著你．可是今天我命將休矣．請你替我實現沒能完成的夢想．……兄長，三弟，永別了！",
+      "vi": "Huynh trưởng, từ ngày kết nghĩa vườn đào, đệ luôn đi theo huynh. Nhưng hôm nay mạng đệ sắp tận. Xin huynh thay đệ thực hiện giấc mộng chưa thành… Huynh trưởng, tam đệ, vĩnh biệt!"
+    },
+    "6761": {
+      "source": "關羽被活捉後斬首．",
+      "vi": "Quan Vũ bị bắt sống rồi bị chém đầu."
+    },
+    "6776": {
+      "source": "趁敵人援軍還沒趕到之前，快走．",
+      "vi": "Hãy mau đi trước khi viện quân địch tới."
+    },
+    "6777": {
+      "source": "關羽逃離了戰場．",
+      "vi": "Quan Vũ đã thoát khỏi chiến trường."
+    },
+    "6798": {
+      "source": "後來，曹操生病的消息傳得到處都知道了．……這裡是鄴城曹操的官邸．",
+      "vi": "Sau đó, tin Tào Tháo lâm bệnh lan truyền khắp nơi… Đây là phủ đệ của Tào Tháo tại Nghiệp Thành."
+    },
+    "6800": {
+      "source": "鄴城曹操官邸",
+      "vi": "Phủ Tào Tháo tại Nghiệp Thành"
+    },
+    "6801": {
+      "source": "……要統一天下談何容易啊．我擁有如此強大的實力……也沒有做到．",
+      "vi": "… Muốn thống nhất thiên hạ nói dễ sao làm được. Ta có thực lực hùng mạnh đến thế… vẫn chưa làm được."
+    },
+    "6802": {
+      "source": "您說什麼，不要氣餒啊．",
+      "vi": "Ngài nói gì vậy, đừng nản lòng."
+    },
+    "6803": {
+      "source": "我快不行了．我死以後，……曹丕繼承我的位子．曹丕，到這裡來．",
+      "vi": "Ta sắp không xong rồi. Sau khi ta chết… Tào Phi sẽ kế vị ta. Tào Phi, lại đây."
+    },
+    "6804": {
+      "source": "是．",
+      "vi": "Vâng."
+    },
+    "6806": {
+      "source": "你來繼承我的位子．我死以後，吳蜀必然要發生衝突，這時你千萬不要輕舉妄動．等他們分出勝負後，再慢慢收拾那個勝利的國家．你一定要記住，千萬不要做錯！否則滅亡的是我們．",
+      "vi": "Con sẽ kế vị ta. Sau khi ta chết, Ngô và Thục tất sẽ xảy ra xung đột. Lúc đó con tuyệt đối không được manh động. Đợi họ phân thắng bại rồi từ từ đối phó với nước chiến thắng. Con nhất định phải nhớ, tuyệt đối đừng làm sai! Nếu không, kẻ diệt vong sẽ là chúng ta."
+    },
+    "6807": {
+      "source": "我記住了．我一定不辜負父親厚望．",
+      "vi": "Con đã nhớ. Nhất định không phụ kỳ vọng của phụ thân."
+    },
+    "6808": {
+      "source": "……如果你做錯了，我不會放過你．我會從陰曹地府中回來找你的．",
+      "vi": "… Nếu con làm sai, ta sẽ không tha cho con. Ta sẽ từ âm phủ trở về tìm con."
+    },
+    "6809": {
+      "source": "是！是！",
+      "vi": "Vâng! Vâng!"
+    },
+    "6810": {
+      "source": "唉，……那我就放心地去了．各位，多保重……",
+      "vi": "Ôi… Vậy ta có thể yên lòng ra đi. Chư vị, hãy bảo trọng…"
+    },
+    "6812": {
+      "source": "主公！嗚嗚……",
+      "vi": "Chủ công! Hu hu…"
+    },
+    "6813": {
+      "source": "……",
+      "vi": "…"
+    },
+    "6815": {
+      "source": "那麼從今天起，國家就由我來執掌．你們要像對我父親那樣向我盡忠．",
+      "vi": "Vậy từ hôm nay, quốc gia sẽ do ta nắm quyền. Các ngươi phải tận trung với ta như từng tận trung với phụ thân ta."
+    },
+    "6816": {
+      "source": "是．",
+      "vi": "Vâng."
+    },
+    "6818": {
+      "source": "隨後，繼承父親曹操之位的曹丕實現了他的篡位野心．\n獻帝被廢除後流放了．漢朝到此就滅亡了，從而結束了其長達四個世紀的歷史．",
+      "vi": "Sau đó, Tào Phi kế vị phụ thân Tào Tháo và thực hiện dã tâm soán ngôi.\nHiến Đế bị phế truất rồi lưu đày. Nhà Hán đến đây diệt vong, kết thúc lịch sử kéo dài bốn thế kỷ."
+    },
+    "6832": {
+      "source": "成都議事廳",
+      "vi": "Nghị sự đường Thành Đô"
+    },
+    "6833": {
+      "source": "關羽情況危急的消息已經傳到了蜀的首府成都．由於劉備得到消息後舉棋不定，以致造成了關羽敗走麥城的惡果．",
+      "vi": "Tin Quan Vũ lâm nguy đã truyền tới Thành Đô, thủ phủ nước Thục. Vì Lưu Bị chần chừ không quyết sau khi nhận tin nên dẫn đến hậu quả Quan Vũ bại chạy Mạch Thành."
+    },
+    "6837": {
+      "source": "稟報主公，大勢不好！關羽被呂蒙打敗，關將軍據說已被害．",
+      "vi": "Bẩm chủ công, đại sự không ổn! Quan Vũ đã bị Lã Mông đánh bại, nghe nói Quan tướng quân đã bị hại."
+    },
+    "6838": {
+      "source": "什麼！……",
+      "vi": "Cái gì!…"
+    },
+    "6839": {
+      "source": "你這個混蛋，不許胡說，二哥不會死．",
+      "vi": "Tên khốn, không được nói bậy! Nhị ca không thể chết."
+    },
+    "6840": {
+      "source": "可，可是這是千真萬確的事實……",
+      "vi": "Nhưng… nhưng đây là sự thật không thể sai được…"
+    },
+    "6843": {
+      "source": "稟報主公，關羽的荊州軍被呂蒙擊潰了．",
+      "vi": "Bẩm chủ công, quân Kinh Châu của Quan Vũ đã bị Lã Mông đánh tan."
+    },
+    "6844": {
+      "source": "什麼！……",
+      "vi": "Cái gì!…"
+    },
+    "6845": {
+      "source": "關羽怎麼樣？",
+      "vi": "Quan Vũ sao rồi?"
+    },
+    "6846": {
+      "source": "這……還沒有確切的消息．雖沒有看見遺體，恐怕也……",
+      "vi": "Việc này… vẫn chưa có tin chính xác. Tuy chưa thấy thi thể nhưng e rằng…"
+    },
+    "6849": {
+      "source": "關羽絕不會死！那不可能，那不可能……",
+      "vi": "Quan Vũ tuyệt đối không thể chết! Không thể nào, không thể nào…"
+    },
+    "6851": {
+      "source": "大哥，你也這麼認為吧．",
+      "vi": "Đại ca, huynh cũng nghĩ thế phải không?"
+    },
+    "6852": {
+      "source": "……",
+      "vi": "…"
+    },
+    "6853": {
+      "source": "大哥，你就說是這麼想的吧……東吳狗賊，竟敢對二哥……",
+      "vi": "Đại ca, hãy nói huynh cũng nghĩ vậy đi… Lũ giặc Đông Ngô, dám đối với nhị ca…"
+    },
+    "6854": {
+      "source": "張飛……我與你一樣，但是現在需要冷靜．",
+      "vi": "Trương Phi… Ta cũng như đệ, nhưng lúc này cần phải bình tĩnh."
+    },
+    "6855": {
+      "source": "東吳狗賊，我要讓你們付出代價！",
+      "vi": "Lũ giặc Đông Ngô, ta sẽ bắt các ngươi trả giá!"
+    },
+    "6856": {
+      "source": "什麼……關羽……這不是真的……",
+      "vi": "Cái gì… Quan Vũ… Chuyện này không phải thật…"
+    },
+    "6857": {
+      "source": "那我先退下去了．",
+      "vi": "Vậy thần xin lui trước."
+    },
+    "6861": {
+      "source": "關羽……你怎麼能這樣就……我們不是對天起過誓嗎？你怎麼這麼快就去了？……",
+      "vi": "Quan Vũ… Sao đệ có thể như thế mà… Chẳng phải chúng ta đã thề với trời sao? Sao đệ lại ra đi nhanh như vậy?…"
+    },
+    "6865": {
+      "source": "主公，我剛從許昌回來，有大事稟報．",
+      "vi": "Chủ công, thần vừa từ Hứa Xương trở về, có đại sự bẩm báo."
+    },
+    "6866": {
+      "source": "不要著急．發生了什麼事？",
+      "vi": "Đừng vội. Đã xảy ra chuyện gì?"
+    },
+    "6867": {
+      "source": "首先是曹操死了，他的長子曹丕繼位．",
+      "vi": "Trước hết là Tào Tháo đã chết, trưởng tử Tào Phi kế vị."
+    },
+    "6868": {
+      "source": "什麼？曹操死了？！……還有什麼事？",
+      "vi": "Cái gì? Tào Tháo chết rồi sao?!… Còn chuyện gì?"
+    },
+    "6869": {
+      "source": "曹丕繼位後，廢掉了獻帝，自己當上皇帝，改國號為“魏”．",
+      "vi": "Sau khi kế vị, Tào Phi phế Hiến Đế, tự lên làm hoàng đế, đổi quốc hiệu thành “Ngụy”."
+    },
+    "6870": {
+      "source": "什麼！那獻帝怎麼樣了？",
+      "vi": "Cái gì! Vậy Hiến Đế thế nào rồi?"
+    },
+    "6871": {
+      "source": "……據說被趕出了許昌，放逐到荒郊，寂寞度日．",
+      "vi": "… Nghe nói đã bị đuổi khỏi Hứa Xương, lưu đày nơi hoang vắng, sống những ngày cô quạnh."
+    },
+    "6872": {
+      "source": "豈有此理……難道我畢生的奮鬥目標重振漢室就這樣毀於曹丕之手嗎？只因我力量不夠啊……",
+      "vi": "Thật vô lý… Chẳng lẽ mục tiêu phấn đấu cả đời ta là phục hưng Hán thất lại bị hủy dưới tay Tào Phi như vậy sao? Chỉ vì sức ta chưa đủ…"
+    },
+    "6873": {
+      "source": "那我先退了．",
+      "vi": "Vậy thần xin lui trước."
+    },
+    "6876": {
+      "source": "我，還有關羽終生追求的重振漢室的理想難道實現不了了嗎？怎麼會這樣？",
+      "vi": "Lý tưởng phục hưng Hán thất mà ta và Quan Vũ theo đuổi cả đời chẳng lẽ không thể thực hiện được nữa sao? Sao lại ra nông nỗi này?"
+    },
+    "6879": {
+      "source": "主公，諸葛瑾來了．",
+      "vi": "Chủ công, Gia Cát Cẩn đã đến."
+    },
+    "6880": {
+      "source": "誰？好吧，叫他進來．",
+      "vi": "Ai? Được, gọi ông ấy vào."
+    },
+    "6881": {
+      "source": "是．",
+      "vi": "Vâng."
+    },
+    "6884": {
+      "source": "是東吳的使者？偷襲了關羽，現在還到這裡來幹什麼？大哥，殺了他吧．",
+      "vi": "Là sứ giả Đông Ngô sao? Đã đánh úp Quan Vũ, giờ còn đến đây làm gì? Đại ca, giết hắn đi."
+    },
+    "6885": {
+      "source": "……不能這樣．先問問他想說什麼，再殺他也不遲．",
+      "vi": "… Không thể làm vậy. Hỏi trước xem hắn muốn nói gì, rồi giết cũng chưa muộn."
+    },
+    "6886": {
+      "source": "媽的！還敢厚著臉皮來啊！",
+      "vi": "Khốn kiếp! Còn dám mặt dày đến đây!"
+    },
+    "6889": {
+      "source": "諸葛瑾作為吳國特使前來求見．",
+      "vi": "Gia Cát Cẩn với tư cách đặc sứ nước Ngô đến cầu kiến."
+    },
+    "6890": {
+      "source": "現在出現的諸葛瑾，是諸葛亮的哥哥．年齡比諸葛亮大很多．在孔明很小的時候就開始為吳國效力．\n孫權非常信任他．這次派他來蜀國，就證明了這點．",
+      "vi": "Gia Cát Cẩn vừa xuất hiện là anh trai của Gia Cát Lượng. Ông lớn tuổi hơn Gia Cát Lượng rất nhiều, đã bắt đầu phụng sự nước Ngô từ khi Khổng Minh còn rất nhỏ.\nTôn Quyền hết sức tin tưởng ông. Việc lần này phái ông sang Thục đã chứng minh điều đó."
+    },
+    "6891": {
+      "source": "嗤！吳國狗賊，派我們軍師的哥哥來當使者，太卑鄙了．這樣我可不好下手了．",
+      "vi": "Hừ! Lũ giặc Ngô, phái anh trai quân sư chúng ta làm sứ giả, thật đê tiện. Như vậy ta khó ra tay rồi."
+    },
+    "6892": {
+      "source": "……先聽聽我哥哥說什麼吧．",
+      "vi": "… Trước hết hãy nghe anh tôi nói gì."
+    },
+    "6894": {
+      "source": "諸葛瑾，你來有何貴幹？",
+      "vi": "Gia Cát Cẩn, ngài đến có việc gì?"
+    },
+    "6895": {
+      "source": "曹丕稱帝的消息想必皇叔已經知道了．這種事我們也難以容忍．我此次來，就是想與魏廢除盟約，而與蜀國結盟．如果締結了盟約，我們打算奉還荊州．請您能給我一個滿意的答覆．",
+      "vi": "Hẳn hoàng thúc đã biết tin Tào Phi xưng đế. Chuyện này chúng tôi cũng khó dung thứ. Lần này tôi đến chính là muốn hủy minh ước với Ngụy và kết minh với nước Thục. Nếu kết thành minh ước, chúng tôi dự định hoàn trả Kinh Châu. Mong ngài cho tôi một câu trả lời thỏa đáng."
+    },
+    "6897": {
+      "source": "您作出決定了嗎？",
+      "vi": "Ngài đã quyết định chưa?"
+    },
+    "6898": {
+      "source": "那就請您答覆．",
+      "vi": "Vậy xin ngài trả lời."
+    },
+    "6903": {
+      "source": "噢，謝謝．我馬上去向吳侯報喜訊．這是吳國的一點心意，請您笑納．",
+      "vi": "Ồ, đa tạ. Tôi sẽ lập tức báo tin vui cho Ngô hầu. Đây là chút thành ý của nước Ngô, xin ngài vui lòng nhận."
+    },
+    "6905": {
+      "source": "那我馬上回去報告我家主公．",
+      "vi": "Vậy tôi lập tức trở về báo cáo chủ công."
+    },
+    "6908": {
+      "source": "主公，您作出了正確的決斷．但您內心一定很痛苦吧．",
+      "vi": "Chủ công, ngài đã đưa ra quyết định đúng đắn. Nhưng trong lòng ngài nhất định rất đau khổ."
+    },
+    "6909": {
+      "source": "……吳國確實可恨，但現在不能與吳爭鬥．應先討伐曹丕，重興漢室．張飛，請你諒解我．",
+      "vi": "… Nước Ngô quả thật đáng hận, nhưng lúc này không thể tranh đấu với Ngô. Phải thảo phạt Tào Phi trước, phục hưng Hán thất. Trương Phi, xin đệ hiểu cho ta."
+    },
+    "6910": {
+      "source": "……以前我信任大哥，……今後也會．",
+      "vi": "… Trước kia đệ tin tưởng đại ca… Về sau vẫn sẽ như vậy."
+    },
+    "6911": {
+      "source": "張飛，謝謝．",
+      "vi": "Trương Phi, đa tạ."
+    },
+    "6917": {
+      "source": "你回去對孫權說，我忘不了奪去荊州和殺害關羽的仇恨．想結盟，做夢！",
+      "vi": "Ngươi về nói với Tôn Quyền rằng ta không quên mối thù cướp Kinh Châu và sát hại Quan Vũ. Muốn kết minh à? Nằm mơ!"
+    },
+    "6918": {
+      "source": "這……，劉備大人，請您三思……",
+      "vi": "Chuyện này… Lưu Bị đại nhân, xin ngài suy nghĩ kỹ…"
+    },
+    "6919": {
+      "source": "是的．現在與吳作戰，只會讓曹丕高興．請……",
+      "vi": "Phải đấy. Lúc này giao chiến với Ngô chỉ khiến Tào Phi vui mừng. Xin…"
+    },
+    "6920": {
+      "source": "住口，孔明！你能體會到手足被害的心情嗎？",
+      "vi": "Im miệng, Khổng Minh! Ngài có thể hiểu được tâm tình khi huynh đệ ruột thịt bị hại sao?"
+    },
+    "6921": {
+      "source": "……",
+      "vi": "…"
+    },
+    "6922": {
+      "source": "你馬上回去傳話吧，蜀選擇戰爭．如果你不是諸葛軍師的哥哥，我不會讓你活著回去．",
+      "vi": "Ngươi lập tức về truyền lời đi, Thục chọn chiến tranh. Nếu ngươi không phải anh trai quân sư Gia Cát, ta sẽ không để ngươi sống mà về."
+    },
+    "6928": {
+      "source": "到底是我的大哥！我馬上就去準備．",
+      "vi": "Quả nhiên là đại ca của đệ! Đệ lập tức đi chuẩn bị."
+    },
+    "6929": {
+      "source": "張飛，不要太著急．",
+      "vi": "Trương Phi, đừng quá nóng vội."
+    },
+    "6930": {
+      "source": "已經等了這麼長時間，不能再慢吞吞了．大哥也快點準備吧．",
+      "vi": "Đã đợi lâu như vậy rồi, không thể chậm chạp nữa. Đại ca cũng mau chuẩn bị đi."
+    },
+    "6935": {
+      "source": "大哥，下令出征吧．",
+      "vi": "Đại ca, hạ lệnh xuất chinh đi."
+    },
+    "6938": {
+      "source": "……",
+      "vi": "…"
+    },
+    "6939": {
+      "source": "孔明，對不起．剛才我過分了．",
+      "vi": "Khổng Minh, xin lỗi. Vừa rồi ta đã quá lời."
+    },
+    "6940": {
+      "source": "沒有關係．我也有錯．",
+      "vi": "Không sao. Thần cũng có lỗi."
+    },
+    "6941": {
+      "source": "孔明，應該怎樣伐吳？",
+      "vi": "Khổng Minh, nên đánh Ngô thế nào?"
+    },
+    "6942": {
+      "source": "先攻下西陵城，再以那裡為據點，然後再進軍．",
+      "vi": "Trước hết đánh hạ thành Tây Lăng, rồi lấy nơi đó làm căn cứ tiến quân."
+    },
+    "6943": {
+      "source": "嗯，孔明，你留下抵禦曹丕，趙雲、馬超輔佐你．",
+      "vi": "Ừm. Khổng Minh, ngài ở lại chống Tào Phi, Triệu Vân và Mã Siêu sẽ phò tá ngài."
+    },
+    "6948": {
+      "source": "出征．",
+      "vi": "Xuất chinh."
+    },
+    "6953": {
+      "source": "西陵在去江陵的路上，快出發吧．",
+      "vi": "Tây Lăng nằm trên đường đến Giang Lăng, mau xuất phát thôi."
+    },
+    "6955": {
+      "source": "要為關羽報仇……嗯，那不是吳班嗎？",
+      "vi": "Phải báo thù cho Quan Vũ… Hử, kia chẳng phải Ngô Ban sao?"
+    },
+    "6956": {
+      "source": "主公……",
+      "vi": "Chủ công…"
+    },
+    "6957": {
+      "source": "怎麼啦？神色慌張，出什麼事了？",
+      "vi": "Sao vậy? Sắc mặt hoảng hốt, xảy ra chuyện gì?"
+    },
+    "6959": {
+      "source": "稟報主公，……張飛被部下范疆、張達殺害了．",
+      "vi": "Bẩm chủ công… Trương Phi đã bị thuộc hạ Phạm Cương và Trương Đạt sát hại."
+    },
+    "6960": {
+      "source": "什麼！這次出師，最高興的就是張飛．那抓到范疆、張達了嗎？",
+      "vi": "Cái gì! Lần xuất sư này, người vui nhất chính là Trương Phi. Đã bắt được Phạm Cương và Trương Đạt chưa?"
+    },
+    "6961": {
+      "source": "他們都逃到東吳去了．",
+      "vi": "Bọn họ đều chạy sang Đông Ngô rồi."
+    },
+    "6962": {
+      "source": "關羽、張飛，你們都離我而去了．可是……，關羽、張飛，我不會失敗，一定會為你們報仇．",
+      "vi": "Quan Vũ, Trương Phi, các đệ đều rời bỏ ta rồi. Nhưng… Quan Vũ, Trương Phi, ta sẽ không thất bại, nhất định báo thù cho các đệ."
+    },
+    "6966": {
+      "source": "要為關羽報仇．噢，張飛來了啊．",
+      "vi": "Phải báo thù cho Quan Vũ. Ồ, Trương Phi đến rồi à."
+    },
+    "6967": {
+      "source": "大哥，對不起，我來晚了．我回去做了些準備，時間就過了．",
+      "vi": "Đại ca, xin lỗi, đệ đến muộn. Đệ về chuẩn bị một chút nên quá giờ."
+    },
+    "6968": {
+      "source": "好，現在人到齊了．進軍西陵！",
+      "vi": "Được, giờ mọi người đã đến đủ. Tiến quân về Tây Lăng!"
+    },
+    "6970": {
+      "source": "主公，請編隊．",
+      "vi": "Chủ công, xin sắp xếp đội ngũ."
+    },
+    "6971": {
+      "source": "向西陵進軍．",
+      "vi": "Tiến quân về Tây Lăng."
+    },
+    "6984": {
+      "source": "江陵議事廳",
+      "vi": "Nghị sự đường Giang Lăng"
+    },
+    "6985": {
+      "source": "此時，已經擔任東吳都督的陸遜正在江陵向武將們講解自己的策略．\n東吳歷任都督是周瑜、魯肅、呂蒙，現在是陸遜．陸遜以前從未指揮過戰役，這次任命是破格提拔．",
+      "vi": "Lúc này, Lục Tốn đã đảm nhiệm chức đô đốc Đông Ngô, đang giảng giải kế sách của mình cho các võ tướng tại Giang Lăng.\nCác đô đốc Đông Ngô qua các đời là Chu Du, Lỗ Túc, Lã Mông, nay là Lục Tốn. Lục Tốn trước kia chưa từng chỉ huy chiến dịch, lần bổ nhiệm này là sự đề bạt đặc biệt."
+    },
+    "6986": {
+      "source": "使關羽失去荊州的主要原因不是呂蒙，而是陸遜．陸遜向呂蒙講授了如何使關羽疏忽大意，並趁機奪取荊州的計謀．呂蒙對陸遜的睿智深為驚異，並舉薦他為自己的後任．",
+      "vi": "Nguyên nhân chính khiến Quan Vũ mất Kinh Châu không phải Lã Mông mà là Lục Tốn. Lục Tốn đã chỉ cho Lã Mông kế khiến Quan Vũ lơ là cảnh giác rồi thừa cơ đoạt Kinh Châu. Lã Mông hết sức kinh ngạc trước trí tuệ Lục Tốn, liền tiến cử ông làm người kế nhiệm."
+    },
+    "6988": {
+      "source": "嗯，都督，您不打算增援西陵了？",
+      "vi": "Ừm, đô đốc, ngài không định chi viện Tây Lăng sao?"
+    },
+    "6989": {
+      "source": "西陵並不重要，我想那裡的守將孫桓應該知道這一點．放棄西陵並不是失敗．",
+      "vi": "Tây Lăng không quan trọng. Ta nghĩ tướng giữ nơi đó là Tôn Hoàn cũng hiểu điều này. Từ bỏ Tây Lăng không phải là thất bại."
+    },
+    "6990": {
+      "source": "什麼！我不同意！",
+      "vi": "Cái gì! Tôi không đồng ý!"
+    },
+    "6991": {
+      "source": "我是吳侯親自任命的都督，你要聽我的命令，決不能出征．",
+      "vi": "Ta là đô đốc do Ngô hầu đích thân bổ nhiệm. Ngươi phải nghe lệnh ta, tuyệt đối không được xuất chinh."
+    },
+    "6992": {
+      "source": "媽的……怕死的膽小鬼……",
+      "vi": "Khốn kiếp… Tên nhát gan sợ chết…"
+    },
+    "6993": {
+      "source": "你說什麼？",
+      "vi": "Ngươi nói gì?"
+    },
+    "6994": {
+      "source": "沒有，我什麼也沒說．",
+      "vi": "Không, tôi không nói gì cả."
+    },
+    "6995": {
+      "source": "是嗎？那樣最好．諸位將軍也要服從我的命令，我的話完了．",
+      "vi": "Vậy sao? Thế thì tốt nhất. Chư vị tướng quân cũng phải tuân lệnh ta. Ta nói xong rồi."
+    },
+    "7009": {
+      "source": "混蛋！……撤退！",
+      "vi": "Khốn kiếp!… Rút lui!"
+    },
+    "7010": {
+      "source": "劉備軍大敗孫桓軍．",
+      "vi": "Quân Lưu Bị đại phá quân Tôn Hoàn."
+    },
+    "7011": {
+      "source": "繳獲黃金１４００！",
+      "vi": "Tịch thu được 1.400 vàng!"
+    },
+    "7012": {
+      "source": "那麼進西陵城吧．",
+      "vi": "Vậy hãy vào thành Tây Lăng."
+    },
+    "7027": {
+      "source": "江陵議事廳",
+      "vi": "Nghị sự đường Giang Lăng"
+    },
+    "7029": {
+      "source": "孫桓軍被劉備擊敗，正往這裡退卻．",
+      "vi": "Quân Tôn Hoàn bị Lưu Bị đánh bại, đang rút về đây."
+    },
+    "7030": {
+      "source": "孫桓怎麼樣？",
+      "vi": "Tôn Hoàn thế nào rồi?"
+    },
+    "7031": {
+      "source": "他沒什麼事．",
+      "vi": "Ông ấy không sao."
+    },
+    "7032": {
+      "source": "是嗎？那太好了．你辛苦了．",
+      "vi": "Vậy sao? Thế thì tốt quá. Ngươi đã vất vả."
+    },
+    "7033": {
+      "source": "我退下去了．",
+      "vi": "Tôi xin lui."
+    },
+    "7037": {
+      "source": "有什麼好的，是我們吃敗仗啊！",
+      "vi": "Có gì tốt chứ, là chúng ta thua trận mà!"
+    },
+    "7038": {
+      "source": "這次失敗在我預料之中．第一，劉備軍進攻士氣正旺，勢不可擋．硬要抗拒他們，我軍會有很大傷亡．",
+      "vi": "Thất bại lần này nằm trong dự liệu của ta. Trước hết, quân Lưu Bị tiến công với sĩ khí đang cao, thế không thể cản. Nếu cố chống cự, quân ta sẽ thương vong rất lớn."
+    },
+    "7039": {
+      "source": "……",
+      "vi": "…"
+    },
+    "7040": {
+      "source": "與其與他們正面對抗，不如靜觀其動向，他們不久就會疲憊的．那時我們再進攻，必能打敗他們．",
+      "vi": "Thay vì đối đầu trực diện, chi bằng bình tĩnh quan sát động tĩnh của họ. Không lâu nữa họ sẽ mệt mỏi. Khi ấy chúng ta tiến công, nhất định đánh bại được họ."
+    },
+    "7041": {
+      "source": "那會是什麼時候？",
+      "vi": "Đó sẽ là khi nào?"
+    },
+    "7042": {
+      "source": "不知道．可能兩年，也可能三年．",
+      "vi": "Không biết. Có thể hai năm, cũng có thể ba năm."
+    },
+    "7043": {
+      "source": "都督閣下！",
+      "vi": "Đô đốc các hạ!"
+    },
+    "7044": {
+      "source": "哈哈哈．我開玩笑．不久劉備軍就會等得不耐煩，而前來進攻江陵，那時候就是我們進攻的時候．",
+      "vi": "Ha ha ha. Ta đùa thôi. Không lâu nữa quân Lưu Bị sẽ mất kiên nhẫn và đến tiến đánh Giang Lăng. Khi ấy chính là lúc chúng ta tiến công."
+    },
+    "7045": {
+      "source": "……",
+      "vi": "…"
+    },
+    "7060": {
+      "source": "西陵議事廳",
+      "vi": "Nghị sự đường Tây Lăng"
+    },
+    "7061": {
+      "source": "主公，諸葛瑾來求見．",
+      "vi": "Chủ công, Gia Cát Cẩn đến cầu kiến."
+    },
+    "7062": {
+      "source": "他又來了．讓他進來．",
+      "vi": "Ông ta lại đến. Cho vào đi."
+    },
+    "7063": {
+      "source": "是．",
+      "vi": "Vâng."
+    },
+    "7067": {
+      "source": "劉備大人，我諸葛瑾又來了．",
+      "vi": "Lưu Bị đại nhân, Gia Cát Cẩn tôi lại đến."
+    },
+    "7068": {
+      "source": "又是為結盟而來的吧．",
+      "vi": "Lại vì chuyện kết minh mà đến phải không?"
+    },
+    "7070": {
+      "source": "是的，我家主公願意把謀害張飛的兇手交還給蜀國，並且願意歸還荊州．希望與蜀國結盟修好，今後不斷加深兩國的友誼，劉備大人，你意下如何？",
+      "vi": "Vâng. Chủ công chúng tôi nguyện giao hung thủ sát hại Trương Phi cho nước Thục, đồng thời nguyện hoàn trả Kinh Châu. Hy vọng kết minh hòa hiếu với Thục, về sau không ngừng vun đắp tình hữu nghị hai nước. Lưu Bị đại nhân, ý ngài thế nào?"
+    },
+    "7071": {
+      "source": "……",
+      "vi": "…"
+    },
+    "7074": {
+      "source": "我家主公非常後悔與魏國結盟，所以想與魏國絕交，改與蜀國結盟修好，今後不斷加深兩國的友誼，劉備大人，你意下如何？",
+      "vi": "Chủ công chúng tôi rất hối hận vì kết minh với Ngụy, nên muốn tuyệt giao với Ngụy, chuyển sang kết minh hòa hiếu với Thục, về sau không ngừng vun đắp tình hữu nghị hai nước. Lưu Bị đại nhân, ý ngài thế nào?"
+    },
+    "7075": {
+      "source": "……",
+      "vi": "…"
+    },
+    "7078": {
+      "source": "劉備大人，您決定了嗎？",
+      "vi": "Lưu Bị đại nhân, ngài đã quyết định chưa?"
+    },
+    "7079": {
+      "source": "劉備大人，您將做何答覆？",
+      "vi": "Lưu Bị đại nhân, ngài sẽ trả lời thế nào?"
+    },
+    "7084": {
+      "source": "噢，謝謝．我馬上去向吳侯報喜訊．這是吳國的一點心意，請您笑納．",
+      "vi": "Ồ, đa tạ. Tôi sẽ lập tức báo tin vui cho Ngô hầu. Đây là chút thành ý của nước Ngô, xin ngài vui lòng nhận."
+    },
+    "7086": {
+      "source": "那我馬上回去報告我家主公．",
+      "vi": "Vậy tôi lập tức trở về báo cáo chủ công."
+    },
+    "7089": {
+      "source": "主公，您作出了正確的決斷．但您內心一定很痛苦吧．",
+      "vi": "Chủ công, ngài đã đưa ra quyết định đúng đắn. Nhưng trong lòng ngài nhất định rất đau khổ."
+    },
+    "7090": {
+      "source": "……吳國確實可恨，但現在沒時間為關羽悲傷．現在應該討伐曹丕，重興漢室．",
+      "vi": "… Nước Ngô quả thật đáng hận, nhưng lúc này không còn thời gian đau buồn vì Quan Vũ. Nay phải thảo phạt Tào Phi, phục hưng Hán thất."
+    },
+    "7095": {
+      "source": "諸葛瑾，我的答覆沒有變，你還是回去吧．",
+      "vi": "Gia Cát Cẩn, câu trả lời của ta không thay đổi. Ngài hãy về đi."
+    },
+    "7096": {
+      "source": "劉備大人，請您慎重考慮一下．",
+      "vi": "Lưu Bị đại nhân, xin ngài cân nhắc thận trọng."
+    },
+    "7097": {
+      "source": "這不能說服我，你回去吧．",
+      "vi": "Điều này không thuyết phục được ta. Ngài về đi."
+    },
+    "7102": {
+      "source": "主公，現在應該與他們修好．",
+      "vi": "Chủ công, lúc này nên hòa hiếu với họ."
+    },
+    "7103": {
+      "source": "不要再說了，我意已決．",
+      "vi": "Đừng nói nữa, ý ta đã quyết."
+    },
+    "7104": {
+      "source": "……我知道了．那就考慮進攻吧．聽說吳國都督是陸遜．",
+      "vi": "… Thần hiểu rồi. Vậy hãy bàn việc tiến công. Nghe nói đô đốc nước Ngô là Lục Tốn."
+    },
+    "7105": {
+      "source": "陸遜？沒聽說過呀．",
+      "vi": "Lục Tốn? Chưa từng nghe danh."
+    },
+    "7106": {
+      "source": "雖然他名聲不大，但我聽說此人深有謀略，主公不可小看他．",
+      "vi": "Tuy ông ta không nổi tiếng lắm, nhưng thần nghe nói người này rất có mưu lược. Chủ công không thể xem thường."
+    },
+    "7107": {
+      "source": "請列隊．",
+      "vi": "Xin chỉnh đốn đội ngũ."
+    },
+    "7108": {
+      "source": "出征．",
+      "vi": "Xuất chinh."
+    },
+    "7113": {
+      "source": "敵人在江陵，快跟上！",
+      "vi": "Quân địch ở Giang Lăng, mau theo kịp!"
+    },
+    "7116": {
+      "source": "什麼！劉備出動了．我等候他多時了．現在正是擊潰劉備的最好時機，全軍，進軍彝陵！",
+      "vi": "Cái gì! Lưu Bị đã xuất động. Ta đã đợi hắn lâu rồi. Nay là thời cơ tốt nhất đánh tan Lưu Bị. Toàn quân, tiến về Di Lăng!"
+    },
+    "7125": {
+      "source": "唉，難道我要死在這裡嗎……",
+      "vi": "Ôi, chẳng lẽ ta phải chết ở đây sao…"
+    },
+    "7126": {
+      "source": "主公，不要氣餒！我們撤到白帝城吧．",
+      "vi": "Chủ công, đừng nản lòng! Chúng ta rút về thành Bạch Đế thôi."
+    },
+    "7127": {
+      "source": "我們來殿後．主公，快撤！",
+      "vi": "Để chúng tôi đoạn hậu. Chủ công, mau rút!"
+    },
+    "7128": {
+      "source": "喔，關興，張苞．好吧，撤退回白帝城．",
+      "vi": "Ồ, Quan Hưng, Trương Bào. Được, rút về thành Bạch Đế."
+    },
+    "7129": {
+      "source": "劉備怎麼了？看見他了嗎？什麼！被他跑掉了……算了，劉備再也沒有實力了，現在我最擔心的是魏國．好，全軍馬上去防備魏軍．",
+      "vi": "Lưu Bị sao rồi? Có nhìn thấy hắn không? Cái gì! Để hắn chạy mất rồi… Thôi vậy, Lưu Bị không còn thực lực nữa. Bây giờ điều ta lo nhất là nước Ngụy. Hay, toàn quân lập tức đi phòng bị quân Ngụy."
+    },
+    "7130": {
+      "source": "劉備退到了白帝城．",
+      "vi": "Lưu Bị đã rút về thành Bạch Đế."
+    },
+    "7132": {
+      "source": "大哥，你沒事吧．",
+      "vi": "Đại ca, huynh không sao chứ?"
+    },
+    "7133": {
+      "source": "是你呀，張飛．對不起……我沒能給關羽報仇．",
+      "vi": "Là đệ sao, Trương Phi. Xin lỗi… Ta không báo được thù cho Quan Vũ."
+    },
+    "7134": {
+      "source": "大哥，不要害怕！關羽還活著！",
+      "vi": "Đại ca, đừng sợ! Quan Vũ vẫn còn sống!"
+    },
+    "7135": {
+      "source": "唉……唉……哇！",
+      "vi": "Ôi… ôi… Oa!"
+    },
+    "7136": {
+      "source": "啊，大哥，振作些！",
+      "vi": "A, đại ca, hãy phấn chấn lên!"
+    },
+    "7139": {
+      "source": "關羽，張飛，對不起．沒能殺死你們的仇人，請原諒你們的大哥……",
+      "vi": "Quan Vũ, Trương Phi, xin lỗi. Không giết được kẻ thù của các đệ, xin hãy tha thứ cho đại ca…"
+    },
+    "7151": {
+      "source": "真倒霉！好不容易有此良機……全軍撤退！",
+      "vi": "Thật xui xẻo! Khó khăn lắm mới có cơ hội tốt này… Toàn quân rút lui!"
+    },
+    "7152": {
+      "source": "陸遜敗退了，劉備軍戰勝了陸遜軍．",
+      "vi": "Lục Tốn đã bại lui, quân Lưu Bị đánh thắng quân Lục Tốn."
+    },
+    "7153": {
+      "source": "繳獲了黃金１４００！",
+      "vi": "Tịch thu được 1.400 vàng!"
+    },
+    "7171": {
+      "source": "張飛，對不起．關羽的仇沒能報……",
+      "vi": "Trương Phi, xin lỗi. Thù của Quan Vũ không báo được…"
+    },
+    "7172": {
+      "source": "說什麼呀！大哥，求求你！不要讓我一個人留下．",
+      "vi": "Huynh nói gì vậy! Đại ca, đệ cầu xin huynh! Đừng bỏ lại một mình đệ."
+    },
+    "7173": {
+      "source": "哈哈哈……到什麼時候你都還是急脾氣……張飛，我的天壽也到盡頭了．",
+      "vi": "Ha ha ha… Đến lúc nào đệ cũng vẫn nóng tính… Trương Phi, thiên thọ của ta đã đến tận cùng rồi."
+    },
+    "7174": {
+      "source": "大哥，振作些！",
+      "vi": "Đại ca, hãy phấn chấn lên!"
+    },
+    "7176": {
+      "source": "孔明，多虧了你，我才能奪得漢中，才有今天這樣的局面．\n這次，我沒聽你的勸告而去討伐東吳，以致遭到如此慘敗，這是報應啊．",
+      "vi": "Khổng Minh, nhờ có ngài ta mới đoạt được Hán Trung, mới có cục diện hôm nay.\nLần này ta không nghe lời khuyên của ngài, đi thảo phạt Đông Ngô, đến nỗi thảm bại như vậy. Đây là báo ứng."
+    },
+    "7181": {
+      "source": "主公，不要再想這些了．我心裡連一次都沒報怨過你．",
+      "vi": "Chủ công, đừng nghĩ những chuyện này nữa. Trong lòng thần chưa từng oán trách ngài dù chỉ một lần."
+    },
+    "7182": {
+      "source": "唉．……孔明，我有一事相求．",
+      "vi": "Ôi… Khổng Minh, ta có một việc muốn cầu xin."
+    },
+    "7183": {
+      "source": "什麼事啊？",
+      "vi": "Việc gì vậy?"
+    },
+    "7184": {
+      "source": "老天已經在召喚我啦．我是想讓劉禪繼位．可是劉禪不成器，必要的時候請你取而代之．孔明，只有你才能消滅曹丕．",
+      "vi": "Trời cao đang gọi ta rồi. Ta định để Lưu Thiện kế vị. Nhưng Lưu Thiện không thành tài, khi cần thiết xin ngài thay thế nó. Khổng Minh, chỉ có ngài mới có thể tiêu diệt Tào Phi."
+    },
+    "7185": {
+      "source": "主公，不要那麼想，我孔明誓死效忠蜀國．嗚嗚……",
+      "vi": "Chủ công, đừng nghĩ như vậy. Khổng Minh thần thề chết tận trung với nước Thục. Hu hu…"
+    },
+    "7186": {
+      "source": "謝謝．……趙雲，我們同甘共苦到今天，我在這裡與你告別很傷感啊．",
+      "vi": "Đa tạ… Triệu Vân, chúng ta cùng chia ngọt sẻ bùi đến hôm nay, phải từ biệt ngươi tại đây, ta thật đau lòng."
+    },
+    "7187": {
+      "source": "主，主公……",
+      "vi": "Chủ… chủ công…"
+    },
+    "7189": {
+      "source": "希望大家盡力輔佐劉禪．",
+      "vi": "Mong mọi người hết lòng phò tá Lưu Thiện."
+    },
+    "7190": {
+      "source": "主公！主公……！",
+      "vi": "Chủ công! Chủ công…!"
+    },
+    "7191": {
+      "source": "嗚……，嗚……！",
+      "vi": "Hu… hu…!"
+    },
+    "7194": {
+      "source": "大哥！為什麼把我扔在一邊都不理我！",
+      "vi": "Đại ca! Sao huynh bỏ đệ sang một bên, chẳng đoái hoài đến đệ!"
+    },
+    "7198": {
+      "source": "……對不起，讓我一個人靜一靜，我有些累了……",
+      "vi": "… Xin lỗi, hãy để ta yên tĩnh một mình, ta hơi mệt rồi…"
+    },
+    "7199": {
+      "source": "……是，臣告退……",
+      "vi": "… Vâng, thần xin cáo lui…"
+    },
+    "7210": {
+      "source": "呼呼……．…………嗯？是誰？",
+      "vi": "Khò khò… ………… Hử? Là ai?"
+    },
+    "7212": {
+      "source": "兄長，我來接你了．",
+      "vi": "Huynh trưởng, đệ đến đón huynh."
+    },
+    "7213": {
+      "source": "噢，關羽！你還活著啊！",
+      "vi": "Ồ, Quan Vũ! Đệ vẫn còn sống à!"
+    },
+    "7214": {
+      "source": "不，我已經死了．張飛也……",
+      "vi": "Không, đệ đã chết rồi. Trương Phi cũng…"
+    },
+    "7216": {
+      "source": "大哥，我和關羽已先來到這裡．大哥也累了吧．怎麼樣？來不來這裡？",
+      "vi": "Đại ca, đệ và Quan Vũ đã đến đây trước. Đại ca cũng mệt rồi phải không? Thế nào? Có đến đây không?"
+    },
+    "7217": {
+      "source": "是啊……．好吧……．",
+      "vi": "Phải… Được vậy…"
+    },
+    "7219": {
+      "source": "噢，怎麼回事！怎麼會是……關羽？還有張飛！",
+      "vi": "Ồ, chuyện gì vậy! Sao lại là… Quan Vũ? Còn có Trương Phi!"
+    },
+    "7221": {
+      "source": "兄長，走吧……",
+      "vi": "Huynh trưởng, đi thôi…"
+    },
+    "7222": {
+      "source": "等一等！關羽求求你，先別把主公從這個世界上帶走！",
+      "vi": "Chờ đã! Quan Vũ, xin ngài đừng đưa chủ công rời khỏi thế gian này vội!"
+    },
+    "7225": {
+      "source": "大哥，我們在等著你呢……．",
+      "vi": "Đại ca, chúng đệ đang đợi huynh…"
+    },
+    "7226": {
+      "source": "主公！！",
+      "vi": "Chủ công!!"
+    },
+    "7229": {
+      "source": "主公！你要好好考慮！",
+      "vi": "Chủ công! Xin ngài suy nghĩ kỹ!"
+    },
+    "7230": {
+      "source": "關羽、張飛，現在走吧……．",
+      "vi": "Quan Vũ, Trương Phi, giờ đi thôi…"
+    },
+    "7231": {
+      "source": "……！主公！！主公……！！",
+      "vi": "…! Chủ công!! Chủ công…!!"
+    },
+    "7233": {
+      "source": "公元２２３年，劉備沒有完成恢復漢室的大業便駕崩了．",
+      "vi": "Năm 223 Công nguyên, Lưu Bị băng hà khi chưa hoàn thành đại nghiệp phục hưng Hán thất."
+    },
+    "7244": {
+      "source": "什麼，曹丕打過來了？不好！我們還沒消滅蜀國．看來這次也得派使者與蜀國結盟了．快返回吳！",
+      "vi": "Cái gì, Tào Phi đánh đến rồi sao? Không ổn! Chúng ta còn chưa tiêu diệt Thục. Xem ra lần này cũng phải phái sứ giả kết minh với Thục. Mau về Ngô!"
+    },
+    "7249": {
+      "source": "很危險啊．陸遜這個人不可小看啊．",
+      "vi": "Thật nguy hiểm. Không thể xem thường Lục Tốn."
+    },
+    "7250": {
+      "source": "主公，陸遜也撤走了，我們回成都吧．然後再按丞相的意思與吳國結盟如何？",
+      "vi": "Chủ công, Lục Tốn cũng đã rút lui. Chúng ta về Thành Đô thôi. Sau đó kết minh với Ngô theo ý thừa tướng, được chứ?"
+    },
+    "7251": {
+      "source": "由於我這一怒之下犯了大錯，以致失去了那麼多愛將．……與吳結盟吧．",
+      "vi": "Vì nhất thời nổi giận mà ta phạm sai lầm lớn, mất nhiều ái tướng đến thế… Hãy kết minh với Ngô."
     }
   },
   "room:c0_s0_story4:2": {
@@ -19027,6 +19875,394 @@
     "0": {
       "source": "我要親手取曹操的首級，主公，請派我出征吧．",
       "vi": "Tôi muốn đích thân lấy thủ cấp Tào Tháo. Chủ công, xin phái tôi xuất chinh."
+    }
+  },
+  "campaign:yingjiezhuan:choice:6901": {
+    "0": {
+      "source": "結盟",
+      "vi": "Kết minh"
+    },
+    "1": {
+      "source": "不結盟",
+      "vi": "Không kết minh"
+    }
+  },
+  "campaign:yingjiezhuan:choice:7082": {
+    "0": {
+      "source": "結盟",
+      "vi": "Kết minh"
+    },
+    "1": {
+      "source": "不結盟",
+      "vi": "Không kết minh"
+    }
+  },
+  "scene:orig_c3_s4_b0_2": {
+    "1": {
+      "source": "關羽將軍，現在沒別的辦法，只有退回成都以求東山再起．到那時再讓他們交還荊州．",
+      "vi": "Quan Vũ tướng quân, lúc này không còn cách nào khác, chỉ có thể rút về Thành Đô để mưu cầu gây dựng lại cơ nghiệp. Đến khi ấy hãy bắt họ trả Kinh Châu."
+    },
+    "2": {
+      "source": "即使我們都死了，關羽將軍也要逃出去．只要能逃到西面的鹿砦就沒事了．",
+      "vi": "Dù tất cả chúng tôi có chết, Quan Vũ tướng quân cũng phải thoát ra. Chỉ cần đến được trại rào gỗ phía tây là sẽ an toàn."
+    },
+    "3": {
+      "source": "曹操軍馬上就要追來了．父親，快離開這片樹林吧．",
+      "vi": "Quân Tào Tháo sắp đuổi tới rồi. Phụ thân, mau rời khỏi cánh rừng này."
+    },
+    "4": {
+      "source": "我一定拼死護衛您！",
+      "vi": "Con nhất định liều chết bảo vệ người!"
+    },
+    "5": {
+      "source": "唉……，大家都不能死，要活著離開這裡！",
+      "vi": "Ôi… Mọi người đều không được chết, phải sống sót rời khỏi đây!"
+    },
+    "6": {
+      "source": "不能讓他們活著逃離樹林．否則我們就動不了手了．一定要在他們離開樹林前消滅他們！",
+      "vi": "Không thể để chúng sống sót thoát khỏi rừng. Nếu không chúng ta sẽ không thể ra tay được nữa. Nhất định tiêu diệt chúng trước khi chúng rời khỏi rừng!"
+    }
+  },
+  "scene:orig_c3_s4_b0_3": {
+    "1": {
+      "source": "嗯！追兵來了！",
+      "vi": "Ừm! Quân truy đuổi đến rồi!"
+    }
+  },
+  "scene:orig_c3_s4_b0_3_2": {
+    "1": {
+      "source": "曹操軍出現了！",
+      "vi": "Quân Tào Tháo xuất hiện!"
+    },
+    "2": {
+      "source": "不能讓吳把功勞搶走了，關羽的首級就由我們來取吧！",
+      "vi": "Không thể để Ngô cướp mất công lao. Thủ cấp Quan Vũ sẽ do chúng ta lấy!"
+    },
+    "3": {
+      "source": "那可不行．關羽的首級要由吳來取！",
+      "vi": "Như vậy không được. Thủ cấp Quan Vũ phải do Ngô lấy!"
+    }
+  },
+  "scene:orig_c3_s4_b0_8": {
+    "1": {
+      "source": "完了！被關羽逃走了，這樣將後患無窮．決不能讓關羽跑掉！",
+      "vi": "Xong rồi! Để Quan Vũ trốn mất, như vậy hậu hoạn vô cùng. Tuyệt đối không thể để Quan Vũ chạy thoát!"
+    },
+    "2": {
+      "source": "關羽逃離了戰場．",
+      "vi": "Quan Vũ đã thoát khỏi chiến trường."
+    }
+  },
+  "scene:orig_c3_s4_b4_2": {
+    "1": {
+      "source": "眾將官，要為關羽報仇，向孫權軍雪恨！",
+      "vi": "Chư vị tướng sĩ, phải báo thù cho Quan Vũ, rửa hận với quân Tôn Quyền!"
+    },
+    "2": {
+      "source": "哎呀呀……大家一定要守住，等待援軍的到來．",
+      "vi": "Ôi chao… Mọi người nhất định phải giữ vững, đợi viện quân đến."
+    },
+    "3": {
+      "source": "主公，我來遲了，對不起．我是關羽的兒子關興．\n我此次來是為了報父仇，請讓我加入戰鬥．",
+      "vi": "Chủ công, tôi đến muộn, xin lỗi. Tôi là Quan Hưng, con trai Quan Vũ.\nLần này tôi đến để báo thù cho cha, xin cho tôi tham chiến."
+    },
+    "4": {
+      "source": "我豈能落在關興後面？主公，我是張飛之子張苞，此次作戰我也要參加．",
+      "vi": "Sao tôi có thể tụt lại sau Quan Hưng? Chủ công, tôi là Trương Bào, con trai Trương Phi. Lần tác chiến này tôi cũng muốn tham gia."
+    },
+    "5": {
+      "source": "父親，請帶我去．不過，刀箭很可怕呀．",
+      "vi": "Phụ thân, xin đưa con đi. Nhưng đao tên đáng sợ quá."
+    },
+    "6": {
+      "source": "劉禪、張苞、關興成為部下！",
+      "vi": "Lưu Thiện, Trương Bào và Quan Hưng đã gia nhập quân ta!"
+    }
+  },
+  "scene:orig_c3_s4_b4_3": {
+    "1": {
+      "source": "敵將何在！我是張飛之子張苞！",
+      "vi": "Tướng địch đâu! Ta là Trương Bào, con trai Trương Phi!"
+    },
+    "2": {
+      "source": "喔，你就是張飛的兒子．我來教訓你！",
+      "vi": "Ồ, ngươi là con trai Trương Phi. Để ta dạy cho ngươi một bài học!"
+    },
+    "3": {
+      "source": "殺！",
+      "vi": "Giết!"
+    },
+    "4": {
+      "source": "哎呀！",
+      "vi": "Ôi!"
+    },
+    "5": {
+      "source": "殺死了敵將！",
+      "vi": "Đã giết được tướng địch!"
+    }
+  },
+  "scene:orig_c3_s4_b4_4": {
+    "1": {
+      "source": "我是關羽的兒子關興，誰敢與我單挑！",
+      "vi": "Ta là Quan Hưng, con trai Quan Vũ, ai dám đấu tay đôi với ta!"
+    },
+    "2": {
+      "source": "黃毛小兒，休得猖狂！我來了！",
+      "vi": "Thằng nhãi tóc vàng, chớ ngông cuồng! Ta đến đây!"
+    },
+    "3": {
+      "source": "你就是關興？還在想爸爸吧．",
+      "vi": "Ngươi chính là Quan Hưng? Vẫn đang nhớ cha phải không?"
+    },
+    "4": {
+      "source": "住口！你給我過來！",
+      "vi": "Im miệng! Ngươi lại đây!"
+    },
+    "5": {
+      "source": "過去又怎樣．",
+      "vi": "Lại đây thì đã sao."
+    },
+    "6": {
+      "source": "一刀結果你……",
+      "vi": "Một đao kết liễu ngươi…"
+    },
+    "7": {
+      "source": "這種對手也敢口出狂言？",
+      "vi": "Đối thủ như thế mà cũng dám khoác lác sao?"
+    }
+  },
+  "scene:orig_c3_s4_b6_2": {
+    "1": {
+      "source": "呵呵呵．孔明不在這裡真乃天助我也，只有他才能識破我的戰略．劉備真是個糊塗蟲，竟敢率軍冒然突進．看來劉備的氣數已盡．",
+      "vi": "Ha ha ha. Khổng Minh không có mặt ở đây, quả là trời giúp ta. Chỉ có ông ấy mới nhìn thấu chiến lược của ta. Lưu Bị đúng là tên hồ đồ, dám dẫn quân liều lĩnh tiến sâu. Xem ra vận số Lưu Bị đã tận."
+    },
+    "2": {
+      "source": "都督，起風了．",
+      "vi": "Đô đốc, gió nổi rồi."
+    },
+    "3": {
+      "source": "好啊．這裡是通風之處，而且地勢狹窄，我就在這裡等候劉備．",
+      "vi": "Hay lắm. Nơi này thông gió, hơn nữa địa thế chật hẹp. Ta sẽ ở đây chờ Lưu Bị."
+    },
+    "4": {
+      "source": "都督所言極是．……都督，你有如此妙計，我卻對您無禮，實在對不起．",
+      "vi": "Đô đốc nói rất phải… Đô đốc có diệu kế như vậy, mà tôi lại vô lễ với ngài, thật xin lỗi."
+    },
+    "5": {
+      "source": "行了，等打完這一仗再說這事也不遲．好，放火！燒盡劉備軍！",
+      "vi": "Thôi được, đợi đánh xong trận này rồi nói cũng chưa muộn. Hay, phóng hỏa! Thiêu tan quân Lưu Bị!"
+    },
+    "6": {
+      "source": "主，主公．大事不好！敵人用火攻了．",
+      "vi": "Chủ… chủ công. Đại sự không ổn! Địch dùng hỏa công rồi."
+    },
+    "7": {
+      "source": "唉……現在我軍眾多倒成為累贅了．前方道路越來越窄了．",
+      "vi": "Ôi… Quân ta đông người giờ lại trở thành gánh nặng. Đường phía trước càng lúc càng hẹp."
+    }
+  },
+  "scene:orig_c3_s4_b6_2_2": {
+    "1": {
+      "source": "取勝的時機到了！不要放走了劉備！吳國的命運在此一戰！",
+      "vi": "Thời cơ chiến thắng đã đến! Đừng để Lưu Bị chạy thoát! Vận mệnh nước Ngô nằm ở trận này!"
+    }
+  },
+  "scene:orig_c3_s4_b6_3": {
+    "1": {
+      "source": "怎麼？這支部隊是？主將是誰？",
+      "vi": "Sao? Đội quân này là…? Chủ tướng là ai?"
+    },
+    "2": {
+      "source": "我就是主將．",
+      "vi": "Ta chính là chủ tướng."
+    },
+    "3": {
+      "source": "嚇，是蠻族啊，一看你就知道是蠻族，我還是第一次見到蠻族．好，與我單挑吧．",
+      "vi": "Hả, là người Man sao? Nhìn ngươi là biết thuộc bộ tộc Man. Đây là lần đầu ta gặp người Man. Hay, đấu tay đôi với ta đi."
+    },
+    "4": {
+      "source": "好，來吧！",
+      "vi": "Được, đến đây!"
+    },
+    "5": {
+      "source": "招！怎麼只有招架之功．",
+      "vi": "Đỡ chiêu! Sao chỉ biết chống đỡ vậy?"
+    },
+    "6": {
+      "source": "唉呀……太累了……",
+      "vi": "Ôi… Mệt quá…"
+    },
+    "7": {
+      "source": "你怎麼了，動作這麼慢？",
+      "vi": "Ngươi sao vậy, động tác chậm thế?"
+    },
+    "8": {
+      "source": "嘿！這幾下怎麼樣？",
+      "vi": "Hê! Mấy chiêu này thế nào?"
+    },
+    "9": {
+      "source": "哈哈……",
+      "vi": "Ha ha…"
+    },
+    "10": {
+      "source": "你好像累了，我送你去歇歇．",
+      "vi": "Hình như ngươi mệt rồi, ta đưa ngươi đi nghỉ nhé."
+    },
+    "11": {
+      "source": "啊……！",
+      "vi": "A…!"
+    },
+    "12": {
+      "source": "我命休矣……",
+      "vi": "Mạng ta tận rồi…"
+    }
+  },
+  "scene:orig_c3_s4_b6_4": {
+    "1": {
+      "source": "哈哈哈．機不可失！全軍總攻！劉備，這次你休想逃脫．",
+      "vi": "Ha ha ha. Thời cơ không thể bỏ lỡ! Toàn quân tổng tiến công! Lưu Bị, lần này đừng hòng chạy thoát."
+    }
+  },
+  "room:c3_s4_story3:b3g2:2": {
+    "0": {
+      "source": "畜生！東吳狗賊！孫權混蛋！大哥，什麼時候出師伐吳？我一定要去！",
+      "vi": "Súc sinh! Lũ giặc Đông Ngô! Tôn Quyền khốn kiếp! Đại ca, bao giờ xuất sư đánh Ngô? Đệ nhất định phải đi!"
+    }
+  },
+  "room:c3_s4_story3:b3g2:53": {
+    "0": {
+      "source": "雖然我們丟失了荊州，但現在需要冷靜，不要太激動了．",
+      "vi": "Tuy chúng ta đã mất Kinh Châu nhưng lúc này cần bình tĩnh, đừng quá kích động."
+    }
+  },
+  "room:c3_s4_story3:b3g2:125": {
+    "0": {
+      "source": "許昌發生了什麼事，聽聽使者報告吧．",
+      "vi": "Hứa Xương xảy ra chuyện gì, hãy nghe sứ giả báo cáo."
+    }
+  },
+  "room:c3_s4_story3:b3g3:2": {
+    "0": {
+      "source": "畜生，孫權狗賊！派使者來幹什麼？\n如果不是軍師的哥哥，我早就把他殺了．",
+      "vi": "Súc sinh, giặc Tôn Quyền! Phái sứ giả đến làm gì?\nNếu không phải anh trai quân sư thì đệ đã giết hắn từ lâu rồi."
+    }
+  },
+  "room:c3_s4_story3:b3g3:53": {
+    "0": {
+      "source": "主公，現在請控制情緒，不要感情用事．",
+      "vi": "Chủ công, lúc này xin kiềm chế cảm xúc, đừng hành động theo tình cảm."
+    }
+  },
+  "room:c3_s4_story3:b3g3:125": {
+    "0": {
+      "source": "主公，我很了解你的心情，可是請看在我的面子上不要殺了我哥哥．",
+      "vi": "Chủ công, thần rất hiểu tâm tình ngài, nhưng xin nể mặt thần mà đừng giết anh trai thần."
+    }
+  },
+  "room:c3_s4_story3:b3g4:2": {
+    "0": {
+      "source": "不要聽他胡說．二哥如此慘遭殺害，這豈能忘掉．大哥，決不能結盟．",
+      "vi": "Đừng nghe hắn nói bậy. Nhị ca bị sát hại thê thảm như vậy, sao có thể quên được? Đại ca, tuyệt đối không thể kết minh."
+    }
+  },
+  "room:c3_s4_story3:b3g4:53": {
+    "0": {
+      "source": "我覺得應該與吳結盟．伐吳是主公的私事，不會得到天下人的響應．",
+      "vi": "Tôi nghĩ nên kết minh với Ngô. Đánh Ngô là việc riêng của chủ công, sẽ không được người trong thiên hạ hưởng ứng."
+    }
+  },
+  "room:c3_s4_story3:b3g4:125": {
+    "0": {
+      "source": "我認為不應與吳作戰．如果我們與吳國交戰，得利的是魏國．現在應忘記荊州和關羽，與吳結盟．",
+      "vi": "Thần cho rằng không nên giao chiến với Ngô. Nếu chúng ta đánh nhau với nước Ngô, nước Ngụy sẽ được lợi. Nay nên tạm gác chuyện Kinh Châu và Quan Vũ, kết minh với Ngô."
+    }
+  },
+  "room:c3_s4_story5:b5g2:2": {
+    "0": {
+      "source": "大哥，答覆其實早有了．",
+      "vi": "Đại ca, câu trả lời thực ra đã có từ lâu."
+    }
+  },
+  "room:c3_s4_story5:b5g2:29": {
+    "0": {
+      "source": "殺父之仇，不共戴天．主公，請允許我殺了這個傢伙．",
+      "vi": "Thù giết cha, không đội trời chung. Chủ công, xin cho tôi giết tên này."
+    },
+    "1": {
+      "source": "不可，他畢竟是孔明的哥哥，你要忍忍．",
+      "vi": "Không được, dù sao ông ấy cũng là anh trai Khổng Minh. Ngươi phải nhẫn nại."
+    }
+  },
+  "room:c3_s4_story5:b5g2:43": {
+    "0": {
+      "source": "關興的父親被東吳殺了，不能就此罷休．",
+      "vi": "Cha Quan Hưng bị Đông Ngô giết, không thể bỏ qua như vậy."
+    },
+    "1": {
+      "source": "父親是死於東吳之手，決不能放過他們．",
+      "vi": "Phụ thân chết dưới tay Đông Ngô, tuyệt đối không thể tha cho họ."
+    }
+  },
+  "room:c3_s4_story5:b5g2:169": {
+    "0": {
+      "source": "最近年輕人生龍活虎，屢立戰功，難道我老了，不中用了……",
+      "vi": "Dạo gần đây những người trẻ tuổi đầy sinh khí, liên tiếp lập chiến công. Chẳng lẽ ta đã già, không còn hữu dụng nữa…"
+    }
+  },
+  "room:c3_s4_story5:b5g2:174": {
+    "0": {
+      "source": "主公，請與諸葛瑾交談．",
+      "vi": "Chủ công, xin hãy nói chuyện với Gia Cát Cẩn."
+    }
+  },
+  "room:c3_s4_story5:b5g2:252": {
+    "0": {
+      "source": "父親，這個地方不舒服．",
+      "vi": "Phụ thân, nơi này không thoải mái."
+    }
+  },
+  "room:c3_s4_story5:b5g3:2": {
+    "0": {
+      "source": "大哥，答覆其實早有了．",
+      "vi": "Đại ca, câu trả lời thực ra đã có từ lâu."
+    }
+  },
+  "room:c3_s4_story5:b5g3:29": {
+    "0": {
+      "source": "殺父之仇，不共戴天．主公，請允許我殺了這個傢伙．",
+      "vi": "Thù giết cha, không đội trời chung. Chủ công, xin cho tôi giết tên này."
+    },
+    "1": {
+      "source": "不可，他畢竟是孔明的哥哥，你要忍忍．",
+      "vi": "Không được, dù sao ông ấy cũng là anh trai Khổng Minh. Ngươi phải nhẫn nại."
+    }
+  },
+  "room:c3_s4_story5:b5g3:43": {
+    "0": {
+      "source": "關興的父親被東吳殺了，不能就此罷休．",
+      "vi": "Cha Quan Hưng bị Đông Ngô giết, không thể bỏ qua như vậy."
+    },
+    "1": {
+      "source": "父親是死於東吳之手，決不能放過他們．",
+      "vi": "Phụ thân chết dưới tay Đông Ngô, tuyệt đối không thể tha cho họ."
+    }
+  },
+  "room:c3_s4_story5:b5g3:169": {
+    "0": {
+      "source": "最近年輕人生龍活虎，屢立戰功，難道我老了，不中用了……",
+      "vi": "Dạo gần đây những người trẻ tuổi đầy sinh khí, liên tiếp lập chiến công. Chẳng lẽ ta đã già, không còn hữu dụng nữa…"
+    }
+  },
+  "room:c3_s4_story5:b5g3:174": {
+    "0": {
+      "source": "主公，我們大敗孫桓率領的孫權軍，應該說，在某種程度上已經雪恨了，如果再處死那些叛逆，就再也沒有仇恨了．所以，我覺得應該與吳結盟．",
+      "vi": "Chủ công, chúng ta đã đại phá quân Tôn Quyền do Tôn Hoàn chỉ huy, có thể nói phần nào đã rửa được hận. Nếu xử tử những kẻ phản nghịch kia nữa thì sẽ không còn thù hận. Vì thế thần cho rằng nên kết minh với Ngô."
+    }
+  },
+  "room:c3_s4_story5:b5g3:252": {
+    "0": {
+      "source": "父親，這個地方不舒服．",
+      "vi": "Phụ thân, nơi này không thoải mái."
     }
   }
 }

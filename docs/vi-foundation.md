@@ -129,3 +129,6 @@ The CP08B production-offline screenshot revealed that the runtime table and extr
 
 ## CP11E — Hanzhong campaigns
 - Localized all 329 c3_s3 records (163 campaign/choices, 123 battle scenes, 43 room conversations). Preserved the original route options, repeated Wagou battles, reinforcement variants, officer persuasion/duels, rewards and King of Hanzhong acceptance loop. Enabled strict c3_s3 gate.
+
+## CP11F — Jingzhou loss, Wu alliance and Yi Ling variants
+- All 292 c3_s4 records localized (216 campaign/choices, 51 battle scenes, 25 room conversations), including Guan Yu survival/death, both alliance decisions, Zhang Fei branches, Yi Ling, White Emperor City and Liu Bei's original death ending. Chapter III now has 1,826/1,826 native records. Enabled strict c3_s4 gate.
