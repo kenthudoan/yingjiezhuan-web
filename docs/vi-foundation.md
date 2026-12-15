@@ -114,3 +114,6 @@ The CP08B production-offline screenshot revealed that the runtime table and extr
 ## CP10F — chapter-two interaction and dual-mode battle acceptance
 - Native interpreter tests exercise all five Long Trung questions (including every repeating alternative), exactly-once recruitment, all four Bác Vọng/Tân Dã and Tương Dương/Giang Hạ camp destinations, and stable save anchors. Real-browser fixtures render these choices and use original UI controls.
 - Added 140 per-definition engine regressions (70 battles × normal/special), initialization, first-round advancement, encrypted serialization, restored fixed-unit control and deterministic subsequent event replay. These are engine-level early-round acceptance, not browser rendering of every battlefield or successful completion of every battle.
+
+## CP11A — Giang Lăng and Southern Jingzhou
+- Localized all 374 native story records in c3_s0: main sequence/choices (182), battle scenes (134), room conversations (58). Original Ma Su recruitment, three-county selection, rewards, Wei Yan/Huang Zhong recruitment and scene ordering remain unchanged. Added strict c3_s0 CI inventory gate.
