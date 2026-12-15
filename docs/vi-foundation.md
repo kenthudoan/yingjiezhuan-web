@@ -126,3 +126,6 @@ The CP08B production-offline screenshot revealed that the runtime table and extr
 
 ## CP11D — Complete Yi Province battle and room content
 - Remaining 215 c3_s2 records (111 battle scenes, 104 room conversations), including the two Luo campaigns, alternate retreat scenes, persuasion/recruitment of Shu officers, Jiameng Pass and Chengdu. Total 469/469 for c3_s2; enabled strict section gate.
+
+## CP11E — Hanzhong campaigns
+- Localized all 329 c3_s3 records (163 campaign/choices, 123 battle scenes, 43 room conversations). Preserved the original route options, repeated Wagou battles, reinforcement variants, officer persuasion/duels, rewards and King of Hanzhong acceptance loop. Enabled strict c3_s3 gate.
