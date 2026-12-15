@@ -821,3 +821,38 @@ html[data-locale="vi-VN"] body.touch.portrait #stage .camp .info {
     grid-template-columns: minmax(0,1fr);
   }
 }
+
+/* CP17B — keep the three identity lines independent of the touch target.
+   The existing detail button spans the identity rows instead of setting
+   the height of the name row. No new control, clipping or reduced type. */
+html[data-locale="vi-VN"] body.touch:is(.compact-battle,.portrait-battle) #stage #unit .head {
+  align-items: flex-start;
+}
+html[data-locale="vi-VN"] body.touch #stage #unit .unit-identity {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) max-content;
+  grid-template-rows: auto auto auto;
+  align-items: start;
+  column-gap: calc(5px / var(--stage-scale));
+  row-gap: 0;
+  min-width: 0;
+}
+html[data-locale="vi-VN"] body.touch #stage #unit .unit-name-row { display: contents; }
+html[data-locale="vi-VN"] body.touch #stage #unit .unit-identity h2,
+html[data-locale="vi-VN"] body.touch #stage #unit .unit-affiliation,
+html[data-locale="vi-VN"] body.touch #stage #unit .unit-level {
+  grid-column: 1;
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+html[data-locale="vi-VN"] body.touch #stage #unit .unit-identity h2 { grid-row: 1; }
+html[data-locale="vi-VN"] body.touch #stage #unit .unit-affiliation { grid-row: 2; }
+html[data-locale="vi-VN"] body.touch #stage #unit .unit-level { grid-row: 3; }
+html[data-locale="vi-VN"] body.touch #stage #unit .unit-detail-open {
+  grid-column: 2;
+  grid-row: 1 / 4;
+  align-self: start;
+  justify-self: end;
+}

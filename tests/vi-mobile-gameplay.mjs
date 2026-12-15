@@ -36,6 +36,41 @@ const assertStageViewport=async(p,tag)=>{
   console.log('PASS actual device viewport',tag,expected.width,expected.height);
   return actual;
 };
+// Real selected officer: the detail touch target must not create an empty
+// line between name, affiliation/class and level, or overlap their text.
+const assertUnitIdentity=async(p,tag)=>{
+  const expected=p.viewportSize();
+  assert.ok(expected);
+  await p.evaluate(()=>document.fonts.ready);
+  await p.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+  const actual=await p.locator('#unit .head').evaluate(head=>{
+    const name=head.querySelector('h2'), affiliation=head.querySelector('.unit-affiliation');
+    const level=head.querySelector('.unit-level'), details=head.querySelector('[data-unit-details]');
+    const face=head.querySelector('.face'), panel=head.closest('#unit');
+    const rect=el=>el.getBoundingClientRect().toJSON();
+    const lines=el=>{const range=document.createRange();range.selectNodeContents(el);return [...range.getClientRects()].filter(r=>r.width>0&&r.height>0).map(r=>r.toJSON());};
+    const hit=details.getBoundingClientRect();
+    const target=document.elementFromPoint(hit.left+hit.width/2,hit.top+hit.height/2);
+    return {name:name.textContent,affiliation:affiliation.textContent,level:level.textContent,
+      header:rect(head),panel:rect(panel),portrait:rect(face),nameBox:rect(name),affiliationBox:rect(affiliation),levelBox:rect(level),detail:rect(details),
+      text:[...lines(name),...lines(affiliation),...lines(level)],
+      reachable:!!target&&details.contains(target)};
+  });
+  writeFileSync(shots+'/'+tag+'-identity.json',JSON.stringify({expected,actual},null,2));
+  const fits=(child,parent)=>child.left>=parent.left-1&&child.right<=parent.right+1&&child.top>=parent.top-1&&child.bottom<=parent.bottom+1;
+  const disjoint=(a,b)=>a.right<=b.left+1||a.left>=b.right-1||a.bottom<=b.top+1||a.top>=b.bottom-1;
+  assert.equal(actual.name,'Quan Vũ');
+  assert.match(actual.affiliation,/Quân ta.*Khinh kỵ binh/);
+  assert.match(actual.level,/Cấp.*KN/);
+  assert.ok(Math.abs(actual.nameBox.top-actual.portrait.top)<=1&&Math.abs(actual.nameBox.top-actual.detail.top)<=1,tag+' identity top alignment '+JSON.stringify(actual));
+  assert.ok(actual.affiliationBox.top>=actual.nameBox.bottom-1&&actual.affiliationBox.top-actual.nameBox.bottom<=2,tag+' button pushed affiliation down '+JSON.stringify(actual));
+  assert.ok(actual.levelBox.top>=actual.affiliationBox.bottom-1&&actual.levelBox.top-actual.affiliationBox.bottom<=2,tag+' level spacing '+JSON.stringify(actual));
+  assert.ok([actual.nameBox,actual.affiliationBox,actual.levelBox,actual.detail,actual.portrait].every(r=>fits(r,actual.header)&&fits(r,actual.panel)),tag+' identity bounds '+JSON.stringify(actual));
+  assert.ok(actual.text.every(r=>fits(r,actual.header)&&disjoint(r,actual.detail)&&disjoint(r,actual.portrait)),tag+' identity text overlap '+JSON.stringify(actual));
+  assert.ok(actual.detail.width>=43.5&&actual.detail.height>=43.5&&actual.reachable,tag+' identity detail touch target '+JSON.stringify(actual));
+  assert.ok(actual.detail.right<=expected.width+.6&&actual.detail.bottom<=expected.height+.6);
+  console.log('PASS compact Vietnamese unit identity / accessible detail',tag);
+};
 const bounds=async (p,selector,touch=false)=>{
   const r=await p.locator(selector).boundingBox(), v=p.viewportSize();
   assert.ok(r&&r.x>=-.6&&r.y>=-.6&&r.x+r.width<=v.width+.6&&r.y+r.height<=v.height+.6,selector+' '+JSON.stringify(r));
@@ -119,13 +154,20 @@ try {
       const beforeResize=await state(page);
       await page.setViewportSize({width:962,height:393});
       await assertStageViewport(page,'landscape-battle-962x393');
+      await assertUnitIdentity(page,'landscape-battle-962x393');
       await bounds(page,'#unit [data-unit-details]',true);
       await page.screenshot({path:shots+'/landscape-battle-962x393.png'});
+      // Exact dimensions of the owner's reported mobile screenshot.
+      await page.setViewportSize({width:964,height:451});
+      await assertStageViewport(page,'owner-battle-964x451');
+      await assertUnitIdentity(page,'owner-battle-964x451');
+      await page.screenshot({path:shots+'/owner-battle-964x451.png'});
       await page.setViewportSize({width,height});
       await assertStageViewport(page,'landscape-battle-restored');
       assert.deepEqual(await state(page),beforeResize,'resize must not change selected battle state');
     }
     await assertVietnameseSurface(page,'#side,#touch-controls',shots,tag+'-hud');
+    await assertUnitIdentity(page,tag+'-hud');
     assert.deepEqual(await page.locator('#unit .stats > div > span').allTextContents(),['Công','Thủ','Di chuyển','Võ lực','Trí lực','Thống ngự']);
     assert.equal(await page.locator('#unit .stats > div').count(),6);
     assert.ok(await page.locator('#unit').evaluate(el=>el.scrollWidth<=el.clientWidth+1));
