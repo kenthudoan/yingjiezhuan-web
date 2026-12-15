@@ -36,7 +36,7 @@ function reportLine(s: string, t: Lookup): string | undefined {
   if ((m=s.match(/^(.+?)(反击|攻击)(.+?)：兵力 -(\d+)(?:，士气 -(\d+))?$/))) return label(m[1])+' '+(m[2]==='反击'?'phản kích':'tấn công')+' '+label(m[3])+': binh lực −'+m[4]+(m[5]?' · sĩ khí −'+m[5]:'');
   if ((m=s.match(/^(.+?)格挡了(.+?)的(反击|攻击)。$/))) return label(m[1])+' đỡ đòn '+(m[3]==='反击'?'phản kích':'tấn công')+' của '+label(m[2])+'.';
   if ((m=s.match(/^(.+?)使出「(.+?)」：(.+?)兵力 -(\d+)$/))) return label(m[1])+' dùng «'+label(m[2])+'»: '+label(m[3])+' binh lực −'+m[4];
-  if ((m=s.match(/^(.+?)的「(.+?)」被(.+?)识破$/))) return '«'+label(m[2])+'» của '+label(m[1])+' bị '+label(m[3])+' nhìn thấu.';
+  if ((m=s.match(/^(.+?)的「(.+?)」被(.+?)识破$/))) return '«'+label(m[2])+'» của '+label(m[1])+' bị '+label(m[3])+' hóa giải.';
   const changes = (s: string) => s.split('，').map(x => {
     const n=x.match(/^(兵力|士气|经验) ([+−-]?\d+)$/);
     return n ? ({兵力:'Binh lực',士气:'Sĩ khí',经验:'KN'} as Record<string,string>)[n[1]]+' '+n[2] : x==='毫无变化'?'Không thay đổi':x;
@@ -69,12 +69,12 @@ function forecastLine(s: string, t: Lookup): string | undefined {
   if ((m=s.match(/^士气 −(\d+) · (可能反击|无反击)$/))) return 'Sĩ khí −'+m[1]+' · '+label(m[2]);
   if ((m=s.match(/^格挡 (\d+)% · 技能另计$/))) return 'Đỡ đòn '+m[1]+'% · Chưa tính kỹ năng';
   if ((m=s.match(/^剩余兵力 (\d+)$/))) return 'Binh lực còn '+m[1];
-  if ((m=s.match(/^(.+?) · (消耗道具|策略值 −\d+)$/))) return label(m[1])+' · '+(m[2]==='消耗道具'?'Tiêu hao vật phẩm':m[2].replace('策略值','Mưu lực'));
-  if ((m=s.match(/^(单体|十字|群体)(.+?) · (\d+) 队(，可能被识破)?$/))) return label(m[1])+' · '+m[2].split('、').map(label).join(', ')+' · '+m[3]+' đội'+(m[4]?', có thể bị nhìn thấu':'');
+  if ((m=s.match(/^(.+?) · (消耗道具|策略值 −\d+)$/))) return label(m[1])+' · '+(m[2]==='消耗道具'?'Tốn vật phẩm':m[2].replace('策略值','Mưu lực'));
+  if ((m=s.match(/^(单体|十字|群体)(.+?) · (\d+) 队(，可能被识破)?$/))) return label(m[1])+' · '+m[2].split('、').map(label).join(', ')+' · '+m[3]+' đội'+(m[4]?', có thể bị hóa giải':'');
   if ((m=s.match(/^可攻击 (\d+) 队$/))) return 'Có thể tấn công '+m[1]+' đội';
   if ((m=s.match(/^可选 (\d+) 队 · (十字|单体|群体)$/))) return 'Có thể chọn '+m[1]+' đội · '+label(m[2]);
   if ((m=s.match(/^把(.+?)交给(.+)$/))) return 'Trao '+label(m[1])+' cho '+label(m[2]);
-  if ((m=s.match(/^丢弃(.+)$/))) return 'Vứt bỏ '+label(m[1]);
+  if ((m=s.match(/^丢弃(.+)$/))) return 'Bỏ '+label(m[1]);
   return undefined;
 }
 

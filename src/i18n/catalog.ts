@@ -115,7 +115,7 @@ export const UI = {
   ],
   "drop": [
     "丢弃",
-    "Vứt bỏ"
+    "Bỏ vật phẩm"
   ],
   "noneTarget": [
     "无目标",
@@ -1035,7 +1035,7 @@ export const UI = {
   ],
   "selectUse": [
     "选择使用对象",
-    "Chọn đối tượng sử dụng"
+    "Chọn mục tiêu sử dụng"
   ],
   "selectEnemy": [
     "选择敌方目标",
@@ -1115,7 +1115,7 @@ export const UI = {
   ],
   "consumeItem": [
     "消耗道具",
-    "Tiêu hao vật phẩm"
+    "Tốn vật phẩm"
   ],
   "counterPossible": [
     "可能反击",
@@ -1139,7 +1139,7 @@ export const UI = {
   ],
   "selectUseDot": [
     "选择使用对象。",
-    "Chọn đối tượng sử dụng."
+    "Chọn mục tiêu sử dụng."
   ],
   "selectEnemyDot": [
     "选择敌方目标。",
@@ -1283,11 +1283,11 @@ export const UI = {
   ],
   "buyBookHint": [
     "买入即入库；在「研习」中指定武将。",
-    "Mua sách để đưa vào kho; chọn võ tướng trong mục Học."
+    "Mua sách vào kho, chọn tướng ở mục Học."
   ],
   "skillGuideHint": [
     "被动由条件自动触发，不需下令；正常模式不生效。标注「我军限定」的技能不适用于敌军或 NPC 友军。",
-    "Kỹ năng bị động tự kích hoạt khi đủ điều kiện, không cần ra lệnh; không có hiệu lực ở chế độ thường. Kỹ năng ghi «Chỉ quân ta» không áp dụng cho địch hay đồng minh NPC."
+    "Kỹ năng bị động tự kích hoạt khi đủ điều kiện, chỉ có hiệu lực ở chế độ đặc biệt. Nhãn «Chỉ quân ta» không áp dụng cho địch hoặc quân đồng minh NPC."
   ],
   "emptyBooks": [
     "书库是空的。可从商店购买，或在战斗获胜后带回掉落的技能书。",
@@ -3033,7 +3033,7 @@ export const UI = {
     "一、徐晃的撤退．",
     "1. Từ Hoảng rút lui."
   ],
-  "floatResisted": ["识破","Nhìn thấu"],
+  "floatResisted": ["识破","Hóa giải"],
   "floatRecovered": ["恢复","Hồi phục"],
   "floatRecoveredLegacy": ["回復","Hồi phục"],
   "floatLevelUp": ["升级","Lên cấp"],
@@ -3089,7 +3089,9 @@ export const UI = {
   "deployInstruction": ["選擇部隊，再點藍色出征位；點已放置的部隊可收回。","Chọn tướng, rồi chọn ô xanh. Chạm lại ô đã xếp để thu quân."],
   "deployPlaced": ["已配置","Đã bố trí"],
   "deployCurrent": ["当前选择","Đang chọn"],
-  "deployBegin": ["開始戰鬥","Vào trận"]
+  "deployBegin": ["開始戰鬥","Vào trận"],
+  "equipmentAutoEffect": ["装备自动生效","Trang bị tự có hiệu lực"],
+  "noNearbyRecipient": ["身边无可接收部队","Không có quân kề bên nhận được"]
 } as const;
 export type MessageKey = keyof typeof UI;
 export const sourceText = (key: MessageKey): string => UI[key][0];

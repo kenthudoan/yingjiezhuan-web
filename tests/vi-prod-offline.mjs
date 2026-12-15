@@ -81,6 +81,16 @@ try {
   assert.ok(!(await txt('#skill-books [data-book="breakthrough"]')).match(/\p{Script=Han}/u));
   await page.screenshot({path:shots+'/offline-skills.png'});
   await assertVietnameseSurface(page,'#skill-books',shots,'offline-skills');
+  const bookLayout=await page.locator('#skill-books').evaluate(el=>{
+    const list=el.querySelector('.skill-books-list'), header=el.querySelector('.skill-books-head'),status=el.querySelector('.skill-books-status');
+    const before=[header.getBoundingClientRect().top,status.getBoundingClientRect().bottom];
+    list.scrollTop=list.scrollHeight;
+    const after=[header.getBoundingClientRect().top,status.getBoundingClientRect().bottom];
+    const scroll=list.scrollTop;
+    list.scrollTop=0;
+    return {scroll,fixed:before.every((v,i)=>Math.abs(v-after[i])<1),inside:after[0]>=el.getBoundingClientRect().top&&after[1]<=el.getBoundingClientRect().bottom+1};
+  });
+  assert.ok(bookLayout.scroll>0&&bookLayout.fixed&&bookLayout.inside,JSON.stringify(bookLayout));
   await page.locator('[data-skill-tab="buy"]').click();
   await page.locator('[data-key="march"][data-skill-action="buy"]').click();
   await page.locator('[data-skill-tab="learn"]').click();

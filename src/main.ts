@@ -1516,7 +1516,7 @@ function camp(step: Extract<Shown, { t: 'camp' }>, returnToRoom = false, shopOnl
 }
 
 // ---------------------------------------------------------------- 指令菜单 ----
-interface Item { label: string; on?: () => void; reason?: string; preview?: () => void; group?: boolean }
+interface Item { label: string; on?: () => void; reason?: string; preview?: () => void; group?: boolean; cost?: { name: string; mp: number } }
 let menuAnchor: Unit | undefined;
 let menuBack: (() => void) | undefined;
 function forecast(text = '') {
@@ -1525,7 +1525,7 @@ function forecast(text = '') {
   el.textContent = text;
   el.scrollTop = 0;
 }
-function openMenu(items: Item[], u: Unit, back?: () => void, wide = false) {
+function openMenu(items: Item[], u: Unit, back?: () => void, wide = false, heading = '', effect = '') {
   mode = 'menu';
   pick = null;
   menuBack = back;
@@ -1535,9 +1535,19 @@ function openMenu(items: Item[], u: Unit, back?: () => void, wide = false) {
   el.className = wide ? 'list' : '';
   el.replaceChildren(...items.map((it) => {
     const btn = document.createElement('button');
-    btn.className = 'btn';
+    btn.className = 'btn menu-action';
     btn.role = 'menuitem';
     btn.textContent = it.label;
+    if (currentLocale() === 'vi-VN' && it.cost) {
+      btn.classList.add('menu-cost-row');
+      const name = document.createElement('span'), cost = document.createElement('span');
+      name.className = 'menu-action-name';
+      name.textContent = it.cost.name;
+      cost.className = 'menu-action-cost';
+      cost.textContent = it.cost.mp + ' ML';
+      btn.replaceChildren(name, cost);
+      btn.setAttribute('aria-label', it.label);
+    }
     btn.title = it.label;
     btn.disabled = !it.on;
     if (btn.disabled && it.reason) {
@@ -1566,11 +1576,35 @@ function openMenu(items: Item[], u: Unit, back?: () => void, wide = false) {
     };
     return btn;
   }));
+  if (currentLocale() === 'vi-VN' && back) {
+    const header = document.createElement('div');
+    header.className = 'submenu-head';
+    const title = document.createElement('div');
+    title.className = 'submenu-context';
+    const name = document.createElement('b');
+    name.textContent = heading;
+    title.append(name);
+    if (effect) {
+      const detail = document.createElement('small');
+      detail.className = 'submenu-effect';
+      detail.textContent = effect;
+      title.append(detail);
+    }
+    const previous = document.createElement('button');
+    previous.type = 'button';
+    previous.className = 'btn submenu-back';
+    previous.role = 'menuitem';
+    previous.textContent = sourceText('return');
+    previous.title = sourceText('return');
+    previous.onclick = back;
+    header.append(title, previous);
+    el.prepend(header);
+  }
   el.hidden = false;
   el.scrollTop = 0;
   menuAnchor = u;
   anchorBattleMenu();
-  (el.querySelector('button:not(:disabled)') as HTMLElement | null)?.focus();
+  (el.querySelector<HTMLElement>('.menu-action:not(:disabled)') ?? el.querySelector<HTMLElement>('button:not(:disabled)'))?.focus({ preventScroll: currentLocale() === 'vi-VN' });
 }
 function anchorBattleMenu() {
   const el = $('menu'), u = menuAnchor;
@@ -1661,7 +1695,7 @@ function openCommand() {
   const foes = attackTargets(b, u);
   const range = rangeCells(b, u.x, u.y, TB.range[u.cls]);
   scene.mark(cellsOf(foes), 'attack', { cells: range, kind: 'attack' });
-  const openCasts = () => openMenu(casts, u, openCommand, true);
+  const openCasts = () => openMenu(casts, u, openCommand, true, sourceText('strategy'));
   const casts = knownStrategies(u).map((id) => {
     const ts = castTargets(b, u, id);
     const spec = strategySpec(id)!;
@@ -1675,11 +1709,11 @@ function openCommand() {
       forecast(!ts.length ? castReason(b, u, id) : group ? strategyForecast(b, u, id).text
         : `${spec.name} · 策略值 −${spec.mp}\n可选 ${ts.length} 队 · ${spec.area === 'cross' ? '十字' : '单体'}`);
     };
-    return { label: `${spec.name}　${spec.mp}`, on: ts.length ? run : undefined, reason: castReason(b, u, id), preview, group };
+    return { label: `${spec.name}　${spec.mp}`, cost: {name: spec.name, mp: spec.mp}, on: ts.length ? run : undefined, reason: castReason(b, u, id), preview, group };
   });
   const openBag = () => {
     scene.unmark();
-    openMenu(bag, u, openCommand, true);
+    openMenu(bag, u, openCommand, true, sourceText('item'));
   };
   const bag = u.items.map((id) => {
     const st = strategySpec(specOf(id)?.strategyId ?? -1);
@@ -1711,15 +1745,15 @@ function openItemMenu(u: Unit, id: number, back: () => void) {
     : () => aim(ts, kind, (t) => doItem(b, u.slot, id, t.slot), reopen, preview);
   const mates = giveTargets(b, u, id);
   openMenu([
-    { label: '使用', on: use, group, reason: !it?.battle ? '不可用' : '无目标', preview: () => {
+    { label: '使用', on: use, group, reason: !it?.battle ? (currentLocale() === 'vi-VN' && isEquipment(id) ? '装备自动生效' : '不可用') : '无目标', preview: () => {
       scene.mark(cellsOf(ts), kind);
       forecast(group && use ? preview().text : itemName(id));
     } },
-    { label: '给予', reason: '无对象', preview: () => { scene.mark(cellsOf(mates), 'aid'); forecast('选择给予对象'); },
+    { label: '给予', reason: currentLocale() === 'vi-VN' ? '身边无可接收部队' : '无对象', preview: () => { scene.mark(cellsOf(mates), 'aid'); forecast('选择给予对象'); },
       on: mates.length ? () => aim(mates, 'aid', t => doGive(b, u.slot, id, t.slot), reopen,
         t => ({ units: [t], text: `把${itemName(id)}交给${t.name}` })) : undefined },
     { label: '丢弃', on: () => act(doDrop(b, u.slot, id)), preview: () => { scene.unmark(); forecast(`丢弃${itemName(id)}`); } },
-  ], u, back);
+  ], u, back, currentLocale() === 'vi-VN', itemName(id), itemEffect(id));
 }
 function aimAttack(u: Unit, foes: Unit[], quick?: Unit) {
   aim(foes, 'attack', t => doAttack(b, u.slot, t.slot), quick ? () => select(u) : openCommand,

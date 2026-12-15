@@ -112,7 +112,10 @@ try {
     await page.locator('#menu').getByRole('menuitem',{name:'Thanh Long Yển Nguyệt Đao',exact:true}).tap();
     await assertVietnameseSurface(page,'#menu',shots,tag+'-item-actions');
     await page.screenshot({path:shots+'/'+tag+'-item-actions.png'});
-    await page.locator('#touch-cancel').tap();
+    assert.match(await page.locator('#menu .submenu-context').innerText(),/Thanh Long Yển Nguyệt Đao/);
+    await page.locator('#menu .submenu-back').scrollIntoViewIfNeeded();
+    await bounds(page,'#menu .submenu-back',true);
+    await page.locator('#menu .submenu-back').tap();
     await page.locator('#touch-cancel').tap();
     await page.locator('#menu').getByRole('menuitem',{name:'Chờ lệnh',exact:true}).tap();
     await page.waitForFunction(()=>window.__yjz.mode==='idle');

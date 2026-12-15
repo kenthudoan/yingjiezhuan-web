@@ -215,6 +215,17 @@ try {
   assert.ok(side.unit>=180&&side.head<=160&&side.minimap,JSON.stringify(side));
   await page.screenshot({path:shots+'/battle-menu.png'});
   await assertVietnameseSurface(page,'#side,#menu,#log',shots,'battle-menu');
+  const menuState=await page.evaluate(()=>JSON.stringify(window.__yjz.b));
+  await page.locator('#menu').getByRole('menuitem',{name:'Vật phẩm',exact:true}).click();
+  await page.locator('#menu').getByRole('menuitem',{name:'Thanh Long Yển Nguyệt Đao',exact:true}).click();
+  await page.waitForFunction(()=>document.querySelector('#menu .submenu-effect')?.textContent.includes('Công +12%'));
+  assert.match(await page.locator('#menu .submenu-context').innerText(),/Thanh Long Yển Nguyệt Đao/);
+  await assertVietnameseSurface(page,'#menu',shots,'contextual-item-actions');
+  await page.screenshot({path:shots+'/contextual-item-actions.png'});
+  await page.locator('#menu .submenu-back').click();
+  await page.locator('#menu .submenu-back').click();
+  assert.equal(await page.evaluate(()=>JSON.stringify(window.__yjz.b)),menuState);
+  await page.locator('#menu').getByRole('menuitem',{name:'Chờ lệnh',exact:true}).waitFor();
   const inspectorState=()=>page.evaluate(()=>({battle:JSON.stringify(window.__yjz.b),mode:window.__yjz.mode,cam:[window.__yjz.scene.cameras.main.scrollX,window.__yjz.scene.cameras.main.scrollY]}));
   const beforeDetails=await inspectorState();
   await page.locator('#unit [data-unit-details]').click();

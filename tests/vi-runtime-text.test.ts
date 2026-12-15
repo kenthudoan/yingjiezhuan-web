@@ -57,7 +57,14 @@ describe('Vietnamese dynamic presentation',()=>{
   });
   it('preserves calculated preview damage, morale, cost and target labels',()=>{
     expect(vi('華雄 · 基础伤害 42\n士气 −8 · 可能反击\n剩余兵力 123','forecast')).toBe('Hoa Hùng · Sát thương cơ bản 42\nSĩ khí −8 · Có thể phản kích\nBinh lực còn 123');
-    expect(vi('焦熱 · 策略值 −4\n单体伤害 · 1 队，可能被识破\n華雄','forecast')).toBe('Tiêu Nhiệt · Mưu lực −4\nĐơn thể · Sát thương · 1 đội, có thể bị nhìn thấu\nHoa Hùng');
+    expect(vi('焦熱 · 策略值 −4\n单体伤害 · 1 队，可能被识破\n華雄','forecast')).toBe('Tiêu Nhiệt · Mưu lực −4\nĐơn thể · Sát thương · 1 đội, có thể bị hóa giải\nHoa Hùng');
+  });
+  it('uses concise contextual combat reasons and consistent resisted-strategy language',()=>{
+    expect(vi('识破')).toBe('Hóa giải');
+    expect(vi('劉備的「焦熱」被華雄识破','report')).toBe('«Tiêu Nhiệt» của Lưu Bị bị Hoa Hùng hóa giải.');
+    expect(vi('装备自动生效')).toBe('Trang bị tự có hiệu lực');
+    expect(vi('身边无可接收部队')).toBe('Không có quân kề bên nhận được');
+    expect(vi('使用，装备自动生效')).not.toBe('');
   });
   it('localizes auxiliary controls without rewriting their values',()=>{
     expect(vi('WebDAV 地址必须使用 HTTPS。')).toBe('Địa chỉ WebDAV bắt buộc dùng HTTPS.');
