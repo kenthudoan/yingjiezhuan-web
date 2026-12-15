@@ -19,6 +19,15 @@ describe('Vietnamese dynamic presentation',()=>{
     expect(vi('还有部队没有行动。结束本回合吗？')).toBe('Vẫn còn quân chưa hành động. Kết thúc lượt này?');
     expect(vi('全部隊行動完畢。結束本回合嗎？')).toBe('Toàn quân đã hành động xong. Kết thúc lượt này?');
   });
+  it('localizes the late-campaign history table and damaged-save startup warning',()=>{
+    expect(vi('出征 → 戰後')).toBe('Cấp xuất trận → Sau trận');
+    expect(vi('出征 → 战后')).toBe('Cấp xuất trận → Sau trận');
+    expect(vi('擊退')).toBe('Đánh lui');
+    expect(vi('检测到无法解密的本地存档；可尝试导入备份。')).toBe('Không thể giải mã bản lưu cục bộ. Hãy thử nhập bản sao lưu.');
+    expect(vi('保存失败：无法读取文件')).toBe('Không thể lưu tệp: Không thể đọc tệp');
+    expect(vi('剧本里的人 person_999 在武将表里没有，加入这一步略过。','report')).toBe('Không tìm thấy nhân vật person_999 trong danh sách võ tướng; bỏ qua bước gia nhập.');
+    expect(vi('保存失败：未收录的原始错误。')).toBe('保存失败：未收录的原始错误。');
+  });
   it('covers every passive skill source name and actual balance description',()=>{
     for(const id of SKILL_IDS){
       const spec=PASSIVE_SKILLS[id];

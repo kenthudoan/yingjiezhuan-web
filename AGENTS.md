@@ -16,3 +16,9 @@ Product: Tam Quốc Chí Anh Kiệt Truyện — Vietnamese edition. Frontend fi
 - Compact commands, clear state labels, useful hierarchy: show essential decision information at the point of action. Place optional explanation in existing contextual surfaces; do not add extra clicks, panels or repeated prose merely to accommodate translations. Never cut meaningful text or remove gameplay information to pass layout checks.
 - Preserve the original visual identity, assets, animation, sound and rules. Verify layout, hit testing, focus, navigation and reading order with actual gameplay and both touch orientations. A visible button that is covered or cannot be tapped is a product defect regardless of translation coverage.
 - Zero Chinese leakage and regression checks are necessary release gates, not proof of quality. Evaluate actual screenshots and player flows; clearly distinguish implementation from verified acceptance.
+
+## Whole-product localization acceptance
+
+- Audit user-visible literals and generated templates at their actual rendering boundaries, including rare errors, confirmation prompts, campaign history, native-bridge messages, accessibility, combat log, forecast and canvas labels. A translated narrative inventory or successful click is not enough.
+- Unresolved original text must remain observable and fail acceptance; do not hide it, globally replace characters, or label an incomplete build fully Vietnamese. Report scope, exclusions and actual test evidence.
+- Keep the existing Web baseline controls and gameplay. No unsolicited navigation buttons, dialogs or interaction redesign for localization. Native OS dialogs, packaged metadata and artwork require separate platform/visual acceptance.

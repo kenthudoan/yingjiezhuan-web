@@ -90,6 +90,22 @@ try {
     await context.close();
   }
 
+  // Exercise the real encrypted-storage failure on an isolated browser profile.
+  // Never modify or clear a player's actual saves.
+  const corrupt=await browser.newPage({viewport:{width:1280,height:800}});
+  await corrupt.addInitScript(()=>{
+    localStorage.setItem('yjz.script','vi');
+    localStorage.setItem('yjz.saves.v1','YJZENC1:AA==');
+  });
+  await corrupt.goto(base);
+  await ready(corrupt);
+  const corruptNotice=corrupt.locator('#screen .title-note');
+  await corruptNotice.filter({hasText:'Không thể giải mã bản lưu cục bộ. Hãy thử nhập bản sao lưu.'}).waitFor();
+  await assertVietnameseSurface(corrupt,'#screen .title-card',shots,'damaged-save-startup');
+  await corrupt.screenshot({path:shots+'/damaged-save-startup.png'});
+  assert.equal(await corrupt.evaluate(()=>localStorage.getItem('yjz.saves.v1')),'YJZENC1:AA==');
+  await corrupt.close();
+
   // A visible original opening dialogue, not fast mode or a synthetic panel.
   const narrative=await browser.newPage({viewport:{width:1280,height:800}});
   await narrative.addInitScript(()=>localStorage.setItem('yjz.script','vi'));

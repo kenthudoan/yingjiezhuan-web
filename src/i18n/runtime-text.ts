@@ -93,8 +93,8 @@ function uiLine(s: string, t: Lookup): string | undefined {
     const slot=m[2]?'Ô '+m[2]:'Bản lưu tự động';
     return slot+(m[3]==='格式无效'?': định dạng dữ liệu không hợp lệ.':': dữ liệu không hợp lệ hoặc không khớp với tiến độ hiện tại.');
   }
-  if ((m=s.match(/^(导入失败|导出失败|存档失败|存档加密初始化失败)：(.+)$/s))) {
-    const prefix=({'导入失败':'Không thể nhập bản lưu','导出失败':'Không thể xuất bản lưu','存档失败':'Không thể lưu game','存档加密初始化失败':'Không thể khởi tạo mã hóa bản lưu'} as Record<string,string>)[m[1]];
+  if ((m=s.match(/^(导入失败|导出失败|存档失败|保存失败|存档加密初始化失败)：(.+)$/s))) {
+    const prefix=({'导入失败':'Không thể nhập bản lưu','导出失败':'Không thể xuất bản lưu','存档失败':'Không thể lưu game','保存失败':'Không thể lưu tệp','存档加密初始化失败':'Không thể khởi tạo mã hóa bản lưu'} as Record<string,string>)[m[1]];
     const detail=uiLine(m[2],t);
     if(detail||!/\p{Script=Han}/u.test(m[2])) return prefix+': '+(detail??m[2]);
   }
@@ -105,6 +105,7 @@ function uiLine(s: string, t: Lookup): string | undefined {
   if ((m=s.match(/^(.+?)得到 (\d+) 金$/)) && t(m[1])) return label(m[1])+' nhận được '+m[2]+' vàng';
   if ((m=s.match(/^(.+?)得到「(.+)」$/)) && t(m[1]) && t(m[2])) return label(m[1])+' nhận được «'+label(m[2])+'»';
   if ((m=s.match(/^(.+?)道具已满，放弃了「(.+)」$/)) && t(m[1]) && t(m[2])) return label(m[1])+' đã đầy túi, bỏ lại «'+label(m[2])+'»';
+  if ((m=s.match(/^剧本里的人 ([A-Za-z0-9_-]+) 在武将表里没有，加入这一步略过。$/))) return 'Không tìm thấy nhân vật '+m[1]+' trong danh sách võ tướng; bỏ qua bước gia nhập.';
   if ((m=s.match(/^(.+?) (加入|离队)。$/)) && t(m[1])) return label(m[1])+(m[2]==='加入'?' gia nhập đội.':' rời đội.');
   if ((m=s.match(/^(.+?) 升到 (\d+) 级。$/)) && t(m[1])) return label(m[1])+' lên cấp '+m[2]+'.';
   if ((m=s.match(/^同步文件：([a-zA-Z0-9_.%\-]+)$/))) return 'Tệp đồng bộ: '+m[1];
