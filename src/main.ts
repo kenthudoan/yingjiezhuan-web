@@ -535,8 +535,10 @@ function syncTalkLocale() {
   if (el.hidden) return;
   const vi = currentLocale() === 'vi-VN';
   const next = el.querySelector('.talk-next');
+  const copy = el.querySelector<HTMLElement>('.talk-copy');
   if (vi) {
     el.tabIndex = 0;
+    if (copy) copy.tabIndex = 0;
     el.setAttribute('aria-label','對話');
     if (!el.querySelector('.ask') && !next) {
       const button = document.createElement('button');
@@ -547,6 +549,7 @@ function syncTalkLocale() {
     }
   } else {
     next?.remove();
+    copy?.removeAttribute('tabindex');
     el.removeAttribute('tabindex');
     el.removeAttribute('aria-label');
   }
@@ -555,7 +558,7 @@ document.addEventListener('yjz:locale-changed', syncTalkLocale);
 function talk(who: string, text: DisplayText, options: DisplayText[] = [], face = '', esc_ = options.length ? -1 : 0): Promise<number> {
   closeTouchSystem();
   const el = $('talk');
-  el.innerHTML = (who ? `<div class="face" style="${faceStyle(face)}"></div>` : '') + `<div>${who ? `<h3>${esc(who)}</h3>` : ''}<p>${esc(displaySource(text))}</p>` +
+  el.innerHTML = (who ? `<div class="face" style="${faceStyle(face)}"></div>` : '') + `<div class="talk-body">${who ? `<h3>${esc(who)}</h3>` : ''}<p class="talk-copy">${esc(displaySource(text))}</p>` +
     (options.length ? `<div class="ask">${options.map((o, i) => `<button class="btn" data-i="${i}">${esc(displaySource(o))}</button>`).join('')}</div>` : '') + '</div>';
   bindDisplayText(el.querySelector('p')!, text);
   el.querySelectorAll('.ask button').forEach((button, i) => bindDisplayText(button, options[i]));
@@ -572,9 +575,15 @@ function talk(who: string, text: DisplayText, options: DisplayText[] = [], face 
 }
 function advanceTalk() {
   const el = $('talk');
-  if (currentLocale() === 'vi-VN' && el.scrollHeight - el.clientHeight - el.scrollTop > 4) {
-    el.scrollBy({ top: Math.max(40, el.clientHeight - 30), behavior: 'instant' });
-    return;
+  if (currentLocale() === 'vi-VN') {
+    // A long line can be read without moving the choices/Continue button.
+    // Advancing first reveals any unread portion; it never skips that text.
+    const copy = el.querySelector<HTMLElement>('.talk-copy');
+    const reader = copy && copy.scrollHeight > copy.clientHeight + 4 ? copy : el;
+    if (reader.scrollHeight - reader.clientHeight - reader.scrollTop > 4) {
+      reader.scrollBy({ top: Math.max(24, reader.clientHeight - 24), behavior: 'instant' });
+      return;
+    }
   }
   answer?.(0);
 }
@@ -2944,17 +2953,20 @@ function showTitle(note = '') {
   mode = 'over';
   bgmKey = '';
   playBgm(TITLE_BGM, true);
+  const canLoad = hasLoadableSaves();
   screen(
-    '<div class="seal">非官方<br>復刻</div><h1>' + sourceText('title') + '</h1>' +
+    '<div class="seal"><span>非官方</span><br><span>復刻</span></div><h1>' + sourceText('title') + '</h1>' +
     `<p class="sub">${selectedStory ? `獨立劇情：${esc(CAMPAIGN.title)}` : 'PC DOS 繁體中文版 全流程復刻'}</p>` +
     '<p class="credit">正常模式採用原版 DOS 戰場；特殊模式改用格子交戰。詳見 docs/assets.md。</p>' +
-    '<div class="row title-primary"><button class="btn" data-go="start">開始新遊戲</button>' +
-    `<button class="btn" data-go="load"${hasLoadableSaves() ? '' : ' disabled'}>讀取存檔</button>` +
+    `<div class="row title-primary"><button class="btn${canLoad ? '' : ' title-main-action'}" data-go="start">開始新遊戲</button>` +
+    `<button class="btn${canLoad ? ' title-main-action' : ''}" data-go="load"${canLoad ? '' : ' disabled'}>讀取存檔</button>` +
     '<button class="btn" data-go="import">导入存档</button></div>' +
     '<div class="row title-extras"><button class="btn" data-go="mode" data-open-mode aria-haspopup="dialog" aria-controls="mode-picker">模式</button>' +
     `<button class="btn" data-go="script" data-script-label>${scriptLabel()}</button>` +
     '<button class="btn" data-go="support">支持</button><button class="btn" data-go="more">更多</button></div>' +
     (note ? `<p class="sub title-note">${esc(note)}</p>` : ''), false, 'title-card');
+  syncTitleMode();
+  if (currentLocale() === 'vi-VN') $('screen').querySelector<HTMLElement>('.title-main-action')?.focus({ preventScroll: true });
 }
 function closeGuide() {
   guideOpen = false;
@@ -3264,8 +3276,16 @@ let scriptBtn: HTMLButtonElement | null = null;
 const syncSfxButton = () => { if (sfxBtn) sfxBtn.textContent = sfxEnabled() ? '音效 開' : '音效 關'; };
 const syncCameraButton = () => { if (cameraBtn) cameraBtn.textContent = cameraFollow ? '镜头跟随 开' : '镜头跟随 关'; };
 const syncSpeedButton = () => { if (speedBtn) speedBtn.textContent = `移动速度 ${ANIM_SPEEDS[animSpeedIndex].label}`; };
+function syncTitleMode() {
+  const button = $('screen').querySelector<HTMLButtonElement>('.title-card [data-open-mode]');
+  if (!button) return;
+  const label = currentLocale() === 'vi-VN' ? sourceText(combatMode === 'special' ? 'specialMode' : 'normalMode') : sourceText('mode');
+  if (button.textContent !== convert(label)) button.textContent = label;
+}
+document.addEventListener('yjz:locale-changed', syncTitleMode);
 const syncCombatModeButton = () => {
   $('stage').dataset.combatMode = combatMode;
+  syncTitleMode();
   $('skill-guide-toggle')?.toggleAttribute('hidden', combatMode !== 'special');
   for (const el of modePicker.querySelectorAll<HTMLButtonElement>('[data-mode-choice]')) {
     el.setAttribute('aria-pressed', String(el.dataset.modeChoice === combatMode));

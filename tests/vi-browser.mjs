@@ -60,11 +60,16 @@ try {
     await boxCheck(page,'#screen .title-card button','#screen .title-card',touch);
     await page.screenshot({path:shots+'/'+tag+'-title.png'});
     await assertVietnameseSurface(page,'#screen .title-card',shots,tag+'-title');
+    await page.locator('[data-go=mode]').filter({hasText:'Chế độ thường'}).waitFor();
     await page.locator('[data-go=mode]').click();
     await page.getByRole('dialog',{name:'Chế độ',exact:true}).waitFor();
     await boxCheck(page,'#mode-picker .mode-choice','#mode-picker',touch);
     await page.screenshot({path:shots+'/'+tag+'-mode.png'});
     await assertVietnameseSurface(page,'#mode-picker',shots,tag+'-mode');
+    await page.locator('#mode-picker [data-mode-choice="special"]').click();
+    await page.locator('[data-go=mode]').filter({hasText:'Chế độ đặc biệt'}).waitFor();
+    await page.locator('[data-go=mode]').click();
+    assert.equal(await page.locator('#mode-picker [data-mode-choice="special"]').getAttribute('aria-pressed'),'true');
     await page.keyboard.press('Escape');
     if(tag==='desktop'){
       await page.locator('[data-go="import"]').click();
@@ -95,6 +100,26 @@ try {
   await narrative.locator('#talk p').filter({hasText:'Bấy giờ là cuối thời Đông Hán'}).waitFor();
   await narrative.screenshot({path:shots+'/opening.png'});
   await assertVietnameseSurface(narrative,'#talk',shots,'opening-dialogue');
+  const openingState=await narrative.evaluate(()=>JSON.stringify(window.__yjz.story));
+  await narrative.setViewportSize({width:800,height:600});
+  await narrative.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+  const reading=await narrative.locator('#talk').evaluate(el=>{
+    const card=el.getBoundingClientRect(), copy=el.querySelector('.talk-copy'), cr=copy.getBoundingClientRect();
+    const next=el.querySelector('.talk-next').getBoundingClientRect();
+    return {inside:cr.top>=card.top-1&&cr.bottom<=next.top+1&&next.bottom<=card.bottom+1,
+      readable:copy.clientHeight>0&&copy.scrollWidth<=copy.clientWidth+1,overflow:copy.scrollHeight-copy.clientHeight};
+  });
+  assert.ok(reading.inside&&reading.readable,JSON.stringify(reading));
+  assert.equal(await narrative.evaluate(()=>JSON.stringify(window.__yjz.story)),openingState);
+  await narrative.screenshot({path:shots+'/opening-800x600.png'});
+  // Repeated Continue must finish the original text before moving to the
+  // next native line; clicking it must not require scrolling the whole card.
+  for(let n=0;n<12;n++){
+    if(!(await narrative.locator('#talk p').innerText()).includes('Bấy giờ là cuối thời Đông Hán'))break;
+    await narrative.locator('#talk .talk-next').click();
+  }
+  await narrative.locator('#talk p').filter({hasText:'Đổng Trác thao túng triều đình'}).waitFor();
+  await assertVietnameseSurface(narrative,'#talk',shots,'opening-next-dialogue');
   await narrative.close();
 
   const page=await browser.newPage({viewport:{width:1280,height:800}});

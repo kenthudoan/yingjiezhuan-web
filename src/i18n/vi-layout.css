@@ -685,3 +685,46 @@ html[data-locale="vi-VN"] body.touch.vi-landscape-hud #stage #tile {
   align-items: center; padding-block: calc(3px / var(--stage-scale));
   font-size: calc(15px / var(--stage-scale));
 }
+
+/* CP14D — readable dialogue and meaningful title actions. Keep the
+   original portraits, background illustrations, framed panels and labels. */
+html[data-locale="vi-VN"] #stage #talk:has(.talk-body):not([hidden]) { overflow: hidden; }
+html[data-locale="vi-VN"] #talk .talk-body {
+  display: flex; flex-direction: column; flex: 1 1 auto; min-width: 0; min-height: 0;
+}
+html[data-locale="vi-VN"] #talk .talk-body h3 {
+  flex: none; margin: 0 0 5px; color: var(--gold); font-size: 1.14em; line-height: 1.15;
+}
+html[data-locale="vi-VN"] #talk .talk-copy {
+  flex: 1 1 auto; min-height: 1.25em; overflow: auto;
+  white-space: pre-wrap; overflow-wrap: break-word; line-height: 1.35;
+  overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #718bb6 #142344;
+}
+html[data-locale="vi-VN"] #talk .talk-copy:focus-visible { outline: 1px solid var(--blue-hi); outline-offset: -1px; }
+html[data-locale="vi-VN"] #talk .talk-body .talk-next { flex: none; margin-top: 8px; }
+html[data-locale="vi-VN"] #talk .talk-body .ask {
+  flex: 0 1 auto; min-height: 0; max-height: 54%; overflow-y: auto;
+  overscroll-behavior: contain; gap: 5px; margin-top: 8px; padding: 4px 0 1px;
+  border-top: 1px solid var(--blue);
+}
+html[data-locale="vi-VN"] #talk .talk-body .ask .btn {
+  max-width: 100%; flex: 0 1 auto; text-align: center; overflow-wrap: break-word;
+}
+html[data-locale="vi-VN"] body.touch #stage #talk .talk-body .ask .btn { min-height: var(--touch-size); }
+html[data-locale="vi-VN"] body.touch:not(.portrait) #stage.story #talk:has(.talk-body) {
+  max-height: min(65%,calc(var(--stage-height) - 20px));
+}
+html[data-locale="vi-VN"] #screen .title-card .seal {
+  float: none; display: flex; flex-direction: row-reverse; align-items: center;
+  justify-content: flex-end; gap: 4px; margin: 0 0 7px auto;
+  width: max-content; min-height: 0; max-width: 100%;
+  padding: 3px 7px; font-size: 13px; line-height: 1.15;
+  background: #713b23; border-color: var(--gold);
+}
+html[data-locale="vi-VN"] #screen .title-card .seal br { display: none; }
+html[data-locale="vi-VN"] #screen .title-card .seal span:first-child { text-transform: lowercase; }
+html[data-locale="vi-VN"] #screen .title-card .title-main-action:not(:disabled) { border-color: var(--gold); color: var(--gold); }
+html[data-locale="vi-VN"] #screen .title-card .title-main-action:is(:hover,:focus-visible):not(:disabled) { color: var(--ink); background: var(--gold); }
+html[data-locale="vi-VN"] #screen .title-card .title-primary { margin-top: 12px; }
+html[data-locale="vi-VN"] #screen .title-card .title-extras .btn { font-size: var(--vi-small); }
+html[data-locale="vi-VN"] body.touch #stage .title-card .title-extras .btn { font-size: var(--touch-font); }
