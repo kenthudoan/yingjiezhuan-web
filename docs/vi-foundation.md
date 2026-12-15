@@ -132,3 +132,6 @@ The CP08B production-offline screenshot revealed that the runtime table and extr
 
 ## CP11F — Jingzhou loss, Wu alliance and Yi Ling variants
 - All 292 c3_s4 records localized (216 campaign/choices, 51 battle scenes, 25 room conversations), including Guan Yu survival/death, both alliance decisions, Zhang Fei branches, Yi Ling, White Emperor City and Liu Bei's original death ending. Chapter III now has 1,826/1,826 native records. Enabled strict c3_s4 gate.
+
+## CP12A — Retaking Jingzhou
+- All 331 c4_s0 records localized (183 campaign/choices, 98 battle scenes, 50 room conversations), including northern expedition, optional task force and Hefei diversion, Wu cooperation, Xiangyang, Xinye/Nan Commandery and Wan City variants. Strict c4_s0 inventory gate enabled.
