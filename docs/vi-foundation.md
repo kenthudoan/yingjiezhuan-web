@@ -97,3 +97,6 @@ The CP08B production-offline screenshot revealed that the runtime table and extr
 
 ## CP10A — Tân Dã and the search for talent
 - 337 new source-guarded records for the original `c2_s1` section (195 main texts, 42 scene texts, 100 room records): Tương Dương, Lưu Biểu, recruitment, Giang Hạ, Thủy Kính tiên sinh, first two visits to Long Trung, Từ Thứ and Nam Dương. Strict section coverage included in CI. No canonical data changed.
+
+## CP10B — Long Trung and Khổng Minh
+- 155 new guarded records covering all original `c2_s2` main narrative and room prompts/dialogue (109 main records including 20 choices and 46 room records). Từ Thứ leaves, the third visit and the full interactive Long Trung dialogue, including every ask/listen/persuade/weep option, retain original destinations and story operations. No changes to game data or saves.

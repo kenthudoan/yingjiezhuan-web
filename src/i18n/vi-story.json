@@ -5155,6 +5155,362 @@
     "3617": {
       "source": "哈哈哈，打仗僅靠武力是不能取勝的．那麼，主公，我們回新野吧．",
       "vi": "Ha ha ha, đánh trận chỉ dựa vào võ lực thì không thể thắng. Vậy chủ công, chúng ta về Tân Dã thôi."
+    },
+    "3623": {
+      "source": "劉備打敗曹仁軍的消息馬上傳到了曹操的耳朵裡，根據曹仁的報告，顯然是劉備得到徐庶後力量加強了．\n對此，曹操與屬下程昱研究讓徐庶離開劉備的策略．",
+      "vi": "Tin Lưu Bị đánh bại quân Tào Nhân nhanh chóng đến tai Tào Tháo. Theo lời bẩm báo của Tào Nhân, rõ ràng sau khi có Từ Thứ, thực lực của Lưu Bị đã tăng lên.\nVì vậy, Tào Tháo cùng thuộc hạ Trình Dục bàn kế khiến Từ Thứ rời Lưu Bị."
+    },
+    "3640": {
+      "source": "新野議事廳",
+      "vi": "Nghị sự đường Tân Dã"
+    },
+    "3641": {
+      "source": "兄長，你在嗎？正好，徐庶好像有話要對兄長講．",
+      "vi": "Huynh trưởng có ở đây không? Vừa hay, Từ Thứ hình như có lời muốn thưa với huynh."
+    },
+    "3642": {
+      "source": "其實，我收到了母親的一封信，信上說，她老人家被曹操擄走了．",
+      "vi": "Thực ra tôi nhận được thư của mẫu thân. Trong thư nói mẹ tôi đã bị Tào Tháo bắt đi."
+    },
+    "3643": {
+      "source": "什麼！",
+      "vi": "Cái gì!"
+    },
+    "3644": {
+      "source": "母親很寂寞，我想馬上就去見她．雖然很難啟齒，但請准許我離開．",
+      "vi": "Mẫu thân rất cô quạnh, tôi muốn lập tức đến thăm người. Tuy thật khó mở lời, xin chủ công cho phép tôi rời đi."
+    },
+    "3645": {
+      "source": "徐庶，沒有什麼能比過母子感情了，你馬上去看望令堂吧，我們也許還能見面．",
+      "vi": "Từ Thứ, không gì sánh được tình mẫu tử. Tiên sinh hãy mau đi thăm lệnh đường, có lẽ chúng ta còn gặp lại."
+    },
+    "3646": {
+      "source": "主公，嗚嗚……謝謝了！",
+      "vi": "Chủ công, hu hu… đa tạ!"
+    },
+    "3648": {
+      "source": "主公，謝謝了．我將在帝都祝大家一帆風順．嗚嗚……再見．",
+      "vi": "Chủ công, đa tạ. Ở đế đô, tôi sẽ cầu chúc mọi người thuận buồm xuôi gió. Hu hu… xin từ biệt."
+    },
+    "3652": {
+      "source": "主公！！",
+      "vi": "Chủ công!!"
+    },
+    "3653": {
+      "source": "嗯？這不是徐庶的聲音嗎？",
+      "vi": "Hử? Chẳng phải tiếng Từ Thứ sao?"
+    },
+    "3657": {
+      "source": "我，我剛才一驚慌，有一件事忘了跟主公講了．",
+      "vi": "Tôi… vừa rồi bối rối quá, quên một chuyện chưa thưa với chủ công."
+    },
+    "3658": {
+      "source": "是什麼事？",
+      "vi": "Chuyện gì?"
+    },
+    "3659": {
+      "source": "請您一定要請孔明來．如果孔明能為主公效力，起的作用要遠比我大．",
+      "vi": "Xin ngài nhất định mời Khổng Minh về. Nếu Khổng Minh có thể phò tá chủ công, công lao sẽ lớn hơn tôi rất nhiều."
+    },
+    "3660": {
+      "source": "明白了．即使是為回報你惦記我們的這片心意，我也一定要說服孔明．",
+      "vi": "Ta hiểu rồi. Dù chỉ để đáp lại tấm lòng tiên sinh dành cho chúng ta, ta cũng nhất định thuyết phục Khổng Minh."
+    },
+    "3661": {
+      "source": "好，那麼主公請多保重．",
+      "vi": "Được, vậy xin chủ công bảo trọng."
+    },
+    "3665": {
+      "source": "好，徐庶既然如此推薦，肯定不會有錯的．關羽、張飛去隆中．",
+      "vi": "Được. Từ Thứ đã tiến cử như thế, chắc chắn không sai. Quan Vũ, Trương Phi, tới Long Trung."
+    },
+    "3666": {
+      "source": "哎，還要去呀！",
+      "vi": "Trời ơi, còn đi nữa à!"
+    },
+    "3667": {
+      "source": "唉？張飛，你好像不服氣啊．",
+      "vi": "Ồ? Trương Phi, hình như đệ không phục."
+    },
+    "3668": {
+      "source": "當然了，這已經是第三次了．",
+      "vi": "Tất nhiên rồi, đây đã là lần thứ ba."
+    },
+    "3674": {
+      "source": "像孔明這樣的鄉巴佬不可能是人才，大哥就不要去了，我去把他給你帶來．",
+      "vi": "Kẻ nhà quê như Khổng Minh sao có thể là nhân tài? Đại ca đừng đi nữa, đệ sẽ tới dẫn hắn về cho huynh."
+    },
+    "3675": {
+      "source": "太沒禮貌了，不許這樣！張飛，你不要跟去了，我和關羽兩個人去．",
+      "vi": "Thật quá vô lễ, không được làm thế! Trương Phi, đệ đừng theo nữa. Ta và Quan Vũ đi hai người thôi."
+    },
+    "3676": {
+      "source": "……兩位哥哥去，我卻不去，這太不合情理了，我也去吧．",
+      "vi": "… Hai huynh đi mà đệ không đi, thế thì không hợp tình lý. Đệ cũng đi."
+    },
+    "3677": {
+      "source": "那麼在先生面前不得無禮．",
+      "vi": "Vậy không được vô lễ trước mặt tiên sinh."
+    },
+    "3678": {
+      "source": "好好，我知道了．",
+      "vi": "Vâng vâng, đệ biết rồi."
+    },
+    "3695": {
+      "source": "呀，劉皇叔，歡迎歡迎．",
+      "vi": "A, Lưu hoàng thúc, hoan nghênh ngài!"
+    },
+    "3696": {
+      "source": "孔明先生在家嗎？",
+      "vi": "Khổng Minh tiên sinh có nhà không?"
+    },
+    "3697": {
+      "source": "唉，現在正在午睡．我去叫醒他吧．",
+      "vi": "Dạ, hiện tiên sinh đang ngủ trưa. Để tôi đi đánh thức."
+    },
+    "3698": {
+      "source": "不要，讓他繼續睡吧，我在這裡等著．",
+      "vi": "Không cần. Cứ để tiên sinh ngủ tiếp, ta đợi ở đây."
+    },
+    "3700": {
+      "source": "你們去外面等著，我在這裡等．",
+      "vi": "Hai đệ ra ngoài đợi, ta ở đây chờ."
+    },
+    "3701": {
+      "source": "知道了．喂，張飛，去外面．",
+      "vi": "Đệ hiểu rồi. Này, Trương Phi, ra ngoài."
+    },
+    "3702": {
+      "source": "是是．",
+      "vi": "Vâng vâng."
+    },
+    "3708": {
+      "source": "哎呀，劉皇叔，我還沒打掃呢．我可以去清掃嗎？",
+      "vi": "Ôi, Lưu hoàng thúc, tôi vẫn chưa quét dọn. Tôi có thể đi quét dọn không?"
+    },
+    "3709": {
+      "source": "啊，當然可以．你去打掃吧，不要介意．",
+      "vi": "À, tất nhiên được. Cứ đi quét dọn, đừng bận tâm."
+    },
+    "3710": {
+      "source": "那麼失陪了．",
+      "vi": "Vậy xin phép."
+    },
+    "3714": {
+      "source": "唉，好像還沒醒啊．就憑這大大方方睡覺的樣子，此人一定是個了不起的人物．",
+      "vi": "Ôi, hình như vẫn chưa tỉnh. Chỉ nhìn dáng vẻ ngủ ung dung thế này, người ấy nhất định là một nhân vật phi thường."
+    },
+    "3717": {
+      "source": "這傢伙還裝睡？我沒法忍了．我去給他房子點一把火，看他還睡不睡！",
+      "vi": "Tên này còn giả ngủ sao? Đệ không nhịn nổi nữa. Để đệ châm lửa đốt nhà hắn, xem hắn còn ngủ được không!"
+    },
+    "3719": {
+      "source": "張飛，不許亂來！",
+      "vi": "Trương Phi, không được làm bậy!"
+    },
+    "3721": {
+      "source": "你太性急了，老實待著．張飛，還是聽兄長的吧．",
+      "vi": "Đệ quá nóng nảy rồi, cứ ở yên đó. Trương Phi, hãy nghe lời huynh trưởng."
+    },
+    "3722": {
+      "source": "我，我知道了．我不說話行了吧，這個畜生．",
+      "vi": "Đệ… đệ biết rồi. Đệ không nói nữa được chưa, tên khốn ấy."
+    },
+    "3729": {
+      "source": "唉，劉備去哪呢？",
+      "vi": "Ôi, Lưu Bị đi đâu rồi?"
+    },
+    "3730": {
+      "source": "啊，劉皇叔，我打掃完了．",
+      "vi": "A, Lưu hoàng thúc, tôi quét dọn xong rồi."
+    },
+    "3731": {
+      "source": "來人？",
+      "vi": "Có ai không?"
+    },
+    "3732": {
+      "source": "啊，先生在叫我，請您稍等一下．",
+      "vi": "À, tiên sinh đang gọi tôi, xin ngài đợi một lát."
+    },
+    "3738": {
+      "source": "是誰在那裡？是什麼俗人來了吧．",
+      "vi": "Ai ở đó? Chắc có kẻ phàm tục nào tới chăng?"
+    },
+    "3739": {
+      "source": "那是劉皇叔．",
+      "vi": "Là Lưu hoàng thúc."
+    },
+    "3740": {
+      "source": "什麼？為什麼不早叫醒我？",
+      "vi": "Sao? Vì sao không đánh thức ta sớm hơn?"
+    },
+    "3741": {
+      "source": "可劉皇叔不讓我叫醒您．",
+      "vi": "Nhưng Lưu hoàng thúc không cho tôi đánh thức tiên sinh."
+    },
+    "3742": {
+      "source": "我知道了．",
+      "vi": "Ta hiểu rồi."
+    },
+    "3745": {
+      "source": "啊，劉皇叔，雖說是不知大駕光臨．但剛才午睡實在失禮，對不起．啊，請進！",
+      "vi": "A, Lưu hoàng thúc, tuy không biết ngài giá lâm, nhưng vừa rồi ngủ trưa quả thật thất lễ. Xin thứ lỗi. Mời vào!"
+    },
+    "3751": {
+      "source": "唉，對您說些什麼呢？",
+      "vi": "Ôi, nên thưa với ngài chuyện gì đây?"
+    },
+    "3754": {
+      "source": "您幾次降尊屈駕到我這裡來，我覺得應該對你有所回報．",
+      "vi": "Ngài mấy lần hạ mình tới thăm tôi, tôi nghĩ nên có chút báo đáp."
+    },
+    "3757": {
+      "source": "昨天我看過您的信，深深為劉皇叔救國憂民的志向所感動，可是我年少無知，恐怕無助於您．",
+      "vi": "Hôm qua tôi đã xem thư của ngài, rất cảm động trước chí hướng cứu nước lo dân của Lưu hoàng thúc. Nhưng tôi tuổi trẻ hiểu biết nông cạn, e chẳng giúp được ngài."
+    },
+    "3758": {
+      "source": "哪裡．水鏡先生和徐庶都極力向我推薦你，他們不會錯的．",
+      "vi": "Đâu có. Thủy Kính tiên sinh và Từ Thứ đều hết lòng tiến cử tiên sinh với ta, họ không thể lầm được."
+    },
+    "3759": {
+      "source": "他們都是優秀的人物，而我不過是一介書生，談論天下大事實在無能為力．",
+      "vi": "Họ đều là những nhân vật xuất chúng, còn tôi chỉ là một thư sinh, thực chẳng đủ tài bàn việc thiên hạ."
+    },
+    "3760": {
+      "source": "大丈夫抱經世奇才，卻把青春空守山野．這實在太可惜了，請你一定下山幫助我．",
+      "vi": "Đại trượng phu ôm tài kinh bang tế thế mà phí tuổi thanh xuân nơi sơn dã, thật đáng tiếc. Xin tiên sinh nhất định xuống núi giúp ta."
+    },
+    "3761": {
+      "source": "劉皇叔，我就告訴你用自己的力量對抗曹操的辦法吧．",
+      "vi": "Lưu hoàng thúc, vậy tôi sẽ nói cho ngài cách dùng thực lực của mình đối đầu Tào Tháo."
+    },
+    "3764": {
+      "source": "劉皇叔，為何突然哭了．無論如何請你抬起頭來．",
+      "vi": "Lưu hoàng thúc, sao ngài đột nhiên khóc? Dù thế nào cũng xin ngài ngẩng đầu lên."
+    },
+    "3770": {
+      "source": "對抗曹操的辦法，你是說我也能對抗曹操？",
+      "vi": "Cách đối đầu Tào Tháo? Tiên sinh nói ta cũng có thể đối đầu Tào Tháo sao?"
+    },
+    "3771": {
+      "source": "是的，這是我回報您三顧茅廬的禮物．",
+      "vi": "Phải. Đây là món quà báo đáp ba lần ngài đến thảo lư."
+    },
+    "3774": {
+      "source": "好嗎？請您聽好．",
+      "vi": "Được chứ? Xin ngài nghe kỹ."
+    },
+    "3777": {
+      "source": "……．",
+      "vi": "……"
+    },
+    "3780": {
+      "source": "劉皇叔，為何突然哭了．無論如何請你抬起頭來．",
+      "vi": "Lưu hoàng thúc, sao ngài đột nhiên khóc? Dù thế nào cũng xin ngài ngẩng đầu lên."
+    },
+    "3786": {
+      "source": "我只是報答您的誠意，沒有其它的想法．",
+      "vi": "Tôi chỉ muốn báo đáp thành ý của ngài, không có ý gì khác."
+    },
+    "3789": {
+      "source": "曹操佔有天時與人和，擁有百萬大軍，你現在不能與他對抗．另外，東吳傳孫氏三代，也很富強，你也不能馬上與他抗衡．",
+      "vi": "Tào Tháo chiếm thiên thời và nhân hòa, có trăm vạn đại quân. Hiện ngài không thể đối đầu hắn. Ngoài ra, Đông Ngô truyền qua ba đời họ Tôn, cũng rất giàu mạnh, ngài chưa thể lập tức chống lại."
+    },
+    "3790": {
+      "source": "這荊州土地肥沃，交通便利，可以認為是上天賜與劉皇叔的．另外荊州西面的益州可以說成是自然的要塞，民富國強．",
+      "vi": "Kinh Châu đất đai phì nhiêu, giao thông thuận lợi, có thể coi là trời ban cho Lưu hoàng thúc. Lại thêm Ích Châu phía tây Kinh Châu, là một thành lũy tự nhiên, dân giàu nước mạnh."
+    },
+    "3791": {
+      "source": "你如取荊州和益州並加以鞏固，就可以北抗曹操東拒孫權．",
+      "vi": "Nếu ngài lấy Kinh Châu và Ích Châu rồi củng cố, có thể bắc chống Tào Tháo, đông cự Tôn Quyền."
+    },
+    "3792": {
+      "source": "你是說要三分天下？",
+      "vi": "Tiên sinh nói phải chia ba thiên hạ sao?"
+    },
+    "3793": {
+      "source": "是的．要三分天下，需讓曹操和孫權對抗．這就是三分天下之計謀．",
+      "vi": "Phải. Muốn chia ba thiên hạ, cần khiến Tào Tháo và Tôn Quyền đối đầu nhau. Đó là kế tam phân thiên hạ."
+    },
+    "3796": {
+      "source": "……．",
+      "vi": "……"
+    },
+    "3799": {
+      "source": "劉皇叔，為何突然哭了．無論如何請你抬起頭來．",
+      "vi": "Lưu hoàng thúc, sao ngài đột nhiên khóc? Dù thế nào cũng xin ngài ngẩng đầu lên."
+    },
+    "3805": {
+      "source": "可是荊州劉表與益州劉璋都與我同宗，我不忍心奪他們的土地．",
+      "vi": "Nhưng Lưu Biểu ở Kinh Châu và Lưu Chương ở Ích Châu đều cùng tông tộc với ta, ta không nỡ đoạt đất của họ."
+    },
+    "3806": {
+      "source": "哪裡，劉表體弱多病，將不久於人世，劉皇叔繼承其主位應不會有問題．另外，劉璋以暴君聞名，討伐劉璋挽救百姓，理當受到感謝．",
+      "vi": "Không hẳn. Lưu Biểu thân thể yếu, lắm bệnh, chẳng còn sống được bao lâu. Lưu hoàng thúc kế thừa ngôi chủ của ông ấy hẳn không thành vấn đề. Lại nữa, Lưu Chương có tiếng là bạo chúa, thảo phạt Lưu Chương cứu bách tính, đáng được cảm tạ."
+    },
+    "3809": {
+      "source": "要三分天下，需讓曹操和孫權對抗．這就是三分天下之計謀．",
+      "vi": "Muốn chia ba thiên hạ, cần khiến Tào Tháo và Tôn Quyền đối đầu nhau. Đó là kế tam phân thiên hạ."
+    },
+    "3812": {
+      "source": "臥龍先生，能否請你輔佐我？",
+      "vi": "Ngọa Long tiên sinh, có thể phò tá ta không?"
+    },
+    "3813": {
+      "source": "我久耕農田矣，喜歡這樣的生活．雖然您多次屈尊至此，但我還是不能與您同去．",
+      "vi": "Tôi đã cày ruộng lâu năm, yêu thích cuộc sống này. Tuy ngài nhiều lần hạ mình tới đây, tôi vẫn không thể đi cùng ngài."
+    },
+    "3816": {
+      "source": "劉皇叔，為何突然哭了．無論如何請你抬起頭來．",
+      "vi": "Lưu hoàng thúc, sao ngài đột nhiên khóc? Dù thế nào cũng xin ngài ngẩng đầu lên."
+    },
+    "3822": {
+      "source": "在這裡晴耕雨讀適合我的心性．",
+      "vi": "Ở đây, trời nắng cày ruộng, trời mưa đọc sách, hợp với tâm tính tôi."
+    },
+    "3825": {
+      "source": "我的話已經說完了．",
+      "vi": "Lời tôi đã nói hết rồi."
+    },
+    "3828": {
+      "source": "……．",
+      "vi": "……"
+    },
+    "3831": {
+      "source": "以我個人的才能，您剛才的話猶如一場夢．如果先生在隆中陡然過一輩子，那麼萬民將會怎樣呢？我一想到這就……，嗚嗚……．",
+      "vi": "Với tài năng của riêng ta, lời tiên sinh vừa nói chẳng khác một giấc mộng. Nếu tiên sinh cứ uổng cả đời ở Long Trung, muôn dân sẽ ra sao? Nghĩ đến đây ta lại… hu hu…"
+    },
+    "3832": {
+      "source": "明白了，只要劉皇叔矢志不移，我會全力輔佐的．",
+      "vi": "Tôi hiểu rồi. Chỉ cần Lưu hoàng thúc quyết chí không đổi, tôi sẽ hết sức phò tá."
+    },
+    "3833": {
+      "source": "噢！你肯幫助我了．謝謝．",
+      "vi": "Ồ! Tiên sinh chịu giúp ta rồi. Đa tạ."
+    },
+    "3837": {
+      "source": "兄長，我回來了．",
+      "vi": "Huynh trưởng, đệ về rồi."
+    },
+    "3840": {
+      "source": "均，我將輔佐劉皇叔一段時間，你要好好守著這裡的田地．我功成名就之日就回來．",
+      "vi": "Quân, huynh sẽ phò tá Lưu hoàng thúc một thời gian. Đệ hãy trông nom ruộng đất nơi đây. Ngày công thành danh toại, huynh sẽ trở về."
+    },
+    "3841": {
+      "source": "明白了．",
+      "vi": "Đệ hiểu rồi."
+    },
+    "3846": {
+      "source": "孔明能來，太好了．",
+      "vi": "Khổng Minh chịu đến, thật tốt quá."
+    },
+    "3847": {
+      "source": "那麼我們回新野吧．",
+      "vi": "Vậy chúng ta về Tân Dã thôi."
+    },
+    "3848": {
+      "source": "就這樣，諸葛亮成了劉備的軍師，此後，這個國家的歷史就按諸葛亮的想法得以發展．",
+      "vi": "Cứ như vậy, Gia Cát Lượng trở thành quân sư của Lưu Bị. Từ đó, lịch sử đất nước này phát triển theo mưu lược của Gia Cát Lượng."
     }
   },
   "room:c0_s0_story4:2": {
@@ -9873,6 +10229,352 @@
     "0": {
       "source": "我們堅守新野吧．",
       "vi": "Chúng ta hãy giữ vững Tân Dã."
+    }
+  },
+  "campaign:yingjiezhuan:choice:3749": {
+    "0": {
+      "source": "發問",
+      "vi": "Hỏi"
+    },
+    "1": {
+      "source": "聽說",
+      "vi": "Lắng nghe"
+    },
+    "2": {
+      "source": "說服",
+      "vi": "Thuyết phục"
+    },
+    "3": {
+      "source": "哭泣",
+      "vi": "Khóc"
+    }
+  },
+  "campaign:yingjiezhuan:choice:3768": {
+    "0": {
+      "source": "發問",
+      "vi": "Hỏi"
+    },
+    "1": {
+      "source": "聽說",
+      "vi": "Lắng nghe"
+    },
+    "2": {
+      "source": "說服",
+      "vi": "Thuyết phục"
+    },
+    "3": {
+      "source": "哭泣",
+      "vi": "Khóc"
+    }
+  },
+  "campaign:yingjiezhuan:choice:3784": {
+    "0": {
+      "source": "發問",
+      "vi": "Hỏi"
+    },
+    "1": {
+      "source": "聽說",
+      "vi": "Lắng nghe"
+    },
+    "2": {
+      "source": "說服",
+      "vi": "Thuyết phục"
+    },
+    "3": {
+      "source": "哭泣",
+      "vi": "Khóc"
+    }
+  },
+  "campaign:yingjiezhuan:choice:3803": {
+    "0": {
+      "source": "發問",
+      "vi": "Hỏi"
+    },
+    "1": {
+      "source": "聽說",
+      "vi": "Lắng nghe"
+    },
+    "2": {
+      "source": "說服",
+      "vi": "Thuyết phục"
+    },
+    "3": {
+      "source": "哭泣",
+      "vi": "Khóc"
+    }
+  },
+  "campaign:yingjiezhuan:choice:3820": {
+    "0": {
+      "source": "發問",
+      "vi": "Hỏi"
+    },
+    "1": {
+      "source": "聽說",
+      "vi": "Lắng nghe"
+    },
+    "2": {
+      "source": "說服",
+      "vi": "Thuyết phục"
+    },
+    "3": {
+      "source": "哭泣",
+      "vi": "Khóc"
+    }
+  },
+  "room:c2_s2_story1:b1g1:1": {
+    "0": {
+      "source": "徐庶好像有話要對兄長講．",
+      "vi": "Từ Thứ hình như có lời muốn thưa với huynh trưởng."
+    }
+  },
+  "room:c2_s2_story1:b1g1:2": {
+    "0": {
+      "source": "徐庶，把你剛才的話也講給我大哥聽吧．",
+      "vi": "Từ Thứ, lời ông vừa nói cũng nói cho đại ca ta nghe đi."
+    }
+  },
+  "room:c2_s2_story1:b1g1:53": {
+    "0": {
+      "source": "徐庶好像有話要對主公講．",
+      "vi": "Từ Thứ hình như có lời muốn thưa với chủ công."
+    }
+  },
+  "room:c2_s2_story1:b1g1:63": {
+    "0": {
+      "source": "徐庶好像有話要對主公講．",
+      "vi": "Từ Thứ hình như có lời muốn thưa với chủ công."
+    }
+  },
+  "room:c2_s2_story1:b1g1:82": {
+    "0": {
+      "source": "徐庶好像有話要對主公講．",
+      "vi": "Từ Thứ hình như có lời muốn thưa với chủ công."
+    }
+  },
+  "room:c2_s2_story1:b1g1:113": {
+    "0": {
+      "source": "徐庶好像有話要對主公講．",
+      "vi": "Từ Thứ hình như có lời muốn thưa với chủ công."
+    }
+  },
+  "room:c2_s2_story1:b1g2:1": {
+    "0": {
+      "source": "徐庶，再見了！",
+      "vi": "Từ Thứ, từ biệt!"
+    }
+  },
+  "room:c2_s2_story1:b1g2:2": {
+    "0": {
+      "source": "徐庶對母親盡孝吧！",
+      "vi": "Từ Thứ, hãy tận hiếu với mẫu thân!"
+    }
+  },
+  "room:c2_s2_story1:b1g2:53": {
+    "0": {
+      "source": "雖然相處時間很短，但很快樂．",
+      "vi": "Tuy thời gian ở cùng nhau rất ngắn, nhưng thật vui vẻ."
+    }
+  },
+  "room:c2_s2_story1:b1g2:63": {
+    "0": {
+      "source": "徐庶是個俊傑，太可惜了．",
+      "vi": "Từ Thứ là bậc tuấn kiệt, thật đáng tiếc."
+    }
+  },
+  "room:c2_s2_story1:b1g2:82": {
+    "0": {
+      "source": "唉，是個大損失呀．",
+      "vi": "Ôi, một tổn thất lớn."
+    }
+  },
+  "room:c2_s2_story1:b1g2:113": {
+    "0": {
+      "source": "好不容易水鏡先生介紹他來同輔劉備，太可惜了．",
+      "vi": "Khó khăn lắm Thủy Kính tiên sinh mới giới thiệu ông đến cùng phò tá Lưu Bị, thật đáng tiếc."
+    }
+  },
+  "room:c2_s2_story1:b1g3:1": {
+    "0": {
+      "source": "兄長，你捨不得徐庶離去，我很理解．可是這是命啊，你想開點．",
+      "vi": "Huynh trưởng không nỡ để Từ Thứ đi, đệ rất hiểu. Nhưng đây là số mệnh, huynh hãy nghĩ thoáng hơn."
+    }
+  },
+  "room:c2_s2_story1:b1g3:53": {
+    "0": {
+      "source": "失去了一個人才，我很體諒主公的心情．",
+      "vi": "Mất đi một nhân tài, tôi rất hiểu tâm trạng chủ công."
+    }
+  },
+  "room:c2_s2_story1:b1g3:63": {
+    "0": {
+      "source": "徐庶是個人才，是很可惜呀．",
+      "vi": "Từ Thứ là nhân tài, thật đáng tiếc."
+    }
+  },
+  "room:c2_s2_story1:b1g3:82": {
+    "0": {
+      "source": "唉，是個大損失呀．",
+      "vi": "Ôi, một tổn thất lớn."
+    }
+  },
+  "room:c2_s2_story1:b1g3:113": {
+    "0": {
+      "source": "好不容易水鏡先生介紹他來同輔劉備，太可惜了．",
+      "vi": "Khó khăn lắm Thủy Kính tiên sinh mới giới thiệu ông đến cùng phò tá Lưu Bị, thật đáng tiếc."
+    }
+  },
+  "room:c2_s2_story1:b1g4:1": {
+    "0": {
+      "source": "徐庶為什麼又回來了？",
+      "vi": "Vì sao Từ Thứ lại trở về?"
+    }
+  },
+  "room:c2_s2_story1:b1g4:2": {
+    "0": {
+      "source": "徐庶，到底是怎麼回事？",
+      "vi": "Từ Thứ, rốt cuộc là chuyện gì?"
+    }
+  },
+  "room:c2_s2_story1:b1g4:53": {
+    "0": {
+      "source": "徐庶，怎麼啦？",
+      "vi": "Từ Thứ, sao vậy?"
+    }
+  },
+  "room:c2_s2_story1:b1g4:63": {
+    "0": {
+      "source": "徐庶，怎麼啦？",
+      "vi": "Từ Thứ, sao vậy?"
+    }
+  },
+  "room:c2_s2_story1:b1g4:82": {
+    "0": {
+      "source": "徐庶，怎麼啦？",
+      "vi": "Từ Thứ, sao vậy?"
+    }
+  },
+  "room:c2_s2_story1:b1g4:113": {
+    "0": {
+      "source": "徐庶，怎麼啦？",
+      "vi": "Từ Thứ, sao vậy?"
+    }
+  },
+  "room:c2_s2_story2:b2g0:1": {
+    "0": {
+      "source": "兄長已經去了兩次，是不是有些過份了，孔明該不是在躲避兄長吧．",
+      "vi": "Huynh trưởng đã đi hai lần rồi, có hơi quá không? Chẳng lẽ Khổng Minh đang tránh mặt huynh?"
+    }
+  },
+  "room:c2_s2_story2:b2g0:53": {
+    "0": {
+      "source": "我只是聽從主公的吩咐，如果主公覺得需要孔明，就按主公想的那樣辦好了．",
+      "vi": "Tôi chỉ nghe theo lời chủ công. Nếu chủ công thấy cần Khổng Minh, cứ làm theo ý chủ công."
+    }
+  },
+  "room:c2_s2_story2:b2g0:63": {
+    "0": {
+      "source": "如果比徐庶都強，那麼，應該是個了不起的人才，可是究竟是不是真的呢？",
+      "vi": "Nếu còn giỏi hơn Từ Thứ, hẳn là nhân tài phi thường. Nhưng rốt cuộc có thật không?"
+    }
+  },
+  "room:c2_s2_story2:b2g0:82": {
+    "0": {
+      "source": "唉，的確需要有一個接替徐庶的人才呀．",
+      "vi": "Ôi, quả thật cần một nhân tài thay thế Từ Thứ."
+    }
+  },
+  "room:c2_s2_story2:b2g0:113": {
+    "0": {
+      "source": "是水鏡先生，還有徐庶極力推薦的，我想不會有錯．",
+      "vi": "Được cả Thủy Kính tiên sinh lẫn Từ Thứ hết lời tiến cử, tôi nghĩ không thể sai."
+    }
+  },
+  "room:c2_s2_story2:b2g1:53": {
+    "0": {
+      "source": "這已是第三次去隆中了．",
+      "vi": "Đây đã là lần thứ ba tới Long Trung."
+    }
+  },
+  "room:c2_s2_story2:b2g1:63": {
+    "0": {
+      "source": "等著聽好消息．",
+      "vi": "Tôi chờ tin mừng."
+    }
+  },
+  "room:c2_s2_story2:b2g1:82": {
+    "0": {
+      "source": "請早點回來．",
+      "vi": "Xin sớm trở về."
+    }
+  },
+  "room:c2_s2_story2:b2g1:113": {
+    "0": {
+      "source": "請一定要見到臥龍先生．",
+      "vi": "Xin nhất định gặp được Ngọa Long tiên sinh."
+    }
+  },
+  "room:c2_s2_story3:b3g0:1": {
+    "0": {
+      "source": "今天好像在家啊．呀，孔明是個什麼樣的人物呢？看看再說吧．",
+      "vi": "Hôm nay hình như có nhà. A, Khổng Minh là người thế nào nhỉ? Cứ xem rồi tính."
+    }
+  },
+  "room:c2_s2_story3:b3g0:2": {
+    "0": {
+      "source": "哼，孔明太可惡了．我今天可要剝掉他的皮．",
+      "vi": "Hừ, Khổng Minh thật đáng ghét. Hôm nay đệ phải lột da hắn."
+    }
+  },
+  "room:c2_s2_story3:b3g1:2": {
+    "0": {
+      "source": "孔明這個傢伙，在睡覺嗎？也太沒禮貌了，我去叫醒他．",
+      "vi": "Tên Khổng Minh này đang ngủ sao? Thật quá vô lễ, để đệ đi đánh thức hắn."
+    },
+    "1": {
+      "source": "張飛，站住！不得無禮．",
+      "vi": "Trương Phi, đứng lại! Không được vô lễ."
+    },
+    "2": {
+      "source": "嘿，知道了，我不說了．",
+      "vi": "Hừ, biết rồi, đệ không nói nữa."
+    }
+  },
+  "room:c2_s2_story3:b3g1:380": {
+    "0": {
+      "source": "啊，劉皇叔，我打掃完了．",
+      "vi": "A, Lưu hoàng thúc, tôi quét dọn xong rồi."
+    },
+    "1": {
+      "source": "來人？",
+      "vi": "Có ai không?"
+    },
+    "2": {
+      "source": "啊，先生在叫我，請您稍等一下．",
+      "vi": "À, tiên sinh đang gọi tôi, xin ngài đợi một lát."
+    },
+    "9": {
+      "source": "是誰在那裡？是什麼俗人來了吧．",
+      "vi": "Ai ở đó? Chắc có kẻ phàm tục nào tới chăng?"
+    },
+    "10": {
+      "source": "那是劉皇叔．",
+      "vi": "Là Lưu hoàng thúc."
+    },
+    "11": {
+      "source": "什麼？為什麼不早叫醒我？",
+      "vi": "Sao? Vì sao không đánh thức ta sớm hơn?"
+    },
+    "12": {
+      "source": "可劉皇叔不讓我叫醒您．",
+      "vi": "Nhưng Lưu hoàng thúc không cho tôi đánh thức tiên sinh."
+    },
+    "13": {
+      "source": "我知道了．",
+      "vi": "Ta hiểu rồi."
+    },
+    "16": {
+      "source": "啊，劉皇叔，雖說是不知大駕光臨．但剛才午睡實在失禮，對不起．啊，請進！",
+      "vi": "A, Lưu hoàng thúc, tuy không biết ngài giá lâm, nhưng vừa rồi ngủ trưa quả thật thất lễ. Xin thứ lỗi. Mời vào!"
     }
   }
 }
