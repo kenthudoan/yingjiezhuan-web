@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { assertVietnameseSurface } from './vi-dom-audit.mjs';
+import { assertVietnameseSurface, assertReachableControl } from './vi-dom-audit.mjs';
 import { mkdirSync } from 'node:fs';
 import { chromium } from 'playwright-core';
 import { executablePath } from '../tools/browser.mjs';
@@ -20,6 +20,10 @@ try {
     await page.locator('#game-locale').selectOption('vi');
     await page.waitForFunction(()=>document.documentElement.lang==='vi-VN');
     assert.equal(await page.locator('#more-title').textContent(),'Tùy chọn');
+    await assertReachableControl(page,'#game-locale',shots,name+'-locale',{touch,parent:'#more'});
+    assert.equal(await page.locator('#game-locale').evaluate(el=>el.labels.length),1);
+    assert.equal(await page.locator('#locale-setting-title').textContent(),'Ngôn ngữ');
+    assert.equal(await page.locator('#game-locale').inputValue(),'vi');
     await page.locator('#webdav-url').fill('http://example.invalid/dav/');
     await page.locator('#webdav-username').fill('test-user');
     await page.locator('#webdav-password').fill('test-local-only');

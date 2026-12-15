@@ -6,7 +6,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { chromium } from 'playwright-core';
 import { executablePath } from '../tools/browser.mjs';
 import { boardPoint } from './board-point.mjs';
-import { assertVietnameseSurface, watchVietnameseRuntime } from './vi-dom-audit.mjs';
+import { assertVietnameseSurface, watchVietnameseRuntime, assertReachableControl } from './vi-dom-audit.mjs';
 import { assertCampLayout } from './vi-camp-layout.mjs';
 const base=process.env.BASE??'http://127.0.0.1:5273';
 const shots=process.env.SHOTS??'artifacts/vi-mobile';
@@ -79,6 +79,29 @@ const bounds=async (p,selector,touch=false)=>{
 try {
   for(const [tag,width,height] of [['portrait',390,844],['landscape',844,390]]){
     const context=await browser.newContext({viewport:{width,height},hasTouch:true,isMobile:true,deviceScaleFactor:2,reducedMotion:'reduce'});
+    // Actual unskipped opening: verify the added Continue control on touch.
+    const narrative=await context.newPage();
+    await narrative.addInitScript(()=>localStorage.setItem('yjz.script','vi'));
+    await narrative.goto(base+'/?seed=3');
+    await narrative.locator('#screen [data-go="start"]').tap();
+    await narrative.locator('.chapter-band').tap();
+    await narrative.locator('#talk p').filter({hasText:'Bấy giờ là cuối thời Đông Hán'}).waitFor();
+    for(let n=0;n<20;n++){
+      const line=await narrative.locator('#talk p').textContent();
+      if(!line.includes('Bấy giờ là cuối thời Đông Hán'))break;
+      const next=await assertReachableControl(narrative,'#talk .talk-next',shots,tag+'-continue-'+n,{touch:true,parent:'#talk'});
+      const reading=await narrative.locator('#talk .talk-copy').evaluate(el=>({top:el.scrollTop,remaining:el.scrollHeight-el.clientHeight-el.scrollTop}));
+      if(n===0)await narrative.screenshot({path:shots+'/'+tag+'-opening-continue.png'});
+      await next.tap();
+      if(reading.remaining>4){
+        const after=await narrative.locator('#talk .talk-copy').evaluate(el=>({text:el.textContent,top:el.scrollTop}));
+        assert.equal(after.text,line,'Continue must not skip unread text');
+        assert.ok(after.top>reading.top,'Continue must reveal unread text');
+      }
+    }
+    await narrative.locator('#talk p').filter({hasText:'Đổng Trác thao túng triều đình'}).waitFor();
+    await assertVietnameseSurface(narrative,'#talk',shots,tag+'-opening-next-dialogue');
+    await narrative.close();
     const page=await context.newPage(), errors=[];
     const finishAudit=await watchVietnameseRuntime(page,shots,tag+'-gameplay');
     page.on('pageerror',e=>errors.push(String(e)));
@@ -124,7 +147,28 @@ try {
     await choice.tap();
     await assertVietnameseSurface(page,'.brief',shots,tag+'-brief');
     await page.screenshot({path:shots+'/'+tag+'-brief.png'});
+    const briefState=await page.evaluate(()=>JSON.stringify(window.__yjz.story));
+    const help=await assertReachableControl(page,'.brief-help summary',shots,tag+'-brief-help',{touch:true,parent:'.brief-body'});
+    await help.tap();
+    await page.locator('.brief-help[open] p').waitFor();
+    await assertVietnameseSurface(page,'.brief-help',shots,tag+'-brief-help-open');
+    await page.screenshot({path:shots+'/'+tag+'-brief-help-open.png'});
+    await (await assertReachableControl(page,'.brief-help summary',shots,tag+'-brief-help-close',{touch:true,parent:'.brief-body'})).tap();
+    assert.equal(await page.locator('.brief-help').getAttribute('open'),null);
+    assert.equal(await page.evaluate(()=>JSON.stringify(window.__yjz.story)),briefState);
     await page.locator('[data-go="deploy"]').click();
+    const beforeFormation=await page.evaluate(()=>JSON.stringify(window.__yjz.story));
+    const officer=await assertReachableControl(page,'[data-deploy-pick="liu_bei"]',shots,tag+'-select-officer',{touch:true,parent:'.deploy-body'});
+    await officer.tap();
+    assert.equal(await officer.getAttribute('aria-pressed'),'true');
+    const cell=page.locator('.deploy [data-cell]').first();
+    await cell.tap();
+    assert.equal(await cell.getAttribute('data-officer'),'liu_bei');
+    assert.equal(await officer.isDisabled(),true);
+    await cell.tap();
+    assert.equal(await cell.getAttribute('data-officer'),'');
+    assert.equal(await officer.getAttribute('aria-pressed'),'true');
+    assert.equal(await page.evaluate(()=>JSON.stringify(window.__yjz.story)),beforeFormation);
     await page.locator('[data-go="auto"]').click();
     await assertVietnameseSurface(page,'.deploy',shots,tag+'-formation');
     await bounds(page,'[data-go="battle"]',true);
@@ -218,11 +262,16 @@ try {
     assert.deepEqual(await state(page),before);
     await page.locator('#touch-log').tap();
     await page.locator('#battle-report[open]').waitFor();
-    await page.locator('#report-recent summary').tap();
+    await (await assertReachableControl(page,'#report-recent summary',shots,tag+'-recent-toggle',{touch:true,parent:'#battle-report'})).tap();
     await bounds(page,'#battle-report');
+    await page.locator('#report-recent[open]').waitFor();
+    assert.equal(await page.locator('#report-recent-lines p').count(),await page.locator('#log p').count());
+    assert.ok(await page.locator('#report-lines').evaluate(el=>el.getBoundingClientRect().height>=47));
     await assertVietnameseSurface(page,'#battle-report',shots,tag+'-report');
     await page.screenshot({path:shots+'/'+tag+'-report.png'});
-    await page.locator('#battle-report form button').tap();
+    await (await assertReachableControl(page,'#report-recent summary',shots,tag+'-recent-collapse',{touch:true,parent:'#battle-report'})).tap();
+    assert.equal(await page.locator('#report-recent').getAttribute('open'),null);
+    await (await assertReachableControl(page,'#battle-report form button',shots,tag+'-report-close',{touch:true,parent:'#battle-report'})).tap();
     assert.deepEqual(await state(page),before);
     const guan=await page.evaluate(()=>{const u=window.__yjz.b.units.find(u=>u.key==='guan_yu');return {x:u.x,y:u.y};});
     const point=await boardPoint(page,guan.x,guan.y);
@@ -234,9 +283,8 @@ try {
     await assertVietnameseSurface(page,'#menu',shots,tag+'-item-actions');
     await page.screenshot({path:shots+'/'+tag+'-item-actions.png'});
     assert.match(await page.locator('#menu .submenu-context').innerText(),/Thanh Long Yển Nguyệt Đao/);
-    await page.locator('#menu .submenu-back').scrollIntoViewIfNeeded();
-    await bounds(page,'#menu .submenu-back',true);
-    await page.locator('#menu .submenu-back').tap();
+    await assertReachableControl(page,'#menu .menu-action:not(:disabled)',shots,tag+'-submenu-action',{touch:true,parent:'#menu'});
+    await (await assertReachableControl(page,'#menu .submenu-back',shots,tag+'-submenu-back',{touch:true,parent:'#menu'})).tap();
     await page.locator('#touch-cancel').tap();
     await page.locator('#menu').getByRole('menuitem',{name:'Chờ lệnh',exact:true}).tap();
     await page.waitForFunction(()=>window.__yjz.mode==='idle');

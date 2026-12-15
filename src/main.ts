@@ -542,6 +542,7 @@ function syncTalkLocale() {
     el.setAttribute('aria-label','對話');
     if (!el.querySelector('.ask') && !next) {
       const button = document.createElement('button');
+      button.type = 'button';
       button.className = 'btn talk-next';
       button.dataset.i = '0';
       button.textContent = '繼續';
@@ -1614,6 +1615,8 @@ function openMenu(items: Item[], u: Unit, back?: () => void, wide = false, headi
 function anchorBattleMenu() {
   const el = $('menu'), u = menuAnchor;
   if (el.hidden || !u || !scene) return;
+  const header = el.querySelector<HTMLElement>('.submenu-head');
+  el.style.scrollPaddingTop = header ? `${header.offsetHeight + 2}px` : '';
   const cam = scene.cameras.main;
   const w = el.offsetWidth;
   const cell = CELL / RES * mapScale; // 菜单贴着缩放后的部队，放不下就放左侧。
@@ -3132,7 +3135,13 @@ function showDeploy(levelId: string) {
     const chosen = t.closest<HTMLElement>('[data-deploy-pick]')?.dataset.deployPick;
     if (vi && chosen && order.includes(chosen) && !placed[chosen]) {
       pendingOfficer = chosen;
-      render();
+      for (const button of el.querySelectorAll<HTMLButtonElement>('[data-deploy-pick]')) {
+        const id = button.dataset.deployPick!;
+        const active = id === next();
+        button.setAttribute('aria-pressed', String(active));
+        const status = button.querySelector('small');
+        if (status) status.textContent = placed[id] ? '已配置' : active ? '当前选择' : '未配置';
+      }
       return;
     }
     if (!cell && !go) return;

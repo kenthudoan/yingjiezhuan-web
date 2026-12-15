@@ -153,3 +153,43 @@ export async function watchVietnameseRuntime(page,shots,tag){
     console.log('PASS live Vietnamese DOM and visible canvas text',tag,frames,'frames; texture candidates',textureCandidates.length);
   };
 }
+
+// Real interaction targets only. Scroll the original container as a player
+// would, then verify the actual viewport, clipping and hit testing.
+export async function assertReachableControl(page,selector,shots,tag,{touch=false,parent}={}){
+  const control=page.locator(selector).first();
+  await control.waitFor({state:'visible'});
+  await control.scrollIntoViewIfNeeded();
+  await page.evaluate(()=>document.fonts.ready);
+  await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+  const viewport=page.viewportSize();
+  assert.ok(viewport,tag+' configured viewport required');
+  const geometry=await control.evaluate((el,parent)=>{
+    const r=el.getBoundingClientRect();
+    const hit=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);
+    const owner=parent?el.closest(parent):null;
+    const text=[];
+    if(!(el instanceof HTMLSelectElement)){
+      const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
+      for(let node=walker.nextNode();node;node=walker.nextNode()){
+        if(!node.nodeValue?.trim())continue;
+        const range=document.createRange();range.selectNode(node);
+        for(const line of range.getClientRects())if(line.width>0&&line.height>0)text.push(line.toJSON());
+      }
+    }
+    return {label:el instanceof HTMLSelectElement?el.selectedOptions[0]?.textContent:el.innerText,
+      rect:r.toJSON(),parent:owner?.getBoundingClientRect().toJSON()??null,text,
+      disabled:el.matches(':disabled'),hit:!!hit&&el.contains(hit)};
+  },parent);
+  const evidence={selector,tag,viewport,geometry};
+  mkdirSync(shots,{recursive:true});
+  writeFileSync(shots+'/'+tag+'-control.json',JSON.stringify(evidence,null,2));
+  const r=geometry.rect, inside=(a,b,t=1)=>a.left>=b.left-t&&a.top>=b.top-t&&a.right<=b.right+t&&a.bottom<=b.bottom+t;
+  assert.ok(r.width>0&&r.height>0&&!geometry.disabled&&geometry.hit,tag+' control not reachable '+JSON.stringify(evidence));
+  assert.ok(inside(r,{left:0,top:0,right:viewport.width,bottom:viewport.height}),tag+' control outside viewport '+JSON.stringify(evidence));
+  if(parent)assert.ok(geometry.parent&&inside(r,geometry.parent),tag+' control clipped by parent '+JSON.stringify(evidence));
+  if(touch)assert.ok(r.width>=43.5&&r.height>=43.5,tag+' touch target '+JSON.stringify(evidence));
+  assert.ok(geometry.text.every(line=>inside(line,r,2)),tag+' text clipped '+JSON.stringify(evidence));
+  console.log('PASS added control reachable',tag,geometry.label);
+  return control;
+}

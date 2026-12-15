@@ -1,6 +1,6 @@
 // Real frontend acceptance on title and first battle (no fake game state).
 import assert from 'node:assert/strict';
-import { assertVietnameseSurface, watchVietnameseRuntime } from './vi-dom-audit.mjs';
+import { assertVietnameseSurface, watchVietnameseRuntime, assertReachableControl } from './vi-dom-audit.mjs';
 import { assertCampLayout } from './vi-camp-layout.mjs';
 import { mkdirSync } from 'node:fs';
 import { chromium } from 'playwright-core';
@@ -128,6 +128,7 @@ try {
       readable:copy.clientHeight>0&&copy.scrollWidth<=copy.clientWidth+1,overflow:copy.scrollHeight-copy.clientHeight};
   });
   assert.ok(reading.inside&&reading.readable,JSON.stringify(reading));
+  await assertReachableControl(narrative,'#talk .talk-next',shots,'desktop-continue',{parent:'#talk'});
   assert.equal(await narrative.evaluate(()=>JSON.stringify(window.__yjz.story)),openingState);
   await narrative.screenshot({path:shots+'/opening-800x600.png'});
   // Repeated Continue must finish the original text before moving to the
@@ -277,6 +278,11 @@ try {
   await page.locator('.brief').waitFor();
   await assertVietnameseSurface(page,'.brief',shots,'battle-brief');
   await page.screenshot({path:shots+'/battle-brief.png'});
+  const beforeHelp=await page.evaluate(()=>JSON.stringify(window.__yjz.story));
+  await (await assertReachableControl(page,'.brief-help summary',shots,'desktop-brief-help',{parent:'.brief-body'})).click();
+  await assertVietnameseSurface(page,'.brief-help',shots,'desktop-brief-help-open');
+  await page.locator('.brief-help summary').click();
+  assert.equal(await page.evaluate(()=>JSON.stringify(window.__yjz.story)),beforeHelp);
   await page.locator('.brief [data-go="guide"]').click();
   await page.locator('#guide:not([hidden]) .guide-card').waitFor();
   await assertVietnameseSurface(page,'#guide',shots,'battle-brief-guide');
@@ -284,7 +290,7 @@ try {
   await page.click('[data-go="deploy"]');
   await page.waitForSelector('[data-go="battle"]');
   const beforeFormation=await page.evaluate(()=>JSON.stringify(window.__yjz.story));
-  await page.locator('[data-deploy-pick="liu_bei"]').click();
+  await (await assertReachableControl(page,'[data-deploy-pick="liu_bei"]',shots,'desktop-deploy-officer',{parent:'.deploy-body'})).click();
   assert.equal(await page.locator('[data-deploy-pick="liu_bei"]').getAttribute('aria-pressed'),'true');
   const firstCell=page.locator('.deploy [data-cell]').first();
   await firstCell.click();
@@ -337,7 +343,8 @@ try {
     return head.backgroundImage.includes('/assets/ui/blue.png')&&head.backgroundImage===panel.backgroundImage&&head.backgroundColor===panel.backgroundColor;
   }));
   await page.screenshot({path:shots+'/contextual-item-actions.png'});
-  await page.locator('#menu .submenu-back').click();
+  await assertReachableControl(page,'#menu .menu-action:not(:disabled)',shots,'desktop-submenu-action',{parent:'#menu'});
+  await (await assertReachableControl(page,'#menu .submenu-back',shots,'desktop-submenu-back',{parent:'#menu'})).click();
   await page.locator('#menu .submenu-back').click();
   assert.equal(await page.evaluate(()=>JSON.stringify(window.__yjz.b)),menuState);
   await page.locator('#menu').getByRole('menuitem',{name:'Chờ lệnh',exact:true}).waitFor();
@@ -412,7 +419,7 @@ try {
   await page.screenshot({path:shots+'/battle-report.png'});
   await assertVietnameseSurface(page,'#battle-report',shots,'battle-report');
   const recentCount=await page.locator('#log p').count();
-  await page.locator('#report-recent summary').click();
+  await (await assertReachableControl(page,'#report-recent summary',shots,'desktop-recent-toggle',{parent:'#battle-report'})).click();
   assert.equal(await page.locator('#report-recent-lines p').count(),recentCount);
   await assertVietnameseSurface(page,'#report-recent',shots,'recent-notifications');
   await page.screenshot({path:shots+'/recent-notifications.png'});
