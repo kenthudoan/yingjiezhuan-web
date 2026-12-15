@@ -32,7 +32,7 @@ jobs:
         run: git diff --exit-code bb20d0507f4c523247ce5fcee9e8c9d931ea10c3 HEAD -- src/rules src/data public/assets scripts desktop android
       - name: Localization inventory
         shell: bash
-        run: node tools/audit-localization.mjs --strict-opening --strict-section=c2_s0 --strict-section=c2_s1 --strict-section=c2_s2 | tee artifacts/localization.json
+        run: node tools/audit-localization.mjs --strict-opening --strict-section=c2_s0 --strict-section=c2_s1 --strict-section=c2_s2 --strict-section=c2_s3 | tee artifacts/localization.json
       - name: Type check
         run: npm run typecheck
       - name: Unit regression

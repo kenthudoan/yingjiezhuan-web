@@ -100,3 +100,6 @@ The CP08B production-offline screenshot revealed that the runtime table and extr
 
 ## CP10B — Long Trung and Khổng Minh
 - 155 new guarded records covering all original `c2_s2` main narrative and room prompts/dialogue (109 main records including 20 choices and 46 room records). Từ Thứ leaves, the third visit and the full interactive Long Trung dialogue, including every ask/listen/persuade/weep option, retain original destinations and story operations. No changes to game data or saves.
+
+## CP10C — Tào Tháo nam chinh and Xích Bích
+- 334 new source-guarded records (189 main narrative/choices, 91 battle scene text, 54 room records); original Bác Vọng/Tân Dã, Tương Dương/Giang Hạ, civilian evacuation, Trường Bản and Xích Bích narrative. All four chapter-two sections are now strict CI inventory gates. Source line 4098 reverses the two heirs compared to the surrounding dialogue; the literal translation is retained and flagged for editorial review, with no change to succession logic.

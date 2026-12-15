@@ -5511,6 +5511,746 @@
     "3848": {
       "source": "就這樣，諸葛亮成了劉備的軍師，此後，這個國家的歷史就按諸葛亮的想法得以發展．",
       "vi": "Cứ như vậy, Gia Cát Lượng trở thành quân sư của Lưu Bị. Từ đó, lịch sử đất nước này phát triển theo mưu lược của Gia Cát Lượng."
+    },
+    "3867": {
+      "source": "許昌宮殿",
+      "vi": "Cung điện Hứa Xương"
+    },
+    "3868": {
+      "source": "徐庶，聽說此次劉備得到了孔明，孔明是個怎麼樣的人呢？",
+      "vi": "Từ Thứ, nghe nói lần này Lưu Bị có được Khổng Minh. Khổng Minh là người thế nào?"
+    },
+    "3869": {
+      "source": "孔明比我強一萬倍，不，恐怕還要多．",
+      "vi": "Khổng Minh giỏi hơn tôi vạn lần. Không, e rằng còn hơn thế."
+    },
+    "3870": {
+      "source": "你是個能把曹仁當小孩戲弄的人，既然你這麼說，那孔明大概是個了不起的人物啊．",
+      "vi": "Ngươi là người có thể đùa giỡn với Tào Nhân như trẻ nhỏ. Ngươi đã nói thế, hẳn Khổng Minh là một nhân vật phi thường."
+    },
+    "3872": {
+      "source": "主公，您說什麼呀．我願南征取孔明首級獻給您．",
+      "vi": "Chủ công, ngài nói gì vậy? Thần nguyện nam chinh, lấy đầu Khổng Minh dâng ngài."
+    },
+    "3873": {
+      "source": "哦，……好！趁此機會消滅劉備．",
+      "vi": "Ồ… được! Nhân cơ hội này tiêu diệt Lưu Bị."
+    },
+    "3874": {
+      "source": "這不可！",
+      "vi": "Không thể được!"
+    },
+    "3876": {
+      "source": "陛下，你說什麼？劉備是叛亂的逆賊，你反對討伐他？",
+      "vi": "Bệ hạ, người nói gì? Lưu Bị là nghịch tặc phản loạn, người phản đối việc thảo phạt hắn sao?"
+    },
+    "3877": {
+      "source": "……．",
+      "vi": "……"
+    },
+    "3878": {
+      "source": "陛下，討伐劉備，是為了國家的和平著想．那麼就請陛下降旨讓我們討伐吧．",
+      "vi": "Bệ hạ, thảo phạt Lưu Bị là vì nền thái bình của quốc gia. Vậy xin bệ hạ hạ chỉ cho chúng thần thảo phạt."
+    },
+    "3879": {
+      "source": "……．",
+      "vi": "……"
+    },
+    "3880": {
+      "source": "陛下好像身體欠佳，放心去休息吧．我代帝行令．",
+      "vi": "Bệ hạ hình như không được khỏe. Xin cứ yên tâm nghỉ ngơi, thần thay thiên tử ban lệnh."
+    },
+    "3881": {
+      "source": "……．",
+      "vi": "……"
+    },
+    "3885": {
+      "source": "夏侯惇，我代帝行令．你馬上率兵消滅劉備．",
+      "vi": "Hạ Hầu Đôn, ta thay thiên tử ban lệnh. Ngươi lập tức dẫn quân tiêu diệt Lưu Bị."
+    },
+    "3886": {
+      "source": "是！遵令！請您等著捷報吧！",
+      "vi": "Vâng! Tuân lệnh! Xin ngài chờ tin thắng trận!"
+    },
+    "3890": {
+      "source": "……．",
+      "vi": "……"
+    },
+    "3893": {
+      "source": "劉備，我送你上西天啦！全軍跟我前進！",
+      "vi": "Lưu Bị, ta tiễn ngươi về Tây thiên đây! Toàn quân theo ta tiến lên!"
+    },
+    "3896": {
+      "source": "於是發動了以夏侯惇打頭陣的曹操南征之戰．",
+      "vi": "Thế là cuộc nam chinh của Tào Tháo bắt đầu, với Hạ Hầu Đôn làm tiên phong."
+    },
+    "3916": {
+      "source": "新野議事廳",
+      "vi": "Nghị sự đường Tân Dã"
+    },
+    "3917": {
+      "source": "曹操開始南征的消息傳到了劉備這裡．",
+      "vi": "Tin Tào Tháo bắt đầu nam chinh đã truyền đến chỗ Lưu Bị."
+    },
+    "3918": {
+      "source": "兄長，前去探聽曹操軍情的探子回來了．聽聽他怎麼說吧．",
+      "vi": "Huynh trưởng, thám báo đi dò quân tình Tào Tháo đã trở về. Hãy nghe hắn nói."
+    },
+    "3919": {
+      "source": "主公，有軍情稟報．曹操軍已出動，主將是夏侯惇，另外還有于禁、李典．",
+      "vi": "Chủ công, có quân tình bẩm báo. Quân Tào Tháo đã xuất động, chủ tướng là Hạ Hầu Đôn, ngoài ra còn có Vu Cấm và Lý Điển."
+    },
+    "3921": {
+      "source": "曹操軍此次前來沒有什麼可怕的，只是……．",
+      "vi": "Quân Tào Tháo lần này đến không có gì đáng sợ, chỉ là…"
+    },
+    "3922": {
+      "source": "只是？只是什麼？",
+      "vi": "Chỉ là? Chỉ là chuyện gì?"
+    },
+    "3923": {
+      "source": "只是恐怕關羽、張飛不服從我的命令，所以主公，我想求你一件事，把主公的令劍借我一用．",
+      "vi": "Chỉ e Quan Vũ và Trương Phi không tuân lệnh tôi. Vậy chủ công, tôi muốn xin ngài một việc: cho tôi mượn lệnh kiếm."
+    },
+    "3925": {
+      "source": "孔明能靠得住嗎？曹操軍派大軍進攻，應該是堅守城池．",
+      "vi": "Khổng Minh có đáng tin không? Tào Tháo phái đại quân tiến công, nên giữ vững thành trì."
+    },
+    "3926": {
+      "source": "大哥，堅守城池，怎麼樣？",
+      "vi": "Đại ca, giữ vững thành trì, huynh thấy thế nào?"
+    },
+    "3927": {
+      "source": "能否把令劍借我一用？",
+      "vi": "Có thể cho tôi mượn lệnh kiếm không?"
+    },
+    "3933": {
+      "source": "既然敵人來勢兇猛，那我們就快編好部隊吧．",
+      "vi": "Quân địch đã đến với khí thế hung mãnh, vậy chúng ta mau chỉnh đốn đội ngũ."
+    },
+    "3934": {
+      "source": "那就在新野迎擊敵人吧．",
+      "vi": "Vậy nghênh chiến tại Tân Dã."
+    },
+    "3946": {
+      "source": "謝謝．",
+      "vi": "Đa tạ."
+    },
+    "3948": {
+      "source": "在博望坡迎擊敵人，諸將聽令．",
+      "vi": "Nghênh địch tại gò Bác Vọng. Các tướng nghe lệnh!"
+    },
+    "3950": {
+      "source": "我不想聽你這黃毛小子的命令．",
+      "vi": "Ta không muốn nghe lệnh thằng nhãi tóc vàng nhà ngươi."
+    },
+    "3951": {
+      "source": "住口，主公令劍在此．違令者斬！",
+      "vi": "Im miệng! Lệnh kiếm của chủ công ở đây. Kẻ trái lệnh bị chém!"
+    },
+    "3952": {
+      "source": "你這種傢伙能斬得了我嗎？",
+      "vi": "Hạng người như ngươi mà chém được ta sao?"
+    },
+    "3955": {
+      "source": "張飛，這是兄長的寶劍．你現在違背命令，就等於違背了大哥．現在先打一打看看吧，打完後再說也不遲．",
+      "vi": "Trương Phi, đây là bảo kiếm của huynh trưởng. Đệ trái lệnh lúc này chẳng khác nào trái lệnh đại ca. Cứ đánh thử một trận trước, đánh xong rồi nói cũng chưa muộn."
+    },
+    "3956": {
+      "source": "好吧．哼，我先走了．",
+      "vi": "Được thôi. Hừ, ta đi trước."
+    },
+    "3960": {
+      "source": "關平，劉封．",
+      "vi": "Quan Bình, Lưu Phong."
+    },
+    "3961": {
+      "source": "是．",
+      "vi": "Vâng."
+    },
+    "3962": {
+      "source": "是．",
+      "vi": "Vâng."
+    },
+    "3965": {
+      "source": "你們兩人需如此如此……．",
+      "vi": "Hai người phải làm như thế này, thế này…"
+    },
+    "3966": {
+      "source": "是．",
+      "vi": "Vâng."
+    },
+    "3967": {
+      "source": "明白了．",
+      "vi": "Đã rõ."
+    },
+    "3972": {
+      "source": "主公，已對各位將軍下達了作戰命令．",
+      "vi": "Chủ công, tôi đã truyền lệnh tác chiến cho các tướng quân."
+    },
+    "3973": {
+      "source": "出兵！",
+      "vi": "Xuất binh!"
+    },
+    "3987": {
+      "source": "竟敗給劉備小兒，撤退！",
+      "vi": "Lại thua thằng nhãi Lưu Bị, rút lui!"
+    },
+    "3988": {
+      "source": "劉備軍打退了夏侯惇．",
+      "vi": "Quân Lưu Bị đánh lui Hạ Hầu Đôn."
+    },
+    "3989": {
+      "source": "繳獲黃金９００！",
+      "vi": "Thu được 900 vàng!"
+    },
+    "3991": {
+      "source": "太好了，曹操軍他們來吧！",
+      "vi": "Hay quá, quân Tào Tháo cứ việc đến!"
+    },
+    "3992": {
+      "source": "唉，盡管這次火攻不順利，但孔明仍不失為神機妙算之人啊．",
+      "vi": "Ôi, tuy lần này hỏa công không thuận lợi, Khổng Minh vẫn là người thần cơ diệu toán."
+    },
+    "3993": {
+      "source": "是啊，火攻失敗好像也不是他的責任．",
+      "vi": "Phải. Hỏa công thất bại hình như cũng không phải lỗi của tiên sinh."
+    },
+    "3994": {
+      "source": "實在慚愧……．",
+      "vi": "Thật hổ thẹn…"
+    },
+    "3995": {
+      "source": "哈哈哈！好了好了！我就算服孔明了．",
+      "vi": "Ha ha ha! Được rồi, được rồi! Ta coi như phục Khổng Minh rồi."
+    },
+    "3996": {
+      "source": "張飛，你說什麼？",
+      "vi": "Trương Phi, đệ nói gì?"
+    },
+    "3997": {
+      "source": "嗯，沒、沒有．我什麼也沒說過．",
+      "vi": "Hử, không… không. Đệ chẳng nói gì cả."
+    },
+    "3998": {
+      "source": "是嗎．夏侯惇雖然敗退，但曹操必定前來，我們不能不注意．",
+      "vi": "Vậy sao. Hạ Hầu Đôn tuy đã bại lui, nhưng Tào Tháo nhất định sẽ tới. Chúng ta không thể không đề phòng."
+    },
+    "4001": {
+      "source": "太好了，曹操軍來吧！",
+      "vi": "Hay quá, quân Tào Tháo cứ việc đến!"
+    },
+    "4002": {
+      "source": "唉，不過孔明真了不起！",
+      "vi": "Ôi, nhưng Khổng Minh thật lợi hại!"
+    },
+    "4003": {
+      "source": "……是啊．沒辦法，服他了．",
+      "vi": "… Phải. Đành chịu, phục tiên sinh rồi."
+    },
+    "4004": {
+      "source": "張飛，你說什麼？",
+      "vi": "Trương Phi, đệ nói gì?"
+    },
+    "4005": {
+      "source": "嗯，沒、沒有．我什麼也沒說過．",
+      "vi": "Hử, không… không. Đệ chẳng nói gì cả."
+    },
+    "4006": {
+      "source": "是嗎．夏侯惇雖然敗退，但曹操必定前來，我們不能不注意．",
+      "vi": "Vậy sao. Hạ Hầu Đôn tuy đã bại lui, nhưng Tào Tháo nhất định sẽ tới. Chúng ta không thể không đề phòng."
+    },
+    "4017": {
+      "source": "劉備打退了夏侯惇．",
+      "vi": "Lưu Bị đánh lui Hạ Hầu Đôn."
+    },
+    "4018": {
+      "source": "奪得黃金９００！",
+      "vi": "Thu được 900 vàng!"
+    },
+    "4020": {
+      "source": "喂，孔明這傢伙，真的奪了敵人的糧草呀．",
+      "vi": "Này, Khổng Minh này thực sự đoạt được lương thảo của địch rồi."
+    },
+    "4021": {
+      "source": "唉，孔明真了不起啊．",
+      "vi": "Ôi, Khổng Minh thật lợi hại!"
+    },
+    "4022": {
+      "source": "是啊，沒辦法，服他啦．",
+      "vi": "Phải, đành chịu, phục tiên sinh rồi."
+    },
+    "4023": {
+      "source": "張飛，你說什麼了？",
+      "vi": "Trương Phi, đệ vừa nói gì?"
+    },
+    "4024": {
+      "source": "嗯，我說過什麼嗎？沒、沒有我什麼也沒說過．",
+      "vi": "Hử, đệ có nói gì sao? Không… không, đệ chẳng nói gì cả."
+    },
+    "4025": {
+      "source": "是嗎．不過，主公，這次夏侯惇敗退了，可是曹操一定會來的．我們不能輕敵啊．",
+      "vi": "Vậy sao. Nhưng chủ công, lần này Hạ Hầu Đôn bại lui, Tào Tháo nhất định sẽ tới. Chúng ta không được khinh địch."
+    },
+    "4028": {
+      "source": "太好啦，曹操軍他們來吧！",
+      "vi": "Hay quá, quân Tào Tháo cứ việc đến!"
+    },
+    "4029": {
+      "source": "唉，不過孔明指揮作戰真是了不起呀．",
+      "vi": "Ôi, Khổng Minh chỉ huy tác chiến thật lợi hại!"
+    },
+    "4030": {
+      "source": "……是啊，他指揮作戰竟會這樣厲害呀，沒辦法服他了．",
+      "vi": "… Phải, không ngờ tiên sinh chỉ huy tác chiến lợi hại như vậy. Đành phải phục thôi."
+    },
+    "4031": {
+      "source": "張飛，你說什麼？",
+      "vi": "Trương Phi, đệ nói gì?"
+    },
+    "4032": {
+      "source": "嗯，我說過什麼嗎？沒、沒有我什麼也沒說過．",
+      "vi": "Hử, đệ có nói gì sao? Không… không, đệ chẳng nói gì cả."
+    },
+    "4033": {
+      "source": "是嗎．不過，主公，這次夏侯惇敗退了，可是曹操一定會來的．我們不能輕敵啊．",
+      "vi": "Vậy sao. Nhưng chủ công, lần này Hạ Hầu Đôn bại lui, Tào Tháo nhất định sẽ tới. Chúng ta không được khinh địch."
+    },
+    "4048": {
+      "source": "許昌宮殿",
+      "vi": "Cung điện Hứa Xương"
+    },
+    "4049": {
+      "source": "我口出狂言出征敗戰而回，請處罰我吧．",
+      "vi": "Thần khoác lác xuất chinh, lại bại trận trở về. Xin xử phạt thần."
+    },
+    "4050": {
+      "source": "勝敗乃兵家常事，赦你無罪．但是，讓劉備這樣下去的話對我們今後不利，好，全軍出征！先消滅劉備，然後再討伐孫權．",
+      "vi": "Thắng bại là chuyện thường của nhà binh, ta tha tội cho ngươi. Nhưng cứ để Lưu Bị như vậy sẽ bất lợi cho chúng ta sau này. Được, toàn quân xuất chinh! Trước tiêu diệt Lưu Bị, sau thảo phạt Tôn Quyền."
+    },
+    "4053": {
+      "source": "丞相，一個自稱是荊州使者的人前來求見．",
+      "vi": "Thừa tướng, có người tự xưng là sứ giả Kinh Châu tới cầu kiến."
+    },
+    "4054": {
+      "source": "什麼？是荊州的使者？叫他進來．",
+      "vi": "Sao? Sứ giả Kinh Châu? Gọi hắn vào."
+    },
+    "4055": {
+      "source": "是．",
+      "vi": "Vâng."
+    },
+    "4061": {
+      "source": "拜見丞相，不勝榮幸．我是荊州使者宋忠……",
+      "vi": "Bái kiến thừa tướng, thật vinh hạnh. Tôi là sứ giả Kinh Châu, Tống Trung…"
+    },
+    "4062": {
+      "source": "廢話少說，有話快講！",
+      "vi": "Bớt nói lời vô ích, có chuyện mau nói!"
+    },
+    "4063": {
+      "source": "是、是．我們荊州無意與丞相作對．",
+      "vi": "Vâng, vâng. Kinh Châu chúng tôi không có ý đối địch với thừa tướng."
+    },
+    "4064": {
+      "source": "什麼？",
+      "vi": "Sao?"
+    },
+    "4065": {
+      "source": "我們荊州向丞相投降，襄陽城拱手相送．",
+      "vi": "Kinh Châu chúng tôi xin đầu hàng thừa tướng, dâng thành Tương Dương."
+    },
+    "4066": {
+      "source": "唉，是嗎．呀，使者辛苦了．回去告訴他們，送給我曹操的東西，我當然要收下了．",
+      "vi": "Ồ, vậy sao. A, sứ giả vất vả rồi. Về bảo họ rằng thứ đã dâng cho Tào Tháo ta, tất nhiên ta sẽ nhận."
+    },
+    "4067": {
+      "source": "是，是．那麼我告辭了．",
+      "vi": "Vâng, vâng. Vậy tôi xin cáo từ."
+    },
+    "4070": {
+      "source": "主公，荊州比預想的還要容易就得到啦．",
+      "vi": "Chủ công, có được Kinh Châu còn dễ hơn dự tính."
+    },
+    "4071": {
+      "source": "剩下的就是殲滅現在還在反抗丞相的劉備，一殲滅劉備，就只有東吳了．",
+      "vi": "Việc còn lại là tiêu diệt Lưu Bị vẫn đang chống thừa tướng. Diệt xong Lưu Bị thì chỉ còn Đông Ngô."
+    },
+    "4072": {
+      "source": "唉，出征前聽到了一個好消息．好，全軍出征！",
+      "vi": "Ôi, trước khi xuất chinh lại nghe được tin tốt. Được, toàn quân xuất chinh!"
+    },
+    "4093": {
+      "source": "新野議事廳",
+      "vi": "Nghị sự đường Tân Dã"
+    },
+    "4095": {
+      "source": "向您稟報一件事．就在剛才，劉表去世了．",
+      "vi": "Xin bẩm báo một chuyện. Vừa rồi, Lưu Biểu đã qua đời."
+    },
+    "4096": {
+      "source": "什麼？劉表去世了！",
+      "vi": "Sao? Lưu Biểu qua đời rồi!"
+    },
+    "4097": {
+      "source": "那麼，劉表的遺囑是什麼？",
+      "vi": "Vậy di chúc của Lưu Biểu là gì?"
+    },
+    "4098": {
+      "source": "劉表在遺囑中指定劉琦是繼承人，不是長子劉琮．",
+      "vi": "Lưu Biểu trong di chúc chỉ định Lưu Kỳ làm người kế vị, không phải trưởng tử Lưu Tông."
+    },
+    "4099": {
+      "source": "什麼？怎麼如此糊塗！為什麼不是劉琦？",
+      "vi": "Sao? Hồ đồ đến thế! Vì sao không phải Lưu Kỳ?"
+    },
+    "4100": {
+      "source": "這個我就……．那麼，我告辭了．",
+      "vi": "Việc này tôi cũng… Vậy tôi xin cáo từ."
+    },
+    "4106": {
+      "source": "快走！",
+      "vi": "Mau đi!"
+    },
+    "4107": {
+      "source": "是，請饒我一命吧．",
+      "vi": "Vâng, xin tha mạng cho tôi."
+    },
+    "4110": {
+      "source": "兄長，從軍師那兒聽說曹操馬上要攻過來，我就出去巡視，發現這個傢伙有些可疑．審問一下吧．",
+      "vi": "Huynh trưởng, nghe quân sư nói Tào Tháo sắp đánh tới, đệ ra ngoài tuần tra, phát hiện tên này khả nghi. Hãy tra hỏi hắn."
+    },
+    "4112": {
+      "source": "請、請饒命．",
+      "vi": "Xin… xin tha mạng."
+    },
+    "4113": {
+      "source": "你是荊州那邊的？",
+      "vi": "Ngươi là người phía Kinh Châu sao?"
+    },
+    "4114": {
+      "source": "是、是．",
+      "vi": "Vâng, vâng."
+    },
+    "4115": {
+      "source": "你作為使者去了哪裡？",
+      "vi": "Ngươi làm sứ giả đi đâu?"
+    },
+    "4116": {
+      "source": "去、去了曹操那裡．",
+      "vi": "Đi… đi tới chỗ Tào Tháo."
+    },
+    "4117": {
+      "source": "曹操那裡？荊州跟曹操有什麼事情？",
+      "vi": "Chỗ Tào Tháo? Kinh Châu có chuyện gì với Tào Tháo?"
+    },
+    "4118": {
+      "source": "其、其實劉表已經去世了，劉琮繼承了父業．",
+      "vi": "Thực… thực ra Lưu Biểu đã qua đời, Lưu Tông kế thừa cơ nghiệp của cha."
+    },
+    "4119": {
+      "source": "這剛才我已經知道了．可是為什麼不是劉琦？一般都是長子是繼承人．",
+      "vi": "Việc đó vừa rồi ta đã biết. Nhưng vì sao không phải Lưu Kỳ? Thông thường trưởng tử mới là người kế vị."
+    },
+    "4120": {
+      "source": "遺囑是這樣寫的，所以蔡瑁就這樣辦了．",
+      "vi": "Di chúc viết như vậy, nên Sái Mạo làm theo."
+    },
+    "4121": {
+      "source": "蔡瑁？真奇怪啊！接著呢？",
+      "vi": "Sái Mạo? Thật kỳ lạ! Sau đó thì sao?"
+    },
+    "4122": {
+      "source": "接著就得到情報說曹操攻來了，群臣商量的結果……．",
+      "vi": "Sau đó nhận được tin Tào Tháo đánh tới, quần thần bàn bạc, kết quả…"
+    },
+    "4123": {
+      "source": "結果怎麼樣？怎麼會……．",
+      "vi": "Kết quả thế nào? Sao lại…"
+    },
+    "4124": {
+      "source": "向曹操投降．",
+      "vi": "Đầu hàng Tào Tháo."
+    },
+    "4126": {
+      "source": "主公，此時不能再講體統了，要馬上奪取襄陽，在襄陽抗拒曹操這才是上策．",
+      "vi": "Chủ công, lúc này không thể câu nệ lễ tiết nữa. Lập tức đoạt Tương Dương, ở đó chống Tào Tháo mới là thượng sách."
+    },
+    "4127": {
+      "source": "可是……，劉表那麼關照我們，現在去打他的兒子……．孔明現在我們放棄新野，逃到劉琦管轄的江夏去，你看怎麼樣？",
+      "vi": "Nhưng… Lưu Biểu quan tâm chúng ta đến thế, giờ lại đánh con ông ấy… Khổng Minh, nay chúng ta bỏ Tân Dã, lánh tới Giang Hạ do Lưu Kỳ cai quản, tiên sinh thấy thế nào?"
+    },
+    "4128": {
+      "source": "那樣還會受到曹操追趕．還不如奪取襄陽．嗯？主公，有快使來了．",
+      "vi": "Như vậy vẫn bị Tào Tháo truy đuổi, chi bằng đoạt Tương Dương. Hử? Chủ công, có sứ giả hỏa tốc đến."
+    },
+    "4131": {
+      "source": "主公，有急事稟報！",
+      "vi": "Chủ công, có việc khẩn cấp bẩm báo!"
+    },
+    "4134": {
+      "source": "稟報主公，曹操軍已到博望坡．",
+      "vi": "Bẩm chủ công, quân Tào Tháo đã tới gò Bác Vọng."
+    },
+    "4135": {
+      "source": "什麼？已來到了那裡？",
+      "vi": "Sao? Đã tới đó rồi ư?"
+    },
+    "4136": {
+      "source": "不管去哪裡，大家都得準備啦．",
+      "vi": "Dù đi đâu, mọi người đều phải chuẩn bị."
+    },
+    "4137": {
+      "source": "關羽和伊籍先去江夏一步，請求劉琦支援．",
+      "vi": "Quan Vũ và Y Tịch đi Giang Hạ trước một bước, xin Lưu Kỳ chi viện."
+    },
+    "4138": {
+      "source": "明白了，我們馬上就去江夏．",
+      "vi": "Đã rõ, chúng tôi lập tức tới Giang Hạ."
+    },
+    "4139": {
+      "source": "關將軍，我們馬上走吧．",
+      "vi": "Quan tướng quân, chúng ta đi ngay thôi."
+    },
+    "4146": {
+      "source": "其他人快做出發準備．",
+      "vi": "Những người còn lại mau chuẩn bị xuất phát."
+    },
+    "4157": {
+      "source": "那麼主公也做出發準備吧．準備好的話告訴我一聲．",
+      "vi": "Vậy chủ công cũng chuẩn bị xuất phát. Khi nào xong, xin báo tôi một tiếng."
+    },
+    "4159": {
+      "source": "準備好了嗎？",
+      "vi": "Đã chuẩn bị xong chưa?"
+    },
+    "4162": {
+      "source": "被曹操追趕上就不好辦了，快出發……嗯？",
+      "vi": "Nếu bị Tào Tháo đuổi kịp thì khó xử lắm. Mau xuất phát… hử?"
+    },
+    "4172": {
+      "source": "劉皇叔，也帶我們一起走吧．",
+      "vi": "Lưu hoàng thúc, xin cho chúng tôi đi cùng!"
+    },
+    "4173": {
+      "source": "什麼？今後我們也許要和曹操打仗啊．",
+      "vi": "Sao? Sau này chúng ta có thể sẽ phải giao chiến với Tào Tháo đấy."
+    },
+    "4174": {
+      "source": "我們知道．可是與其被曹操凌辱，還不如跟隨劉皇叔，皇叔求您了．",
+      "vi": "Chúng tôi biết. Nhưng thà đi theo Lưu hoàng thúc còn hơn bị Tào Tháo lăng nhục. Hoàng thúc, xin ngài!"
+    },
+    "4175": {
+      "source": "……好吧，跟著去吧．你告訴其他人，我帶你們一起走．",
+      "vi": "… Được, đi cùng đi. Hãy báo với những người khác, ta đưa mọi người cùng đi."
+    },
+    "4176": {
+      "source": "……！",
+      "vi": "…!"
+    },
+    "4177": {
+      "source": "啊，謝謝．那麼我馬上去告訴大家！",
+      "vi": "A, đa tạ. Vậy tôi lập tức đi báo cho mọi người!"
+    },
+    "4190": {
+      "source": "主公，今後我們必須擺脫曹操軍的追擊，若帶著百姓，那樣會妨礙我們行軍打仗的．",
+      "vi": "Chủ công, sắp tới chúng ta phải thoát khỏi sự truy kích của quân Tào Tháo. Nếu mang theo bách tính sẽ cản trở việc hành quân, tác chiến."
+    },
+    "4191": {
+      "source": "孔明，他們都仰慕我．我不能對他們棄而不管．",
+      "vi": "Khổng Minh, họ đều ngưỡng mộ ta. Ta không thể bỏ mặc họ."
+    },
+    "4192": {
+      "source": "好吧，那就帶百姓們一起走吧．",
+      "vi": "Được, vậy đưa bách tính cùng đi."
+    },
+    "4197": {
+      "source": "我們進軍襄陽還是江夏，請主公決定．",
+      "vi": "Chúng ta tiến về Tương Dương hay Giang Hạ, xin chủ công quyết định."
+    },
+    "4202": {
+      "source": "請列隊．",
+      "vi": "Xin dàn trận."
+    },
+    "4207": {
+      "source": "不要讓劉備逃走！一定捉住他！",
+      "vi": "Đừng để Lưu Bị chạy thoát! Nhất định bắt hắn!"
+    },
+    "4209": {
+      "source": "孔明，我們好像被曹操追上了．",
+      "vi": "Khổng Minh, hình như chúng ta bị Tào Tháo đuổi kịp."
+    },
+    "4210": {
+      "source": "沒辦法．那就在這裡抵抗曹操吧，請列隊．",
+      "vi": "Không còn cách nào. Vậy chống Tào Tháo tại đây. Xin dàn trận."
+    },
+    "4223": {
+      "source": "劉備，荊州是不會交給你們的……．",
+      "vi": "Lưu Bị, Kinh Châu sẽ không giao cho các ngươi…"
+    },
+    "4224": {
+      "source": "殺死了蔡瑁，劉備軍打敗了蔡瑁軍．",
+      "vi": "Sái Mạo bị giết, quân Lưu Bị đánh bại quân Sái Mạo."
+    },
+    "4226": {
+      "source": "繳獲了黃金９００！",
+      "vi": "Thu được 900 vàng!"
+    },
+    "4227": {
+      "source": "主公，雖殺了蔡瑁，但襄陽城已被燒得面目全非，如果曹操軍殺到此城是守不住的我們去江夏吧．",
+      "vi": "Chủ công, tuy đã giết Sái Mạo, thành Tương Dương đã cháy đến mức biến dạng. Nếu quân Tào Tháo tới thì không giữ nổi thành. Chúng ta tới Giang Hạ thôi."
+    },
+    "4228": {
+      "source": "好吧，全軍，去江夏！",
+      "vi": "Được, toàn quân tới Giang Hạ!"
+    },
+    "4231": {
+      "source": "劉備撤往江夏．",
+      "vi": "Lưu Bị rút về Giang Hạ."
+    },
+    "4232": {
+      "source": "去江夏吧．",
+      "vi": "Tới Giang Hạ thôi."
+    },
+    "4234": {
+      "source": "不要讓劉備逃掉！",
+      "vi": "Đừng để Lưu Bị chạy thoát!"
+    },
+    "4235": {
+      "source": "孔明，我們好像快被曹操追上了．",
+      "vi": "Khổng Minh, hình như chúng ta sắp bị Tào Tháo đuổi kịp."
+    },
+    "4236": {
+      "source": "沒辦法，那麼我們抵擋曹操吧．請列好隊．",
+      "vi": "Không còn cách nào, vậy chúng ta chống Tào Tháo. Xin chỉnh đốn đội ngũ."
+    },
+    "4245": {
+      "source": "唉……，還追不上，不能讓劉備逃掉！繼續追！",
+      "vi": "Ôi… vẫn không đuổi kịp. Không thể để Lưu Bị chạy thoát! Tiếp tục đuổi!"
+    },
+    "4246": {
+      "source": "曹操退兵了嗎？",
+      "vi": "Tào Tháo rút quân rồi sao?"
+    },
+    "4247": {
+      "source": "沒有．還會馬上追來的，這只是擺脫曹操的一個辦法．我們快去江夏吧．",
+      "vi": "Chưa. Hắn sẽ lại đuổi tới ngay. Đây chỉ là một cách để thoát khỏi Tào Tháo. Chúng ta mau tới Giang Hạ."
+    },
+    "4257": {
+      "source": "唉，竟還會有這麼強的力量啊，沒辦法．停止追擊吧．",
+      "vi": "Ôi, không ngờ vẫn còn thực lực mạnh đến vậy. Không còn cách nào, ngừng truy kích!"
+    },
+    "4258": {
+      "source": "劉備軍擺脫了曹操軍的追擊．",
+      "vi": "Quân Lưu Bị thoát khỏi sự truy kích của quân Tào Tháo."
+    },
+    "4260": {
+      "source": "繳獲了黃金９００！",
+      "vi": "Thu được 900 vàng!"
+    },
+    "4273": {
+      "source": "江夏議事廳",
+      "vi": "Nghị sự đường Giang Hạ"
+    },
+    "4274": {
+      "source": "你好！叔叔，恭喜你平安到達．",
+      "vi": "Chào thúc phụ! Mừng thúc phụ đã đến nơi bình an."
+    },
+    "4277": {
+      "source": "長途跋涉到這裡，一定很辛苦吧．暫時在這裡謀求東山再起吧．",
+      "vi": "Đi đường xa tới đây, hẳn rất vất vả. Hãy tạm ở đây tìm cách gây dựng lại cơ nghiệp."
+    },
+    "4278": {
+      "source": "劉琦，謝謝啦．",
+      "vi": "Lưu Kỳ, đa tạ cháu."
+    },
+    "4279": {
+      "source": "哪裡，想想你們以前對我的幫助，這點事算得了什麼？嗯？是誰？",
+      "vi": "Đâu có, nghĩ đến sự giúp đỡ trước đây của mọi người, chuyện nhỏ này có đáng gì? Hử? Ai đó?"
+    },
+    "4283": {
+      "source": "打擾了，現在東吳派使者來弔唁，怎麼辦？",
+      "vi": "Xin làm phiền, hiện Đông Ngô phái sứ giả tới viếng tang, nên làm sao?"
+    },
+    "4284": {
+      "source": "什麼，東吳派使者來弔唁？東吳與我一向不和，怎麼會……，先叫使者進來吧．",
+      "vi": "Sao, Đông Ngô phái sứ giả tới viếng tang? Đông Ngô xưa nay bất hòa với ta, sao lại… Gọi sứ giả vào trước đi."
+    },
+    "4285": {
+      "source": "是！",
+      "vi": "Vâng!"
+    },
+    "4290": {
+      "source": "初次得見公子，我叫魯肅．",
+      "vi": "Lần đầu được gặp công tử, tôi tên Lỗ Túc."
+    },
+    "4292": {
+      "source": "我是劉備．",
+      "vi": "Ta là Lưu Bị."
+    },
+    "4293": {
+      "source": "久聞皇叔大名，今有幸相見，實為欣慰．不過聽說皇叔最近正與曹操會戰，能否告訴我一些曹操軍情？曹操實際上有多少兵力？",
+      "vi": "Đã lâu nghe đại danh hoàng thúc, nay may mắn gặp mặt, thật vui mừng. Nhưng nghe nói gần đây hoàng thúc giao chiến với Tào Tháo, có thể cho tôi biết đôi chút quân tình của Tào Tháo không? Thực tế Tào Tháo có bao nhiêu binh lực?"
+    },
+    "4295": {
+      "source": "這個由我來回答吧．",
+      "vi": "Việc này để tôi trả lời."
+    },
+    "4296": {
+      "source": "你是？",
+      "vi": "Tiên sinh là?"
+    },
+    "4297": {
+      "source": "這位是孔明．",
+      "vi": "Vị này là Khổng Minh."
+    },
+    "4298": {
+      "source": "噢，你就是孔明啊．久仰先生大名，此次相見深感榮幸．對啦，這是個好機會，先生的哥哥又在東吳，你能不能去一次東吳？",
+      "vi": "Ồ, tiên sinh chính là Khổng Minh. Đã lâu ngưỡng mộ đại danh, lần này gặp mặt thật vinh hạnh. Nhân cơ hội tốt này, gia huynh tiên sinh cũng ở Đông Ngô, tiên sinh có thể tới Đông Ngô một chuyến không?"
+    },
+    "4299": {
+      "source": "這也正是我所希望的．我將很快去東吳．",
+      "vi": "Đó cũng chính là điều tôi mong muốn. Tôi sẽ sớm tới Đông Ngô."
+    },
+    "4300": {
+      "source": "謝謝．請你能盡快去．我告辭了．",
+      "vi": "Đa tạ. Xin tiên sinh đi sớm nhất có thể. Tôi xin cáo từ."
+    },
+    "4304": {
+      "source": "孔明你對魯肅說了那樣的話，難道你真的要去嗎？",
+      "vi": "Khổng Minh, tiên sinh nói với Lỗ Túc như vậy, lẽ nào thật sự định đi?"
+    },
+    "4305": {
+      "source": "請放心．從目前情況來看，能抗拒曹操的只有孫權．我去東吳，定叫孫權和曹操相爭．",
+      "vi": "Xin yên tâm. Xét tình hình hiện nay, người có thể chống Tào Tháo chỉ có Tôn Quyền. Tôi tới Đông Ngô, nhất định khiến Tôn Quyền đối đầu Tào Tháo."
+    },
+    "4306": {
+      "source": "可是我聽說東吳有很多謀臣，萬一軍師有什麼不測……．",
+      "vi": "Nhưng nghe nói Đông Ngô có nhiều mưu thần, nhỡ quân sư có chuyện bất trắc…"
+    },
+    "4307": {
+      "source": "關羽，不必擔心．主公，我一定說服孫權．那麼告辭了．",
+      "vi": "Quan Vũ, không cần lo lắng. Chủ công, tôi nhất định thuyết phục được Tôn Quyền. Vậy xin cáo từ."
+    },
+    "4310": {
+      "source": "孔明先生真的不會有事嗎？",
+      "vi": "Khổng Minh tiên sinh thật sự sẽ không sao chứ?"
+    },
+    "4311": {
+      "source": "不知道．不過，孫權真被說服的話，我們才得以喘息，現在我們的未來大業也只有寄望孔明一試了．",
+      "vi": "Ta không biết. Nhưng nếu thật sự thuyết phục được Tôn Quyền, chúng ta mới có thể thở phào. Đại nghiệp tương lai của chúng ta nay chỉ có thể trông cậy vào Khổng Minh một phen."
+    },
+    "4317": {
+      "source": "諸葛亮東渡吳國，來說服孫權．在吳國，主和派占了上風．但諸葛亮說服了吳國軍師周瑜．吳國掌握軍權的周瑜成了主戰派，如此吳國的是戰是和的態度便確定下來．",
+      "vi": "Gia Cát Lượng vượt sông sang nước Ngô để thuyết phục Tôn Quyền. Tại Ngô, phe chủ hòa đang chiếm ưu thế. Nhưng Gia Cát Lượng thuyết phục được quân sư Chu Du. Chu Du nắm quân quyền nước Ngô trở thành người chủ chiến, nhờ vậy thái độ chiến hay hòa của Ngô được quyết định."
+    },
+    "4327": {
+      "source": "曹操軍和孫權軍在赤壁對峙，曹操派周瑜的舊友蔣乾去算計周瑜，但被周瑜識破了．周瑜反過來給曹操設下圈套，利用苦肉計，成功地瞞過了曹操，於是設苦肉計挨打的黃蓋火燒曹操軍，曹操水軍遭到了毀滅性的打擊．另外使用火計，還留下了諸葛亮借東風的佳話．",
+      "vi": "Quân Tào Tháo và quân Tôn Quyền đối đầu tại Xích Bích. Tào Tháo phái bạn cũ của Chu Du là Tưởng Cán tới tính kế Chu Du, nhưng bị Chu Du nhìn thấu. Chu Du ngược lại giăng bẫy Tào Tháo, dùng khổ nhục kế lừa được ông ta. Hoàng Cái chịu đòn trong khổ nhục kế rồi dùng hỏa công thiêu đốt quân Tào, khiến thủy quân Tào Tháo chịu đòn hủy diệt. Việc dùng hỏa kế còn để lại giai thoại Gia Cát Lượng mượn gió đông."
+    },
+    "4332": {
+      "source": "曹操受到了吳軍頑強的追擊，劉備軍按諸葛亮的命令，在退路的要害處布兵窮追曹操．可是把守退路最後要害之處的關羽放走了曹操，曹操九死一生才脫身逃往荊州．曹操此戰一敗塗地，這就是所謂的赤壁之戰．",
+      "vi": "Tào Tháo bị quân Ngô truy kích quyết liệt. Quân Lưu Bị theo lệnh Gia Cát Lượng bố trí binh lực ở những nơi hiểm yếu trên đường rút quân để truy đuổi. Nhưng Quan Vũ trấn giữ nơi hiểm yếu cuối cùng lại tha cho Tào Tháo, giúp ông ta thoát chết trong gang tấc chạy về Kinh Châu. Tào Tháo thua trận thảm hại. Đó chính là trận Xích Bích."
     }
   },
   "room:c0_s0_story4:2": {
@@ -10575,6 +11315,776 @@
     "16": {
       "source": "啊，劉皇叔，雖說是不知大駕光臨．但剛才午睡實在失禮，對不起．啊，請進！",
       "vi": "A, Lưu hoàng thúc, tuy không biết ngài giá lâm, nhưng vừa rồi ngủ trưa quả thật thất lễ. Xin thứ lỗi. Mời vào!"
+    }
+  },
+  "campaign:yingjiezhuan:choice:3930": {
+    "0": {
+      "source": "張飛的 뜻을 따른다",
+      "vi": "Theo ý Trương Phi"
+    },
+    "1": {
+      "source": "諸葛亮的 뜻을 따른다",
+      "vi": "Theo ý Gia Cát Lượng"
+    }
+  },
+  "campaign:yingjiezhuan:choice:4199": {
+    "0": {
+      "source": "去襄陽",
+      "vi": "Tới Tương Dương"
+    },
+    "1": {
+      "source": "去江夏",
+      "vi": "Tới Giang Hạ"
+    }
+  },
+  "scene:orig_c2_s3_b2_2": {
+    "1": {
+      "source": "那麼，趙雲把夏侯惇引到這裡．據說夏侯惇雖然勇猛，但有些輕視敵人．所以他會衝過來的，你利用這點把他引到中心來．不可暴露我們的意圖．",
+      "vi": "Vậy Triệu Vân hãy dụ Hạ Hầu Đôn tới đây. Nghe nói Hạ Hầu Đôn tuy dũng mãnh nhưng hơi khinh địch, nên hắn sẽ xông tới. Hãy lợi dụng điểm ấy dụ hắn vào giữa. Không được để lộ ý đồ của chúng ta."
+    },
+    "2": {
+      "source": "明白了．",
+      "vi": "Đã rõ."
+    },
+    "3": {
+      "source": "主公，在夏侯惇完全中計之前，請不要出征，把其他士兵埋伏好．關羽和周倉埋伏在村南的山裡，張飛和簡雍埋伏在村北的山裡．",
+      "vi": "Chủ công, trước khi Hạ Hầu Đôn hoàn toàn trúng kế, xin đừng xuất binh. Hãy bố trí các binh sĩ còn lại mai phục. Quan Vũ và Chu Thương mai phục trong núi phía nam làng, Trương Phi và Giản Ung mai phục trong núi phía bắc làng."
+    },
+    "4": {
+      "source": "明白了．",
+      "vi": "Đã rõ."
+    },
+    "5": {
+      "source": "現在如果趙雲能順利行事的話，就成功了．",
+      "vi": "Giờ chỉ cần Triệu Vân hành sự thuận lợi là thành công."
+    }
+  },
+  "scene:orig_c2_s3_b2_3": {
+    "1": {
+      "source": "那位大將不像是等閒之輩，敢與我關羽單挑較量！",
+      "vi": "Vị đại tướng kia không phải hạng tầm thường. Có dám đấu một trận với Quan Vũ ta không?"
+    },
+    "2": {
+      "source": "啊，關羽！好，來吧．",
+      "vi": "A, Quan Vũ! Được, tới đi!"
+    },
+    "4": {
+      "source": "啊！",
+      "vi": "Á!"
+    },
+    "5": {
+      "source": "你不是我的對手，給我滾開！",
+      "vi": "Ngươi không phải đối thủ của ta, cút đi!"
+    },
+    "6": {
+      "source": "我滾，我滾．",
+      "vi": "Ta cút, ta cút."
+    }
+  },
+  "scene:orig_c2_s3_b2_4": {
+    "1": {
+      "source": "夏侯惇將軍，剛才先頭部隊稟報，敵人準備用火攻．",
+      "vi": "Hạ Hầu Đôn tướng quân, quân tiên phong vừa bẩm báo địch chuẩn bị dùng hỏa công."
+    },
+    "2": {
+      "source": "什麼？",
+      "vi": "Sao?"
+    },
+    "3": {
+      "source": "但是我先鋒部隊進行突擊，驅散敵人的放火部隊，我們應馬上進攻．",
+      "vi": "Nhưng quân tiên phong ta đã tập kích, đánh tan đội quân phóng hỏa của địch. Chúng ta nên lập tức tiến công."
+    },
+    "4": {
+      "source": "幹得好，好，馬上進攻！",
+      "vi": "Làm tốt lắm! Được, lập tức tiến công!"
+    }
+  },
+  "scene:orig_c2_s3_b2_4_2": {
+    "1": {
+      "source": "什麼，火計被識破了！？唉，再早一點誘敵過來就好了……．",
+      "vi": "Sao, hỏa kế bị nhìn thấu rồi!? Ôi, giá như dụ địch tới sớm hơn một chút…"
+    },
+    "2": {
+      "source": "怎麼回事．",
+      "vi": "Chuyện gì vậy?"
+    },
+    "3": {
+      "source": "這樣就沒辦法了．戰局雖然不利也只好從正面擊退敵軍了．",
+      "vi": "Vậy thì không còn cách nào. Tuy chiến cuộc bất lợi, đành đánh lui quân địch từ chính diện."
+    }
+  },
+  "scene:orig_c2_s3_b2_4_3": {
+    "1": {
+      "source": "這場戰爭可能很艱難……．",
+      "vi": "Trận này có lẽ rất gian nan…"
+    },
+    "2": {
+      "source": "我早就說不能相信孔明，你還不讓我說．",
+      "vi": "Ta đã nói từ sớm rằng không thể tin Khổng Minh, huynh còn không cho ta nói."
+    }
+  },
+  "scene:orig_c2_s3_b2_5": {
+    "1": {
+      "source": "唉，看見敵人了！就逗一逗你們，好，全軍出擊！",
+      "vi": "Ồ, thấy địch rồi! Để ta đùa với các ngươi một chút. Được, toàn quân xuất kích!"
+    },
+    "2": {
+      "source": "夏侯惇將軍，敵人可能有什麼計謀，莽撞衝過去會有危險！",
+      "vi": "Hạ Hầu Đôn tướng quân, địch có thể có mưu kế, xông tới liều lĩnh sẽ nguy hiểm!"
+    },
+    "3": {
+      "source": "胡說什麼！如此畏縮不前，能贏的仗也打不贏，不要怕！前進！",
+      "vi": "Nói bậy gì thế! Rụt rè không tiến như vậy, trận có thể thắng cũng không thắng được. Đừng sợ! Tiến lên!"
+    }
+  },
+  "scene:orig_c2_s3_b2_6": {
+    "1": {
+      "source": "好！劉封、關平，放火！",
+      "vi": "Được! Lưu Phong, Quan Bình, phóng hỏa!"
+    }
+  },
+  "scene:orig_c2_s3_b2_6_2": {
+    "1": {
+      "source": "噢噢！怎麼回事，敵人要用火攻！不好！",
+      "vi": "Ồ! Chuyện gì vậy? Địch dùng hỏa công! Không ổn!"
+    }
+  },
+  "scene:orig_c2_s3_b2_6_3": {
+    "1": {
+      "source": "敵人開始混亂！",
+      "vi": "Quân địch bắt đầu hỗn loạn!"
+    }
+  },
+  "scene:orig_c2_s3_b2_6_4": {
+    "1": {
+      "source": "好！一鼓作氣消滅敵人！",
+      "vi": "Được! Nhân đà này tiêu diệt quân địch!"
+    }
+  },
+  "scene:orig_c2_s3_b2_6_5": {
+    "1": {
+      "source": "孔明，成功了！好！全軍，殺向曹操軍！",
+      "vi": "Khổng Minh, thành công rồi! Được! Toàn quân, xông tới quân Tào Tháo!"
+    },
+    "2": {
+      "source": "噢，孔明果然名不虛傳啊！",
+      "vi": "Ồ, Khổng Minh quả không hổ danh!"
+    },
+    "3": {
+      "source": "哪裡，雕虫小技而已．現在趁敵人混亂之際，徹底打垮它．",
+      "vi": "Đâu có, chỉ là chút tài mọn. Giờ nhân lúc địch hỗn loạn, đánh tan chúng hoàn toàn."
+    }
+  },
+  "scene:orig_c2_s3_b2_8": {
+    "1": {
+      "source": "那位大將不像是等閒之輩，敢與我關羽單挑較量！",
+      "vi": "Vị đại tướng kia không phải hạng tầm thường. Có dám đấu một trận với Quan Vũ ta không?"
+    },
+    "2": {
+      "source": "啊，關羽！好吧，來吧！",
+      "vi": "A, Quan Vũ! Được thôi, tới đi!"
+    },
+    "4": {
+      "source": "啊！",
+      "vi": "Á!"
+    },
+    "5": {
+      "source": "……你不是我的對手，滾開．",
+      "vi": "… Ngươi không phải đối thủ của ta, cút đi."
+    },
+    "6": {
+      "source": "我滾！我滾！",
+      "vi": "Ta cút! Ta cút!"
+    }
+  },
+  "scene:orig_c2_s3_b2_9": {
+    "1": {
+      "source": "媽的，這樣下去豈不是一直被動挨打．大家馬上行動！各部隊分別就近向敵人進攻！",
+      "vi": "Khốn kiếp, cứ thế này chẳng phải luôn bị động chịu đòn sao? Mọi người lập tức hành động! Các đội tiến công quân địch gần mình!"
+    }
+  },
+  "scene:orig_c2_s3_b3_2": {
+    "1": {
+      "source": "哼，即使固若金湯也沒有什麼！進軍新野！",
+      "vi": "Hừ, dù vững như thành đồng vách sắt cũng chẳng có gì! Tiến quân Tân Dã!"
+    },
+    "2": {
+      "source": "夏侯惇將軍，我軍現在糧草供給困難，還是留些兵馬好．",
+      "vi": "Hạ Hầu Đôn tướng quân, quân ta hiện khó tiếp tế lương thảo, vẫn nên giữ lại một ít binh mã."
+    },
+    "3": {
+      "source": "哈哈哈！李典，你是害怕啦．不要怕，這種城瞬間就能攻下．你在這裡等著吧！",
+      "vi": "Ha ha ha! Lý Điển, ngươi sợ rồi. Đừng sợ, thành thế này có thể hạ trong chớp mắt. Ngươi cứ đợi ở đây!"
+    },
+    "4": {
+      "source": "孔明呀，我怎麼也不會信服你，你能拿出些真本事嗎？如果能奪得曹操軍的糧草，我就服你．",
+      "vi": "Khổng Minh, ta thế nào cũng không phục ngươi. Ngươi có thể trổ chút bản lĩnh thật sự không? Nếu đoạt được lương thảo quân Tào Tháo, ta sẽ phục."
+    }
+  },
+  "scene:orig_c2_s3_b3_3": {
+    "1": {
+      "source": "好，我要給大哥看看這時侯沒有孔明一樣打勝仗．那位大將！我和你決一死戰！",
+      "vi": "Được, ta phải cho đại ca thấy lúc này không có Khổng Minh vẫn đánh thắng được. Vị đại tướng kia! Ta quyết tử với ngươi!"
+    },
+    "2": {
+      "source": "哎，你是何人？好，就殺你立功！",
+      "vi": "Ồ, ngươi là ai? Được, giết ngươi lập công!"
+    },
+    "4": {
+      "source": "哇啊！",
+      "vi": "Oa!"
+    },
+    "5": {
+      "source": "這、這是……！",
+      "vi": "Đây… đây là…!"
+    },
+    "6": {
+      "source": "知道我張飛長矛的厲害了吧！",
+      "vi": "Biết sự lợi hại của trường mâu Trương Phi ta rồi chứ!"
+    },
+    "7": {
+      "source": "什麼！你是張飛啊！我打不過你！逃吧！",
+      "vi": "Sao! Ngươi là Trương Phi! Ta đánh không lại ngươi! Chạy thôi!"
+    },
+    "8": {
+      "source": "啊，被他逃掉了．",
+      "vi": "A, để hắn chạy thoát rồi."
+    }
+  },
+  "scene:orig_c2_s3_b3_5": {
+    "1": {
+      "source": "唉，敵人出現了．",
+      "vi": "Ồ, địch xuất hiện rồi."
+    }
+  },
+  "scene:orig_c2_s3_b3_5_2": {
+    "1": {
+      "source": "敵人援軍來了！",
+      "vi": "Viện quân địch tới rồi!"
+    },
+    "2": {
+      "source": "哦，夏侯惇將軍，敵人不好對付呀！",
+      "vi": "Ồ, Hạ Hầu Đôn tướng quân, địch không dễ đối phó đâu!"
+    },
+    "3": {
+      "source": "哼，怎麼會呢！你過來幹什麼？",
+      "vi": "Hừ, sao lại thế! Ngươi tới làm gì?"
+    }
+  },
+  "scene:orig_c2_s3_b3_6": {
+    "1": {
+      "source": "什麼！糧草已盡？唉，仗拖得太長了……．唉，沒辦法，撤退！",
+      "vi": "Sao! Lương thảo đã cạn? Ôi, trận đánh kéo dài quá lâu… Không còn cách nào, rút lui!"
+    }
+  },
+  "scene:orig_c2_s3_b3_7": {
+    "1": {
+      "source": "什麼？一部分敵人去奪我們的糧草了！唉，現在豈能撤兵！全軍進行總攻擊，在敵人奪我糧草前拿下新野城！",
+      "vi": "Sao? Một bộ phận quân địch đi đoạt lương thảo của ta rồi! Ôi, giờ há có thể rút quân! Toàn quân tổng công kích, hạ thành Tân Dã trước khi địch đoạt lương!"
+    }
+  },
+  "scene:orig_c2_s3_b3_8": {
+    "1": {
+      "source": "稟報主公，敵人糧草已被我們全部奪得．",
+      "vi": "Bẩm chủ công, toàn bộ lương thảo địch đã bị chúng ta đoạt được."
+    },
+    "2": {
+      "source": "糧草被奪了？媽的，到底被誰奪的？讓孔明奪走的？唉，沒辦法，撤退！",
+      "vi": "Lương thảo bị đoạt rồi? Khốn kiếp, rốt cuộc bị ai đoạt? Bị Khổng Minh đoạt sao? Ôi, không còn cách nào, rút lui!"
+    }
+  },
+  "scene:orig_c2_s3_b6_2": {
+    "1": {
+      "source": "好吧，不要出城，贏得時間．反正劉備不能在這兒長待的．",
+      "vi": "Được, đừng ra khỏi thành, tranh thủ thời gian. Dù sao Lưu Bị cũng không thể ở đây lâu."
+    },
+    "2": {
+      "source": "主公，此戰必須盡快結束，如果來不及，就迅速退往江夏吧．",
+      "vi": "Chủ công, trận này phải kết thúc thật nhanh. Nếu không kịp thì mau rút về Giang Hạ."
+    }
+  },
+  "scene:orig_c2_s3_b6_3": {
+    "1": {
+      "source": "你們為什麼投降曹操？",
+      "vi": "Vì sao các ngươi đầu hàng Tào Tháo?"
+    },
+    "2": {
+      "source": "與你們無關．與曹操對抗就不能活，所以我們投降．",
+      "vi": "Không liên quan tới các ngươi. Đối đầu Tào Tháo thì không thể sống, nên chúng ta đầu hàng."
+    },
+    "3": {
+      "source": "這話不對．",
+      "vi": "Lời ấy không đúng."
+    },
+    "4": {
+      "source": "少羅嗦！你們這些混蛋！想奪荊州，找死！",
+      "vi": "Bớt lắm lời! Lũ khốn các ngươi! Muốn đoạt Kinh Châu, tìm chết!"
+    },
+    "5": {
+      "source": "厲、厲害……．",
+      "vi": "Lợi… lợi hại…"
+    },
+    "6": {
+      "source": "拿命來！",
+      "vi": "Nộp mạng đi!"
+    },
+    "7": {
+      "source": "唉呦……！",
+      "vi": "Á…!"
+    }
+  },
+  "scene:orig_c2_s3_b6_4": {
+    "1": {
+      "source": "主公，剛才探子來急報，說曹操軍已到新野．我們在這裡再打下去的話，有受到前後夾擊的危險．現在應馬上撤往江夏．",
+      "vi": "Chủ công, thám báo vừa cấp báo quân Tào Tháo đã tới Tân Dã. Nếu tiếp tục đánh ở đây, e bị giáp công trước sau. Nay nên lập tức rút về Giang Hạ."
+    },
+    "2": {
+      "source": "好吧，去江夏！",
+      "vi": "Được, tới Giang Hạ!"
+    }
+  },
+  "scene:orig_c2_s3_b7_2": {
+    "1": {
+      "source": "哼，劉備，你已經走投無路了．全軍向劉備軍發動全面攻擊．",
+      "vi": "Hừ, Lưu Bị, ngươi đã cùng đường rồi. Toàn quân mở cuộc tổng công kích quân Lưu Bị!"
+    },
+    "2": {
+      "source": "唉，百姓的腳力終究不如曹操軍的精銳部隊啊．",
+      "vi": "Ôi, sức đi bộ của bách tính rốt cuộc không bằng tinh binh quân Tào Tháo."
+    },
+    "3": {
+      "source": "可是這些百姓慕我而來，決不能棄而不顧．",
+      "vi": "Nhưng bách tính vì ngưỡng mộ ta mà tới, tuyệt đối không thể bỏ mặc."
+    },
+    "4": {
+      "source": "那麼，讓百姓逃生吧．橋對面有一村莊，讓百姓去那裡吧．",
+      "vi": "Vậy hãy để bách tính thoát thân. Bên kia cầu có một làng, cho bách tính tới đó."
+    }
+  },
+  "scene:orig_c2_s3_b7_3": {
+    "1": {
+      "source": "可是，帶老百姓一起走，劉備在想什麼呢？",
+      "vi": "Nhưng mang bách tính cùng đi, Lưu Bị đang nghĩ gì vậy?"
+    },
+    "2": {
+      "source": "正因為如此，這個傢伙很受百姓的仰慕，不愧是雄才大略的人．但是，帶百姓一起逃跑……，太愚蠢了．好！我們前進．",
+      "vi": "Chính vì thế hắn rất được bách tính ngưỡng mộ, quả không hổ là người có hùng tài đại lược. Nhưng mang theo bách tính chạy trốn… thật quá ngu ngốc. Được! Chúng ta tiến lên."
+    }
+  },
+  "scene:orig_c2_s3_b7_4": {
+    "1": {
+      "source": "哦，先把百姓帶到村裡去，曹操不會追來了吧？",
+      "vi": "Ồ, trước hết đưa bách tính tới làng, Tào Tháo sẽ không đuổi tới nữa chứ?"
+    },
+    "2": {
+      "source": "馬上就要追來了，這只是我們擺脫曹操的一計，我們快去江夏吧．",
+      "vi": "Hắn sắp đuổi tới rồi. Đây chỉ là một kế thoát khỏi Tào Tháo. Chúng ta mau tới Giang Hạ."
+    }
+  },
+  "scene:orig_c2_s3_b7_5": {
+    "1": {
+      "source": "哦，先把百姓帶到村裡去，曹操不會追來吧！",
+      "vi": "Ồ, trước hết đưa bách tính tới làng, Tào Tháo sẽ không đuổi tới chứ!"
+    },
+    "2": {
+      "source": "馬上就要追來了，這只是我們擺脫曹操的一計，我們快去江夏吧．",
+      "vi": "Hắn sắp đuổi tới rồi. Đây chỉ là một kế thoát khỏi Tào Tháo. Chúng ta mau tới Giang Hạ."
+    }
+  },
+  "scene:orig_c2_s3_b7_6": {
+    "1": {
+      "source": "哦，先把百姓帶到村裡去，曹操不會追來吧！",
+      "vi": "Ồ, trước hết đưa bách tính tới làng, Tào Tháo sẽ không đuổi tới chứ!"
+    },
+    "2": {
+      "source": "馬上就要追來了，這只是我們擺脫曹操的一計，我們快去江夏吧．",
+      "vi": "Hắn sắp đuổi tới rồi. Đây chỉ là một kế thoát khỏi Tào Tháo. Chúng ta mau tới Giang Hạ."
+    }
+  },
+  "scene:orig_c2_s3_b7_2_2": {
+    "1": {
+      "source": "再向前走一會就看到長江了，無論如何要把百姓帶到渡口，到了那裡就會有船的．",
+      "vi": "Đi thêm một đoạn nữa sẽ thấy Trường Giang. Bằng mọi cách phải đưa bách tính tới bến đò, đến đó sẽ có thuyền."
+    }
+  },
+  "scene:orig_c2_s3_b7_2_3": {
+    "1": {
+      "source": "那可是有名的武將，我趙雲與你較量！",
+      "vi": "Kia là võ tướng có danh tiếng. Triệu Vân ta đấu với ngươi!"
+    },
+    "2": {
+      "source": "媽的……！",
+      "vi": "Khốn kiếp…!"
+    },
+    "3": {
+      "source": "殺！",
+      "vi": "Giết!"
+    },
+    "4": {
+      "source": "啊！",
+      "vi": "Á!"
+    },
+    "5": {
+      "source": "唉，敵人拿的劍是……？寒光四射呀，我借用一下吧．",
+      "vi": "Ồ, thanh kiếm địch cầm là…? Hàn quang tỏa ra bốn phía, để ta mượn dùng."
+    }
+  },
+  "scene:orig_c2_s3_b7_2_4": {
+    "1": {
+      "source": "聽說是百姓和他們攪合在一起……．真不愧是劉備軍啊，相當能打啊．",
+      "vi": "Nghe nói bách tính lẫn trong đội quân ấy… Quả không hổ là quân Lưu Bị, rất thiện chiến."
+    },
+    "2": {
+      "source": "現在不是從容不迫品論人物的時候，只有一條路，追，快追．",
+      "vi": "Giờ không phải lúc thong thả bình phẩm nhân vật. Chỉ còn một đường: đuổi, mau đuổi!"
+    }
+  },
+  "scene:orig_c2_s3_b7_2_5": {
+    "1": {
+      "source": "好啦！終於逃出來了，到了這裡曹操軍沒船就沒辦法追了．我們快乘船去江夏吧．",
+      "vi": "Hay quá! Cuối cùng cũng thoát ra rồi. Đến đây quân Tào Tháo không có thuyền thì hết cách đuổi theo. Chúng ta mau lên thuyền tới Giang Hạ."
+    },
+    "2": {
+      "source": "劉備軍擺脫了曹操軍的追擊．",
+      "vi": "Quân Lưu Bị thoát khỏi sự truy kích của quân Tào Tháo."
+    }
+  },
+  "scene:orig_c2_s3_b7_2_6": {
+    "1": {
+      "source": "好啦！終於逃出來了，到了這裡曹操軍沒船就沒法子追了．我們快乘船去江夏吧．",
+      "vi": "Hay quá! Cuối cùng cũng thoát ra rồi. Đến đây quân Tào Tháo không có thuyền thì hết cách đuổi theo. Chúng ta mau lên thuyền tới Giang Hạ."
+    },
+    "2": {
+      "source": "劉備軍擺脫了曹操軍的追擊．",
+      "vi": "Quân Lưu Bị thoát khỏi sự truy kích của quân Tào Tháo."
+    }
+  },
+  "scene:orig_c2_s3_b7_2_7": {
+    "1": {
+      "source": "好啦！終於逃出來了，到了這裡曹操軍沒船就沒法子追了．我們快乘船去江夏吧．",
+      "vi": "Hay quá! Cuối cùng cũng thoát ra rồi. Đến đây quân Tào Tháo không có thuyền thì hết cách đuổi theo. Chúng ta mau lên thuyền tới Giang Hạ."
+    },
+    "2": {
+      "source": "劉備軍擺脫了曹操軍的追擊．",
+      "vi": "Quân Lưu Bị thoát khỏi sự truy kích của quân Tào Tháo."
+    }
+  },
+  "room:c2_s3_story1:b1g1:1": {
+    "0": {
+      "source": "前去探聽曹操軍情的探子回來了．聽聽他怎麼說吧．",
+      "vi": "Thám báo đi dò quân tình Tào Tháo đã trở về. Hãy nghe hắn nói."
+    }
+  },
+  "room:c2_s3_story1:b1g1:2": {
+    "0": {
+      "source": "最近曹操頻頻打過來，是不是又要攻過來了？",
+      "vi": "Gần đây Tào Tháo liên tục đánh tới, có phải lại sắp đánh sang không?"
+    }
+  },
+  "room:c2_s3_story1:b1g1:53": {
+    "0": {
+      "source": "士兵已訓練好了，隨時可以出征迎敵．",
+      "vi": "Binh sĩ đã huấn luyện xong, bất cứ lúc nào cũng có thể xuất chinh nghênh địch."
+    }
+  },
+  "room:c2_s3_story1:b1g1:116": {
+    "0": {
+      "source": "不打得曹仁屁滾尿流，也要打個曹操落花流水．",
+      "vi": "Không đánh Tào Nhân chạy vãi mật thì cũng phải đánh Tào Tháo tan tác!"
+    }
+  },
+  "room:c2_s3_story1:b1g1:125": {
+    "0": {
+      "source": "先聽聽探子的報告吧．",
+      "vi": "Hãy nghe thám báo bẩm báo trước."
+    }
+  },
+  "room:c2_s3_story1:b1g1:127": {
+    "0": {
+      "source": "曹操是不是以前打了敗仗就不敢來了？",
+      "vi": "Tào Tháo có phải vì trước đây thua trận mà không dám tới nữa không?"
+    }
+  },
+  "room:c2_s3_story1:b1g2:1": {
+    "0": {
+      "source": "形勢可不好啊，怎麼辦？",
+      "vi": "Tình thế không ổn, phải làm sao?"
+    }
+  },
+  "room:c2_s3_story1:b1g2:2": {
+    "0": {
+      "source": "啊，形勢危急．現在請孔明先生獻點計謀啦．",
+      "vi": "A, tình thế nguy cấp. Giờ xin Khổng Minh tiên sinh hiến kế."
+    }
+  },
+  "room:c2_s3_story1:b1g2:53": {
+    "0": {
+      "source": "主公，應馬上研究出對策來．",
+      "vi": "Chủ công, nên lập tức bàn ra đối sách."
+    }
+  },
+  "room:c2_s3_story1:b1g2:116": {
+    "0": {
+      "source": "曹操派大軍出動，怎麼辦？",
+      "vi": "Tào Tháo phái đại quân xuất động, phải làm sao?"
+    }
+  },
+  "room:c2_s3_story1:b1g2:127": {
+    "0": {
+      "source": "主公，怎麼辦？",
+      "vi": "Chủ công, phải làm sao?"
+    }
+  },
+  "room:c2_s3_story1:b1g2:368": {
+    "0": {
+      "source": "曹操軍的主將是夏侯惇，另外還有于禁、李典．",
+      "vi": "Chủ tướng quân Tào Tháo là Hạ Hầu Đôn, ngoài ra còn có Vu Cấm và Lý Điển."
+    }
+  },
+  "room:c2_s3_story1:b1g3:1": {
+    "0": {
+      "source": "這次我也贊成張飛的意見．",
+      "vi": "Lần này đệ cũng tán thành ý kiến Trương Phi."
+    }
+  },
+  "room:c2_s3_story1:b1g3:2": {
+    "0": {
+      "source": "孔明能靠得住嗎？曹操軍派大軍進攻，應該是堅守城池．",
+      "vi": "Khổng Minh có đáng tin không? Tào Tháo phái đại quân tiến công, nên giữ vững thành trì."
+    },
+    "1": {
+      "source": "大哥，堅守城池，怎麼樣？",
+      "vi": "Đại ca, giữ vững thành trì, huynh thấy thế nào?"
+    },
+    "3": {
+      "source": "既然敵人來勢兇猛，那我們就快編好部隊吧．",
+      "vi": "Quân địch đã đến với khí thế hung mãnh, vậy chúng ta mau chỉnh đốn đội ngũ."
+    },
+    "4": {
+      "source": "那就在新野迎擊敵人吧．",
+      "vi": "Vậy nghênh chiến tại Tân Dã."
+    }
+  },
+  "room:c2_s3_story1:b1g3:53": {
+    "0": {
+      "source": "不管怎麼說，現在必須馬上準備迎擊敵人．",
+      "vi": "Dù nói thế nào, giờ cũng phải lập tức chuẩn bị nghênh địch."
+    }
+  },
+  "room:c2_s3_story1:b1g3:116": {
+    "0": {
+      "source": "準備好了嗎？",
+      "vi": "Đã chuẩn bị xong chưa?"
+    }
+  },
+  "room:c2_s3_story1:b1g3:127": {
+    "0": {
+      "source": "我看最好是堅守新野．",
+      "vi": "Tôi thấy tốt nhất là giữ vững Tân Dã."
+    }
+  },
+  "room:c2_s3_story1:b1g3:368": {
+    "0": {
+      "source": "曹操軍的主將是夏侯惇，另外還有于禁、李典．",
+      "vi": "Chủ tướng quân Tào Tháo là Hạ Hầu Đôn, ngoài ra còn có Vu Cấm và Lý Điển."
+    }
+  },
+  "room:c2_s3_story5:b5g1:1": {
+    "0": {
+      "source": "我出去巡視時，發現這個傢伙有些可疑．審問一下吧．說什麼他是荊州的使者．",
+      "vi": "Lúc ra ngoài tuần tra, đệ thấy tên này khả nghi. Hãy tra hỏi hắn. Hắn tự xưng là sứ giả Kinh Châu."
+    }
+  },
+  "room:c2_s3_story5:b5g1:2": {
+    "0": {
+      "source": "是荊州的使者？去哪裡？是什麼事？",
+      "vi": "Sứ giả Kinh Châu sao? Đi đâu? Có việc gì?"
+    }
+  },
+  "room:c2_s3_story5:b5g1:53": {
+    "0": {
+      "source": "這個叫宋忠的傢伙是關羽捉來的．",
+      "vi": "Tên Tống Trung này do Quan Vũ bắt về."
+    }
+  },
+  "room:c2_s3_story5:b5g1:63": {
+    "0": {
+      "source": "審問這個傢伙吧．",
+      "vi": "Hãy tra hỏi tên này."
+    }
+  },
+  "room:c2_s3_story5:b5g1:113": {
+    "0": {
+      "source": "審問這個傢伙吧．",
+      "vi": "Hãy tra hỏi tên này."
+    }
+  },
+  "room:c2_s3_story5:b5g1:125": {
+    "0": {
+      "source": "是荊州的使者嗎？你的事情我大概猜到了．",
+      "vi": "Sứ giả Kinh Châu sao? Chuyện của ngươi ta đại khái đã đoán được."
+    }
+  },
+  "room:c2_s3_story5:b5g1:127": {
+    "0": {
+      "source": "審問這個傢伙吧．",
+      "vi": "Hãy tra hỏi tên này."
+    }
+  },
+  "room:c2_s3_story5:b5g2:1": {
+    "0": {
+      "source": "現在刻不容緩，最壞的情況是我們會受到曹操和蔡瑁的兩面夾擊．",
+      "vi": "Nay không thể chậm trễ. Tình huống xấu nhất là chúng ta bị Tào Tháo và Sái Mạo giáp công hai phía."
+    }
+  },
+  "room:c2_s3_story5:b5g2:2": {
+    "0": {
+      "source": "大哥，去拿下襄陽吧．劉表也死了，也沒有什麼可介意的事了．",
+      "vi": "Đại ca, đi hạ Tương Dương thôi. Lưu Biểu cũng đã chết, chẳng còn gì phải e ngại."
+    }
+  },
+  "room:c2_s3_story5:b5g2:53": {
+    "0": {
+      "source": "這是一件大事，再不採取緊急措施，就無可挽回了．",
+      "vi": "Đây là chuyện lớn. Nếu không lập tức có biện pháp khẩn cấp, sẽ không thể cứu vãn."
+    }
+  },
+  "room:c2_s3_story5:b5g2:63": {
+    "0": {
+      "source": "主公，怎麼辦？",
+      "vi": "Chủ công, phải làm sao?"
+    }
+  },
+  "room:c2_s3_story5:b5g2:113": {
+    "0": {
+      "source": "為什麼是劉琮繼位而不是劉琦？對啦，是蔡瑁搞的鬼！",
+      "vi": "Sao lại là Lưu Tông kế vị chứ không phải Lưu Kỳ? Phải rồi, là Sái Mạo giở trò!"
+    }
+  },
+  "room:c2_s3_story5:b5g2:127": {
+    "0": {
+      "source": "主公，怎麼辦？",
+      "vi": "Chủ công, phải làm sao?"
+    }
+  },
+  "room:c2_s3_story5:b5g2:134": {
+    "0": {
+      "source": "我、我只是被迫的．",
+      "vi": "Tôi… tôi chỉ bị ép buộc thôi."
+    }
+  },
+  "room:c2_s3_story5:b5g3:1": {
+    "0": {
+      "source": "兄長，請聽使者稟報．",
+      "vi": "Huynh trưởng, xin nghe sứ giả bẩm báo."
+    }
+  },
+  "room:c2_s3_story5:b5g3:2": {
+    "0": {
+      "source": "大哥，聽使者講吧．",
+      "vi": "Đại ca, nghe sứ giả nói đi."
+    }
+  },
+  "room:c2_s3_story5:b5g3:53": {
+    "0": {
+      "source": "主公，請聽使者稟報．",
+      "vi": "Chủ công, xin nghe sứ giả bẩm báo."
+    }
+  },
+  "room:c2_s3_story5:b5g3:63": {
+    "0": {
+      "source": "主公，請聽使者稟報．",
+      "vi": "Chủ công, xin nghe sứ giả bẩm báo."
+    }
+  },
+  "room:c2_s3_story5:b5g3:113": {
+    "0": {
+      "source": "劉皇叔，這一定是蔡瑁搞的鬼，蔡瑁必遭天誅地滅．",
+      "vi": "Lưu hoàng thúc, nhất định là Sái Mạo giở trò, Sái Mạo nhất định bị trời tru đất diệt."
+    }
+  },
+  "room:c2_s3_story5:b5g3:125": {
+    "0": {
+      "source": "先聽使者稟報．",
+      "vi": "Hãy nghe sứ giả bẩm báo trước."
+    }
+  },
+  "room:c2_s3_story5:b5g3:127": {
+    "0": {
+      "source": "主公，請聽使者稟報．",
+      "vi": "Chủ công, xin nghe sứ giả bẩm báo."
+    }
+  },
+  "room:c2_s3_story5:b5g3:134": {
+    "0": {
+      "source": "我、我只是被迫的．",
+      "vi": "Tôi… tôi chỉ bị ép buộc thôi."
+    }
+  },
+  "room:c2_s3_story5:b5g4:134": {
+    "0": {
+      "source": "我要一直留在這裡嗎？",
+      "vi": "Tôi phải ở lại đây mãi sao?"
+    }
+  },
+  "room:c2_s3_story8:b8g1:1": {
+    "0": {
+      "source": "兄長，恭喜你平安到達．沒能派出援軍，很抱歉．和劉琦公子，在這裡迎接兄長的到來．",
+      "vi": "Huynh trưởng, mừng huynh đến nơi bình an. Không thể phái viện quân, thật có lỗi. Đệ cùng công tử Lưu Kỳ ở đây đón huynh."
+    }
+  },
+  "room:c2_s3_story8:b8g1:113": {
+    "0": {
+      "source": "劉備啊，我在這裡迎接你，到這裡就安全了．",
+      "vi": "Lưu Bị, tôi ở đây đón ngài. Đến đây là an toàn rồi."
+    }
+  },
+  "room:c2_s3_story8:b8g1:125": {
+    "0": {
+      "source": "請先見劉琦公子談一談．",
+      "vi": "Xin gặp công tử Lưu Kỳ nói chuyện trước."
+    }
+  },
+  "room:c2_s3_story8:b8g2:1": {
+    "0": {
+      "source": "東吳使者此時來有什麼事？",
+      "vi": "Sứ giả Đông Ngô lúc này tới có việc gì?"
+    }
+  },
+  "room:c2_s3_story8:b8g2:113": {
+    "0": {
+      "source": "我們與東吳一向不和，現在為什麼……．",
+      "vi": "Chúng ta xưa nay bất hòa với Đông Ngô, giờ vì sao…"
+    }
+  },
+  "room:c2_s3_story8:b8g2:114": {
+    "0": {
+      "source": "現在說來弔唁有些奇怪，如果是吊喪，應該更早一點來．",
+      "vi": "Bây giờ nói tới viếng tang có chút kỳ lạ. Nếu là điếu tang thì nên tới sớm hơn."
+    }
+  },
+  "room:c2_s3_story8:b8g2:125": {
+    "0": {
+      "source": "主公不用擔心，這是東吳向主公探聽曹操軍情來了，我有一計．",
+      "vi": "Chủ công không cần lo. Đông Ngô tới dò hỏi chủ công về quân tình Tào Tháo. Tôi có một kế."
+    }
+  },
+  "room:c2_s3_story8:b8g3:1": {
+    "0": {
+      "source": "曹操發兵前來，吳國大概也很恐慌吧．",
+      "vi": "Tào Tháo phát binh tới, nước Ngô hẳn cũng rất hoảng sợ."
+    }
+  },
+  "room:c2_s3_story8:b8g3:113": {
+    "0": {
+      "source": "孔明要去東吳，為他的性命擔憂．",
+      "vi": "Khổng Minh phải tới Đông Ngô, tôi lo cho tính mạng tiên sinh."
+    }
+  },
+  "room:c2_s3_story8:b8g3:114": {
+    "0": {
+      "source": "孔明可能有什麼想法．",
+      "vi": "Khổng Minh có lẽ có suy tính gì đó."
     }
   }
 }
