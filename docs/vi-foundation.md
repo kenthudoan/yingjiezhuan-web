@@ -135,3 +135,6 @@ The CP08B production-offline screenshot revealed that the runtime table and extr
 
 ## CP12A — Retaking Jingzhou
 - All 331 c4_s0 records localized (183 campaign/choices, 98 battle scenes, 50 room conversations), including northern expedition, optional task force and Hefei diversion, Wu cooperation, Xiangyang, Xinye/Nan Commandery and Wan City variants. Strict c4_s0 inventory gate enabled.
+
+## CP12B — Central Plains campaign
+- All 272 c4_s1 records localized (124 campaign lines, 139 battle scenes, 9 room conversations), covering task-force commander variants, Chencang/Chang'an, Jiang Wei and Xu Shu recruitment, reunion, Luoyang/Xuchang, Zhang Liao persuasion and the two veteran generals. Strict c4_s1 inventory gate enabled.

@@ -10935,6 +10935,502 @@
     "7825": {
       "source": "劉備軍擊斃夏侯惇，佔領宛城．\n洛陽就在眼前，劉備兄弟的夢想，漢室再興也……",
       "vi": "Quân Lưu Bị đánh chết Hạ Hầu Đôn, chiếm Uyển Thành.\nLạc Dương ngay trước mắt, giấc mộng của huynh đệ Lưu Bị, phục hưng Hán thất cũng…"
+    },
+    "7835": {
+      "source": "對魏國來說，宛城陷落無疑是巨大打擊，\n曹丕在許昌集結重兵，以防備蜀軍的進攻．",
+      "vi": "Đối với nước Ngụy, Uyển Thành thất thủ chắc chắn là một đòn giáng nặng nề.\nTào Phi tập trung trọng binh tại Hứa Xương để phòng ngự cuộc tiến công của quân Thục."
+    },
+    "7841": {
+      "source": "去許昌！在許昌迎擊敵軍！",
+      "vi": "Đi Hứa Xương! Nghênh chiến quân địch tại Hứa Xương!"
+    },
+    "7845": {
+      "source": "造成宛城陷落這樣的結果的重要原因，是蜀和吳同時對魏作戰．\n由於東吳進攻合淝，魏的兵力被分散．在合淝的張遼等人被牽制住，所以在宛城魏國不能集中充份的戰鬥力．",
+      "vi": "Nguyên nhân quan trọng khiến Uyển Thành thất thủ là Thục và Ngô đồng thời tác chiến với Ngụy.\nDo Đông Ngô tiến đánh Hợp Phì, binh lực Ngụy bị phân tán. Trương Liêu và các tướng ở Hợp Phì bị kiềm chế, khiến nước Ngụy không thể tập trung đủ chiến lực tại Uyển Thành."
+    },
+    "7850": {
+      "source": "曹丕皇上危險！在洛陽頂住劉備軍！",
+      "vi": "Hoàng thượng Tào Phi gặp nguy hiểm! Hãy chặn quân Lưu Bị tại Lạc Dương!"
+    },
+    "7870": {
+      "source": "宛議事廳",
+      "vi": "Nghị sự đường Uyển Thành"
+    },
+    "7878": {
+      "source": "兄長，失了荊州，本無面目見人，聽說兄長在此廝殺，甘冒矢石來與您相見．",
+      "vi": "Huynh trưởng, để mất Kinh Châu, đệ vốn không còn mặt mũi gặp ai. Nghe nói huynh trưởng đang giao chiến nơi đây, đệ liều mình vượt tên đá đến gặp huynh."
+    },
+    "7879": {
+      "source": "瞧你說的，我只聽到你還活著就足夠了，荊州也奪回來了，沒什麼好惦記的，一起完成伐魏大業吧．",
+      "vi": "Xem đệ nói kìa, ta chỉ cần nghe tin đệ còn sống là đủ rồi. Kinh Châu cũng đã đoạt lại, không còn gì phải bận lòng. Hãy cùng hoàn thành đại nghiệp phạt Ngụy."
+    },
+    "7880": {
+      "source": "啊！多謝兄長．",
+      "vi": "A! Đa tạ huynh trưởng."
+    },
+    "7882": {
+      "source": "二哥，今日暢飲一番！來，舉杯！",
+      "vi": "Nhị ca, hôm nay hãy uống một trận thỏa thích! Nào, nâng chén!"
+    },
+    "7883": {
+      "source": "很久沒和你喝酒了，今日不醉不休！",
+      "vi": "Lâu rồi không uống rượu với đệ, hôm nay không say không về!"
+    },
+    "7884": {
+      "source": "這樣對嘍，好吧，兄長，我等你．",
+      "vi": "Thế mới đúng chứ. Được, huynh trưởng, đệ đợi huynh."
+    },
+    "7891": {
+      "source": "主公，魏國丟掉這個宛城，肯定會驚惶失措．一口氣進攻吧．",
+      "vi": "Chủ công, nước Ngụy để mất Uyển Thành, nhất định đang hoảng hốt rối loạn. Hãy thừa thế tiến công."
+    },
+    "7892": {
+      "source": "此言極是，但是，現在還是等關中的奇襲隊吧，如果不與他們會合，很難戰勝魏軍精銳．",
+      "vi": "Lời ấy rất phải, nhưng bây giờ vẫn nên đợi đạo quân tập kích ở Quan Trung. Nếu không hội quân với họ, sẽ khó thắng tinh binh Ngụy."
+    },
+    "7894": {
+      "source": "龐統他們不會出什麼事吧……",
+      "vi": "Bàng Thống và mọi người chắc không xảy ra chuyện gì chứ…"
+    },
+    "7897": {
+      "source": "趙雲他們不會出什麼事吧……",
+      "vi": "Triệu Vân và mọi người chắc không xảy ra chuyện gì chứ…"
+    },
+    "7899": {
+      "source": "等奇襲隊吧．",
+      "vi": "Đợi đạo quân tập kích thôi."
+    },
+    "7914": {
+      "source": "陽平關帥帳",
+      "vi": "Soái trướng Dương Bình Quan"
+    },
+    "7915": {
+      "source": "話說兩頭，在漢中的陽平關，劉備軍奇襲隊已佈下陣勢．",
+      "vi": "Quay lại chuyện ở Dương Bình Quan thuộc Hán Trung, đạo quân tập kích của Lưu Bị đã bày xong trận thế."
+    },
+    "7917": {
+      "source": "大概主力部隊正順利進攻洛陽，如果這樣下去，將在許昌決戰吧．",
+      "vi": "Có lẽ chủ lực đang thuận lợi tiến công Lạc Dương. Cứ tiếp tục như vậy, sẽ quyết chiến ở Hứa Xương."
+    },
+    "7918": {
+      "source": "軍師，我們也別晚了，趕快去與主力部隊會合吧．",
+      "vi": "Quân sư, chúng ta cũng đừng chậm trễ, mau đi hội quân với chủ lực thôi."
+    },
+    "7919": {
+      "source": "是啊，已完成虛攻的任務，已沒有必要待在這裡了？",
+      "vi": "Phải đấy, nhiệm vụ nghi binh đã hoàn thành, đâu còn cần ở lại đây nữa?"
+    },
+    "7920": {
+      "source": "可是，不能放著關中、長安魏軍不管，否則，主力部隊的背後就會遭到襲擊．能打擊多少就打擊多少吧．",
+      "vi": "Nhưng không thể bỏ mặc quân Ngụy ở Quan Trung và Trường An, bằng không hậu phương chủ lực sẽ bị tập kích. Đánh được bao nhiêu thì đánh bấy nhiêu."
+    },
+    "7921": {
+      "source": "那，趕快出擊吧．",
+      "vi": "Vậy mau xuất kích thôi."
+    },
+    "7922": {
+      "source": "嗯，但是別太浪費時間，與主力部隊會合才是最重要的．",
+      "vi": "Ừm, nhưng đừng lãng phí quá nhiều thời gian. Hội quân với chủ lực mới là quan trọng nhất."
+    },
+    "7923": {
+      "source": "是．",
+      "vi": "Vâng."
+    },
+    "7927": {
+      "source": "大概主力部隊正順利進攻洛陽，如果這樣下去，將在許昌決戰吧．",
+      "vi": "Có lẽ chủ lực đang thuận lợi tiến công Lạc Dương. Cứ tiếp tục như vậy, sẽ quyết chiến ở Hứa Xương."
+    },
+    "7928": {
+      "source": "趙將軍，我們也別晚了，趕快去與主力部隊會合吧．",
+      "vi": "Triệu tướng quân, chúng ta cũng đừng chậm trễ, mau đi hội quân với chủ lực thôi."
+    },
+    "7929": {
+      "source": "是啊，已完成虛攻的任務，已沒有必要待在這裡了？",
+      "vi": "Phải đấy, nhiệm vụ nghi binh đã hoàn thành, đâu còn cần ở lại đây nữa?"
+    },
+    "7930": {
+      "source": "可是，不能放著關中、長安魏軍不管，否則，主力部隊的背後就會遭到襲擊．能打擊多少就打擊多少吧．",
+      "vi": "Nhưng không thể bỏ mặc quân Ngụy ở Quan Trung và Trường An, bằng không hậu phương chủ lực sẽ bị tập kích. Đánh được bao nhiêu thì đánh bấy nhiêu."
+    },
+    "7931": {
+      "source": "出擊吧．",
+      "vi": "Xuất kích thôi."
+    },
+    "7932": {
+      "source": "嗯，但是別太浪費時間，與主力部隊會合才是最重要的．",
+      "vi": "Ừm, nhưng đừng lãng phí quá nhiều thời gian. Hội quân với chủ lực mới là quan trọng nhất."
+    },
+    "7933": {
+      "source": "知道了．",
+      "vi": "Đã rõ."
+    },
+    "7966": {
+      "source": "可惡！這樣趕不上決戰了！",
+      "vi": "Khốn kiếp! Thế này sẽ không kịp trận quyết chiến!"
+    },
+    "7969": {
+      "source": "可惡！這樣趕不上決戰了！",
+      "vi": "Khốn kiếp! Thế này sẽ không kịp trận quyết chiến!"
+    },
+    "7992": {
+      "source": "可惡．擋不住劉備軍，我與陣地共存亡．",
+      "vi": "Khốn kiếp. Không chặn nổi quân Lưu Bị, ta sẽ cùng trận địa tồn vong."
+    },
+    "7993": {
+      "source": "劉備軍奇襲隊擊斃郝昭，\n佔領陳倉．",
+      "vi": "Đạo quân tập kích của Lưu Bị đánh chết Hác Chiêu,\nchiếm Trần Thương."
+    },
+    "7995": {
+      "source": "得到黃金１６００！",
+      "vi": "Nhận được 1.600 vàng!"
+    },
+    "7997": {
+      "source": "好，快進攻長安！",
+      "vi": "Hay, mau tiến đánh Trường An!"
+    },
+    "8000": {
+      "source": "好，快進攻長安！",
+      "vi": "Hay, mau tiến đánh Trường An!"
+    },
+    "8022": {
+      "source": "可惡．擋不住劉備軍，我與陣地共存亡．",
+      "vi": "Khốn kiếp. Không chặn nổi quân Lưu Bị, ta sẽ cùng trận địa tồn vong."
+    },
+    "8023": {
+      "source": "劉備軍奇襲隊擊斃郝昭，\n佔領陳倉．",
+      "vi": "Đạo quân tập kích của Lưu Bị đánh chết Hác Chiêu,\nchiếm Trần Thương."
+    },
+    "8025": {
+      "source": "得到黃金１６００！",
+      "vi": "Nhận được 1.600 vàng!"
+    },
+    "8027": {
+      "source": "好，快進攻長安！",
+      "vi": "Hay, mau tiến đánh Trường An!"
+    },
+    "8030": {
+      "source": "好，快進攻長安！",
+      "vi": "Hay, mau tiến đánh Trường An!"
+    },
+    "8043": {
+      "source": "糟了！這樣要趕不上決戰了．",
+      "vi": "Hỏng rồi! Thế này sẽ không kịp trận quyết chiến."
+    },
+    "8046": {
+      "source": "糟了！這樣要趕不上決戰了．",
+      "vi": "Hỏng rồi! Thế này sẽ không kịp trận quyết chiến."
+    },
+    "8060": {
+      "source": "蜀軍太厲害了……！啊！",
+      "vi": "Quân Thục lợi hại quá…! A!"
+    },
+    "8061": {
+      "source": "劉備軍奇襲隊擊斃曹真，\n佔領長安．",
+      "vi": "Đạo quân tập kích của Lưu Bị đánh chết Tào Chân,\nchiếm Trường An."
+    },
+    "8063": {
+      "source": "得到黃金１６００！",
+      "vi": "Nhận được 1.600 vàng!"
+    },
+    "8065": {
+      "source": "好，馬上進軍洛陽！",
+      "vi": "Hay, lập tức tiến quân về Lạc Dương!"
+    },
+    "8068": {
+      "source": "好，馬上進軍洛陽！",
+      "vi": "Hay, lập tức tiến quân về Lạc Dương!"
+    },
+    "8082": {
+      "source": "蜀軍太厲害了……！啊！",
+      "vi": "Quân Thục lợi hại quá…! A!"
+    },
+    "8083": {
+      "source": "劉備軍奇襲隊擊斃曹真，\n佔領長安．",
+      "vi": "Đạo quân tập kích của Lưu Bị đánh chết Tào Chân,\nchiếm Trường An."
+    },
+    "8085": {
+      "source": "得到黃金１６００！",
+      "vi": "Nhận được 1.600 vàng!"
+    },
+    "8087": {
+      "source": "好，馬上進軍洛陽！",
+      "vi": "Hay, lập tức tiến quân về Lạc Dương!"
+    },
+    "8090": {
+      "source": "好，馬上進軍洛陽！",
+      "vi": "Hay, lập tức tiến quân về Lạc Dương!"
+    },
+    "8130": {
+      "source": "宛議事廳",
+      "vi": "Nghị sự đường Uyển Thành"
+    },
+    "8131": {
+      "source": "劉備等人在宛城的議事廳召開會議，商議伐魏．",
+      "vi": "Lưu Bị và mọi người mở hội nghị tại nghị sự đường Uyển Thành, bàn việc phạt Ngụy."
+    },
+    "8135": {
+      "source": "主公，關中的魏軍已移動到洛陽．",
+      "vi": "Chủ công, quân Ngụy ở Quan Trung đã di chuyển đến Lạc Dương."
+    },
+    "8136": {
+      "source": "敵人要在洛陽防守．",
+      "vi": "Địch định phòng thủ ở Lạc Dương."
+    },
+    "8137": {
+      "source": "已經打到這裡，沒有可猶豫的，進軍洛陽！",
+      "vi": "Đã đánh đến đây, không còn gì phải do dự, tiến quân về Lạc Dương!"
+    },
+    "8141": {
+      "source": "奇襲隊還沒任何消息，大概被魏軍絆住了．",
+      "vi": "Đạo quân tập kích vẫn chưa có tin tức gì, có lẽ đã bị quân Ngụy kiềm chân."
+    },
+    "8142": {
+      "source": "如果再等奇襲隊來，只會給敵人時間加固設防．",
+      "vi": "Nếu còn đợi đạo quân tập kích tới thì chỉ cho địch thêm thời gian củng cố phòng ngự."
+    },
+    "8143": {
+      "source": "正是，很遺憾，但也別無他法．他們不久就會趕到，曹丕在許昌，我們先發兵許昌．",
+      "vi": "Chính vậy, đáng tiếc nhưng không còn cách nào khác. Họ sẽ sớm tới thôi. Tào Phi đang ở Hứa Xương, chúng ta xuất binh Hứa Xương trước."
+    },
+    "8147": {
+      "source": "主公，剛接到報告，奇襲隊已達到洛陽．",
+      "vi": "Chủ công, vừa nhận được báo cáo, đạo quân tập kích đã tới Lạc Dương."
+    },
+    "8148": {
+      "source": "好樣的，馬上與奇襲隊合兵一處，一口氣直攻許昌．",
+      "vi": "Hay lắm, lập tức hợp binh với đạo quân tập kích, thừa thế đánh thẳng Hứa Xương."
+    },
+    "8149": {
+      "source": "好！全軍準備出征，直指許昌！",
+      "vi": "Hay! Toàn quân chuẩn bị xuất chinh, thẳng tiến Hứa Xương!"
+    },
+    "8152": {
+      "source": "現在正是雪荊州之恥的時候．",
+      "vi": "Bây giờ chính là lúc rửa nhục Kinh Châu."
+    },
+    "8153": {
+      "source": "抖擻精神準備出征吧！兄長，我們先準備！",
+      "vi": "Phấn chấn tinh thần chuẩn bị xuất chinh thôi! Huynh trưởng, chúng đệ đi chuẩn bị trước!"
+    },
+    "8178": {
+      "source": "準備好了嗎？",
+      "vi": "Đã chuẩn bị xong chưa?"
+    },
+    "8184": {
+      "source": "順路去洛陽與奇襲隊會合，在那裡重新編排部隊吧．",
+      "vi": "Tiện đường đến Lạc Dương hội quân với đạo quân tập kích, rồi biên chế lại đội quân tại đó."
+    },
+    "8191": {
+      "source": "奇襲隊眾將士，辛苦了．想必大家很疲勞，但還得一口氣進攻許昌！",
+      "vi": "Các tướng sĩ đạo quân tập kích đã vất vả rồi. Hẳn mọi người rất mệt, nhưng còn phải thừa thế tiến đánh Hứa Xương!"
+    },
+    "8192": {
+      "source": "進兵許昌吧！",
+      "vi": "Tiến binh về Hứa Xương thôi!"
+    },
+    "8200": {
+      "source": "請分派部隊．",
+      "vi": "Xin phân phái đội quân."
+    },
+    "8204": {
+      "source": "進兵許昌吧！",
+      "vi": "Tiến binh về Hứa Xương thôi!"
+    },
+    "8210": {
+      "source": "請分派部隊．",
+      "vi": "Xin phân phái đội quân."
+    },
+    "8215": {
+      "source": "去洛陽吧．",
+      "vi": "Đi Lạc Dương thôi."
+    },
+    "8231": {
+      "source": "劉備軍如此強大……哎呀！",
+      "vi": "Quân Lưu Bị hùng mạnh đến thế… Ôi chao!"
+    },
+    "8232": {
+      "source": "劉備軍擊斃曹真，佔領洛陽．",
+      "vi": "Quân Lưu Bị đánh chết Tào Chân, chiếm Lạc Dương."
+    },
+    "8233": {
+      "source": "得到黃金１６００！",
+      "vi": "Nhận được 1.600 vàng!"
+    },
+    "8234": {
+      "source": "主公，乘勢一鼓作氣進攻許昌吧！",
+      "vi": "Chủ công, hãy thừa thế tiến đánh Hứa Xương!"
+    },
+    "8235": {
+      "source": "好，重新調兵遣將！",
+      "vi": "Được, điều binh khiển tướng lại!"
+    },
+    "8236": {
+      "source": "全軍，進兵許昌．",
+      "vi": "Toàn quân, tiến binh Hứa Xương."
+    },
+    "8267": {
+      "source": "蜀軍好厲害呀！全軍先退回城裡！在城內消滅敵軍！",
+      "vi": "Quân Thục lợi hại quá! Toàn quân trước hết rút vào thành! Tiêu diệt địch trong thành!"
+    },
+    "8268": {
+      "source": "司馬懿率領魏軍向城內撤退了．",
+      "vi": "Tư Mã Ý dẫn quân Ngụy rút vào trong thành."
+    },
+    "8269": {
+      "source": "得到黃金１６００！",
+      "vi": "Nhận được 1.600 vàng!"
+    },
+    "8273": {
+      "source": "大概魏軍要據守城池，怎麼辦？",
+      "vi": "Có lẽ quân Ngụy muốn cố thủ thành trì. Phải làm sao?"
+    },
+    "8274": {
+      "source": "嗯，一口氣攻下這？孔明，那邊是？",
+      "vi": "Ừm, thừa thế đánh hạ nơi này chứ? Khổng Minh, bên kia là?"
+    },
+    "8275": {
+      "source": "哦，主公，好像奇襲隊趕到了．",
+      "vi": "Ồ, chủ công, hình như đạo quân tập kích đã tới."
+    },
+    "8276": {
+      "source": "如此甚好，全軍突擊許昌！",
+      "vi": "Vậy thì tốt quá, toàn quân đột kích Hứa Xương!"
+    },
+    "8281": {
+      "source": "大概魏軍要據守城池，怎麼辦？",
+      "vi": "Có lẽ quân Ngụy muốn cố thủ thành trì. Phải làm sao?"
+    },
+    "8282": {
+      "source": "好，全軍突擊許昌！",
+      "vi": "Hay, toàn quân đột kích Hứa Xương!"
+    },
+    "8285": {
+      "source": "大概魏軍要據守城池，怎麼辦？",
+      "vi": "Có lẽ quân Ngụy muốn cố thủ thành trì. Phải làm sao?"
+    },
+    "8286": {
+      "source": "好，全軍突擊許昌！",
+      "vi": "Hay, toàn quân đột kích Hứa Xương!"
+    },
+    "8309": {
+      "source": "主公，請一定帶我去．讓您看看我這把老骨頭，還能上戰場廝殺．",
+      "vi": "Chủ công, xin nhất định đưa tôi đi. Để ngài xem bộ xương già này vẫn có thể giao chiến trên sa trường."
+    },
+    "8310": {
+      "source": "黃忠將軍，我也同去．主公，我倆去建奇功．",
+      "vi": "Hoàng Trung tướng quân, tôi cũng đi cùng. Chủ công, hai chúng tôi sẽ lập kỳ công."
+    },
+    "8311": {
+      "source": "嗯，如此甚好．",
+      "vi": "Ừm, vậy rất tốt."
+    },
+    "8312": {
+      "source": "主公且慢．",
+      "vi": "Chủ công xin chờ đã."
+    },
+    "8313": {
+      "source": "怎麼了，孔明？",
+      "vi": "Sao vậy, Khổng Minh?"
+    },
+    "8314": {
+      "source": "他們有點意氣太高，萬一有個閃失，會傷害全軍的銳氣．",
+      "vi": "Hai vị có phần quá hăng hái. Vạn nhất xảy ra sơ suất, sẽ tổn hại nhuệ khí toàn quân."
+    },
+    "8315": {
+      "source": "……",
+      "vi": "……"
+    },
+    "8316": {
+      "source": "軍師，瞧您說的．黃忠為了主公，萬死不辭．",
+      "vi": "Quân sư, xem ngài nói kìa. Hoàng Trung vì chủ công, muôn chết không từ."
+    },
+    "8317": {
+      "source": "一定讓我們參戰吧．",
+      "vi": "Xin nhất định cho chúng tôi tham chiến."
+    },
+    "8318": {
+      "source": "就如軍師所說．二位的心情我了解，這回還是多歇歇吧．",
+      "vi": "Hãy như lời quân sư nói. Ta hiểu tâm tình hai vị, lần này vẫn nên nghỉ ngơi nhiều hơn."
+    },
+    "8319": {
+      "source": "主公！……知道了，從命．",
+      "vi": "Chủ công!… Đã rõ, xin tuân mệnh."
+    },
+    "8332": {
+      "source": "啊！蜀軍如此厲害……向鄴城撤退！",
+      "vi": "A! Quân Thục lợi hại đến thế… Rút về Nghiệp Thành!"
+    },
+    "8333": {
+      "source": "司馬懿撤退了，劉備軍佔領許昌．",
+      "vi": "Tư Mã Ý đã rút lui, quân Lưu Bị chiếm Hứa Xương."
+    },
+    "8334": {
+      "source": "得到黃金１６００！",
+      "vi": "Nhận được 1.600 vàng!"
+    },
+    "8335": {
+      "source": "主公，我們勝利了！",
+      "vi": "Chủ công, chúng ta thắng rồi!"
+    },
+    "8336": {
+      "source": "嗯！黃忠！黃忠怎麼樣了？嚴顏呢？",
+      "vi": "Ừm! Hoàng Trung! Hoàng Trung thế nào rồi? Nghiêm Nhan đâu?"
+    },
+    "8337": {
+      "source": "還活著，不過……",
+      "vi": "Vẫn còn sống, nhưng…"
+    },
+    "8338": {
+      "source": "什麼！黃忠在哪？馬上去看黃忠！",
+      "vi": "Cái gì! Hoàng Trung ở đâu? Lập tức đi thăm Hoàng Trung!"
+    },
+    "8343": {
+      "source": "劉備等人，收起了佔領許昌的欣喜，立刻趕到黃忠和嚴顏的身邊探視．\n黃忠和嚴顏，由於遭突襲而受重傷，危在旦夕．\n沒有生還的希望了……",
+      "vi": "Lưu Bị và mọi người gác lại niềm vui chiếm Hứa Xương, lập tức đến bên Hoàng Trung và Nghiêm Nhan thăm hỏi.\nHai vị bị trọng thương vì cuộc tập kích, tính mạng ngàn cân treo sợi tóc.\nKhông còn hy vọng sống sót…"
+    },
+    "8344": {
+      "source": "黃忠！嚴顏！許昌攻下來了，多虧你二人之力！",
+      "vi": "Hoàng Trung! Nghiêm Nhan! Đã đánh hạ Hứa Xương rồi, đều nhờ công sức hai vị!"
+    },
+    "8345": {
+      "source": "哦，主公，恭喜……",
+      "vi": "Ồ, chủ công, xin chúc mừng…"
+    },
+    "8346": {
+      "source": "哦，曹丕……？殺了曹丕嗎？",
+      "vi": "Ồ, Tào Phi…? Đã giết Tào Phi chưa?"
+    },
+    "8347": {
+      "source": "嗯……殺了．",
+      "vi": "Ừm… Giết rồi."
+    },
+    "8348": {
+      "source": "……",
+      "vi": "……"
+    },
+    "8349": {
+      "source": "哦，太好了……如此，我死也瞑目了．",
+      "vi": "Ồ, tốt quá… Như vậy, tôi chết cũng nhắm mắt."
+    },
+    "8350": {
+      "source": "哪裡話！復興漢室的大業還沒完，以後還仰仗二位！打起精神！這點箭傷沒什麼大礙！",
+      "vi": "Sao lại nói vậy! Đại nghiệp phục hưng Hán thất vẫn chưa xong, sau này còn phải trông cậy vào hai vị! Hãy phấn chấn lên! Vết thương do tên bắn này không đáng ngại!"
+    },
+    "8351": {
+      "source": "主公……您能用我這老兵，太感謝您了．我們為主公盡力到最後，心中很寬慰．",
+      "vi": "Chủ công… Ngài có thể trọng dụng lão binh như tôi, thật vô cùng cảm kích. Chúng tôi đã tận lực vì chủ công đến phút cuối, trong lòng rất an ủi."
+    },
+    "8352": {
+      "source": "怎麼樣……主公．和平的……沒有戰爭……盛世……",
+      "vi": "Thế nào… Chủ công. Thái bình… Không còn chiến tranh… Thịnh thế…"
+    },
+    "8353": {
+      "source": "……！黃忠！嚴顏！聽到我的聲音嗎？回答我！！",
+      "vi": "…! Hoàng Trung! Nghiêm Nhan! Có nghe tiếng ta không? Trả lời ta đi!!"
+    },
+    "8354": {
+      "source": "劉備軍終於攻下許昌，但是為了勝利，也付出了巨大犧牲……\n然而，魏國還沒有被消滅．曹丕，還有司馬懿，正一步一步準備，欲與蜀國進行最後的決戰．",
+      "vi": "Quân Lưu Bị cuối cùng đã đánh hạ Hứa Xương, nhưng vì chiến thắng cũng phải trả giá bằng những hy sinh to lớn…\nTuy nhiên, nước Ngụy vẫn chưa bị tiêu diệt. Tào Phi và Tư Mã Ý đang từng bước chuẩn bị cho trận quyết chiến cuối cùng với nước Thục."
     }
   },
   "room:c0_s0_story4:2": {
@@ -21751,6 +22247,694 @@
     "0": {
       "source": "主公，請讓我出征吧．",
       "vi": "Chủ công, xin cho tôi xuất chinh."
+    }
+  },
+  "scene:orig_c4_s1_b2_2": {
+    "1": {
+      "source": "蜀軍終於攻來了，但是別想從陳倉這裡過去，有種的過來一戰！",
+      "vi": "Quân Thục cuối cùng cũng đánh tới, nhưng đừng hòng đi qua Trần Thương này! Có gan thì đến đây đánh một trận!"
+    }
+  },
+  "scene:orig_c4_s1_b2_2_2": {
+    "1": {
+      "source": "陳倉乃咽喉要地，別浪費時間！火速攻下！",
+      "vi": "Trần Thương là nơi yết hầu trọng yếu, đừng lãng phí thời gian! Mau đánh hạ!"
+    }
+  },
+  "scene:orig_c4_s1_b2_2_3": {
+    "1": {
+      "source": "陳倉乃咽喉要地，別浪費時間！火速攻下！",
+      "vi": "Trần Thương là nơi yết hầu trọng yếu, đừng lãng phí thời gian! Mau đánh hạ!"
+    }
+  },
+  "scene:orig_c4_s1_b2_2_4": {
+    "1": {
+      "source": "魏軍乃逆賊．我是不是助紂為虐了．",
+      "vi": "Quân Ngụy là nghịch tặc. Chẳng lẽ ta đang nối giáo cho giặc?"
+    }
+  },
+  "scene:orig_c4_s1_b2_3": {
+    "1": {
+      "source": "來將可是敵方統帥．來得正好，單挑！",
+      "vi": "Tướng đến có phải thống soái địch không? Đến đúng lúc lắm, đấu tay đôi!"
+    },
+    "2": {
+      "source": "可惡……！讓你們打到這裡，只有決一勝負！",
+      "vi": "Khốn kiếp…! Để các ngươi đánh tới đây, chỉ còn cách quyết thắng bại!"
+    },
+    "3": {
+      "source": "不愧是統帥！好厲害！",
+      "vi": "Quả không hổ danh thống soái! Lợi hại quá!"
+    },
+    "4": {
+      "source": "嘿……！",
+      "vi": "Hây…!"
+    },
+    "5": {
+      "source": "哈、哈……",
+      "vi": "Ha, ha…"
+    },
+    "6": {
+      "source": "看招！",
+      "vi": "Đỡ chiêu!"
+    },
+    "7": {
+      "source": "啊！不好！",
+      "vi": "A! Không ổn!"
+    },
+    "8": {
+      "source": "哇啊！……，……，……？我還活著嗎？",
+      "vi": "Oa!…,…,…? Ta vẫn còn sống sao?"
+    },
+    "9": {
+      "source": "啊！心，心臟……在這種……地方……犯老病……．",
+      "vi": "A! Tim… tim ta… Ở nơi… như thế này… lại tái phát bệnh cũ…"
+    },
+    "10": {
+      "source": "怎麼回事？",
+      "vi": "Chuyện gì vậy?"
+    },
+    "11": {
+      "source": "不好……．因病……倒下……．",
+      "vi": "Không ổn… Vì bệnh… mà ngã xuống…"
+    },
+    "12": {
+      "source": "好險啊！",
+      "vi": "Suýt nữa thì nguy!"
+    }
+  },
+  "scene:orig_c4_s1_b2_3_2": {
+    "1": {
+      "source": "劉備軍奇襲隊擊斃郝昭，\n佔領陳倉．",
+      "vi": "Đạo quân tập kích của Lưu Bị đánh chết Hác Chiêu,\nchiếm Trần Thương."
+    }
+  },
+  "scene:orig_c4_s1_b2_7": {
+    "1": {
+      "source": "不能再待在魏軍了！我姜維現在加入蜀軍！",
+      "vi": "Không thể ở lại quân Ngụy nữa! Khương Duy ta nay gia nhập quân Thục!"
+    },
+    "2": {
+      "source": "姜維加入我方！",
+      "vi": "Khương Duy đã gia nhập quân ta!"
+    }
+  },
+  "scene:orig_c4_s1_b2_8": {
+    "1": {
+      "source": "你們可是羌族人？為何跟著魏軍，阻擋我軍前進！",
+      "vi": "Các ngươi có phải người Khương không? Vì sao theo quân Ngụy, cản đường quân ta!"
+    },
+    "2": {
+      "source": "啊，您是馬超將軍！聽說您被魏軍殺害了，看來平安無事呀！",
+      "vi": "A, ngài là Mã Siêu tướng quân! Nghe nói ngài bị quân Ngụy sát hại, xem ra vẫn bình an vô sự!"
+    },
+    "3": {
+      "source": "當然，哪能那麼容易就死了．",
+      "vi": "Đương nhiên, đâu thể chết dễ dàng như vậy."
+    },
+    "4": {
+      "source": "我們不打算與馬超將軍作對，現在我們羌族加入您那一方．",
+      "vi": "Chúng tôi không định đối địch với Mã Siêu tướng quân. Nay người Khương chúng tôi gia nhập phe ngài."
+    }
+  },
+  "scene:orig_c4_s1_b2_8_2": {
+    "1": {
+      "source": "異民族羌族加入我方！",
+      "vi": "Dân tộc Khương đã gia nhập quân ta!"
+    }
+  },
+  "scene:orig_c4_s1_b2_9": {
+    "1": {
+      "source": "你們可是羌族人？為何跟著魏軍，阻擋我軍前進！",
+      "vi": "Các ngươi có phải người Khương không? Vì sao theo quân Ngụy, cản đường quân ta!"
+    },
+    "2": {
+      "source": "啊，您是馬超將軍！聽說您被魏軍殺害了，看來平安無事呀！",
+      "vi": "A, ngài là Mã Siêu tướng quân! Nghe nói ngài bị quân Ngụy sát hại, xem ra vẫn bình an vô sự!"
+    },
+    "3": {
+      "source": "當然，哪能那麼容易就死了．",
+      "vi": "Đương nhiên, đâu thể chết dễ dàng như vậy."
+    },
+    "4": {
+      "source": "我們不打算與馬超將軍作對，現在我們羌族加入您那一方．",
+      "vi": "Chúng tôi không định đối địch với Mã Siêu tướng quân. Nay người Khương chúng tôi gia nhập phe ngài."
+    }
+  },
+  "scene:orig_c4_s1_b2_9_2": {
+    "1": {
+      "source": "異民族羌族加入我方！",
+      "vi": "Dân tộc Khương đã gia nhập quân ta!"
+    }
+  },
+  "scene:orig_c4_s1_b2_10": {
+    "1": {
+      "source": "你們可是羌族人？為何跟著魏軍，阻擋我軍前進！",
+      "vi": "Các ngươi có phải người Khương không? Vì sao theo quân Ngụy, cản đường quân ta!"
+    },
+    "2": {
+      "source": "啊，您是馬超將軍！聽說您被魏軍殺害了，看來平安無事呀！",
+      "vi": "A, ngài là Mã Siêu tướng quân! Nghe nói ngài bị quân Ngụy sát hại, xem ra vẫn bình an vô sự!"
+    },
+    "3": {
+      "source": "當然，哪能那麼容易就死了．",
+      "vi": "Đương nhiên, đâu thể chết dễ dàng như vậy."
+    },
+    "4": {
+      "source": "我們不打算與馬超將軍作對，現在我們羌族加入您那一方．",
+      "vi": "Chúng tôi không định đối địch với Mã Siêu tướng quân. Nay người Khương chúng tôi gia nhập phe ngài."
+    }
+  },
+  "scene:orig_c4_s1_b2_10_2": {
+    "1": {
+      "source": "異民族羌族加入我方！",
+      "vi": "Dân tộc Khương đã gia nhập quân ta!"
+    }
+  },
+  "scene:orig_c4_s1_b2_11": {
+    "1": {
+      "source": "不行，要趕不上決戰了！全軍，加速前進！",
+      "vi": "Không được, sẽ không kịp trận quyết chiến! Toàn quân, tăng tốc tiến lên!"
+    }
+  },
+  "scene:orig_c4_s1_b2_11_2": {
+    "1": {
+      "source": "不行，要趕不上決戰了！全軍，加速前進！",
+      "vi": "Không được, sẽ không kịp trận quyết chiến! Toàn quân, tăng tốc tiến lên!"
+    }
+  },
+  "scene:orig_c4_s1_b3_2": {
+    "1": {
+      "source": "在這裡箝制住蜀軍！不能讓蜀軍再為所欲為了．",
+      "vi": "Kiềm chế quân Thục tại đây! Không thể để quân Thục muốn làm gì thì làm nữa."
+    }
+  },
+  "scene:orig_c4_s1_b3_2_2": {
+    "1": {
+      "source": "越過長安，馬上就到洛陽了．大家再加把勁！",
+      "vi": "Vượt qua Trường An là lập tức tới Lạc Dương. Mọi người cố thêm chút nữa!"
+    }
+  },
+  "scene:orig_c4_s1_b3_2_3": {
+    "1": {
+      "source": "越過長安，馬上就到洛陽了．大家再加把勁！",
+      "vi": "Vượt qua Trường An là lập tức tới Lạc Dương. Mọi người cố thêm chút nữa!"
+    }
+  },
+  "scene:orig_c4_s1_b3_2_4": {
+    "1": {
+      "source": "當初玄德公的實力何其渺小，現在如此壯大……我的眼光果然沒錯．",
+      "vi": "Năm xưa thực lực Huyền Đức công nhỏ bé biết bao, nay đã hùng mạnh như vậy… Quả nhiên ta không nhìn lầm người."
+    }
+  },
+  "scene:orig_c4_s1_b3_4": {
+    "1": {
+      "source": "已經打進城裡了！各軍要迎擊敵軍！！不惜一切要阻止敵軍去許昌與主力會合！",
+      "vi": "Địch đã đánh vào thành rồi! Các quân hãy nghênh chiến!! Bằng mọi giá phải ngăn địch tới Hứa Xương hội quân với chủ lực!"
+    }
+  },
+  "scene:orig_c4_s1_b3_5": {
+    "1": {
+      "source": "且慢，不要打！我乃徐庶，現在回歸蜀軍．",
+      "vi": "Chờ đã, đừng đánh! Ta là Từ Thứ, nay trở về quân Thục."
+    },
+    "2": {
+      "source": "徐庶加入我方！",
+      "vi": "Từ Thứ đã gia nhập quân ta!"
+    }
+  },
+  "scene:orig_c4_s1_b3_6": {
+    "1": {
+      "source": "那邊可是張郃！",
+      "vi": "Bên kia có phải Trương Cáp không!"
+    },
+    "2": {
+      "source": "趙雲嗎？久違了，有何事指教？來勸降？別開這種玩笑．",
+      "vi": "Triệu Vân sao? Lâu rồi không gặp, có gì chỉ giáo? Đến khuyên hàng à? Đừng đùa như thế."
+    },
+    "3": {
+      "source": "張郃，乾脆投降吧！魏國亡定了．",
+      "vi": "Trương Cáp, đầu hàng đi! Nước Ngụy chắc chắn sẽ diệt vong."
+    },
+    "4": {
+      "source": "別逗了，我自棄袁紹效力曹公，絕不會再投降了．",
+      "vi": "Đừng đùa, ta đã bỏ Viên Thiệu để phò tá Tào công, tuyệt đối sẽ không đầu hàng lần nữa."
+    },
+    "5": {
+      "source": "那就打吧！",
+      "vi": "Vậy thì đánh thôi!"
+    },
+    "7": {
+      "source": "看招！",
+      "vi": "Đỡ chiêu!"
+    },
+    "8": {
+      "source": "啊！不愧……是……趙雲，我不行了！",
+      "vi": "A! Quả không hổ… là… Triệu Vân, ta không xong rồi!"
+    },
+    "9": {
+      "source": "……張郃，真乃義士．",
+      "vi": "… Trương Cáp, quả là nghĩa sĩ."
+    }
+  },
+  "scene:orig_c4_s1_b3_7": {
+    "1": {
+      "source": "不好，趕不上決戰了！全軍，加速前進！",
+      "vi": "Không ổn, không kịp trận quyết chiến rồi! Toàn quân, tăng tốc tiến lên!"
+    }
+  },
+  "scene:orig_c4_s1_b3_7_2": {
+    "1": {
+      "source": "不好，趕不上決戰了！全軍，加速前進！",
+      "vi": "Không ổn, không kịp trận quyết chiến rồi! Toàn quân, tăng tốc tiến lên!"
+    }
+  },
+  "scene:orig_c4_s1_b5_2": {
+    "1": {
+      "source": "此戰關係到魏國的命運，決不能輸！",
+      "vi": "Trận này liên quan đến vận mệnh nước Ngụy, tuyệt đối không thể thua!"
+    },
+    "2": {
+      "source": "主公，聽說洛陽這裡的守將是曹真．",
+      "vi": "Chủ công, nghe nói tướng giữ Lạc Dương là Tào Chân."
+    },
+    "3": {
+      "source": "嗯，可是以我軍實力，拿下這裡易如反掌．",
+      "vi": "Ừm, nhưng với thực lực quân ta, lấy nơi này dễ như trở bàn tay."
+    },
+    "4": {
+      "source": "大意不得呀，小心進攻吧．",
+      "vi": "Không được khinh suất, hãy cẩn thận tiến công."
+    },
+    "5": {
+      "source": "當初玄德公的實力多麼渺小，現在如此壯大……我的眼光果然沒錯．",
+      "vi": "Năm xưa thực lực Huyền Đức công nhỏ bé biết bao, nay đã hùng mạnh như vậy… Quả nhiên ta không nhìn lầm người."
+    }
+  },
+  "scene:orig_c4_s1_b5_5": {
+    "1": {
+      "source": "且慢，不要打！我乃徐庶，現在回歸蜀軍．",
+      "vi": "Chờ đã, đừng đánh! Ta là Từ Thứ, nay trở về quân Thục."
+    },
+    "2": {
+      "source": "徐庶加入我方！",
+      "vi": "Từ Thứ đã gia nhập quân ta!"
+    }
+  },
+  "scene:orig_c4_s1_b5_6": {
+    "1": {
+      "source": "那邊可是張郃！",
+      "vi": "Bên kia có phải Trương Cáp không!"
+    },
+    "2": {
+      "source": "張飛嗎，久違了，有何指教？來勸降嗎？別開這樣的玩笑．",
+      "vi": "Trương Phi sao, lâu rồi không gặp, có gì chỉ giáo? Đến khuyên hàng à? Đừng đùa như vậy."
+    },
+    "3": {
+      "source": "張郃，乾脆投降吧，魏國亡定了．",
+      "vi": "Trương Cáp, đầu hàng đi, nước Ngụy chắc chắn diệt vong."
+    },
+    "4": {
+      "source": "別逗了，我自棄袁紹效力曹公，絕不會再投降了．",
+      "vi": "Đừng đùa, ta đã bỏ Viên Thiệu để phò tá Tào công, tuyệt đối sẽ không đầu hàng lần nữa."
+    },
+    "5": {
+      "source": "既然如此，只有打了！",
+      "vi": "Đã vậy, chỉ còn cách đánh thôi!"
+    },
+    "7": {
+      "source": "看招！",
+      "vi": "Đỡ chiêu!"
+    },
+    "8": {
+      "source": "啊！不愧……是……張飛，我不行了！",
+      "vi": "A! Quả không hổ… là… Trương Phi, ta không xong rồi!"
+    },
+    "9": {
+      "source": "……真乃義士，令人敬佩．",
+      "vi": "… Quả là nghĩa sĩ, thật đáng kính phục."
+    }
+  },
+  "scene:orig_c4_s1_b6_2": {
+    "1": {
+      "source": "蜀軍，別那麼得意，我司馬懿想讓你們嘗嘗魏軍的厲害．",
+      "vi": "Quân Thục, chớ đắc ý như vậy. Tư Mã Ý ta muốn cho các ngươi nếm thử sự lợi hại của quân Ngụy."
+    },
+    "2": {
+      "source": "主公，敵軍統帥司馬懿是個對手，不能大意．請多留神．",
+      "vi": "Chủ công, thống soái địch Tư Mã Ý là đối thủ đáng gờm, không thể khinh suất. Xin hết sức lưu tâm."
+    }
+  },
+  "scene:orig_c4_s1_b6_3": {
+    "1": {
+      "source": "我乃關羽之子關興！有誰敢與我單挑？",
+      "vi": "Ta là Quan Hưng, con trai Quan Vũ! Ai dám đấu tay đôi với ta?"
+    },
+    "2": {
+      "source": "哦，關羽的兒子嗎？如此，打起來也帶勁．好吧！我許褚與你單挑．",
+      "vi": "Ồ, con trai Quan Vũ sao? Như vậy đánh mới hứng thú. Được! Hứa Chử ta đấu tay đôi với ngươi."
+    },
+    "3": {
+      "source": "成全你了！來吧！",
+      "vi": "Toại nguyện ngươi! Đến đây!"
+    },
+    "5": {
+      "source": "嘿，是許褚！有點真本事！",
+      "vi": "Hây, là Hứa Chử! Quả có bản lĩnh thật!"
+    },
+    "6": {
+      "source": "哈哈哈！我許褚還不老，不會輕易敗陣！來吧！",
+      "vi": "Ha ha ha! Hứa Chử ta còn chưa già, không dễ bại trận đâu! Đến đây!"
+    },
+    "7": {
+      "source": "嘿嘿嘿……！這刀如何！",
+      "vi": "Hê hê hê…! Nhát đao này thế nào!"
+    },
+    "8": {
+      "source": "喂，且住！哈哈，還是年輕人體力足……我得撤了．",
+      "vi": "Này, chờ đã! Ha ha, sức lực người trẻ vẫn dồi dào hơn… Ta phải rút rồi."
+    },
+    "9": {
+      "source": "想逃跑！留下首級！",
+      "vi": "Muốn chạy trốn! Để thủ cấp lại!"
+    },
+    "10": {
+      "source": "關興，以後再見！",
+      "vi": "Quan Hưng, sau này gặp lại!"
+    }
+  },
+  "scene:orig_c4_s1_b6_6": {
+    "1": {
+      "source": "馬上趕去！還來得及參戰！",
+      "vi": "Lập tức chạy tới! Vẫn còn kịp tham chiến!"
+    },
+    "2": {
+      "source": "什麼？敵人的援軍？",
+      "vi": "Cái gì? Viện quân địch sao?"
+    },
+    "3": {
+      "source": "主公，奇襲隊總算及時趕到了．",
+      "vi": "Chủ công, đạo quân tập kích cuối cùng cũng tới kịp lúc."
+    },
+    "4": {
+      "source": "好，全軍總攻擊．",
+      "vi": "Hay, toàn quân tổng tiến công."
+    }
+  },
+  "scene:orig_c4_s1_b7_3": {
+    "1": {
+      "source": "劉備之流，與朕作對！朕身為大魏皇帝，這種態度，絕不容許！",
+      "vi": "Hạng Lưu Bị dám chống lại trẫm! Trẫm thân là hoàng đế Đại Ngụy, thái độ này tuyệt đối không thể dung thứ!"
+    },
+    "2": {
+      "source": "陛下，這座許昌城，不適合防守，請暫時撤退到鄴城吧．",
+      "vi": "Bệ hạ, thành Hứa Xương này không thích hợp phòng thủ, xin tạm rút về Nghiệp Thành."
+    },
+    "3": {
+      "source": "司馬懿，朕如此狼狽，你要負責！",
+      "vi": "Tư Mã Ý, trẫm chật vật như vậy, ngươi phải chịu trách nhiệm!"
+    },
+    "4": {
+      "source": "真愧對陛下．可是，現在不是責臣的時候，請……",
+      "vi": "Thần thật hổ thẹn với bệ hạ. Nhưng bây giờ không phải lúc trách thần, xin…"
+    },
+    "5": {
+      "source": "好吧，朕先去鄴城．司馬懿，你斷後，不要讓我見到蜀軍．",
+      "vi": "Được thôi, trẫm đi Nghiệp Thành trước. Tư Mã Ý, ngươi đoạn hậu, đừng để ta nhìn thấy quân Thục."
+    },
+    "6": {
+      "source": "哈哈……",
+      "vi": "Ha ha…"
+    },
+    "7": {
+      "source": "許昌城很大，易於進攻．一鼓作氣拿下城中心！",
+      "vi": "Thành Hứa Xương rất lớn, dễ tiến công. Hãy thừa thế đánh chiếm trung tâm thành!"
+    }
+  },
+  "scene:orig_c4_s1_b7_4": {
+    "1": {
+      "source": "文遠，又見面了．",
+      "vi": "Văn Viễn, lại gặp nhau rồi."
+    },
+    "2": {
+      "source": "關將軍，看來我好像跟錯主君了，董卓、呂布、還有……曹丕．曹丕哪像是曹操主公的兒子？竟然拋下臣子，簡直就像呂布……",
+      "vi": "Quan tướng quân, xem ra ta đã theo nhầm chủ quân, Đổng Trác, Lữ Bố, còn có… Tào Phi. Tào Phi đâu giống con trai chủ công Tào Tháo? Lại bỏ rơi bề tôi, quả thực giống Lữ Bố…"
+    },
+    "3": {
+      "source": "既然知錯，投降我們如何？",
+      "vi": "Đã biết sai, đầu hàng chúng ta thì thế nào?"
+    },
+    "4": {
+      "source": "什麼……？",
+      "vi": "Cái gì…?"
+    },
+    "5": {
+      "source": "下邳之戰，我被曹軍圍困於土山，正在絕望之際，你來見我，陳說利害．要死很容易，但什麼也解決不了．眼光放長遠些吧．",
+      "vi": "Trận Hạ Bì, ta bị quân Tào vây khốn trên núi đất, đang lúc tuyệt vọng thì ngươi đến gặp ta, phân tích lợi hại. Muốn chết thì dễ, nhưng không giải quyết được gì. Hãy nhìn xa hơn."
+    },
+    "6": {
+      "source": "……",
+      "vi": "……"
+    },
+    "7": {
+      "source": "當年我被你說的話打動，忍辱投降曹操．這次，我也用那話勸你．",
+      "vi": "Năm ấy ta bị lời ngươi thuyết phục, nhẫn nhục hàng Tào Tháo. Lần này ta cũng dùng những lời ấy để khuyên ngươi."
+    },
+    "8": {
+      "source": "……",
+      "vi": "……"
+    },
+    "9": {
+      "source": "文遠，……意下如何？",
+      "vi": "Văn Viễn,… ý ngươi thế nào?"
+    },
+    "10": {
+      "source": "……好吧，投降．",
+      "vi": "… Được thôi, ta đầu hàng."
+    },
+    "11": {
+      "source": "張遼加入我方！",
+      "vi": "Trương Liêu đã gia nhập quân ta!"
+    },
+    "12": {
+      "source": "可是，讓我稍微平靜一下心緒．現在不想打了．",
+      "vi": "Nhưng hãy để tâm trạng ta bình tĩnh lại một chút. Hiện giờ ta không muốn đánh nữa."
+    },
+    "13": {
+      "source": "好吧，你先撤退．",
+      "vi": "Được thôi, ngươi rút lui trước đi."
+    },
+    "14": {
+      "source": "抱歉．",
+      "vi": "Xin lỗi."
+    }
+  },
+  "scene:orig_c4_s1_b7_5": {
+    "1": {
+      "source": "劉備，我會報此仇的！",
+      "vi": "Lưu Bị, ta sẽ báo mối thù này!"
+    }
+  },
+  "scene:orig_c4_s1_b7_6": {
+    "1": {
+      "source": "什麼？城門沒開？嗯，如何是好……",
+      "vi": "Cái gì? Cổng thành không mở sao? Ừm, phải làm thế nào…"
+    }
+  },
+  "scene:orig_c4_s1_b7_6_2": {
+    "1": {
+      "source": "黃忠老將軍，很容易就混進城了．",
+      "vi": "Hoàng Trung lão tướng quân, chúng ta vào thành dễ dàng quá."
+    },
+    "2": {
+      "source": "是呀，因為能看見魏軍從這裡逃走，我想說不定能混進來．可惜沒捉到魏軍大將．",
+      "vi": "Phải đấy, vì thấy quân Ngụy chạy thoát từ đây, ta nghĩ có lẽ có thể vào theo. Đáng tiếc không bắt được đại tướng Ngụy."
+    },
+    "3": {
+      "source": "可惜．捉住魏兵了嗎？",
+      "vi": "Đáng tiếc. Đã bắt được quân Ngụy chưa?"
+    },
+    "4": {
+      "source": "嗯，盤問魏兵，讓他招出如何從城門內側開門．如果打開城門，就是首功．軍師也會對我等另眼相看．",
+      "vi": "Ừm, hãy tra hỏi quân Ngụy, bắt chúng khai cách mở cổng từ bên trong. Nếu mở được cổng thành thì là công đầu, quân sư cũng sẽ nhìn chúng ta bằng con mắt khác."
+    },
+    "5": {
+      "source": "好，趕快去好嗎？",
+      "vi": "Hay, mau đi thôi?"
+    },
+    "6": {
+      "source": "走，嚴老將軍！",
+      "vi": "Đi, Nghiêm lão tướng quân!"
+    }
+  },
+  "scene:orig_c4_s1_b7_6_3": {
+    "1": {
+      "source": "太好了，城門打開了！",
+      "vi": "Tốt quá, cổng thành mở rồi!"
+    },
+    "2": {
+      "source": "主公，快請入城！",
+      "vi": "Chủ công, xin mau vào thành!"
+    },
+    "3": {
+      "source": "黃忠！嚴顏！你們為何在此？",
+      "vi": "Hoàng Trung! Nghiêm Nhan! Vì sao hai vị lại ở đây?"
+    },
+    "4": {
+      "source": "見到敵軍從城中逃走，從他們逃出的地方進城的．",
+      "vi": "Thấy quân địch chạy khỏi thành, chúng tôi vào theo lối họ chạy ra."
+    },
+    "5": {
+      "source": "城門已打開，請進來吧！",
+      "vi": "Cổng thành đã mở, xin vào đi!"
+    },
+    "6": {
+      "source": "黃忠、嚴顏，你們幹得漂亮！",
+      "vi": "Hoàng Trung, Nghiêm Nhan, hai vị làm đẹp lắm!"
+    },
+    "7": {
+      "source": "哈哈哈哈！人雖老了，但也不輸給年輕後生……！！",
+      "vi": "Ha ha ha ha! Người tuy đã già, nhưng cũng không thua đám hậu sinh trẻ tuổi…!!"
+    }
+  },
+  "scene:orig_c4_s1_b7_6_4": {
+    "1": {
+      "source": "快射敵將！",
+      "vi": "Mau bắn tướng địch!"
+    },
+    "2": {
+      "source": "啊，沒想……到！有……伏兵！",
+      "vi": "A, không ngờ…! Có… phục binh!"
+    },
+    "3": {
+      "source": "黃忠！嚴顏！不要緊吧！",
+      "vi": "Hoàng Trung! Nghiêm Nhan! Không sao chứ!"
+    },
+    "4": {
+      "source": "不礙事．主公，快……",
+      "vi": "Không đáng ngại. Chủ công, mau…"
+    },
+    "5": {
+      "source": "好吧，別擔心！好好養傷！黃忠！嚴顏！來人，照看好二位老將軍！",
+      "vi": "Được rồi, đừng lo! Hãy dưỡng thương cho tốt! Hoàng Trung! Nghiêm Nhan! Người đâu, chăm sóc cẩn thận hai vị lão tướng quân!"
+    }
+  },
+  "scene:orig_c4_s1_b7_9": {
+    "1": {
+      "source": "文遠，又見面了．",
+      "vi": "Văn Viễn, lại gặp nhau rồi."
+    },
+    "2": {
+      "source": "關將軍，看來我好像跟錯主君了，董卓、呂布、還有……曹丕．曹丕哪像是曹操主公的兒子？竟然拋下臣子，簡直就像呂布……",
+      "vi": "Quan tướng quân, xem ra ta đã theo nhầm chủ quân, Đổng Trác, Lữ Bố, còn có… Tào Phi. Tào Phi đâu giống con trai chủ công Tào Tháo? Lại bỏ rơi bề tôi, quả thực giống Lữ Bố…"
+    },
+    "3": {
+      "source": "既然知錯，投降我們如何？",
+      "vi": "Đã biết sai, đầu hàng chúng ta thì thế nào?"
+    },
+    "4": {
+      "source": "什麼……？",
+      "vi": "Cái gì…?"
+    },
+    "5": {
+      "source": "下邳之戰，我被曹軍圍困於土山，正在絕望之際，你來見我，陳說利害．要死很容易，但什麼也解決不了．眼光放長遠些吧．",
+      "vi": "Trận Hạ Bì, ta bị quân Tào vây khốn trên núi đất, đang lúc tuyệt vọng thì ngươi đến gặp ta, phân tích lợi hại. Muốn chết thì dễ, nhưng không giải quyết được gì. Hãy nhìn xa hơn."
+    },
+    "6": {
+      "source": "……",
+      "vi": "……"
+    },
+    "7": {
+      "source": "當年我被你說的話打動，忍辱投降曹操．這次，我也用那話勸你．",
+      "vi": "Năm ấy ta bị lời ngươi thuyết phục, nhẫn nhục hàng Tào Tháo. Lần này ta cũng dùng những lời ấy để khuyên ngươi."
+    },
+    "8": {
+      "source": "……",
+      "vi": "……"
+    },
+    "9": {
+      "source": "文遠，……意下如何？",
+      "vi": "Văn Viễn,… ý ngươi thế nào?"
+    },
+    "10": {
+      "source": "……好吧，投降．",
+      "vi": "… Được thôi, ta đầu hàng."
+    },
+    "11": {
+      "source": "張遼加入我方！",
+      "vi": "Trương Liêu đã gia nhập quân ta!"
+    },
+    "12": {
+      "source": "可是，讓我稍微平靜一下心緒．現在不想打了．",
+      "vi": "Nhưng hãy để tâm trạng ta bình tĩnh lại một chút. Hiện giờ ta không muốn đánh nữa."
+    },
+    "13": {
+      "source": "好吧，你先撤退．",
+      "vi": "Được thôi, ngươi rút lui trước đi."
+    },
+    "14": {
+      "source": "抱歉．",
+      "vi": "Xin lỗi."
+    }
+  },
+  "scene:orig_c4_s1_b7_10": {
+    "1": {
+      "source": "劉備，我會報此仇的！",
+      "vi": "Lưu Bị, ta sẽ báo mối thù này!"
+    }
+  },
+  "room:c4_s1_story1:b1g1:174": {
+    "0": {
+      "source": "奇襲隊早點到達才好．",
+      "vi": "Đạo quân tập kích đến sớm thì tốt."
+    }
+  },
+  "room:c4_s1_story4:b4g2:1": {
+    "0": {
+      "source": "兄長，終於要與魏決戰了．我等兄弟的夢想，就要實現了．",
+      "vi": "Huynh trưởng, cuối cùng cũng sắp quyết chiến với Ngụy rồi. Giấc mộng của huynh đệ chúng ta sắp thành hiện thực."
+    }
+  },
+  "room:c4_s1_story4:b4g2:2": {
+    "0": {
+      "source": "大哥，派我吧！沒多久，我們的夢想就實現了．",
+      "vi": "Đại ca, phái đệ đi! Chẳng bao lâu nữa, giấc mộng của chúng ta sẽ thành hiện thực."
+    }
+  },
+  "room:c4_s1_story4:b4g2:53": {
+    "0": {
+      "source": "完成伐魏大業吧．",
+      "vi": "Hãy hoàn thành đại nghiệp phạt Ngụy."
+    }
+  },
+  "room:c4_s1_story4:b4g2:126": {
+    "0": {
+      "source": "快點出征吧！",
+      "vi": "Mau xuất chinh thôi!"
+    }
+  },
+  "room:c4_s1_story4:b4g2:132": {
+    "0": {
+      "source": "終於要與魏決戰了，請進行出征準備．",
+      "vi": "Cuối cùng cũng sắp quyết chiến với Ngụy, xin chuẩn bị xuất chinh."
+    }
+  },
+  "room:c4_s1_story4:b4g2:169": {
+    "0": {
+      "source": "我也想為主公拼了我這把老骨頭．",
+      "vi": "Tôi cũng muốn đem bộ xương già này liều mình vì chủ công."
+    }
+  },
+  "room:c4_s1_story4:b4g2:174": {
+    "0": {
+      "source": "終於要與魏國決戰了．",
+      "vi": "Cuối cùng cũng sắp quyết chiến với nước Ngụy."
+    }
+  },
+  "room:c4_s1_story4:b4g2:189": {
+    "0": {
+      "source": "想早日報殺父之仇．",
+      "vi": "Muốn sớm báo thù giết cha."
     }
   }
 }
