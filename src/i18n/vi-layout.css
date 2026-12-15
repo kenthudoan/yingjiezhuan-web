@@ -182,3 +182,53 @@ html[data-locale="vi-VN"] body.touch.portrait #trainer .tr-row b { grid-column:1
   html[data-locale="vi-VN"] #more .more-display select { width:100%; }
   html[data-locale="vi-VN"] #more { padding:12px; }
 }
+
+/* CP13B: Vietnamese tactical information hierarchy. Keep the original art,
+   world geometry and pointer transforms; reserve space for primary stats. */
+html[data-locale="vi-VN"] #turn,html[data-locale="vi-VN"] #tile { flex: none; }
+html[data-locale="vi-VN"] #turn-status > *,html[data-locale="vi-VN"] #unit .head > div:last-child { overflow-wrap: normal; word-break: normal; }
+html[data-locale="vi-VN"] #unit { display: flex; flex-direction: column; scrollbar-width: thin; scrollbar-color: #718bb6 var(--navy); }
+html[data-locale="vi-VN"] #unit > * { flex-shrink: 0; }
+html[data-locale="vi-VN"] #unit .head { order: 0; }
+html[data-locale="vi-VN"] #unit .unit-warnings { order: 1; }
+html[data-locale="vi-VN"] #unit dl { order: 2; }
+html[data-locale="vi-VN"] #unit .stats { order: 3; }
+html[data-locale="vi-VN"] #unit .unit-skill-actions { order: 4; position: static; }
+html[data-locale="vi-VN"] #unit .note { order: 5; }
+html[data-locale="vi-VN"] #unit .stats > div { align-items: baseline; }
+html[data-locale="vi-VN"] #unit .stats > div > span { overflow-wrap: normal; }
+html[data-locale="vi-VN"] #unit dd { font-variant-numeric: tabular-nums; }
+html[data-locale="vi-VN"] #unit dd .bar { min-width: 16px; }
+html[data-locale="vi-VN"] :is(#sys,.card) .btn:disabled,html[data-locale="vi-VN"] #turn-next:disabled { color: #aabbd0; background: #1a305b; border-color: #52688e; }
+html[data-locale="vi-VN"] #menu .btn:disabled { color: #b0cbea; }
+html[data-locale="vi-VN"] #menu .btn[data-reason]::after { color: #d0dced; line-height: 1.15; }
+html[data-locale="vi-VN"] #log { scrollbar-width: thin; scrollbar-color: #718bb6 var(--navy); }
+html[data-locale="vi-VN"] #log p { color: #c2cfe1; line-height: 1.2; overflow-wrap: break-word; }
+html[data-locale="vi-VN"] #log p.important { color: var(--gold); }
+html[data-locale="vi-VN"] #log p:last-child { color: var(--white); }
+html[data-locale="vi-VN"] #terrain-info { min-width: 0; column-gap: 6px; row-gap: 2px; }
+html[data-locale="vi-VN"] #report-open { flex: none; white-space: nowrap; }
+html[data-locale="vi-VN"] #screen .title-card h1 { text-wrap: balance; overflow-wrap: normal; }
+
+/* Desktop: two compact status rows, with a dedicated next-unit column. */
+html[data-locale="vi-VN"] body:not(.touch):not(.portrait-battle) #stage #turn { grid-template-columns: minmax(0,1fr) max-content max-content; grid-template-rows: auto auto; column-gap: 7px; row-gap: 3px; align-items: center; padding-bottom: 5px; overflow-wrap: normal; }
+html[data-locale="vi-VN"] body:not(.touch):not(.portrait-battle) #stage #turn-status { display: contents; }
+html[data-locale="vi-VN"] body:not(.touch):not(.portrait-battle) #stage #turn-status > :nth-child(1) { grid-area: 1/1; }
+html[data-locale="vi-VN"] body:not(.touch):not(.portrait-battle) #stage #turn-status > :nth-child(2) { grid-area: 1/2/2/4; justify-self: end; white-space: nowrap; }
+html[data-locale="vi-VN"] body:not(.touch):not(.portrait-battle) #stage #turn-status > :nth-child(3) { grid-area: 2/1; white-space: nowrap; }
+html[data-locale="vi-VN"] body:not(.touch):not(.portrait-battle) #stage #turn-status > :nth-child(4) { grid-area: 2/2; white-space: nowrap; }
+html[data-locale="vi-VN"] body:not(.touch):not(.portrait-battle) #stage #turn-next { grid-area: 2/3; width: auto; min-width: 0; min-height: 26px; font-size: 17px; padding: 3px 6px; white-space: nowrap; }
+html[data-locale="vi-VN"] body:not(.touch):not(.portrait-battle) #stage #unit { font-size: 18px; line-height: 1.15; }
+html[data-locale="vi-VN"] body:not(.touch):not(.portrait-battle) #stage #unit dl { margin-top: 6px; row-gap: 3px; grid-template-columns: max-content minmax(0,1fr); column-gap: 8px; }
+html[data-locale="vi-VN"] body:not(.touch):not(.portrait-battle) #stage #unit .stats { margin-top: 6px; gap: 4px 10px; }
+html[data-locale="vi-VN"] body:not(.touch):not(.portrait-battle) #stage #unit .note { margin-top: 5px; }
+html[data-locale="vi-VN"] body:not(.touch):not(.portrait-battle) #stage #sys { flex: 0 1 auto; max-height: 39%; grid-auto-rows: minmax(24px,auto); gap: 3px; scrollbar-width: thin; scrollbar-color: #718bb6 var(--navy); }
+html[data-locale="vi-VN"] body:not(.touch):not(.portrait-battle) #stage #sys .btn { min-height: 24px; padding: 3px 6px; font-size: 17px; line-height: 1.1; overflow-wrap: normal; }
+html[data-locale="vi-VN"] body:not(.touch):not(.portrait-battle) #stage #forecast:not([hidden]) { flex: 0 1 auto; max-height: min(80px,17%); }
+html[data-locale="vi-VN"] body:not(.touch):not(.portrait-battle) #stage #tile { align-items: center; padding-block: 4px; gap: 6px; }
+
+/* Touch: full-size hitboxes; scroll detailed officer information as needed. */
+html[data-locale="vi-VN"] body.touch #sys .btn { font-family: var(--vi-font); overflow-wrap: normal; }
+html[data-locale="vi-VN"] body.touch.compact-battle #stage #turn-status { grid-template-columns: minmax(0,1fr) max-content; }
+html[data-locale="vi-VN"] body.touch.compact-battle #stage #unit .head { align-items: flex-start; }
+html[data-locale="vi-VN"] body.touch.compact-battle #stage #unit .head .face { width: 48px; height: 60px; }

@@ -133,6 +133,47 @@ try {
   });
   assert.ok(side.unit>=180&&side.head<=160&&side.minimap,JSON.stringify(side));
   await page.screenshot({path:shots+'/battle-menu.png'});
+  // CP13B: real selected unit and command menu, not static fixture markup.
+  // Assert every core statistic is visible without scrolling at each desktop
+  // geometry. Detailed skills/notes may scroll independently.
+  const battleBeforeResize=await page.evaluate(()=>JSON.stringify(window.__yjz.b));
+  for(const [width,height] of [[1280,800],[1366,768],[1920,1080],[1024,600],[800,600]]){
+    await page.setViewportSize({width,height});
+    await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))));
+    const hud=await page.evaluate(()=>{
+      const rect=el=>el.getBoundingClientRect();
+      const within=(r,p,tolerance=1)=>r.left>=p.left-tolerance&&r.right<=p.right+tolerance&&r.top>=p.top-tolerance&&r.bottom<=p.bottom+tolerance;
+      const unit=document.querySelector('#unit'), ur=rect(unit), turn=document.querySelector('#turn'), tr=rect(turn);
+      const sys=document.querySelector('#sys'), sr=rect(sys), mini=document.querySelector('#minimap'), mr=rect(document.querySelector('#minimap-box'));
+      const insideText=(el,parent)=>{
+        const range=document.createRange(); range.selectNodeContents(el);
+        return [...range.getClientRects()].every(r=>within(r,parent,1.5));
+      };
+      const status=[...document.querySelectorAll('#turn-status > *,#turn-next:not([hidden])')];
+      const primary=[...unit.querySelectorAll('.head,dl,.stats > div')];
+      const controls=[...sys.querySelectorAll('button:not([hidden])')];
+      const reason=[...document.querySelectorAll('#menu [data-reason]')].map(e=>e.dataset.reason);
+      const coreText=[...status,...primary,...controls,...document.querySelectorAll('#log p')].map(e=>e.textContent).join(' ');
+      return {stats:unit.querySelectorAll('.stats > div').length,
+        primaryFits:primary.every(e=>within(rect(e),ur)&&insideText(e,ur)),
+        turnFits:status.every(e=>within(rect(e),tr)&&insideText(e,rect(e))),
+        turnOverlap:status.some((a,i)=>status.slice(i+1).some(b=>{const x=rect(a),y=rect(b);return Math.min(x.right,y.right)-Math.max(x.left,y.left)>1&&Math.min(x.bottom,y.bottom)-Math.max(x.top,y.top)>1;})),
+        systemFits:controls.every(e=>within(rect(e),sr)&&insideText(e,rect(e))),
+        minimapFits:within(rect(mini),mr),
+        han:/\p{Script=Han}/u.test(coreText+' '+reason.join(' ')),
+        unitHorizontal:unit.scrollWidth-unit.clientWidth,
+        sysHorizontal:sys.scrollWidth-sys.clientWidth,
+        coreText};
+    });
+    assert.equal(hud.stats,6,JSON.stringify(hud));
+    assert.ok(hud.primaryFits&&hud.turnFits&&!hud.turnOverlap&&hud.systemFits&&hud.minimapFits&&!hud.han&&hud.unitHorizontal<=1&&hud.sysHorizontal<=1,JSON.stringify({width,height,...hud}));
+    await boxCheck(page,'#menu button','#menu');
+    await page.screenshot({path:shots+'/hud-'+width+'x'+height+'.png'});
+    console.log('PASS Vietnamese core HUD, six stats, complete commands, status/minimap bounds, real menu',width,height);
+  }
+  await page.setViewportSize({width:1280,height:800});
+  await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))));
+  assert.equal(await page.evaluate(()=>JSON.stringify(window.__yjz.b)),battleBeforeResize);
   await page.getByRole('menuitem',{name:'Chờ lệnh',exact:true}).click();
   await page.waitForFunction(()=>window.__yjz.mode==='idle');
   const before=await page.evaluate(()=>JSON.stringify(window.__yjz.b));
