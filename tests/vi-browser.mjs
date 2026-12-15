@@ -114,6 +114,20 @@ try {
   });
   assert.ok(campGeometry.body>220&&campGeometry.footer,JSON.stringify(campGeometry));
   await page.screenshot({path:shots+'/camp.png'});
+  // Direct navigation within the actual camp leaves roster and resources unchanged.
+  const beforeCampJump=await page.evaluate(()=>JSON.stringify(window.__yjz.story));
+  await page.locator('.camp-jumps [data-camp-jump="shop"]').click();
+  const shopJump=await page.evaluate(()=>{
+    const [left,right]=document.querySelectorAll('.camp-cols > section');
+    const heading=document.querySelector('#camp-shop-anchor').getBoundingClientRect();
+    const panel=right.getBoundingClientRect(), bar=document.querySelector('.camp-jumps').getBoundingClientRect();
+    return {left:left.scrollTop,right:right.scrollTop,reachable:heading.top>=bar.bottom-2&&heading.bottom<=panel.bottom+1};
+  });
+  assert.ok(shopJump.left===0&&shopJump.right>0&&shopJump.reachable,JSON.stringify(shopJump));
+  await page.screenshot({path:shots+'/camp-direct-shop.png'});
+  await page.locator('.camp-jumps [data-camp-jump="items"]').click();
+  assert.equal(await page.evaluate(()=>JSON.stringify(window.__yjz.story)),beforeCampJump);
+  assert.equal(await page.locator('.camp [data-toggle="guan_yu"]').isDisabled(),true);
   // Owner-reported screens: use actual camp controls and expanded panels.
   await page.locator('[data-go="default-deploy"]').click();
   await page.locator('.camp-lineup-note').filter({hasText:'Ưu tiên tướng bắt buộc'}).waitFor();

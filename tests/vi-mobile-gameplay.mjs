@@ -52,6 +52,15 @@ try {
     await assertVietnameseSurface(page,'#side,#touch-controls',shots,tag+'-hud');
     assert.equal(await page.locator('#unit .stats > div').count(),6);
     assert.ok(await page.locator('#unit').evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+    if(tag==='portrait'){
+      const core=await page.locator('#unit').evaluate(el=>{
+        const panel=el.getBoundingClientRect();
+        return [...el.querySelectorAll('.head,dl,.stats > div')].map(row=>{
+          const r=row.getBoundingClientRect();return {text:row.innerText,visible:r.top>=panel.top-1&&r.bottom<=panel.bottom+1};
+        });
+      });
+      assert.ok(core.every(row=>row.visible),JSON.stringify(core));
+    }
     for(const stat of await page.locator('#unit .stats > div').all()){
       await stat.scrollIntoViewIfNeeded();
       assert.ok(await stat.evaluate(el=>{
@@ -106,7 +115,18 @@ try {
     await page.locator('#touch-system').tap();
     await assertVietnameseSurface(page,'#sys',shots,tag+'-system');
     await page.locator('#sys').getByRole('button',{name:'Kết thúc lượt',exact:true}).tap();
-    await page.locator('#talk .ask button').first().tap();
+    await page.locator('#sys').waitFor({state:'hidden'});
+    assert.equal(await page.locator('#touch-system').getAttribute('aria-expanded'),'false');
+    const confirm=page.locator('#talk .ask button').first();
+    await confirm.waitFor();
+    await confirm.scrollIntoViewIfNeeded();
+    const confirmHit=await confirm.evaluate(el=>{
+      const r=el.getBoundingClientRect(), target=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);
+      return {reachable:!!target&&el.contains(target),target:target?.id??target?.tagName};
+    });
+    await page.screenshot({path:shots+'/'+tag+'-end-turn-choice.png'});
+    assert.ok(confirmHit.reachable,JSON.stringify(confirmHit));
+    await confirm.tap();
     await page.waitForFunction(()=>window.__yjz.mode==='idle'&&window.__yjz.b.round===2,{},{timeout:90000});
     await assertVietnameseSurface(page,'#side,#touch-controls',shots,tag+'-round2');
     await page.screenshot({path:shots+'/'+tag+'-round2.png'});

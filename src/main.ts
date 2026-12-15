@@ -553,6 +553,7 @@ function syncTalkLocale() {
 }
 document.addEventListener('yjz:locale-changed', syncTalkLocale);
 function talk(who: string, text: DisplayText, options: DisplayText[] = [], face = '', esc_ = options.length ? -1 : 0): Promise<number> {
+  closeTouchSystem();
   const el = $('talk');
   el.innerHTML = (who ? `<div class="face" style="${faceStyle(face)}"></div>` : '') + `<div>${who ? `<h3>${esc(who)}</h3>` : ''}<p>${esc(displaySource(text))}</p>` +
     (options.length ? `<div class="ask">${options.map((o, i) => `<button class="btn" data-i="${i}">${esc(displaySource(o))}</button>`).join('')}</div>` : '') + '</div>';
@@ -1326,16 +1327,19 @@ function camp(step: Extract<Shown, { t: 'camp' }>, returnToRoom = false, shopOnl
     const o = officers[id];
     const out = story.deploy.includes(id);
     const locked = required.includes(id);
+    const blocked = locked || forbidden.includes(id) || (!out && story.deploy.length >= max);
+    const reason = locked ? '本关必须出阵' : forbidden.includes(id) ? '本关不能出阵' : blocked ? '出阵名额已满' : '';
     return `<div class="row${pick === id ? ' on' : ''}"><button class="btn name" data-pick="${id}" aria-pressed="${pick === id}">` +
       `<b>${esc(o.name)}</b><span>Lv${story.roster[id]?.level ?? o.level}　${TB.classNames[clsOf(id)]}</span>` +
       `${shopOnly ? '' : `<i>${out ? '出陣' : '待命'}${locked ? '（必須）' : ''}</i>`}</button>` +
-      (shopOnly ? '' : `<button class="btn tog" data-toggle="${id}"${locked || forbidden.includes(id) ? ' disabled' : ''}>${out ? '待命' : '出陣'}</button>`) + '</div>';
+      (shopOnly ? '' : `<button class="btn tog" data-toggle="${id}"${blocked ? ' disabled' : ''}${reason ? ` title="${reason}"` : ''}>${out ? '待命' : '出陣'}</button>`) + '</div>';
   }).join('');
   const bag = () => {
     const counts = new Map<number, number>();
     for (const id of story.bag) counts.set(id, (counts.get(id) ?? 0) + 1);
     if (!counts.size) return '<p class="note">包袱里沒有道具。</p>';
-    return [...counts].map(([id, n]) => `<button class="btn item" data-bag="${id}" title="${esc(itemEffect(id))}">${esc(itemName(id))}×${n}</button>`).join('');
+    const full = rosterOf(pick).items.length >= 8;
+    return [...counts].map(([id, n]) => `<button class="btn item" data-bag="${id}" title="${esc(full ? '隨身已滿，請先放回一件道具。' : itemEffect(id))}"${full ? ' disabled' : ''}>${esc(itemName(id))}×${n}</button>`).join('');
   };
   /** 选中武将随身带的道具：点名字放回包袱；能转职的道具旁边多一个按钮。 */
   const carried = () => {
@@ -1361,7 +1365,7 @@ function camp(step: Extract<Shown, { t: 'camp' }>, returnToRoom = false, shopOnl
     const cls = clsOf(pick);
     const equips = r.items.filter(isEquipment).map(itemName);
     const strs = knownStrategies({ cls, level: r.level });
-    return `<h2>情報・${esc(o.name)}</h2><div class="info"><div><span>武力</span>${r.str ?? o.str}</div>` +
+    return `<h2 id="camp-info-anchor">情報・${esc(o.name)}</h2><div class="info"><div><span>武力</span>${r.str ?? o.str}</div>` +
       `<div><span>統御</span>${r.lead ?? o.lead}</div><div><span>智力</span>${r.int ?? o.int}</div>` +
       `<div><span>等級</span>${r.level}</div><div><span>兵種</span>${esc(TB.classNames[cls])}</div>` +
       `<div><span>經驗</span>${r.exp}/100</div><div><span>兵力</span>${maxHp(cls, r.level)}</div>` +
@@ -1389,8 +1393,10 @@ function camp(step: Extract<Shown, { t: 'camp' }>, returnToRoom = false, shopOnl
     el.innerHTML = `<div class="card camp"><h1 style="font-size:24px;line-height:30px">${esc(step.title)}</h1>` +
       `<p class="sub">軍資 ${story.gold} 金${shopOnly ? '' : `　出征 ${story.deploy.length}/${max} 名`}</p>${progressHtml}` +
       `<div class="camp-cols"><section><h2>${shopOnly ? '武將' : '編成'}</h2>${lineup()}${rows()}</section>` +
-      `<section><h2>道具・${esc(officers[pick]?.name ?? '')}</h2><div class="items">${carried()}</div><h2>包袱</h2><div class="items">${bag()}</div>` +
-      `${equipment()}${info()}<h2>商店</h2>${skillBookEntry()}${shop}</section></div>` +
+      '<section><nav class="camp-jumps"><button type="button" class="btn" data-camp-jump="items">道具</button>' +
+      '<button type="button" class="btn" data-camp-jump="info">武將情報</button><button type="button" class="btn" data-camp-jump="shop">商店</button></nav>' +
+      `<h2 id="camp-items-anchor">道具・${esc(officers[pick]?.name ?? '')}<small class="camp-held-count">${rosterOf(pick).items.length}/8</small></h2><div class="items">${carried()}</div><h2>包袱</h2><div class="items">${bag()}</div>` +
+      `${equipment()}${info()}<h2 id="camp-shop-anchor">商店</h2>${skillBookEntry()}${shop}</section></div>` +
       `<div class="row end"><button class="btn" data-go="camp-save">存檔</button>` +
       `<button class="btn" data-go="camp-go"${story.deploy.length || returnToRoom ? '' : ' disabled'}>${returnToRoom ? '返回' : '出陣'}</button></div>`;
     el.hidden = false;
@@ -1406,6 +1412,20 @@ function camp(step: Extract<Shown, { t: 'camp' }>, returnToRoom = false, shopOnl
   return new Promise<void>((done) => {
     el.onclick = (e) => {
       const t = e.target as HTMLElement;
+      const jump = t.closest<HTMLElement>('[data-camp-jump]')?.dataset.campJump;
+      if (jump && currentLocale() === 'vi-VN') {
+        const target = el.querySelector<HTMLElement>('#camp-' + jump + '-anchor');
+        const panel = target?.closest('section');
+        if (!target || !panel) return;
+        const scroll = panel.scrollHeight > panel.clientHeight + 2 ? panel : el.querySelector<HTMLElement>('.camp');
+        const bar = panel.querySelector<HTMLElement>('.camp-jumps');
+        if (scroll && bar) {
+          const scale = parseFloat(getComputedStyle($('stage')).getPropertyValue('--stage-scale')) || 1;
+          const offset = (target.getBoundingClientRect().top - scroll.getBoundingClientRect().top - bar.getBoundingClientRect().height) / scale;
+          scroll.scrollTop += offset - 6;
+        }
+        return;
+      }
       const pickId = t.closest<HTMLElement>('[data-pick]')?.dataset.pick;
       const toggle = t.closest<HTMLElement>('[data-toggle]')?.dataset.toggle;
       const buy = t.closest<HTMLElement>('[data-buy]')?.dataset.buy;
@@ -3254,7 +3274,11 @@ $('sys').replaceChildren(...sysButtons.map(([label, cls, on]) => {
   const btn = document.createElement('button');
   btn.className = `btn ${cls}`;
   btn.textContent = label;
-  btn.onclick = on;
+  btn.onclick = () => {
+    if (btn.disabled) return;
+    closeTouchSystem();
+    on();
+  };
   if (label.startsWith('音效')) (btn.dataset.sfx = '1'), (sfxBtn = btn);
   if (label.startsWith('镜头跟随')) (btn.dataset.camera = '1'), (cameraBtn = btn);
   if (label.startsWith('移动速度')) (btn.dataset.speed = '1'), (speedBtn = btn);
@@ -3394,6 +3418,8 @@ function openReport() {
 reportRound.onchange = keyOnly.onchange = renderReport;
 $('report-open').onclick = $('touch-log').onclick = openReport;
 $('touch-system').onclick = () => {
+  if (document.body.classList.contains('system-open')) return closeTouchSystem();
+  if (answer || !$('talk').hidden || mode === 'busy' || !$('screen').hidden || saveListEl()?.hidden === false || trainerOpen || guideOpen || gateOpen) return;
   const open = document.body.classList.toggle('system-open');
   $('touch-system').setAttribute('aria-expanded', String(open));
 };
@@ -3404,7 +3430,6 @@ $('touch-cancel').onclick = () => {
   if (guideOpen) return closeGuide();
   cancel();
 };
-$('sys').addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('button:not(:disabled)')) closeTouchSystem(); });
 function fit() {
   const v = visualViewport;
   const [width, height, x, y] = [v?.width ?? innerWidth, v?.height ?? innerHeight, v?.offsetLeft ?? 0, v?.offsetTop ?? 0];
@@ -3424,7 +3449,7 @@ function fit() {
   const sys = $('sys');
   nextUnitButton.inert = !inBattle || overlaysOpen;
   $('report-open').inert = !inBattle || overlaysOpen;
-  sys.inert = !inBattle; // prevent keyboard/screen reader from reaching commands behind the title or story
+  sys.inert = !inBattle || (touch && !$('talk').hidden); // keep the touch system out of a pending dialogue
   if (touch && sys.parentElement !== document.body) document.body.append(sys);
   else if (!touch && sys.parentElement !== $('side')) { $('side').append(sys); closeTouchSystem(); }
   const availableW = Math.max(1, width - left - right);

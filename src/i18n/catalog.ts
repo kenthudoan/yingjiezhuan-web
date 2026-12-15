@@ -3073,7 +3073,10 @@ export const UI = {
   "unitDetails": ["部队详情","Thông tin chi tiết"],
   "detailsShort": ["详情","Chi tiết"],
   "unitDetailsEmpty": ["暂无附加情报。","Không có thông tin bổ sung."],
-  "recentNotices": ["近期通知","Thông báo gần đây"]
+  "recentNotices": ["近期通知","Thông báo gần đây"],
+  "campRequired": ["本关必须出阵","Tướng bắt buộc xuất trận"],
+  "campForbidden": ["本关不能出阵","Không được xuất trận ở màn này"],
+  "campRosterFull": ["出阵名额已满","Đội hình đã đủ quân"]
 } as const;
 export type MessageKey = keyof typeof UI;
 export const sourceText = (key: MessageKey): string => UI[key][0];

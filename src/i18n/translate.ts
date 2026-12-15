@@ -50,6 +50,8 @@ export function vietnameseText(text: string, simplify: (s: string) => string, su
   const lookup = (s: string): string | undefined => index!.get(s) ?? index!.get(simplify(s));
   let vi = lookup(raw);
   const canonical = simplify(raw);
+  if (surface === 'camp-status' && canonical === '待命') vi = 'Dự bị';
+  if (surface === 'camp-action' && canonical === '待命') vi = 'Cho dự bị';
   const pair = canonical.match(/^等级\s*(\d+)\s*经验\s*(\d+)$/);
   if (!vi && pair) vi = 'Cấp ' + pair[1] + ' · KN ' + pair[2];
   const round = canonical.match(/^第\s*(\d+)\s*回合$/);

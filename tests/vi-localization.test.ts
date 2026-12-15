@@ -88,6 +88,13 @@ describe('Vietnamese foundation', () => {
     expect(vietnameseText('與劉辟交談', toSimplified)).toBe('Nói chuyện với Lưu Tích');
     expect(vietnameseText('得到黃金２０００．', toSimplified)).toBe('Nhận được 2.000 vàng.');
   });
+  it('distinguishes deployment state from the battle wait command and the roster action', () => {
+    expect(vietnameseText('待命',toSimplified)).toBe('Chờ lệnh');
+    expect(vietnameseText('待命',toSimplified,'camp-status')).toBe('Dự bị');
+    expect(vietnameseText('待命',toSimplified,'camp-action')).toBe('Cho dự bị');
+    expect(vietnameseText('出陣',toSimplified,'camp-action')).toBe('Xuất trận');
+    expect(vietnameseText('出阵名额已满',toSimplified)).toBe('Đội hình đã đủ quân');
+  });
   it('covers every native camp title and objective changed by battle events', () => {
     const vn = (s: string) => vietnameseText(s, toSimplified);
     type CampStep = { t: string; battle?: string; title?: string };

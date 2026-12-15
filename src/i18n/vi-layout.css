@@ -395,3 +395,61 @@ html[data-locale="vi-VN"] body.touch #stage #unit .unit-detail-open {
   html[data-locale="vi-VN"] #report-recent-lines { max-height: 16dvh; }
   html[data-locale="vi-VN"] #unit-details { padding: 10px; gap: 6px; }
 }
+
+/* CP13J — compact touch command hierarchy and in-panel camp navigation.
+   Keep full names and core statistics; use screen-pixel touch targets. */
+html[data-locale="vi-VN"] body.touch:has(#talk:not([hidden])) #sys { display: none; }
+html[data-locale="vi-VN"] body.touch.portrait-battle #stage #side {
+  padding: calc(7px / var(--stage-scale)) calc(10px / var(--stage-scale));
+  gap: calc(5px / var(--stage-scale));
+}
+html[data-locale="vi-VN"] body.touch.portrait-battle #stage #turn {
+  display: grid; grid-template-columns: minmax(0,1fr) auto;
+  column-gap: calc(7px / var(--stage-scale)); align-items: center;
+  font-size: calc(16px / var(--stage-scale)); padding-bottom: calc(4px / var(--stage-scale));
+}
+html[data-locale="vi-VN"] body.touch.portrait-battle #stage #turn-status {
+  grid-template-columns: minmax(0,1fr) auto; gap: calc(2px / var(--stage-scale)) calc(6px / var(--stage-scale));
+}
+html[data-locale="vi-VN"] body.touch.portrait-battle #stage #turn-status b { font-size: calc(18px / var(--stage-scale)); }
+html[data-locale="vi-VN"] body.touch.portrait-battle #stage #turn-next {
+  width: auto; min-width: calc(86px / var(--stage-scale)); min-height: var(--touch-size);
+  font-size: calc(16px / var(--stage-scale)); white-space: nowrap; padding: 3px 6px;
+}
+html[data-locale="vi-VN"] body.touch.portrait-battle #stage #unit {
+  font-size: calc(17px / var(--stage-scale)); line-height: 1.15;
+}
+html[data-locale="vi-VN"] body.touch.portrait-battle #stage #unit h2 { font-size: calc(20px / var(--stage-scale)); }
+html[data-locale="vi-VN"] body.touch.portrait-battle #stage #unit .head .face {
+  width: calc(40px / var(--stage-scale)); height: calc(50px / var(--stage-scale));
+}
+html[data-locale="vi-VN"] body.touch.portrait-battle #stage #unit dl {
+  grid-template-columns: max-content minmax(0,1fr);
+  margin-top: calc(4px / var(--stage-scale)); row-gap: calc(2px / var(--stage-scale));
+}
+html[data-locale="vi-VN"] body.touch.portrait-battle #stage #unit .stats {
+  margin-top: calc(4px / var(--stage-scale)); gap: calc(2px / var(--stage-scale)) calc(10px / var(--stage-scale));
+}
+html[data-locale="vi-VN"] body.touch.portrait-battle #stage #tile { font-size: calc(16px / var(--stage-scale)); }
+
+.camp-jumps, .camp-held-count { display: none; }
+html[data-locale="vi-VN"] .camp-jumps {
+  position: sticky; top: 0; z-index: 2; display: grid;
+  grid-template-columns: .85fr 1.35fr 1fr; gap: 4px;
+  padding: 4px 0 6px; margin-bottom: 6px;
+  background: var(--navy); border-bottom: 1px solid var(--blue);
+}
+html[data-locale="vi-VN"] .camp-jumps .btn {
+  width: auto; min-height: 28px; font-size: 16px; padding: 4px 5px; text-align: center;
+}
+html[data-locale="vi-VN"] .camp :is(#camp-items-anchor,#camp-info-anchor,#camp-shop-anchor) {
+  margin-top: 8px; scroll-margin-top: 40px;
+}
+html[data-locale="vi-VN"] .camp #camp-items-anchor {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 8px;
+}
+html[data-locale="vi-VN"] .camp-held-count { display: inline; color: var(--blue-hi); font: inherit; white-space: nowrap; }
+html[data-locale="vi-VN"] .camp .row .name[aria-pressed="true"] { background: #243b73; border-color: var(--gold); }
+html[data-locale="vi-VN"] .camp .row .tog { text-align: center; }
+html[data-locale="vi-VN"] .camp .row .tog[title]:disabled { cursor: not-allowed; }
+html[data-locale="vi-VN"] body.touch #stage .camp-jumps .btn { min-height: var(--touch-size); font-size: var(--touch-font); }
