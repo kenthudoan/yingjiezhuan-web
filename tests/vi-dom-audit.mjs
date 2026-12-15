@@ -177,8 +177,29 @@ export async function assertReachableControl(page,selector,shots,tag,{touch=fals
         for(const line of range.getClientRects())if(line.width>0&&line.height>0)text.push(line.toJSON());
       }
     }
+    const cs=getComputedStyle(el);
+    const panel=el.closest('#unit-details,#battle-report,#talk,#menu,#side,.card');
+    const palette=getComputedStyle(document.documentElement);
+    const ctx=document.createElement('canvas').getContext('2d');
+    const color=value=>{ctx.fillStyle=value.trim();return ctx.fillStyle;};
+    const style={font:cs.fontFamily,background:color(cs.backgroundColor),ink:color(cs.color),
+      border:color(cs.borderTopColor),borderWidth:parseFloat(cs.borderTopWidth),
+      image:cs.backgroundImage,panelImage:panel?getComputedStyle(panel).backgroundImage:null,
+      palette:{blue:color(palette.getPropertyValue('--blue')),gold:color(palette.getPropertyValue('--gold')),
+        border:color(palette.getPropertyValue('--blue-hi')),ink:color(palette.getPropertyValue('--ink'))},
+      nativeAction:el.matches('.vi-aux-action,.deploy-officer'),
+      compact:el.matches('.vi-aux-action'),disclosure:el.matches('summary'),display:cs.display,
+      localeField:el.id==='game-locale',
+      peer:el.id==='game-locale'?(()=>{
+        const native=getComputedStyle(document.querySelector('#battle-unit-size'));
+        return {font:native.fontFamily,background:color(native.backgroundColor),border:color(native.borderTopColor),height:native.minHeight};
+      })():null,minHeight:cs.minHeight};
+    const name=el.querySelector('.deploy-identity b');
+    let nameLines=[];
+    if(name){const range=document.createRange();range.selectNodeContents(name);nameLines=[...range.getClientRects()].filter(r=>r.width>0&&r.height>0).map(r=>r.toJSON());}
     return {label:el instanceof HTMLSelectElement?el.selectedOptions[0]?.textContent:el.innerText,
-      rect:r.toJSON(),parent:owner?.getBoundingClientRect().toJSON()??null,text,
+      rect:r.toJSON(),parent:owner?.getBoundingClientRect().toJSON()??null,text,style,
+      officerName:name?.textContent??null,nameLines,
       disabled:el.matches(':disabled'),hit:!!hit&&el.contains(hit)};
   },parent);
   const evidence={selector,tag,viewport,geometry};
@@ -190,6 +211,23 @@ export async function assertReachableControl(page,selector,shots,tag,{touch=fals
   if(parent)assert.ok(geometry.parent&&inside(r,geometry.parent),tag+' control clipped by parent '+JSON.stringify(evidence));
   if(touch)assert.ok(r.width>=43.5&&r.height>=43.5,tag+' touch target '+JSON.stringify(evidence));
   assert.ok(geometry.text.every(line=>inside(line,r,2)),tag+' text clipped '+JSON.stringify(evidence));
-  console.log('PASS added control reachable',tag,geometry.label);
+  const s=geometry.style;
+  if(s.nativeAction||s.disclosure||s.localeField){
+    assert.ok(s.font.includes('PixelVN'),tag+' inconsistent Vietnamese control font '+JSON.stringify(evidence));
+    assert.ok(s.panelImage?.includes('/assets/ui/blue.png'),tag+' native panel texture missing '+JSON.stringify(evidence));
+  }
+  if(s.nativeAction){
+    assert.ok([s.palette.blue,s.palette.gold].includes(s.background)&&s.image==='none',tag+' non-native action skin '+JSON.stringify(evidence));
+    assert.ok([s.palette.border,s.palette.gold].includes(s.border)&&s.borderWidth>0,tag+' non-native button border '+JSON.stringify(evidence));
+    if(s.background===s.palette.gold)assert.equal(s.ink,s.palette.ink,tag+' unreadable highlighted button');
+  }
+  if(s.compact||s.disclosure){
+    assert.ok(geometry.text.length&&geometry.text.every(line=>Math.abs(line.top-geometry.text[0].top)<=2),tag+' short label wrapped '+JSON.stringify(evidence));
+  }
+  if(s.disclosure)assert.equal(s.display,'list-item',tag+' native disclosure marker lost');
+  if(s.localeField)assert.deepEqual({font:s.font,background:s.background,border:s.border,height:s.minHeight},s.peer,tag+' inconsistent native selector');
+  if(['Lưu Bị','Quan Vũ','Trương Phi'].includes(geometry.officerName))
+    assert.ok(geometry.nameLines.length===1,tag+' familiar officer name wrapped '+JSON.stringify(evidence));
+  console.log('PASS added control reachable / native visual style',tag,geometry.label);
   return control;
 }

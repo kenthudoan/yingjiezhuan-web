@@ -350,8 +350,9 @@ try {
   await page.locator('#menu').getByRole('menuitem',{name:'Chờ lệnh',exact:true}).waitFor();
   const inspectorState=()=>page.evaluate(()=>({battle:JSON.stringify(window.__yjz.b),mode:window.__yjz.mode,cam:[window.__yjz.scene.cameras.main.scrollX,window.__yjz.scene.cameras.main.scrollY]}));
   const beforeDetails=await inspectorState();
-  await page.locator('#unit [data-unit-details]').click();
+  await (await assertReachableControl(page,'#unit [data-unit-details]',shots,'desktop-detail-action',{parent:'#unit'})).click();
   await page.locator('#unit-details[open]').waitFor();
+  await assertReachableControl(page,'#unit-details form button',shots,'desktop-detail-close',{parent:'#unit-details'});
   assert.match(await page.locator('#unit-details-content').innerText(),/Vật phẩm|Trang bị|Chiến thuật/);
   await assertVietnameseSurface(page,'#unit-details',shots,'unit-details');
   await page.screenshot({path:shots+'/unit-details.png'});

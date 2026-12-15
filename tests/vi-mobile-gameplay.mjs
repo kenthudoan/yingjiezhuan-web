@@ -243,8 +243,9 @@ try {
     assert.ok(detailHit,tag+' detail button is not reachable by touch');
     await page.screenshot({path:shots+'/'+tag+'-hud.png'});
     const before=await state(page);
-    await details.tap();
+    await (await assertReachableControl(page,'#unit [data-unit-details]',shots,tag+'-detail-action',{touch:true,parent:'#unit'})).tap();
     await page.locator('#unit-details[open]').waitFor();
+    await assertReachableControl(page,'#unit-details form button',shots,tag+'-detail-close',{touch:true,parent:'#unit-details'});
     await bounds(page,'#unit-details');
     await assertVietnameseSurface(page,'#unit-details',shots,tag+'-details');
     await page.screenshot({path:shots+'/'+tag+'-details.png'});
@@ -257,7 +258,7 @@ try {
     await assertVietnameseSurface(page,'#unit-skill',shots,tag+'-skill');
     await page.locator('#unit-skill form button').tap();
     await page.locator('#unit-skill').waitFor({state:'hidden'});
-    await page.locator('#unit-details form button').tap();
+    await (await assertReachableControl(page,'#unit-details form button',shots,tag+'-detail-close-return',{touch:true,parent:'#unit-details'})).tap();
     await page.locator('#unit-details').waitFor({state:'hidden'});
     assert.deepEqual(await state(page),before);
     await page.locator('#touch-log').tap();

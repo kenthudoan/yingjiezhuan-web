@@ -383,7 +383,7 @@ function renderUnit(u: Unit | null = shown) {
   const warnings = unitWarnings(levelOf(b), u);
   $('unit').innerHTML =
     `<div class="head"><div class="face" style="${faceStyle(u.face)}"></div><div class="unit-identity">` +
-    `<div class="unit-name-row"><h2 class="side-${cls}">${esc(u.name)}</h2><button type="button" class="btn unit-detail-open" data-unit-details aria-haspopup="dialog" aria-controls="unit-details" title="部队详情">详情</button></div><div class="unit-affiliation">${label}　${TB.classNames[u.cls]}</div><div class="unit-level">等级 ${u.level}　经验 ${u.exp}</div></div></div>` +
+    `<div class="unit-name-row"><h2 class="side-${cls}">${esc(u.name)}</h2><button type="button" class="btn vi-aux-action unit-detail-open" data-unit-details aria-haspopup="dialog" aria-controls="unit-details" title="部队详情">详情</button></div><div class="unit-affiliation">${label}　${TB.classNames[u.cls]}</div><div class="unit-level">等级 ${u.level}　经验 ${u.exp}</div></div></div>` +
     (warnings.length ? `<div class="unit-warnings">${warnings.join(' · ')}</div>` : '') + skills +
     `<dl><dt>兵力</dt><dd>${hpBar(u.hp, max)}${u.hp}/${max}</dd>` +
     `<dt>士气</dt><dd>${bar('', u.morale, 100)}${u.morale}</dd>` +
@@ -543,7 +543,7 @@ function syncTalkLocale() {
     if (!el.querySelector('.ask') && !next) {
       const button = document.createElement('button');
       button.type = 'button';
-      button.className = 'btn talk-next';
+      button.className = 'btn vi-aux-action talk-next';
       button.dataset.i = '0';
       button.textContent = '繼續';
       el.lastElementChild?.append(button);
@@ -1598,7 +1598,7 @@ function openMenu(items: Item[], u: Unit, back?: () => void, wide = false, headi
     }
     const previous = document.createElement('button');
     previous.type = 'button';
-    previous.className = 'btn submenu-back';
+    previous.className = 'btn vi-aux-action submenu-back';
     previous.role = 'menuitem';
     previous.textContent = sourceText('return');
     previous.title = sourceText('return');
