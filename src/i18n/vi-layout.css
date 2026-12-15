@@ -9,6 +9,10 @@
 }
 html[data-locale="vi-VN"] { --vi-font: PixelVN, Pixel, monospace; }
 html[data-locale="vi-VN"] body { font: 20px/1.2 var(--vi-font); }
+/* The touch stage is a viewport surface, not scrolling document content.
+   A stale absolute, scaled stage must not expand mobile page width and
+   trigger Chromium's automatic zoom-out on landscape resize. */
+html[data-locale="vi-VN"] body.touch #stage { position: fixed; }
 html[data-locale="vi-VN"] :is(button,select,input,textarea) { font-family: var(--vi-font); }
 html[data-locale="vi-VN"] :is(#side,#unit,.card,#talk,#menu,#forecast,#turn,#clash) { overflow-wrap: anywhere; }
 html[data-locale="vi-VN"] .btn { white-space: normal; min-width: 0; line-height: 1.15; }

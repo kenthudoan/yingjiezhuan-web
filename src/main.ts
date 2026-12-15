@@ -3431,6 +3431,25 @@ let mapScale = 1;
 
 /** 仍用原版内部坐标；安全区、浏览器工具栏和触屏操作条只影响外层可用空间。 */
 const touchLayout = matchMedia('(pointer: coarse)');
+// Mobile Chromium may enlarge the visual viewport to contain the previous
+// transformed stage after a narrower resize. Never feed that overflow back
+// into stage sizing. A smaller visual viewport (keyboard or pinch zoom) is
+// still respected, as are its offsets inside the actual layout viewport.
+function gameViewport() {
+  const v = visualViewport;
+  let width = v?.width ?? innerWidth, height = v?.height ?? innerHeight;
+  let x = v?.offsetLeft ?? 0, y = v?.offsetTop ?? 0;
+  if (touchLayout.matches && currentLocale() === 'vi-VN') {
+    const root = document.documentElement;
+    const layoutWidth = root.clientWidth || innerWidth;
+    const layoutHeight = root.clientHeight || innerHeight;
+    x = Math.max(0, Math.min(x, layoutWidth - 1));
+    y = Math.max(0, Math.min(y, layoutHeight - 1));
+    width = Math.max(1, Math.min(width, layoutWidth - x));
+    height = Math.max(1, Math.min(height, layoutHeight - y));
+  }
+  return { width, height, x, y };
+}
 document.addEventListener('contextmenu', (e) => {
   if (touchLayout.matches && e.target instanceof Element && !e.target.closest('input, textarea, [contenteditable]')) e.preventDefault();
 });
@@ -3439,13 +3458,15 @@ const rotateMessage = $('rotate-message');
 const defaultRotateMessage = '横屏游玩更清楚 · 单指拖动战场移动镜头';
 let rotateHintTimer = 0;
 function syncRotateButton() {
-  const portrait = (visualViewport?.height ?? innerHeight) > (visualViewport?.width ?? innerWidth);
+  const { width, height } = gameViewport();
+  const portrait = height > width;
   const label = portrait ? '转横屏' : '转竖屏';
   rotateButton.textContent = label;
   rotateButton.setAttribute('aria-label', `切换至${portrait ? '横屏' : '竖屏'}`);
 }
 rotateButton.onclick = async () => {
-  const target = (visualViewport?.height ?? innerHeight) > (visualViewport?.width ?? innerWidth) ? 'landscape' : 'portrait';
+  const { width, height } = gameViewport();
+  const target = height > width ? 'landscape' : 'portrait';
   try {
     if (window.AndroidOrientation) window.AndroidOrientation.setOrientation(target);
     else {
@@ -3524,8 +3545,7 @@ $('touch-cancel').onclick = () => {
   cancel();
 };
 function fit() {
-  const v = visualViewport;
-  const [width, height, x, y] = [v?.width ?? innerWidth, v?.height ?? innerHeight, v?.offsetLeft ?? 0, v?.offsetTop ?? 0];
+  const { width, height, x, y } = gameViewport();
   const safe = getComputedStyle($('safe-area'));
   const [left, right, top, bottom] = [safe.paddingLeft, safe.paddingRight, safe.paddingTop, safe.paddingBottom].map(parseFloat);
   const touch = touchLayout.matches;

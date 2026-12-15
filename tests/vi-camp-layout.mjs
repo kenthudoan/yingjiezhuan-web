@@ -9,7 +9,9 @@ export async function assertCampLayout(page,tag,touch=false){
   }
   await page.evaluate(()=>document.fonts.ready);
   await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
-  const result=await page.locator('.card.camp').evaluate(card=>{
+  const viewport=page.viewportSize();
+  assert.ok(viewport,tag+' requires a known viewport');
+  const result=await page.locator('.card.camp').evaluate((card,viewport)=>{
     const rect=e=>e.getBoundingClientRect();
     const rangeRect=e=>{const r=document.createRange();r.selectNodeContents(e);return [...r.getClientRects()];};
     const hFits=(child,parent)=>child.left>=parent.left-1.5&&child.right<=parent.right+1.5;
@@ -26,10 +28,14 @@ export async function assertCampLayout(page,tag,touch=false){
       fits:[...el.children].every(c=>rangeRect(c).every(r=>hFits(r,rect(el))))}));
     const footer=rect(card.querySelector('.end'));
     const sections=[...card.querySelectorAll('.camp-cols > section')];
-    return {rows,info,cardWidth:cardRect.width,viewportWidth:innerWidth,
+    return {rows,info,cardWidth:cardRect.width,viewportWidth:viewport.width,
+      cardBounds:cardRect.toJSON(), layoutViewport:{width:document.documentElement.clientWidth,height:document.documentElement.clientHeight},
+      visualViewport:{width:visualViewport?.width,height:visualViewport?.height,scale:visualViewport?.scale},
+      cardInsideViewport:cardRect.left>=-1&&cardRect.top>=-1&&cardRect.right<=viewport.width+1&&cardRect.bottom<=viewport.height+1,
       footerInside:footer.top>=cardRect.top-1&&footer.bottom<=cardRect.bottom+1,
       noHorizontalOverflow:[card,...sections].every(e=>e.scrollWidth<=e.clientWidth+2)};
-  });
+  },viewport);
+  assert.ok(result.cardInsideViewport,tag+' camp outside actual viewport '+JSON.stringify(result));
   assert.ok(result.rows.length>=3,tag+' '+JSON.stringify(result));
   assert.ok(result.rows.every(r=>r.inside&&r.rowFits&&r.noOverlap&&(!touch||r.touchSize)),tag+' '+JSON.stringify(result));
   for(const name of ['Lưu Bị','Quan Vũ','Trương Phi']){

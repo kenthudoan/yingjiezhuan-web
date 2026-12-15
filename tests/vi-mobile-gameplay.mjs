@@ -2,7 +2,7 @@
 // Test-only reads locate the original units and verify state; no game-state
 // injection, forced translation, or bypass of the original campaign controls.
 import assert from 'node:assert/strict';
-import { mkdirSync } from 'node:fs';
+import { mkdirSync, writeFileSync } from 'node:fs';
 import { chromium } from 'playwright-core';
 import { executablePath } from '../tools/browser.mjs';
 import { boardPoint } from './board-point.mjs';
@@ -13,6 +13,29 @@ const shots=process.env.SHOTS??'artifacts/vi-mobile';
 mkdirSync(shots,{recursive:true});
 const browser=await chromium.launch({executablePath,args:['--no-sandbox','--use-gl=swiftshader','--enable-unsafe-swiftshader']});
 const state=p=>p.evaluate(()=>({battle:JSON.stringify(window.__yjz.b),mode:window.__yjz.mode}));
+// Use the configured device viewport, not innerWidth: mobile Chromium can
+// inflate innerWidth and visualViewport after a wide-to-narrow resize.
+const assertStageViewport=async(p,tag)=>{
+  const expected=p.viewportSize();
+  assert.ok(expected);
+  await p.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))));
+  const actual=await p.evaluate(()=>{
+    const root=document.documentElement,v=window.visualViewport;
+    const stage=document.querySelector('#stage'),side=document.querySelector('#side');
+    return {layout:{width:root.clientWidth,height:root.clientHeight,scrollWidth:root.scrollWidth},
+      inner:{width:innerWidth,height:innerHeight},
+      visual:{width:v?.width??innerWidth,height:v?.height??innerHeight,scale:v?.scale??1,x:v?.offsetLeft??0,y:v?.offsetTop??0},
+      stage:stage.getBoundingClientRect().toJSON(),side:side.getBoundingClientRect().toJSON()};
+  });
+  const evidence={expected,actual};
+  writeFileSync(shots+'/'+tag+'-viewport.json',JSON.stringify(evidence,null,2));
+  const fits=r=>r.left>=-1&&r.top>=-1&&r.right<=expected.width+1&&r.bottom<=expected.height+1;
+  assert.ok(Math.abs(actual.layout.width-expected.width)<=1&&Math.abs(actual.layout.height-expected.height)<=1,tag+' layout '+JSON.stringify(evidence));
+  assert.ok(actual.inner.width<=expected.width+1&&actual.visual.width<=expected.width+1&&actual.visual.height<=expected.height+1&&Math.abs(actual.visual.scale-1)<.01,tag+' mobile viewport overflow '+JSON.stringify(evidence));
+  assert.ok(fits(actual.stage),tag+' stage outside device viewport '+JSON.stringify(evidence));
+  console.log('PASS actual device viewport',tag,expected.width,expected.height);
+  return actual;
+};
 const bounds=async (p,selector,touch=false)=>{
   const r=await p.locator(selector).boundingBox(), v=p.viewportSize();
   assert.ok(r&&r.x>=-.6&&r.y>=-.6&&r.x+r.width<=v.width+.6&&r.y+r.height<=v.height+.6,selector+' '+JSON.stringify(r));
@@ -35,13 +58,16 @@ try {
     await page.locator('.camp').waitFor();
     await assertVietnameseSurface(page,'.camp',shots,tag+'-camp');
     await assertCampLayout(page,tag+'-camp',true);
+    await assertStageViewport(page,tag+'-camp');
     await page.screenshot({path:shots+'/'+tag+'-camp.png'});
     if(tag==='landscape'){
       const beforeCampResize=await page.evaluate(()=>JSON.stringify(window.__yjz.story));
       await page.setViewportSize({width:962,height:393});
+      await assertStageViewport(page,'landscape-camp-962x393');
       await assertCampLayout(page,'touch-962x393',true);
       await page.screenshot({path:shots+'/landscape-camp-962x393.png'});
       await page.setViewportSize({width,height});
+      await assertStageViewport(page,'landscape-camp-restored');
       await assertCampLayout(page,'touch-landscape-restored',true);
       assert.equal(await page.evaluate(()=>JSON.stringify(window.__yjz.story)),beforeCampResize);
     }
@@ -70,6 +96,7 @@ try {
     await page.screenshot({path:shots+'/'+tag+'-formation.png'});
     await page.locator('[data-go="battle"]').click();
     await page.waitForFunction(()=>window.__yjz.mode==='idle'&&document.querySelector('#screen').hidden);
+    await assertStageViewport(page,tag+'-battle-start');
     if(tag==='landscape'){
       const mapLayout=await page.evaluate(()=>{
         const box=document.querySelector('#minimap-box'), canvas=document.querySelector('#minimap'), nav=document.querySelector('#touch-controls');
@@ -87,6 +114,17 @@ try {
     await page.locator('#turn-next').tap();
     await page.waitForFunction(()=>window.__yjz.mode==='unit');
     await page.locator('#unit h2').filter({hasText:'Quan Vũ'}).waitFor();
+    if(tag==='landscape'){
+      // Repeat the failing resize sequence during a live selected unit, too.
+      const beforeResize=await state(page);
+      await page.setViewportSize({width:962,height:393});
+      await assertStageViewport(page,'landscape-battle-962x393');
+      await bounds(page,'#unit [data-unit-details]',true);
+      await page.screenshot({path:shots+'/landscape-battle-962x393.png'});
+      await page.setViewportSize({width,height});
+      await assertStageViewport(page,'landscape-battle-restored');
+      assert.deepEqual(await state(page),beforeResize,'resize must not change selected battle state');
+    }
     await assertVietnameseSurface(page,'#side,#touch-controls',shots,tag+'-hud');
     assert.equal(await page.locator('#unit .stats > div').count(),6);
     assert.ok(await page.locator('#unit').evaluate(el=>el.scrollWidth<=el.clientWidth+1));
@@ -109,7 +147,13 @@ try {
     }
     const details=page.locator('#unit [data-unit-details]');
     await details.scrollIntoViewIfNeeded();
+    await assertStageViewport(page,tag+'-detail-control');
     await bounds(page,'#unit [data-unit-details]',true);
+    const detailHit=await details.evaluate(el=>{
+      const r=el.getBoundingClientRect(), hit=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);
+      return !!hit&&el.contains(hit);
+    });
+    assert.ok(detailHit,tag+' detail button is not reachable by touch');
     await page.screenshot({path:shots+'/'+tag+'-hud.png'});
     const before=await state(page);
     await details.tap();
