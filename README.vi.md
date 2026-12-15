@@ -2,15 +2,15 @@
 
 Bản phát triển tiếng Việt của dự án phục dựng **三國志英傑傳** (KOEI, 1995, PC DOS) từ [Attiv/yingjiezhuan-web](https://github.com/Attiv/yingjiezhuan-web). Đây là bản không chính thức, đang phát triển trên nhánh `gpt/vi-foundation`; chưa phát hành bản tiếng Việt hoàn chỉnh. Trang chơi trực tuyến trong README gốc là trang của upstream, không phải bản phát hành của fork này.
 
-## Phạm vi hiện tại (CP10)
+## Phạm vi hiện tại (CP12)
 
 - Bảo toàn dữ liệu, luật chơi, tài nguyên, hai chế độ chiến đấu và định dạng bản lưu của baseline CP06.
-- 1.498 bản ghi dịch theo định danh: 897 văn bản tuyến chính, 334 văn bản phân cảnh, 240 hội thoại/prompt phòng và 27 lựa chọn. Kiểm kê nguồn từ bước 0–2609 và các phân cảnh `orig_c0_*`/`orig_c1_*`, gồm mở đầu và Chương I. Tổng cộng 20 định nghĩa trận đấu thuộc phạm vi này; không đồng nghĩa đã chơi kiểm thử hết 20 trận.
-- 749 khóa UI, tên nhân vật, vật phẩm, chiến thuật, mục tiêu trận đấu, mô tả kỹ năng; nội dung chưa dịch giữ nguyên. Không tuyên bố 100% giao diện hoặc toàn chiến dịch.
-- Chương II: 1.189/1.189 bản ghi trong phạm vi kịch bản gốc, gồm Quan Độ, Tân Dã, Long Trung và Tào Tháo nam chinh. Tổng cộng 2.687 bản ghi từ mở đầu đến hết Chương II; Chương III–IV vẫn đang phát triển.
-- 170 caption và nhãn điều khiển phòng bổ sung từ các chương; ma trận kiểm kê 70 định nghĩa trận và 378 scene chiến đấu được gọi bởi event gốc. Không đồng nghĩa nghiệm thu hoàn tất các trận.
-- Font VT323, bố cục tiếng Việt riêng, bộ chọn ngôn ngữ, báo cáo chiến đấu, lưu game, cài đặt, Trainer và WebDAV. Ngôn ngữ gốc vẫn có thể chọn.
-- Công cụ kiểm kê bản dịch đối chiếu từng chuỗi nguồn và workflow kiểm thử trình duyệt. Kết quả mới nhất xem tại [Actions](https://github.com/kenthudoan/yingjiezhuan-web/actions/workflows/vi-check.yml).
+- Hoàn thành 5.351 bản ghi bản dịch kịch bản gốc theo định danh và đối chiếu nguồn: mở đầu 158, Chương I 1.340, Chương II 1.189, Chương III 1.826 và Chương IV 838. Bao gồm các phân cảnh, hội thoại phòng, lựa chọn và kết cục thuộc phạm vi kịch bản chạy thực tế.
+- Kiểm kê 70 định nghĩa trận đấu và 378 phân cảnh chiến đấu được gọi bởi sự kiện gốc; các bản sao scene không được tham chiếu được thống kê riêng.
+- 758 khóa UI, cùng dữ liệu Việt hóa nhân vật, vật phẩm, chiến thuật và các mục tiêu chiến đấu. Đồng bộ tiêu đề 69 trại, thông báo thay đổi mục tiêu và chuyển ngôn ngữ trong hội thoại mà không đổi trạng thái trò chơi.
+- 140 ca kiểm thử engine trên 70 trận × hai chế độ, khởi tạo, lượt đầu, lưu mã hóa/khôi phục và đối chiếu diễn biến tiếp theo. Kiểm thử trình duyệt các nhánh Quan Độ, Long Trung và Chương II; chưa đồng nghĩa đã chơi đến thắng hoặc thua mọi trận.
+- Font VT323, bố cục tiếng Việt, báo cáo chiến đấu, lưu game, cài đặt, Trainer và WebDAV. Vẫn chọn được nguyên bản chữ phồn thể/giản thể.
+- CI kiểm kê bắt buộc toàn chiến dịch, bảo toàn dữ liệu gốc, kiểm thử unit, trình duyệt và production offline. Bản web phát triển chỉ được đóng gói làm artifact nếu toàn bộ bước kiểm thử thành công. Xem [Actions](https://github.com/kenthudoan/yingjiezhuan-web/actions/workflows/vi-check.yml).
 
 ## Chạy bản phát triển
 
@@ -26,7 +26,7 @@ Mở http://127.0.0.1:5273/ → chọn ngôn ngữ ở màn hình tiêu đề ho
 ```bash
 npm run typecheck
 npm test
-node tools/audit-localization.mjs --strict-opening --strict-section=c2_s0 --strict-section=c2_s1 --strict-section=c2_s2 --strict-section=c2_s3
+node tools/audit-localization.mjs --strict-campaign --strict-opening
 npm run build
 npm run preview -- --port 5274
 ```
@@ -35,4 +35,4 @@ Sau khi cài Chromium Playwright, có thể chạy `tests/vi-browser.mjs`, `test
 
 ## Các cổng nghiệm thu còn lại
 
-Dịch Chương II–IV, cảnh/nhánh phụ, kiểm kê UI còn sót, chữ nhúng trong ảnh; nghiệm thu toàn bộ 70 định nghĩa trận đấu, mobile, Electron/Android, PWA và phát hành. Không công bố bản chính thức khi các cổng nghiệm thu chưa đạt. Giữ nguyên tác quyền tài nguyên, credit upstream và điều kiện sử dụng gốc.
+Hiệu đính văn phong và thuật ngữ, kiểm kê UI còn sót và chữ nhúng trong ảnh; nghiệm thu chơi hoàn chỉnh mọi nhánh/trận, kết cục thắng/thua, mobile, Electron/Android, PWA và đóng gói đa nền tảng. Hoàn thành kiểm kê kịch bản không đồng nghĩa hoàn thành nghiệm thu sản phẩm. Không công bố bản chính thức khi các cổng nghiệm thu chưa đạt. Giữ nguyên tác quyền tài nguyên, credit upstream và điều kiện sử dụng gốc.
