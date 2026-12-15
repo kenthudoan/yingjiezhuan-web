@@ -7751,6 +7751,1014 @@
     "5398": {
       "source": "如此劉備軍的陣容更強大了．以前水鏡先生司馬徽曾對劉備說起過的伏龍（諸葛亮）和鳳雛\n（龐統）都已經成了劉備的部下．\n劉備大展鴻圖的時機終於到了．",
       "vi": "Như vậy, lực lượng quân Lưu Bị càng thêm hùng mạnh. Phục Long (Gia Cát Lượng) và Phượng Sồ\n(Bàng Thống) mà trước kia Thủy Kính tiên sinh Tư Mã Huy từng nhắc với Lưu Bị nay đều đã trở thành thuộc hạ của ông.\nThời cơ để Lưu Bị thi triển hùng đồ cuối cùng đã đến."
+    },
+    "5404": {
+      "source": "就在龐統成為劉備部下的時候，曹操為了擴張領土，決定占領西北的被稱為西涼的地方．為此，他暗殺了統治這塊領土的馬騰．\n可是，馬騰的長子馬超十分強悍．\n馬超為了替父親報仇，大舉進攻曹操，兩人在渭水進行了決戰．起初，曹操處於劣勢，可是後來他利用反間計，從內部分裂了馬超軍．\n馬超終於被曹操擊敗，全軍覆沒．",
+      "vi": "Đúng lúc Bàng Thống trở thành thuộc hạ của Lưu Bị, Tào Tháo vì muốn mở rộng lãnh thổ đã quyết định chiếm vùng đất phía tây bắc gọi là Tây Lương. Vì thế, ông ám sát Mã Đằng, người cai trị vùng đất ấy.\nTuy nhiên, trưởng tử của Mã Đằng là Mã Siêu hết sức dũng mãnh.\nĐể báo thù cho cha, Mã Siêu dấy đại quân tiến đánh Tào Tháo. Hai người quyết chiến tại sông Vị. Ban đầu Tào Tháo ở thế bất lợi, nhưng về sau ông dùng kế ly gián, chia rẽ quân Mã Siêu từ bên trong.\nCuối cùng Mã Siêu bị Tào Tháo đánh bại, toàn quân tan rã."
+    },
+    "5405": {
+      "source": "馬超後來被迫逃奔漢中．\n於是，曹操統一了中國北方．",
+      "vi": "Sau đó Mã Siêu buộc phải chạy sang Hán Trung.\nNhư vậy, Tào Tháo đã thống nhất miền bắc Trung Hoa."
+    },
+    "5407": {
+      "source": "由於西涼發生的突變，統治著西涼南面的漢中張魯，為了能與曹操對抗，企圖占領位於本國南部的益州．\n益州位於荊州的西部．諸葛亮曾進言劉備，奪取這塊土地．",
+      "vi": "Trước biến cố ở Tây Lương, Trương Lỗ, người cai trị Hán Trung phía nam Tây Lương, muốn chiếm Ích Châu ở phía nam nước mình để có thể chống lại Tào Tháo.\nÍch Châu nằm về phía tây Kinh Châu. Gia Cát Lượng từng khuyên Lưu Bị đoạt lấy vùng đất ấy."
+    },
+    "5408": {
+      "source": "另一方面，益州的劉璋為了能抵禦漢中張魯的進攻，派遣張松為使者，請求曹操的援助．但是張松招致曹操的憤怒，而被驅逐出境．\n於是張松來到了劉備的荊州．",
+      "vi": "Mặt khác, Lưu Chương ở Ích Châu muốn chống lại cuộc tiến công của Trương Lỗ ở Hán Trung nên phái Trương Tùng làm sứ giả cầu viện Tào Tháo. Nhưng Trương Tùng khiến Tào Tháo nổi giận và bị đuổi khỏi địa phận.\nVì thế, Trương Tùng đến Kinh Châu của Lưu Bị."
+    },
+    "5424": {
+      "source": "主公，張松從益州來了．",
+      "vi": "Chủ công, Trương Tùng từ Ích Châu đến."
+    },
+    "5425": {
+      "source": "從益州來？",
+      "vi": "Từ Ích Châu đến sao?"
+    },
+    "5426": {
+      "source": "是的．和張松談談吧．",
+      "vi": "Vâng. Xin hãy nói chuyện với Trương Tùng."
+    },
+    "5429": {
+      "source": "這位就是劉備大人嗎？我是益州來的張松．",
+      "vi": "Vị này chính là Lưu Bị đại nhân sao? Tôi là Trương Tùng đến từ Ích Châu."
+    },
+    "5431": {
+      "source": "歡迎歡迎，我是劉備．",
+      "vi": "Hoan nghênh, hoan nghênh! Ta là Lưu Bị."
+    },
+    "5432": {
+      "source": "劉備大人，我今天來特有一事相求．",
+      "vi": "Lưu Bị đại nhân, hôm nay tôi đặc biệt đến đây có một việc muốn cầu xin."
+    },
+    "5433": {
+      "source": "有什麼我可以幫忙的嗎？",
+      "vi": "Có việc gì ta có thể giúp được chăng?"
+    },
+    "5434": {
+      "source": "我們益州又被稱為蜀．益州現在被外敵所擾，那就是我國北方的漢中張魯．可是我家主公劉璋沒有治理益州的能力．",
+      "vi": "Ích Châu chúng tôi còn được gọi là Thục. Nay Ích Châu đang bị ngoại địch quấy nhiễu, đó là Trương Lỗ ở Hán Trung phía bắc nước ta. Nhưng chủ công Lưu Chương của tôi không có khả năng cai trị Ích Châu."
+    },
+    "5435": {
+      "source": "我以使者為名前往曹操處，假稱乞求他的援助，實則欲把蜀國獻給他．可是到那裡後看清了他的本質，於是放棄了把國家交給他的打算．如果曹操統治益州，則百姓會永無寧日．",
+      "vi": "Tôi mượn danh sứ giả đến chỗ Tào Tháo, giả vờ cầu viện nhưng thực ra muốn dâng nước Thục cho ông ta. Song đến nơi, tôi đã nhìn rõ bản chất của ông ta nên từ bỏ ý định giao quốc gia cho ông ta. Nếu Tào Tháo cai trị Ích Châu, bách tính sẽ chẳng bao giờ được yên ổn."
+    },
+    "5436": {
+      "source": "嗯……",
+      "vi": "Ừm…"
+    },
+    "5437": {
+      "source": "在回國的路上，我忽然想到了您，劉備大人．於是順道來到這裡．劉備大人，我願把益州獻給您，請不要辜負我的好意．",
+      "vi": "Trên đường về nước, tôi chợt nghĩ đến ngài, Lưu Bị đại nhân, nên tiện đường đến đây. Lưu Bị đại nhân, tôi nguyện dâng Ích Châu cho ngài, xin đừng phụ thiện ý của tôi."
+    },
+    "5438": {
+      "source": "咦……怎麼突然說出這種話？",
+      "vi": "Ơ… Sao đột nhiên ngài lại nói những lời như vậy?"
+    },
+    "5439": {
+      "source": "是的，這就是我的來意．回國後，我馬上推薦您來對付漢中張魯．為此，您必須親赴益州，趁機奪取這個國家．",
+      "vi": "Vâng, đó chính là mục đích tôi đến đây. Về nước, tôi sẽ lập tức tiến cử ngài đến đối phó Trương Lỗ ở Hán Trung. Vì thế ngài nhất định phải đích thân đến Ích Châu, nhân cơ hội đoạt lấy quốc gia này."
+    },
+    "5440": {
+      "source": "可是……，奪取同宗劉璋的基業……",
+      "vi": "Nhưng… đoạt cơ nghiệp của người cùng tông tộc là Lưu Chương…"
+    },
+    "5441": {
+      "source": "不要顧慮這些了，成大事者不拘小節．我先回去準備了．",
+      "vi": "Đừng bận lòng những điều ấy nữa. Người làm đại sự không câu nệ tiểu tiết. Tôi xin trở về chuẩn bị trước."
+    },
+    "5445": {
+      "source": "主公，為什麼不馬上答應呢？",
+      "vi": "Chủ công, vì sao không lập tức nhận lời?"
+    },
+    "5446": {
+      "source": "即使要奪益州，難道沒別的辦法了嗎？",
+      "vi": "Dù muốn lấy Ích Châu, chẳng lẽ không còn cách nào khác?"
+    },
+    "5447": {
+      "source": "劉璋的部下願意幫助，哪裡還有這樣好的機會？",
+      "vi": "Thuộc hạ Lưu Chương đã nguyện giúp đỡ, còn đâu cơ hội tốt như vậy?"
+    },
+    "5448": {
+      "source": "可……",
+      "vi": "Nhưng…"
+    },
+    "5449": {
+      "source": "張松說要推薦主公，咱們就等著益州的使者吧．",
+      "vi": "Trương Tùng nói sẽ tiến cử chủ công. Chúng ta hãy đợi sứ giả Ích Châu đến."
+    },
+    "5463": {
+      "source": "成都宮殿",
+      "vi": "Cung điện Thành Đô"
+    },
+    "5464": {
+      "source": "這裡是益州的州都－成都．益州常被稱做蜀．\n曹操的魏、孫權的吳、以及蜀，這三國鼎立之勢是諸葛亮的戰略－天下三分之計．\n現在這個戰略正在步向實施．",
+      "vi": "Đây là Thành Đô, thủ phủ Ích Châu. Ích Châu thường được gọi là Thục.\nThế chân vạc của ba nước Ngụy của Tào Tháo, Ngô của Tôn Quyền và Thục chính là chiến lược chia ba thiên hạ của Gia Cát Lượng.\nNay chiến lược ấy đang từng bước được thực hiện."
+    },
+    "5465": {
+      "source": "我張松回來了．",
+      "vi": "Trương Tùng tôi đã về."
+    },
+    "5466": {
+      "source": "嗯，曹操怎麼回答的？他願不願意幫助我們抵禦漢中的張魯？",
+      "vi": "Ừm, Tào Tháo trả lời thế nào? Ông ta có chịu giúp chúng ta chống Trương Lỗ ở Hán Trung không?"
+    },
+    "5467": {
+      "source": "曹操不會幫助我們的．我推薦近鄰荊州的劉備．",
+      "vi": "Tào Tháo sẽ không giúp chúng ta đâu. Tôi xin tiến cử Lưu Bị ở Kinh Châu lân cận."
+    },
+    "5468": {
+      "source": "是劉備嗎？聽說他有善戰的部下．好，向劉備請求援軍．",
+      "vi": "Lưu Bị sao? Nghe nói dưới trướng ông ta có nhiều người thiện chiến. Được, hãy cầu viện Lưu Bị."
+    },
+    "5469": {
+      "source": "使者由法正擔任最合適．",
+      "vi": "Để Pháp Chính đảm nhiệm việc đi sứ là thích hợp nhất."
+    },
+    "5470": {
+      "source": "那麼法正，你去劉備處請求援軍吧．",
+      "vi": "Vậy Pháp Chính, ngươi đến chỗ Lưu Bị cầu viện binh đi."
+    },
+    "5471": {
+      "source": "是．",
+      "vi": "Vâng."
+    },
+    "5473": {
+      "source": "主公，等等！",
+      "vi": "Chủ công, xin chờ đã!"
+    },
+    "5474": {
+      "source": "怎麼啦？黃權．",
+      "vi": "Sao vậy, Hoàng Quyền?"
+    },
+    "5475": {
+      "source": "不能讓劉備到益州來．如果他來的話，這個國家早晚會被他奪走的．",
+      "vi": "Không thể để Lưu Bị vào Ích Châu. Nếu ông ta đến, sớm muộn quốc gia này cũng bị ông ta đoạt mất."
+    },
+    "5476": {
+      "source": "不會發生這樣的事的．劉備與主公是同宗．再說，沒有援軍怎麼保衛國家？",
+      "vi": "Sẽ không có chuyện ấy đâu. Lưu Bị cùng tông tộc với chủ công. Hơn nữa, không có viện quân thì làm sao bảo vệ đất nước?"
+    },
+    "5477": {
+      "source": "是這樣沒錯，黃權．此時只能懇求劉備．法正你去吧．我在雒城等候．",
+      "vi": "Đúng là như vậy, Hoàng Quyền. Lúc này chỉ có thể cầu xin Lưu Bị. Pháp Chính, ngươi đi đi. Ta sẽ đợi tại Lạc Thành."
+    },
+    "5478": {
+      "source": "是．",
+      "vi": "Vâng."
+    },
+    "5479": {
+      "source": "主公……",
+      "vi": "Chủ công…"
+    },
+    "5491": {
+      "source": "江陵議事廳",
+      "vi": "Nghị sự đường Giang Lăng"
+    },
+    "5493": {
+      "source": "劉備大人，初次見面．我叫法正，是張松的好友．",
+      "vi": "Lưu Bị đại nhân, lần đầu gặp mặt. Tôi tên Pháp Chính, là bạn thân Trương Tùng."
+    },
+    "5494": {
+      "source": "我想張松已經對您說了，劉璋黯弱，不能抵禦外敵．因此我們想把益州獻給劉備大人．",
+      "vi": "Tôi nghĩ Trương Tùng đã nói với ngài rồi. Lưu Chương nhu nhược, không chống nổi ngoại địch. Vì thế chúng tôi muốn dâng Ích Châu cho Lưu Bị đại nhân."
+    },
+    "5495": {
+      "source": "可是，劉璋與我是同宗，我不忍心奪劉璋的基業．",
+      "vi": "Nhưng Lưu Chương cùng tông tộc với ta. Ta không nỡ đoạt cơ nghiệp của ông ấy."
+    },
+    "5496": {
+      "source": "劉璋的蜀國早晚會讓別人奪走．與其這樣，還不如獻給英主．而這個英主，我們認為就是您劉備．請您不要推辭．",
+      "vi": "Nước Thục của Lưu Chương sớm muộn cũng sẽ bị người khác đoạt mất. Thà rằng dâng cho một vị minh chủ. Vị minh chủ ấy, theo chúng tôi, chính là ngài, Lưu Bị. Xin ngài đừng từ chối."
+    },
+    "5497": {
+      "source": "……明白了．我想再與孔明和龐統商量一下．今天已經很晚了，您先去驛館休息吧．",
+      "vi": "… Ta hiểu rồi. Ta muốn bàn thêm với Khổng Minh và Bàng Thống. Hôm nay đã muộn, xin ngài đến dịch quán nghỉ ngơi trước."
+    },
+    "5498": {
+      "source": "謝謝．",
+      "vi": "Đa tạ."
+    },
+    "5500": {
+      "source": "我來帶路吧．",
+      "vi": "Để tôi dẫn đường."
+    },
+    "5506": {
+      "source": "主公，有這等好事，為何不行動呢？張松和法正已經把話說明了，您不認為這是天賜之物嗎？",
+      "vi": "Chủ công, có việc tốt đến thế, sao không hành động? Trương Tùng và Pháp Chính đã nói rõ. Ngài không cho rằng đây là món quà trời ban sao?"
+    },
+    "5507": {
+      "source": "嗯……",
+      "vi": "Ừm…"
+    },
+    "5508": {
+      "source": "荊州經常被外敵窺伺，而益州四面環山，正是與曹操、孫權爭雄的好地方．",
+      "vi": "Kinh Châu luôn bị ngoại địch dòm ngó, còn Ích Châu bốn mặt có núi bao quanh, chính là nơi tốt để tranh hùng với Tào Tháo và Tôn Quyền."
+    },
+    "5509": {
+      "source": "我平生最恨曹操．如果我討伐同宗的劉璋，不就與曹操一樣了嗎？",
+      "vi": "Cả đời ta ghét nhất Tào Tháo. Nếu ta thảo phạt Lưu Chương cùng tông tộc, chẳng phải cũng giống Tào Tháo sao?"
+    },
+    "5510": {
+      "source": "如今亂世，只拘泥於同宗就無法生存下去．您的想法只在太平時代行得通．主公，您應該有復興漢室的大志，如果忘了這一點而拘泥於小節，部下會離您而去的．",
+      "vi": "Nay là loạn thế, chỉ câu nệ đồng tông thì không thể tồn tại. Suy nghĩ ấy của ngài chỉ thích hợp với thời thái bình. Chủ công nên có chí lớn phục hưng Hán thất. Nếu quên điều đó mà câu nệ tiểu tiết, thuộc hạ sẽ rời bỏ ngài."
+    },
+    "5511": {
+      "source": "……你說得有道理，我明白了．我會把這些話牢記於心的．謝謝．",
+      "vi": "… Ngài nói có lý. Ta hiểu rồi. Ta sẽ khắc ghi những lời ấy. Đa tạ."
+    },
+    "5512": {
+      "source": "喔，既然已經下了決心，就集合部下吧．",
+      "vi": "Ồ, đã quyết tâm rồi thì hãy tập hợp thuộc hạ."
+    },
+    "5525": {
+      "source": "人都到齊了嗎？開會了．",
+      "vi": "Mọi người đã đến đủ chưa? Bắt đầu nghị sự."
+    },
+    "5526": {
+      "source": "主公，我來守荊州吧．為此，請把關羽、張飛和趙雲留下．",
+      "vi": "Chủ công, để thần giữ Kinh Châu. Vì thế xin để Quan Vũ, Trương Phi và Triệu Vân ở lại."
+    },
+    "5527": {
+      "source": "好吧．那麼關羽等人留在荊州，伊籍和簡雍也留下．其餘的人跟我去益州．",
+      "vi": "Được. Vậy Quan Vũ và những người ấy ở lại Kinh Châu, Y Tịch và Giản Ung cũng ở lại. Những người còn lại theo ta đến Ích Châu."
+    },
+    "5528": {
+      "source": "是．守衛荊州的任務交給我吧，我等候著好消息．",
+      "vi": "Vâng. Nhiệm vụ trấn giữ Kinh Châu xin giao cho thần. Thần sẽ đợi tin vui."
+    },
+    "5537": {
+      "source": "下決心了嗎？那麼就去雒城吧．劉璋正等著我們呢．今後，我也要為劉備大人效力，還要請您多關照．",
+      "vi": "Đã quyết tâm chưa? Vậy hãy đến Lạc Thành. Lưu Chương đang đợi chúng ta. Từ nay tôi cũng xin phụng sự Lưu Bị đại nhân, mong ngài chỉ giáo."
+    },
+    "5540": {
+      "source": "法正成為部下！",
+      "vi": "Pháp Chính đã gia nhập quân ta!"
+    },
+    "5544": {
+      "source": "那麼我帶路去雒城．",
+      "vi": "Vậy để tôi dẫn đường đến Lạc Thành."
+    },
+    "5561": {
+      "source": "我帶劉備來了．",
+      "vi": "Tôi đã đưa Lưu Bị đến."
+    },
+    "5562": {
+      "source": "啊，劉備，我等你多時了．",
+      "vi": "A, Lưu Bị, ta đã đợi ngươi lâu rồi."
+    },
+    "5565": {
+      "source": "劉備大人，雖然我的部下七嘴八舌，然而我還是相信你的．",
+      "vi": "Lưu Bị đại nhân, tuy thuộc hạ tôi có nhiều lời bàn tán nhưng tôi vẫn tin ngài."
+    },
+    "5566": {
+      "source": "我來了，您就放心吧．張魯那邊，由我去對付．",
+      "vi": "Ta đã đến rồi, ngài cứ yên tâm. Phía Trương Lỗ hãy giao cho ta đối phó."
+    },
+    "5567": {
+      "source": "那太感謝了．那麼，請您去北面的涪城整頓兵馬．",
+      "vi": "Vậy thật đa tạ. Xin ngài đến Phù Thành phía bắc để chỉnh đốn binh mã."
+    },
+    "5582": {
+      "source": "劉備剛到達涪城，他們的密謀就被在成都的劉璋發覺了．",
+      "vi": "Lưu Bị vừa đến Phù Thành thì mật mưu của họ đã bị Lưu Chương ở Thành Đô phát giác."
+    },
+    "5583": {
+      "source": "張松，臨死前你想說什麼？",
+      "vi": "Trương Tùng, trước khi chết ngươi muốn nói gì?"
+    },
+    "5584": {
+      "source": "您為什麼要殺我？",
+      "vi": "Vì sao ngài muốn giết tôi?"
+    },
+    "5585": {
+      "source": "你還在裝傻！你酒後對你哥哥說，你已經把國家獻給了劉備，你哥哥已經將你告發了．你還說不知道！",
+      "vi": "Ngươi còn giả ngốc! Sau khi uống rượu, ngươi nói với anh mình rằng đã dâng quốc gia cho Lưu Bị. Anh ngươi đã tố cáo ngươi rồi. Vậy mà còn nói không biết!"
+    },
+    "5586": {
+      "source": "……！哥哥……你難道看不出我這樣做的理由嗎？",
+      "vi": "…! Đại ca… Chẳng lẽ huynh không hiểu lý do đệ làm như vậy sao?"
+    },
+    "5587": {
+      "source": "來人！把這個叛徒斬首！",
+      "vi": "Người đâu! Chém đầu tên phản bội này!"
+    },
+    "5588": {
+      "source": "是！",
+      "vi": "Vâng!"
+    },
+    "5593": {
+      "source": "你這個叛徒該死！",
+      "vi": "Đồ phản bội, ngươi đáng chết!"
+    },
+    "5594": {
+      "source": "啊……！",
+      "vi": "A…!"
+    },
+    "5608": {
+      "source": "法正得知張松被殺的消息後，立刻向劉備報告．",
+      "vi": "Sau khi biết tin Trương Tùng bị giết, Pháp Chính lập tức báo cho Lưu Bị."
+    },
+    "5609": {
+      "source": "劉備大人，張松被劉璋殺了．",
+      "vi": "Lưu Bị đại nhân, Trương Tùng đã bị Lưu Chương giết."
+    },
+    "5610": {
+      "source": "什麼？這是真的嗎？",
+      "vi": "Cái gì? Chuyện này là thật sao?"
+    },
+    "5611": {
+      "source": "總之，我們的計畫已經暴露了，怎麼辦？",
+      "vi": "Tóm lại, kế hoạch của chúng ta đã bại lộ. Phải làm sao?"
+    },
+    "5612": {
+      "source": "主公，快下決定吧．",
+      "vi": "Chủ công, hãy mau quyết định."
+    },
+    "5616": {
+      "source": "主公，使者來了．",
+      "vi": "Chủ công, sứ giả đã đến."
+    },
+    "5619": {
+      "source": "主公，我從荊州來，帶來了諸葛軍師的話，",
+      "vi": "Chủ công, tôi từ Kinh Châu đến, mang theo lời của quân sư Gia Cát."
+    },
+    "5621": {
+      "source": "孔明捎來的口信說，從星象看，主公不宜出行．\n出征的事要謹慎．",
+      "vi": "Khổng Minh nhắn rằng xét theo tinh tượng, chủ công không nên xuất hành.\nViệc xuất chinh cần hết sức thận trọng."
+    },
+    "5623": {
+      "source": "孔明這麼說，龐統你說該怎麼辦？",
+      "vi": "Khổng Minh nói như vậy, Bàng Thống, ngài nghĩ nên làm thế nào?"
+    },
+    "5624": {
+      "source": "……我卜星象的結果並非不祥，反而是大吉之兆，不必理會這些．現在事已至此，逃回荊州是下策，進攻方為上策．",
+      "vi": "… Kết quả xem tinh tượng của thần chẳng phải điềm dữ mà ngược lại là điềm đại cát, không cần bận tâm. Nay sự việc đã đến nước này, chạy về Kinh Châu là hạ sách, tiến công mới là thượng sách."
+    },
+    "5625": {
+      "source": "可是……",
+      "vi": "Nhưng…"
+    },
+    "5626": {
+      "source": "主公，咱們到這裡來幹什麼？不是來奪取益州的嗎？",
+      "vi": "Chủ công, chúng ta đến đây làm gì? Chẳng phải để đoạt Ích Châu sao?"
+    },
+    "5627": {
+      "source": "嗯，明白了，出征！",
+      "vi": "Ừm, ta hiểu rồi. Xuất chinh!"
+    },
+    "5628": {
+      "source": "您終於下了決心．聽說劉璋軍正在雒城集結．要想攻打下雒城，請主公作好準備．",
+      "vi": "Cuối cùng ngài đã quyết tâm. Nghe nói quân Lưu Chương đang tập kết tại Lạc Thành. Muốn đánh hạ Lạc Thành, xin chủ công chuẩn bị chu đáo."
+    },
+    "5630": {
+      "source": "做好準備了嗎？",
+      "vi": "Đã chuẩn bị xong chưa?"
+    },
+    "5633": {
+      "source": "請編組隊伍．",
+      "vi": "Xin sắp xếp đội ngũ."
+    },
+    "5638": {
+      "source": "那麼向雒城進發．",
+      "vi": "Vậy tiến về Lạc Thành."
+    },
+    "5652": {
+      "source": "沒辦法，只有固守城池了．",
+      "vi": "Không còn cách nào, chỉ có thể cố thủ thành trì."
+    },
+    "5653": {
+      "source": "嗯……敵人固守城池了．",
+      "vi": "Ừm… Quân địch đã cố thủ trong thành rồi."
+    },
+    "5654": {
+      "source": "那就不好攻打了．我軍軍糧所剩無幾，先撤回涪城吧．",
+      "vi": "Vậy sẽ khó đánh. Quân lương của chúng ta chẳng còn bao nhiêu, trước hết hãy rút về Phù Thành."
+    },
+    "5655": {
+      "source": "好吧．撤回涪城．",
+      "vi": "Được. Rút về Phù Thành."
+    },
+    "5656": {
+      "source": "劉備軍暫停進攻雒城．",
+      "vi": "Quân Lưu Bị tạm ngừng tiến đánh Lạc Thành."
+    },
+    "5658": {
+      "source": "獲得黃金１２００！",
+      "vi": "Thu được 1.200 vàng!"
+    },
+    "5660": {
+      "source": "那麼回涪城吧．",
+      "vi": "Vậy hãy về Phù Thành."
+    },
+    "5673": {
+      "source": "主公，副軍師因去陣地視察，因此不能到這裡來了．特向您致歉．",
+      "vi": "Chủ công, phó quân sư đi thị sát trận địa nên không thể đến đây. Ông ấy đặc biệt gửi lời xin lỗi ngài."
+    },
+    "5674": {
+      "source": "是嗎？剛才我嚇了一跳．萬一龐統有個閃失……",
+      "vi": "Vậy sao? Vừa rồi ta giật mình. Vạn nhất Bàng Thống gặp bất trắc…"
+    },
+    "5678": {
+      "source": "龐統怎麼樣了？平安無事吧．",
+      "vi": "Bàng Thống thế nào rồi? Bình an vô sự chứ?"
+    },
+    "5679": {
+      "source": "……遭到張任伏擊，全身中箭身亡……",
+      "vi": "… Bị Trương Nhiệm phục kích, trúng nhiều mũi tên và tử trận…"
+    },
+    "5680": {
+      "source": "什，什麼？劉封，消息確實嗎？",
+      "vi": "Cái… cái gì? Lưu Phong, tin này có chắc chắn không?"
+    },
+    "5681": {
+      "source": "是……",
+      "vi": "Vâng…"
+    },
+    "5682": {
+      "source": "怎麼會這樣！龐統……",
+      "vi": "Sao lại thành ra thế này! Bàng Thống…"
+    },
+    "5684": {
+      "source": "主公，這事最好與孔明商量一下．",
+      "vi": "Chủ công, chuyện này tốt nhất nên bàn với Khổng Minh."
+    },
+    "5685": {
+      "source": "嗯．你說得不錯．那麼關平，你就辛苦一趟吧．",
+      "vi": "Ừm. Ngươi nói không sai. Vậy Quan Bình, làm phiền ngươi đi một chuyến."
+    },
+    "5686": {
+      "source": "好的．我馬上動身．",
+      "vi": "Vâng. Tôi sẽ lập tức lên đường."
+    },
+    "5687": {
+      "source": "嗯……把周倉也帶去吧．",
+      "vi": "Ừm… Hãy đưa cả Chu Thương đi cùng."
+    },
+    "5691": {
+      "source": "是您叫我嗎？",
+      "vi": "Ngài gọi tôi sao?"
+    },
+    "5692": {
+      "source": "嗯．周倉，你和關平一起去趟江陵，請求孔明派遣援軍．",
+      "vi": "Ừm. Chu Thương, ngươi cùng Quan Bình đi Giang Lăng, xin Khổng Minh phái viện quân."
+    },
+    "5693": {
+      "source": "是．我們馬上出發．",
+      "vi": "Vâng. Chúng tôi lập tức xuất phát."
+    },
+    "5694": {
+      "source": "那我們告辭了．",
+      "vi": "Vậy chúng tôi xin cáo từ."
+    },
+    "5714": {
+      "source": "江陵議事廳",
+      "vi": "Nghị sự đường Giang Lăng"
+    },
+    "5715": {
+      "source": "……就是如此這般．軍師，有什麼好主意嗎？",
+      "vi": "… Chuyện là như vậy. Quân sư có cao kiến gì không?"
+    },
+    "5716": {
+      "source": "我立刻派援軍．嗯，關羽．還有關平、周倉留下，守衛荊州．",
+      "vi": "Ta sẽ lập tức phái viện quân. Ừm, Quan Vũ, cả Quan Bình và Chu Thương hãy ở lại trấn giữ Kinh Châu."
+    },
+    "5717": {
+      "source": "知道了．荊州就交給我吧．",
+      "vi": "Hiểu rồi. Kinh Châu cứ giao cho ta."
+    },
+    "5718": {
+      "source": "關羽，他們是你的部下，聽從你的調遣．",
+      "vi": "Quan Vũ, họ là thuộc hạ của ngài, sẽ nghe theo sự điều động của ngài."
+    },
+    "5723": {
+      "source": "我是王甫．聽從關羽將軍的吩咐．",
+      "vi": "Tôi là Vương Phủ. Xin nghe theo mệnh lệnh Quan Vũ tướng quân."
+    },
+    "5726": {
+      "source": "我是廖化．很高興在關羽手下工作．",
+      "vi": "Tôi là Liêu Hóa. Rất vui được làm việc dưới trướng Quan Vũ."
+    },
+    "5729": {
+      "source": "我叫趙累．請多關照．",
+      "vi": "Tôi tên Triệu Lũy. Mong được chỉ giáo."
+    },
+    "5731": {
+      "source": "今後請你們多幫助．",
+      "vi": "Từ nay mong các vị giúp đỡ nhiều."
+    },
+    "5732": {
+      "source": "那麼，張飛、趙雲，你們二人兵分兩路，入川支援主公．",
+      "vi": "Vậy Trương Phi, Triệu Vân, hai người hãy chia quân làm hai đường vào Thục chi viện chủ công."
+    },
+    "5733": {
+      "source": "知道了．",
+      "vi": "Hiểu rồi."
+    },
+    "5734": {
+      "source": "明白了．",
+      "vi": "Đã rõ."
+    },
+    "5735": {
+      "source": "那就盡快做好出征準備，趕快去支援．",
+      "vi": "Vậy hãy mau chuẩn bị xuất chinh, nhanh chóng đi chi viện."
+    },
+    "5755": {
+      "source": "涪城議事廳",
+      "vi": "Nghị sự đường Phù Thành"
+    },
+    "5757": {
+      "source": "報告大人，張飛的援軍到了．",
+      "vi": "Bẩm đại nhân, viện quân của Trương Phi đã đến."
+    },
+    "5758": {
+      "source": "快叫張飛來．",
+      "vi": "Mau gọi Trương Phi đến."
+    },
+    "5759": {
+      "source": "是！",
+      "vi": "Vâng!"
+    },
+    "5762": {
+      "source": "來得真快呀！從荊州到蜀的這一路上都有蜀軍把守吧．",
+      "vi": "Đến nhanh thật đấy! Từ Kinh Châu vào Thục dọc đường đều có quân Thục trấn giữ chứ?"
+    },
+    "5763": {
+      "source": "是呀……哎，主公，張飛到了．",
+      "vi": "Vâng… A, chủ công, Trương Phi tới rồi."
+    },
+    "5768": {
+      "source": "大哥，我來了．",
+      "vi": "Đại ca, đệ đến rồi."
+    },
+    "5769": {
+      "source": "嗯，張飛，你可來了！你後面的人是誰？",
+      "vi": "Ừm, Trương Phi, đệ đã đến rồi! Người phía sau đệ là ai?"
+    },
+    "5770": {
+      "source": "這位是嚴顏，一路上多虧有他給我們帶路．",
+      "vi": "Vị này là Nghiêm Nhan. Dọc đường nhờ có ông ấy dẫn lối cho chúng đệ."
+    },
+    "5771": {
+      "source": "按照軍師的命令，軍師、趙雲和我分三路入川．在途中，我說服了守城的老將軍嚴顏．後來，嚴顏為我軍做嚮導，所以很快就到達了．",
+      "vi": "Theo lệnh quân sư, quân sư, Triệu Vân và đệ chia làm ba đường vào Thục. Trên đường, đệ đã thuyết phục lão tướng giữ thành là Nghiêm Nhan. Sau đó Nghiêm Nhan làm người dẫn đường cho quân ta nên chúng đệ đến rất nhanh."
+    },
+    "5772": {
+      "source": "蒙您給張飛帶路，我劉備特向您道謝．",
+      "vi": "Nhờ ngài dẫn đường cho Trương Phi, Lưu Bị ta đặc biệt xin đa tạ."
+    },
+    "5773": {
+      "source": "不，不敢當．您太客氣了．",
+      "vi": "Không, không dám. Ngài quá khách khí rồi."
+    },
+    "5774": {
+      "source": "今後，請全力支持．",
+      "vi": "Từ nay xin ngài hết lòng giúp đỡ."
+    },
+    "5775": {
+      "source": "那是當然，謝謝您讓我加入．",
+      "vi": "Đương nhiên. Đa tạ ngài đã cho tôi gia nhập."
+    },
+    "5777": {
+      "source": "嚴顏成為部下！",
+      "vi": "Nghiêm Nhan đã gia nhập quân ta!"
+    },
+    "5779": {
+      "source": "劉備主公，益州的武將，也就是我的同仁，也有為益州的前途擔憂的．如果向他們說清楚，我想會有向您投誠的．",
+      "vi": "Thưa chủ công Lưu Bị, trong các võ tướng Ích Châu, tức những đồng liêu của tôi, cũng có người lo lắng cho tiền đồ Ích Châu. Nếu giải thích rõ cho họ, tôi nghĩ sẽ có người quy thuận ngài."
+    },
+    "5780": {
+      "source": "太好了．還要請嚴顏多多協助．",
+      "vi": "Tốt quá! Còn phải nhờ Nghiêm Nhan giúp đỡ nhiều."
+    },
+    "5781": {
+      "source": "是．我雖然歲數大了，但一定會盡全力的．",
+      "vi": "Vâng. Tôi tuy tuổi đã cao nhưng nhất định sẽ tận lực."
+    },
+    "5784": {
+      "source": "那麼出征嗎？",
+      "vi": "Vậy xuất chinh chứ?"
+    },
+    "5787": {
+      "source": "那麼出征嗎？",
+      "vi": "Vậy xuất chinh chứ?"
+    },
+    "5790": {
+      "source": "重編隊伍吧．",
+      "vi": "Hãy sắp xếp lại đội ngũ."
+    },
+    "5791": {
+      "source": "這次一定要攻克雒城，",
+      "vi": "Lần này nhất định phải đánh hạ Lạc Thành!"
+    },
+    "5796": {
+      "source": "雒城就在前面吧．大哥，快走！",
+      "vi": "Lạc Thành ngay phía trước phải không? Đại ca, mau đi!"
+    },
+    "5821": {
+      "source": "好，城內幾乎沒有敵人了．各位，一鼓作氣攻陷雒城！",
+      "vi": "Hay, trong thành gần như không còn quân địch. Chư vị, hãy thừa thắng đánh chiếm Lạc Thành!"
+    },
+    "5822": {
+      "source": "劉備軍占領了雒城．",
+      "vi": "Quân Lưu Bị đã chiếm Lạc Thành."
+    },
+    "5825": {
+      "source": "繳獲了１２００黃金！",
+      "vi": "Tịch thu được 1.200 vàng!"
+    },
+    "5828": {
+      "source": "主公，該進雒城了．",
+      "vi": "Chủ công, đã đến lúc vào Lạc Thành."
+    },
+    "5852": {
+      "source": "成都宮殿",
+      "vi": "Cung điện Thành Đô"
+    },
+    "5854": {
+      "source": "報告！我軍在雒城吃了大敗仗，主要將領全部陣亡！",
+      "vi": "Báo cáo! Quân ta đại bại ở Lạc Thành, các tướng lĩnh chủ chốt đều đã tử trận!"
+    },
+    "5855": {
+      "source": "什麼！我沒有將軍了，怎麼辦才好呢？",
+      "vi": "Cái gì! Ta chẳng còn tướng quân nào, phải làm sao đây?"
+    },
+    "5856": {
+      "source": "當初，我苦勸您不要讓劉備入川，您不聽．現在……",
+      "vi": "Ban đầu thần đã hết lời khuyên ngài đừng để Lưu Bị vào Thục, ngài không nghe. Nay…"
+    },
+    "5857": {
+      "source": "唉……該怎麼辦呢……",
+      "vi": "Ôi… Phải làm sao đây…"
+    },
+    "5858": {
+      "source": "現在只有求助於張魯，請他派兵，進攻劉備的後方．",
+      "vi": "Bây giờ chỉ có thể cầu cứu Trương Lỗ, xin ông ta phái quân đánh vào hậu phương của Lưu Bị."
+    },
+    "5859": {
+      "source": "可是我與張魯有世仇，他會答應嗎？",
+      "vi": "Nhưng ta và Trương Lỗ có mối thù truyền kiếp, ông ta sẽ đồng ý sao?"
+    },
+    "5860": {
+      "source": "所以只有提出，如果張魯把劉備打敗，把蜀的一半割讓給他．這樣的話，張魯不會不派兵吧．",
+      "vi": "Vì thế chỉ có thể đề nghị rằng nếu Trương Lỗ đánh bại Lưu Bị, ta sẽ cắt nhường cho ông ta một nửa đất Thục. Như vậy Trương Lỗ sẽ không từ chối phái quân."
+    },
+    "5861": {
+      "source": "唉，也只有如此了．快派人去！喂，你快去吧！",
+      "vi": "Ôi, cũng chỉ còn cách ấy. Mau phái người đi! Này, ngươi mau đi đi!"
+    },
+    "5862": {
+      "source": "是．",
+      "vi": "Vâng."
+    },
+    "5874": {
+      "source": "漢中議事廳",
+      "vi": "Nghị sự đường Hán Trung"
+    },
+    "5875": {
+      "source": "……就是這樣，請張魯大人一定要同意．",
+      "vi": "… Sự việc là như vậy. Xin Trương Lỗ đại nhân nhất định đồng ý."
+    },
+    "5876": {
+      "source": "我明白了．我要考慮一下，你先去休息吧．",
+      "vi": "Ta hiểu rồi. Ta cần suy nghĩ một chút, ngươi hãy đi nghỉ trước."
+    },
+    "5877": {
+      "source": "好的．",
+      "vi": "Vâng."
+    },
+    "5880": {
+      "source": "怎麼辦？對劉璋採取什麼態度？",
+      "vi": "Phải làm sao? Nên có thái độ thế nào đối với Lưu Chương?"
+    },
+    "5881": {
+      "source": "以前與我們打仗的事，您難道忘了嗎？",
+      "vi": "Chuyện trước kia ông ta giao chiến với chúng ta, chẳng lẽ ngài đã quên sao?"
+    },
+    "5882": {
+      "source": "嗯．如果讓劉璋和劉備互相爭鬥，那就再好不過了．",
+      "vi": "Ừm. Nếu để Lưu Chương và Lưu Bị tranh đấu lẫn nhau thì không còn gì tốt hơn."
+    },
+    "5883": {
+      "source": "是啊……",
+      "vi": "Phải đấy…"
+    },
+    "5886": {
+      "source": "張魯大人，聽說劉璋派人請求援軍是嗎？",
+      "vi": "Trương Lỗ đại nhân, nghe nói Lưu Chương phái người đến cầu viện quân phải không?"
+    },
+    "5887": {
+      "source": "不錯．我們正在考慮如何答覆．",
+      "vi": "Không sai. Chúng ta đang suy nghĩ cách trả lời."
+    },
+    "5888": {
+      "source": "如果出兵的話，請一定帶我一起上陣．\n遭曹操所敗投奔到此的我，受到這麼週到的照顧，因此我要報恩．",
+      "vi": "Nếu xuất binh, xin nhất định cho tôi cùng ra trận.\nTôi bị Tào Tháo đánh bại, chạy đến đây nương nhờ, được ngài chăm lo chu đáo như vậy nên muốn báo ân."
+    },
+    "5889": {
+      "source": "嗯……有馬超就放心了．好吧，我決定出兵！馬超，看你的了！",
+      "vi": "Ừm… Có Mã Siêu thì ta yên tâm rồi. Được, ta quyết định xuất binh! Mã Siêu, trông cậy vào ngươi!"
+    },
+    "5890": {
+      "source": "噢，太謝謝了．",
+      "vi": "Ồ, thật đa tạ ngài."
+    },
+    "5894": {
+      "source": "好！那麼，向蜀國邊境上的葭萌關進發！",
+      "vi": "Hay! Vậy tiến về Gia Manh Quan ở biên giới nước Thục!"
+    },
+    "5909": {
+      "source": "雒議事廳",
+      "vi": "Nghị sự đường Lạc Thành"
+    },
+    "5910": {
+      "source": "主公，祝賀您攻取雒城．使者來了．",
+      "vi": "Chủ công, xin chúc mừng ngài đã lấy được Lạc Thành. Sứ giả đã đến."
+    },
+    "5914": {
+      "source": "主公，大事不好！益州北邊的漢中張魯，發兵攻打我們．",
+      "vi": "Chủ công, không hay rồi! Trương Lỗ ở Hán Trung phía bắc Ích Châu đã phát binh tiến đánh chúng ta."
+    },
+    "5915": {
+      "source": "什麼！",
+      "vi": "Cái gì!"
+    },
+    "5916": {
+      "source": "在張魯軍中，還有曾敗於曹操的西涼馬超．敵人已經開始攻打雒城北面的葭萌關！",
+      "vi": "Trong quân Trương Lỗ còn có Mã Siêu xứ Tây Lương, người từng thua Tào Tháo. Quân địch đã bắt đầu đánh Gia Manh Quan ở phía bắc Lạc Thành!"
+    },
+    "5917": {
+      "source": "聽說馬超在與曹操作戰時勢均力敵，是員勇將．",
+      "vi": "Nghe nói khi giao chiến với Tào Tháo, Mã Siêu từng ngang tài ngang sức với ông ta, quả là một dũng tướng."
+    },
+    "5918": {
+      "source": "是的．主公，怎麼辦？",
+      "vi": "Vâng. Chủ công, phải làm sao?"
+    },
+    "5920": {
+      "source": "這是劉璋的策略．劉璋想讓張魯插入我背後，形成對我軍的夾擊．而且，有馬超在，對我軍是個威脅．因此必須迎擊張魯．",
+      "vi": "Đây là kế của Lưu Chương. Lưu Chương muốn để Trương Lỗ đánh vào sau lưng ta, tạo thế giáp công. Hơn nữa có Mã Siêu, đây là một mối đe dọa đối với quân ta. Vì vậy nhất định phải nghênh chiến Trương Lỗ."
+    },
+    "5921": {
+      "source": "孔明，馬超真的這麼厲害嗎？",
+      "vi": "Khổng Minh, Mã Siêu thật sự lợi hại đến thế sao?"
+    },
+    "5922": {
+      "source": "是的．聽說曹操曾被馬超殺得割鬚棄袍，咱們不能小看他．",
+      "vi": "Vâng. Nghe nói Tào Tháo từng bị Mã Siêu đánh đến mức phải cắt râu, vứt áo. Chúng ta không thể xem thường ông ấy."
+    },
+    "5923": {
+      "source": "嗯……那就派援軍吧．可是，讓誰在這裡抗拒劉璋呢？",
+      "vi": "Ừm… Vậy hãy phái viện quân. Nhưng để ai ở đây chống Lưu Chương?"
+    },
+    "5924": {
+      "source": "那麼我留守在這裡吧．請主公親自率兵，對付張魯．請做好出征的準備．",
+      "vi": "Vậy thần xin ở lại trấn giữ nơi này. Xin chủ công đích thân dẫn binh đối phó Trương Lỗ. Hãy chuẩn bị xuất chinh."
+    },
+    "5927": {
+      "source": "主公，準備好了嗎？",
+      "vi": "Chủ công, đã chuẩn bị xong chưa?"
+    },
+    "5930": {
+      "source": "那麼，早點出發吧．",
+      "vi": "Vậy hãy xuất phát sớm."
+    },
+    "5935": {
+      "source": "據說敵人在葭萌關．那麼趕快出發吧．",
+      "vi": "Nghe nói địch đang ở Gia Manh Quan. Vậy mau xuất phát thôi."
+    },
+    "5944": {
+      "source": "沒打贏，收兵吧！",
+      "vi": "Không thắng được, thu binh thôi!"
+    },
+    "5952": {
+      "source": "張魯軍退卻．",
+      "vi": "Quân Trương Lỗ đã rút lui."
+    },
+    "5955": {
+      "source": "得到了１２００黃金．",
+      "vi": "Nhận được 1.200 vàng."
+    },
+    "5967": {
+      "source": "主公，您辛苦了．",
+      "vi": "Chủ công đã vất vả rồi."
+    },
+    "5968": {
+      "source": "嗯？這不是孔明嗎？你怎麼來了？",
+      "vi": "Hử? Đây chẳng phải Khổng Minh sao? Sao ngài lại đến đây?"
+    },
+    "5969": {
+      "source": "我不放心戰況，因此趕到這裡，想商量一下馬超的事．",
+      "vi": "Thần không yên tâm về chiến cuộc nên đến đây, muốn bàn một chút chuyện Mã Siêu."
+    },
+    "5971": {
+      "source": "聽說馬超是一員虎將．",
+      "vi": "Nghe nói Mã Siêu là một hổ tướng."
+    },
+    "5972": {
+      "source": "是呀．成為敵手真可惜．",
+      "vi": "Phải đấy. Trở thành địch thủ thật đáng tiếc."
+    },
+    "5973": {
+      "source": "那麼，我去說服他投降．",
+      "vi": "Vậy thần sẽ đi thuyết phục ông ấy đầu hàng."
+    },
+    "5974": {
+      "source": "真的！行得通嗎？",
+      "vi": "Thật sao! Có thể làm được không?"
+    },
+    "5975": {
+      "source": "我想可以．馬超雖被張魯收留，但是得不到信任，如果我們利用這一點……",
+      "vi": "Thần nghĩ có thể. Mã Siêu tuy được Trương Lỗ thu nhận nhưng không được tin tưởng. Nếu chúng ta tận dụng điểm ấy…"
+    },
+    "5976": {
+      "source": "我明白了．孔明，祝你成功！",
+      "vi": "Ta hiểu rồi. Khổng Minh, chúc ngài thành công!"
+    },
+    "5979": {
+      "source": "諸葛亮看清了馬超只是被作為工具來使用的事實，著手說服馬超．\n起初馬超不願投降，可是，當說到真正的敵人是曹操時，他心動了．馬超決定跟隨劉備．",
+      "vi": "Gia Cát Lượng nhìn rõ sự thật rằng Mã Siêu chỉ đang bị lợi dụng như một công cụ, liền bắt tay thuyết phục ông.\nBan đầu Mã Siêu không muốn đầu hàng, nhưng khi nói đến kẻ địch thực sự là Tào Tháo, ông đã động lòng. Mã Siêu quyết định đi theo Lưu Bị."
+    },
+    "5991": {
+      "source": "主公，馬超來投降了．馬超，請進．",
+      "vi": "Chủ công, Mã Siêu đến quy hàng rồi. Mã Siêu, mời vào."
+    },
+    "5996": {
+      "source": "我是馬超．我馬超和旁邊的馬岱，願意一起投效您，劉備．",
+      "vi": "Tôi là Mã Siêu. Mã Siêu tôi và Mã Đại bên cạnh nguyện cùng đầu quân cho ngài, Lưu Bị."
+    },
+    "5999": {
+      "source": "歡迎你，馬超．",
+      "vi": "Hoan nghênh ngươi, Mã Siêu."
+    },
+    "6000": {
+      "source": "您能原諒曾與您交戰的我，真是太感謝了．",
+      "vi": "Ngài có thể tha thứ cho tôi, người từng giao chiến với ngài, thật vô cùng cảm kích."
+    },
+    "6001": {
+      "source": "沒什麼，都是過去的事了．不過今後你可要立功．",
+      "vi": "Không có gì, đều là chuyện đã qua. Nhưng từ nay ngươi phải lập công đấy."
+    },
+    "6002": {
+      "source": "今後請多關照我和馬岱．",
+      "vi": "Từ nay xin ngài quan tâm đến tôi và Mã Đại."
+    },
+    "6004": {
+      "source": "馬超和馬岱成為部下！",
+      "vi": "Mã Siêu và Mã Đại đã gia nhập quân ta!"
+    },
+    "6007": {
+      "source": "劉備主公，我願意去說服劉璋，作為歸順的見面禮．",
+      "vi": "Thưa chủ công Lưu Bị, tôi nguyện đi thuyết phục Lưu Chương, coi như lễ ra mắt khi quy thuận."
+    },
+    "6008": {
+      "source": "勸說劉璋？",
+      "vi": "Khuyên Lưu Chương sao?"
+    },
+    "6009": {
+      "source": "是的，就交給我吧．\n張魯也已經撤回漢中，劉璋已失去得力部下，我想一定能說服他．",
+      "vi": "Vâng, xin giao việc ấy cho tôi.\nTrương Lỗ đã rút về Hán Trung, Lưu Chương cũng đã mất những thuộc hạ đắc lực. Tôi nghĩ nhất định có thể thuyết phục ông ta."
+    },
+    "6011": {
+      "source": "孔明，你怎麼看？",
+      "vi": "Khổng Minh, ngài thấy thế nào?"
+    },
+    "6012": {
+      "source": "馬超說的不錯，現在可以使劉璋不戰而降．不過，你要是想用武力征服他，也是可行的．",
+      "vi": "Mã Siêu nói không sai. Nay có thể khiến Lưu Chương không đánh mà hàng. Tuy nhiên, nếu chủ công muốn dùng vũ lực chinh phục ông ta thì cũng khả thi."
+    },
+    "6013": {
+      "source": "嗯……那怎麼辦呢？",
+      "vi": "Ừm… Vậy phải làm sao đây?"
+    },
+    "6015": {
+      "source": "下決心了嗎？",
+      "vi": "Đã quyết định chưa?"
+    },
+    "6020": {
+      "source": "啊！能得到批准，太感謝了．那我們就去成都了．馬岱，走吧．",
+      "vi": "A! Được ngài chấp thuận, thật vô cùng cảm kích. Vậy chúng tôi đi Thành Đô đây. Mã Đại, đi thôi."
+    },
+    "6021": {
+      "source": "是．",
+      "vi": "Vâng."
+    },
+    "6030": {
+      "source": "那麼主公，我們回雒城吧．",
+      "vi": "Vậy chủ công, chúng ta hãy về Lạc Thành."
+    },
+    "6033": {
+      "source": "馬超去說服劉璋．\n劉璋已經既無戰鬥力，也無得力部下．\n劉璋為了避免流血，接受了馬超的勸降．",
+      "vi": "Mã Siêu đi thuyết phục Lưu Chương.\nLưu Chương lúc này vừa không còn sức chiến đấu, vừa không có thuộc hạ đắc lực.\nĐể tránh đổ máu, Lưu Chương chấp nhận lời khuyên hàng của Mã Siêu."
+    },
+    "6043": {
+      "source": "劉備主公，恭喜你！劉璋同意投降．",
+      "vi": "Thưa chủ công Lưu Bị, xin chúc mừng! Lưu Chương đã đồng ý đầu hàng."
+    },
+    "6044": {
+      "source": "啊！太好了．",
+      "vi": "A! Tốt quá!"
+    },
+    "6045": {
+      "source": "這是劉璋歸降的證據，我帶了過來，請收下吧．",
+      "vi": "Đây là tín vật chứng minh Lưu Chương quy hàng. Tôi đã mang đến, xin ngài nhận lấy."
+    },
+    "6047": {
+      "source": "劉璋現在正在成都等候您，請速去成都．",
+      "vi": "Lưu Chương hiện đang đợi ngài tại Thành Đô. Xin ngài mau đến Thành Đô."
+    },
+    "6048": {
+      "source": "馬超，謝謝你．那麼主公，快去成都吧．",
+      "vi": "Mã Siêu, đa tạ ngươi. Vậy chủ công, mau đến Thành Đô thôi."
+    },
+    "6052": {
+      "source": "劉璋在成都等候，快點走吧．",
+      "vi": "Lưu Chương đang đợi tại Thành Đô, mau đi thôi."
+    },
+    "6057": {
+      "source": "是嗎……那我願意為您在沙場上建立功勳．",
+      "vi": "Vậy sao… Vậy tôi nguyện lập công trên sa trường cho ngài."
+    },
+    "6058": {
+      "source": "據說劉璋據守成都．做好出征準備．",
+      "vi": "Nghe nói Lưu Chương đang cố thủ Thành Đô. Hãy chuẩn bị xuất chinh."
+    },
+    "6059": {
+      "source": "好．那麼大哥，我們先去做準備了．",
+      "vi": "Được. Vậy đại ca, chúng đệ đi chuẩn bị trước."
+    },
+    "6060": {
+      "source": "不必在這裡做準備，去涪城吧．",
+      "vi": "Không cần chuẩn bị ở đây, hãy đến Phù Thành."
+    },
+    "6069": {
+      "source": "涪城議事廳",
+      "vi": "Nghị sự đường Phù Thành"
+    },
+    "6070": {
+      "source": "主公，其他武將已經整裝待發，請您也做好準備．",
+      "vi": "Chủ công, các võ tướng khác đã chỉnh tề chờ xuất phát. Xin ngài cũng chuẩn bị chu đáo."
+    },
+    "6073": {
+      "source": "準備好了嗎？",
+      "vi": "Đã chuẩn bị xong chưa?"
+    },
+    "6076": {
+      "source": "出征．",
+      "vi": "Xuất chinh."
+    },
+    "6080": {
+      "source": "成都是在南方的大城市．向成都進發吧．",
+      "vi": "Thành Đô là một đô thành lớn ở phía nam. Hãy tiến về Thành Đô."
+    },
+    "6110": {
+      "source": "唉……益州的武將和民眾都已經離開我了嗎？沒辦法，投降吧……",
+      "vi": "Ôi… Võ tướng và bách tính Ích Châu đều đã rời bỏ ta rồi sao? Không còn cách nào, đầu hàng thôi…"
+    },
+    "6111": {
+      "source": "劉璋投降了，劉備軍占領了成都．",
+      "vi": "Lưu Chương đã đầu hàng, quân Lưu Bị chiếm Thành Đô."
+    },
+    "6112": {
+      "source": "得到了１２００黃金！",
+      "vi": "Nhận được 1.200 vàng!"
+    },
+    "6113": {
+      "source": "那麼，就進成都吧．",
+      "vi": "Vậy hãy vào Thành Đô."
+    },
+    "6133": {
+      "source": "成都宮殿",
+      "vi": "Cung điện Thành Đô"
+    },
+    "6135": {
+      "source": "那麼，這是統治益州的證物印綬，請收下它吧．",
+      "vi": "Vậy đây là ấn thụ, tín vật cai trị Ích Châu, xin ngài nhận lấy."
+    },
+    "6136": {
+      "source": "嗯……，劉璋，我這樣做是為了與曹操鬥爭到底，恢復漢朝威嚴，我希望你能了解我．",
+      "vi": "Ừm… Lưu Chương, ta làm vậy là để đấu tranh với Tào Tháo đến cùng, khôi phục uy nghi nhà Hán. Mong ngài hiểu cho ta."
+    },
+    "6137": {
+      "source": "我很了解．",
+      "vi": "Tôi rất hiểu."
+    },
+    "6138": {
+      "source": "那麼，劉璋，我已經在荊州為你準備了住處，請到那裡去住吧．",
+      "vi": "Vậy Lưu Chương, ta đã chuẩn bị chỗ ở cho ngài tại Kinh Châu. Xin ngài đến đó sinh sống."
+    },
+    "6139": {
+      "source": "好的．",
+      "vi": "Được."
+    },
+    "6142": {
+      "source": "那麼今後益州由我劉備治理．諸位，你們要更加努力把國家建設好！",
+      "vi": "Vậy từ nay Ích Châu sẽ do Lưu Bị ta cai trị. Chư vị, hãy càng ra sức xây dựng đất nước!"
+    },
+    "6143": {
+      "source": "於是，劉備占領了益州．\n劉備占領益州和荊州後，進而圖謀中原，再展鴻圖．",
+      "vi": "Như vậy, Lưu Bị đã chiếm được Ích Châu.\nSau khi có Ích Châu và Kinh Châu, Lưu Bị tiến thêm một bước, mưu đồ Trung Nguyên để triển khai hùng đồ."
     }
   },
   "room:c0_s0_story4:2": {
@@ -15411,6 +16419,16 @@
     "0": {
       "source": "有這麼能幹的人，就沒什麼可擔心的了．",
       "vi": "Có người tài giỏi như thế thì chẳng còn gì phải lo lắng nữa."
+    }
+  },
+  "campaign:yingjiezhuan:choice:6018": {
+    "0": {
+      "source": "交給馬超辦",
+      "vi": "Giao cho Mã Siêu lo liệu"
+    },
+    "1": {
+      "source": "不交給馬超辦",
+      "vi": "Không giao cho Mã Siêu"
     }
   }
 }

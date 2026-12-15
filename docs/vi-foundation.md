@@ -120,3 +120,6 @@ The CP08B production-offline screenshot revealed that the runtime table and extr
 
 ## CP11B — Jingzhou dispute and Phoenix Chick
 - All 362 c3_s1 records localized (221 campaign/choices, 80 battle scenes, 61 room conversations), including repeated Lu Su dialogue, Gong'an battle branches, optional Jiang Wan/Fei Yi recruitment and Pang Tong's county magistrate scene. Original mixed Chinese/Korean choice labels retained as source guards; Vietnamese labels follow their original destinations. Added strict c3_s1 gate.
+
+## CP11C — Yi Province campaign sequence
+- Localized the 254 native c3_s2 campaign/choice records: Zhang Song and Fa Zheng, entering Shu, Pang Tong's death, reinforcement, Ma Chao and Ma Dai recruitment, Chengdu surrender/battle choice, and succession. Battle scenes and room conversations still require the remainder of this section; strict section gate deferred until then.
