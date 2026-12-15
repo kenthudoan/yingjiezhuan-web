@@ -10,3 +10,8 @@ export function storyText(locale: Locale, scope: string, step: number, source: s
   const entry = catalog[scope]?.[String(step)];
   return entry?.source === source ? entry.vi : source;
 }
+
+/** Presentation-only reference. Keep canonical source and identity until a text node
+ * is rendered so locale refresh never has to reverse a translated sentence. */
+export interface StoryTextRef { readonly scope: string; readonly step: number; readonly source: string }
+export const storyRef = (scope: string, step: number, source: string): StoryTextRef => ({ scope, step, source });

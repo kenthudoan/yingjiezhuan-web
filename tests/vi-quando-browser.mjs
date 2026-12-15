@@ -82,6 +82,21 @@ try {
   assert.equal(await roomButton().textContent(),'Nói chuyện với Viên Thiệu');
   const baima=['Phải, người đó là Quan Vũ!','Không, người đó không phải Quan Vũ.'];
   await openChoice(2663,baima);
+  // Switch the live display through the actual locale API, without advancing
+  // the interpreter or rebuilding the choice controls.
+  const choiceBefore=await story();
+  const changeLocale=async value=>page.evaluate(async value=>{
+    const {setScript,refreshScript}=await import('/src/zh.ts');
+    setScript(value);refreshScript();
+  },value);
+  await changeLocale('hant');
+  assert.deepEqual(await choices().allTextContents(),['是，那人是關羽！','不，那人不是關羽．']);
+  await changeLocale('hans');
+  assert.deepEqual(await choices().allTextContents(),['是，那人是关羽！','不，那人不是关羽．']);
+  await changeLocale('vi');
+  assert.deepEqual(await choices().allTextContents(),baima);
+  assert.deepEqual(await story(),choiceBefore);
+  assert.deepEqual(await choices().evaluateAll(els=>els.map(el=>el.dataset.i)),['0','1']);
   await page.screenshot({path:shots+'/baima-choice.png'});
   await choices().nth(1).click();
   await until('room','c2_s0_story2:b2g2');

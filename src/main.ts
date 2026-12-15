@@ -34,10 +34,13 @@ import {
   BATTLE_HP_PLACEMENT_KEY, battleHpPlacement, DEFAULT_BATTLE_HP_PLACEMENT,
 } from './battle-display';
 import { checkScript, currentStep, nextStep, restoreStoryPosition, startStory, testFlag, type Shown, type Story, type StoryApi, type Step } from './story';
-import { currentLocale, currentScript, initScript, refreshScript, scriptLabel, setScript, toggleScript } from './zh';
+import { bindStoryText, currentLocale, currentScript, initScript, refreshScript, scriptLabel, setScript, toggleScript } from './zh';
 import { sourceText } from './i18n/catalog';
-import { storyText } from './i18n/story-localization';
-const localizedStory = (scope: string, pc: number, text: string) => storyText(currentLocale(), scope, pc, text);
+import { storyRef, type StoryTextRef } from './i18n/story-localization';
+type DisplayText = string | StoryTextRef;
+const localizedStory = storyRef;
+const displaySource = (text: DisplayText): string => typeof text === 'string' ? text : text.source;
+const bindDisplayText = (el: Element, text: DisplayText) => { if (typeof text !== 'string') bindStoryText(el, text); };
 import { compileStory } from './story-source';
 import { makeSaveArchive, parseSaveArchive } from './save-archive';
 import { decryptSaveText, encryptSaveText, EncryptedSaveStorage, isEncryptedSaveText } from './save-crypto';
@@ -507,14 +510,39 @@ async function clash(ev: Extract<Ev, { t: 'hit' }>) {
 
 // ---------------------------------------------------------------- 对话与询问 ----
 /** 对话框。who 为空是旁白；给了 options 就得点其中一项，返回它的序号，没给就点任意处继续。 */
-function talk(who: string, text: string, options: string[] = [], face = '', esc_ = options.length ? -1 : 0): Promise<number> {
+function syncTalkLocale() {
   const el = $('talk');
-  el.innerHTML = (who ? `<div class="face" style="${faceStyle(face)}"></div>` : '') + `<div>${who ? `<h3>${esc(who)}</h3>` : ''}<p>${esc(text)}</p>` +
-    (options.length ? `<div class="ask">${options.map((o, i) => `<button class="btn" data-i="${i}">${esc(o)}</button>`).join('')}</div>` : currentLocale() === 'vi-VN' ? '<button class="btn talk-next" data-i="0">繼續</button>' : '') + '</div>';
+  if (el.hidden) return;
+  const vi = currentLocale() === 'vi-VN';
+  const next = el.querySelector('.talk-next');
+  if (vi) {
+    el.tabIndex = 0;
+    el.setAttribute('aria-label','對話');
+    if (!el.querySelector('.ask') && !next) {
+      const button = document.createElement('button');
+      button.className = 'btn talk-next';
+      button.dataset.i = '0';
+      button.textContent = '繼續';
+      el.lastElementChild?.append(button);
+    }
+  } else {
+    next?.remove();
+    el.removeAttribute('tabindex');
+    el.removeAttribute('aria-label');
+  }
+}
+document.addEventListener('yjz:locale-changed', syncTalkLocale);
+function talk(who: string, text: DisplayText, options: DisplayText[] = [], face = '', esc_ = options.length ? -1 : 0): Promise<number> {
+  const el = $('talk');
+  el.innerHTML = (who ? `<div class="face" style="${faceStyle(face)}"></div>` : '') + `<div>${who ? `<h3>${esc(who)}</h3>` : ''}<p>${esc(displaySource(text))}</p>` +
+    (options.length ? `<div class="ask">${options.map((o, i) => `<button class="btn" data-i="${i}">${esc(displaySource(o))}</button>`).join('')}</div>` : '') + '</div>';
+  bindDisplayText(el.querySelector('p')!, text);
+  el.querySelectorAll('.ask button').forEach((button, i) => bindDisplayText(button, options[i]));
   el.hidden = false;
   el.scrollTop = 0;
   onEsc = esc_;
-  if (currentLocale() === 'vi-VN') { el.tabIndex = 0; el.setAttribute('aria-label','對話'); el.focus({ preventScroll: true }); }
+  syncTalkLocale();
+  if (currentLocale() === 'vi-VN') el.focus({ preventScroll: true });
   else (el.querySelector('button') as HTMLElement | null)?.focus();
   return new Promise((done) => {
     answer = (i) => ((answer = null), (el.hidden = true), done(i));
@@ -533,7 +561,7 @@ $('talk').addEventListener('click', (e) => {
   if (aside) return; // 点人问话时，这一下只用来翻那一句
   const btn = (e.target as HTMLElement).closest('button');
   if ($('talk').querySelector('.ask') && !btn) return; // 有选项时必须点按钮
-  if (!btn) { playSfx('cursor', 0.55); advanceTalk(); }
+  if (!btn || btn.classList.contains('talk-next')) { playSfx('cursor', 0.55); advanceTalk(); }
   else answer?.(Number(btn.dataset.i ?? 0));
 });
 // 整屏点击转给当前对白，捕获阶段拦住后面的场景人物和按钮。
@@ -544,7 +572,7 @@ document.addEventListener('click', (e) => {
   e.stopPropagation();
   el.click();
 }, true);
-const say = (who: string, text: string) => {
+const say = (who: string, text: DisplayText) => {
   speaking = nameOf(who);
   spotSpeaker();
   return talk(speaking, text, [], faceOf(who) ?? '');
@@ -3031,14 +3059,15 @@ function showResult() {
     '<button class="btn" data-go="report">战报</button>' +
     (t.won ? '' : '<button class="btn" data-go="title">回標題</button>') + '</div>', true, 'result');
 }
-function showEnding(text: string) {
+function showEnding(text: DisplayText) {
   mode = 'over';
   hideStoryFrame();
   playBgm('ending');
   screen(
-    `<h1>${esc(TITLE)} 完</h1><p class="sub">${esc(text || '全劇終。')}</p>` +
+    `<h1>${esc(TITLE)} 完</h1><p class="sub">${esc(displaySource(text) || '全劇終。')}</p>` +
     `<p>歷時 ${story.gold} 金軍資，${story.party.length} 名武將。</p>` +
     '<div class="row"><button class="btn" data-go="title">回到標題</button></div>');
+  if (displaySource(text)) bindDisplayText($('screen').querySelector('.sub')!, text);
 }
 
 /** 开始一场战斗：d 为读档数据；null 表示新开流程当前停着的那一关，带上此前的成长与布阵。 */

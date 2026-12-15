@@ -103,3 +103,7 @@ The CP08B production-offline screenshot revealed that the runtime table and extr
 
 ## CP10C — Tào Tháo nam chinh and Xích Bích
 - 334 new source-guarded records (189 main narrative/choices, 91 battle scene text, 54 room records); original Bác Vọng/Tân Dã, Tương Dương/Giang Hạ, civilian evacuation, Trường Bản and Xích Bích narrative. All four chapter-two sections are now strict CI inventory gates. Source line 4098 reverses the two heirs compared to the surrounding dialogue; the literal translation is retained and flagged for editorial review, with no change to succession logic.
+
+## CP10D — reversible runtime story presentation
+- Preserve canonical source identity on rendered text nodes for campaign, room dialogue, choices, battle drama and ending. Locale refresh now resolves the same semantic reference instead of losing the source by pre-translating; no data, flag, choice or save mutation.
+- Vietnamese continuation button uses the same scroll-first action as click/keyboard; synchronize the existing locale-specific control and focus metadata on a locale change without rebuilding active choice buttons. Browser regression verifies original traditional/simplified/Vietnamese labels and unchanged choice indices and story state.
