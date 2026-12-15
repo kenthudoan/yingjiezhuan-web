@@ -1306,7 +1306,7 @@ function camp(step: Extract<Shown, { t: 'camp' }>, returnToRoom = false, shopOnl
     const o = officers[id];
     const out = story.deploy.includes(id);
     const locked = required.includes(id);
-    return `<div class="row${pick === id ? ' on' : ''}"><button class="btn name" data-pick="${id}">` +
+    return `<div class="row${pick === id ? ' on' : ''}"><button class="btn name" data-pick="${id}" aria-pressed="${pick === id}">` +
       `<b>${esc(o.name)}</b><span>Lv${story.roster[id]?.level ?? o.level}　${TB.classNames[clsOf(id)]}</span>` +
       `${shopOnly ? '' : `<i>${out ? '出陣' : '待命'}${locked ? '（必須）' : ''}</i>`}</button>` +
       (shopOnly ? '' : `<button class="btn tog" data-toggle="${id}"${locked || forbidden.includes(id) ? ' disabled' : ''}>${out ? '待命' : '出陣'}</button>`) + '</div>';
@@ -1356,8 +1356,13 @@ function camp(step: Extract<Shown, { t: 'camp' }>, returnToRoom = false, shopOnl
   const render = () => {
     party = story.party.filter((id) => officers[id]);
     // 真正滚动的是营地卡片，重建卡片前保存位置。
-    const campScroller = () => el.querySelector<HTMLElement>(currentLocale() === 'vi-VN' && !touchLayout.matches ? '.camp-cols' : '.camp');
-    const top = campScroller()?.scrollTop ?? 0;
+    const campScrollers = () => [...el.querySelectorAll<HTMLElement>('.camp,.camp-cols,.camp-cols > section')];
+    const scrollPositions = campScrollers().map(panel => panel.scrollTop);
+    const focused = document.activeElement;
+    const focusKey = focused instanceof HTMLElement && el.contains(focused)
+      ? ['go','pick','toggle','buy','bag','drop','up'].find(key => focused.dataset[key] !== undefined)
+      : undefined;
+    const focusValue = focusKey && focused instanceof HTMLElement ? focused.dataset[focusKey] : undefined;
     const open = [...el.querySelectorAll('.camp-report[open]')].map(panel => panel.id);
     const action = el.querySelector<HTMLButtonElement>('.camp-lineup button:focus')?.dataset.go;
     el.className = '';
@@ -1371,9 +1376,10 @@ function camp(step: Extract<Shown, { t: 'camp' }>, returnToRoom = false, shopOnl
     el.hidden = false;
     for (const id of open) el.querySelector(`#${id}`)?.setAttribute('open', '');
     if (currentLocale() === 'vi-VN') fit();
-    const scroller = campScroller();
-    if (scroller) scroller.scrollTop = top;
-    el.querySelector<HTMLElement>(`[data-go="${action ?? 'camp-go'}"]`)?.focus({ preventScroll: true });
+    campScrollers().forEach((panel,i) => { panel.scrollTop = scrollPositions[i] ?? 0; });
+    const restoredFocus = currentLocale() === 'vi-VN' && focusKey && focusValue !== undefined
+      ? el.querySelector<HTMLElement>(`[data-${focusKey}="${CSS.escape(focusValue)}"]`) : null;
+    (restoredFocus ?? el.querySelector<HTMLElement>(`[data-go="${action ?? 'camp-go'}"]`))?.focus({ preventScroll: true });
   };
   render();
   uiRefresh = render; // 修改器改军资 / 等级 / 兵种后，营地跟着重画
@@ -2164,11 +2170,11 @@ function renderSaveList() {
       `<span class="slot-info" id="backup-info-${i}">${saveSummary(entry)}</span>` +
       `<button class="btn" data-act="read-backup" data-backup="${i}" aria-label="讀取自動檔備份${SLOT_NAMES[i]}" aria-describedby="backup-info-${i}">讀取</button></div>`).join('') +
     '</details>' : '';
-  const hint = saveMode === 'save' ? '選一個檔位寫入（已有存檔會被覆蓋）' : hasExport ? '選一個檔位讀取'
+  const hint = saveMode === 'save' ? (canSave ? '選一個檔位寫入（已有存檔會被覆蓋）' : '当前状态暂不可存档。') : hasExport ? '選一個檔位讀取'
     : hasLoadableSaves() ? '可從本機備份恢復進度' : '暫無存檔，可匯入存檔檔案';
   el.innerHTML = `<div class="card saves"><h1>${saveMode === 'save' ? '存檔' : '讀取存檔'}</h1>` +
     `<p class="sub">${hint}　${SAVE_SLOTS} 个手动档 + 1 个自动档</p>` +
-    `<div class="save-slots">${autoRow}${backupRows}${list.slots.map((e, i) => {
+    `<div class="save-body"><div class="save-slots">${autoRow}${backupRows}${list.slots.map((e, i) => {
       const del = pendingDelete === i;
       return `<div class="save-slot${e ? '' : ' empty'}"><span class="slot-no">檔 ${SLOT_NAMES[i]}</span>` +
         `<span class="slot-info">${e ? saveSummary(e) : '— 空 —'}</span>` +
@@ -2178,7 +2184,7 @@ function renderSaveList() {
         (e ? `<button class="btn del${del ? ' sure' : ''}" data-slot="${i}" data-act="delete">${del ? '確認刪除' : '刪除'}</button>` : '') +
         '</div>';
     }).join('')}</div>` +
-    '<p class="archive-note">本地与备份文件均以 AES-GCM 加密，无需密码；密钥随游戏程序公开，主要避免直接阅读 JSON，不能防止主动解密或篡改。旧版 JSON 备份仍可导入；不同剧本的存档不能互换。</p>' +
+    '<p class="archive-note">本地与备份文件均以 AES-GCM 加密，无需密码；密钥随游戏程序公开，主要避免直接阅读 JSON，不能防止主动解密或篡改。旧版 JSON 备份仍可导入；不同剧本的存档不能互换。</p></div>' +
     '<input class="archive-file" type="file" accept=".yjzsave,.json,application/json" aria-label="选择存档文件">' +
     '<div class="row end archive-actions"><button class="btn" data-act="export"' + (hasExport ? '' : ' disabled') + '>导出存档</button>' +
     '<button class="btn" data-act="import">导入存档</button><button class="btn" data-act="close">返回</button></div></div>';

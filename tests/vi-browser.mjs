@@ -101,6 +101,37 @@ try {
   });
   assert.ok(campGeometry.body>220&&campGeometry.footer,JSON.stringify(campGeometry));
   await page.screenshot({path:shots+'/camp.png'});
+  // Owner-reported screens: use actual camp controls and expanded panels.
+  await page.locator('[data-go="default-deploy"]').click();
+  await page.locator('.camp-lineup-note').filter({hasText:'Ưu tiên tướng bắt buộc'}).waitFor();
+  await page.locator('#camp-equipment summary').click();
+  await page.locator('#camp-equipment strong').filter({hasText:'Công 0→12%'}).first().waitFor();
+  await page.locator('#camp-history summary').click();
+  await page.waitForFunction(()=>!/\p{Script=Han}/u.test(document.querySelector('.camp').innerText));
+  await page.screenshot({path:shots+'/camp-comparison.png'});
+  const scrollResult=await page.evaluate(()=>{
+    const [roster,shop]=document.querySelectorAll('.camp-cols > section');
+    shop.scrollTop=shop.scrollHeight;
+    const row=roster.querySelector('[data-pick="liu_bei"]').getBoundingClientRect(), rr=roster.getBoundingClientRect();
+    return {shop:shop.scrollTop,roster:roster.scrollTop,visible:row.top>=rr.top-1&&row.bottom<=rr.bottom+1};
+  });
+  assert.ok(scrollResult.shop>0&&scrollResult.roster===0&&scrollResult.visible,JSON.stringify(scrollResult));
+  await page.screenshot({path:shots+'/camp-shop-independent-scroll.png'});
+  await page.locator('[data-go="camp-save"]').click();
+  await page.locator('#save-list:not([hidden]) .save-body').waitFor();
+  const saveGeometry=await page.evaluate(()=>{
+    const card=document.querySelector('#save-list .saves').getBoundingClientRect();
+    const head=document.querySelector('#save-list h1'), footer=document.querySelector('#save-list .archive-actions');
+    const body=document.querySelector('#save-list .save-body');
+    const before=[head.getBoundingClientRect().top,footer.getBoundingClientRect().bottom];
+    body.scrollTop=body.scrollHeight;
+    const after=[head.getBoundingClientRect().top,footer.getBoundingClientRect().bottom];
+    return {fixed:before.every((v,i)=>Math.abs(v-after[i])<1),inside:after[0]>=card.top&&after[1]<=card.bottom+1,scroll:body.scrollTop};
+  });
+  assert.ok(saveGeometry.fixed&&saveGeometry.inside,JSON.stringify(saveGeometry));
+  await page.screenshot({path:shots+'/camp-save-fixed-actions.png'});
+  await page.locator('#save-list [data-act="close"]').click();
+  await page.locator('#save-list').waitFor({state:'hidden'});
   await page.click('[data-go="camp-go"]');
   await page.waitForSelector('.room-controls');
   await page.click('.actor[data-who="1"]');
@@ -163,12 +194,12 @@ try {
         han:/\p{Script=Han}/u.test(coreText+' '+reason.join(' ')),
         unitHorizontal:unit.scrollWidth-unit.clientWidth,
         sysHorizontal:sys.scrollWidth-sys.clientWidth,
-        coreText};
+        coreText,primaryBounds:primary.map(e=>({text:e.textContent,top:rect(e).top,bottom:rect(e).bottom})),unitBounds:{top:ur.top,bottom:ur.bottom}};
     });
+    await page.screenshot({path:shots+'/hud-'+width+'x'+height+'.png'});
     assert.equal(hud.stats,6,JSON.stringify(hud));
     assert.ok(hud.primaryFits&&hud.turnFits&&!hud.turnOverlap&&hud.systemFits&&hud.minimapFits&&!hud.han&&hud.unitHorizontal<=1&&hud.sysHorizontal<=1,JSON.stringify({width,height,...hud}));
     await boxCheck(page,'#menu button','#menu');
-    await page.screenshot({path:shots+'/hud-'+width+'x'+height+'.png'});
     console.log('PASS Vietnamese core HUD, six stats, complete commands, status/minimap bounds, real menu',width,height);
   }
   await page.setViewportSize({width:1280,height:800});

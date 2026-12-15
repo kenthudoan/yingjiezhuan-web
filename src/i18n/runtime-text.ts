@@ -124,6 +124,26 @@ function uiLine(s: string, t: Lookup): string | undefined {
   if ((m=s.match(/^敌军 (\d+) 队(?:；主将：(.+))?$/))) return 'Địch: '+m[1]+' đội'+(m[2]?' · Chủ tướng: '+label(m[2]):'');
   if ((m=s.match(/^(.+?)，(.+)$/)) && t(m[1]) && t(m[2])) return label(m[1])+': '+label(m[2]);
   if ((m=s.match(/^战役进度(?: · (.+?))? · 已胜 (\d+) 关$/))) return 'Tiến độ chiến dịch'+(m[1]?' · '+label(m[1]):'')+' · Thắng '+m[2]+' màn';
+  // Source-derived camp actions and equipment comparison. Keep all numbers
+  // and source ownership intact; never infer an unknown piece of equipment.
+  if ((m=s.match(/^必须出阵者优先，已按等级编成 (\d+) 名。$/))) return 'Ưu tiên tướng bắt buộc, đã chọn '+m[1]+' tướng theo cấp.';
+  if ((m=s.match(/^已按本关限制编成 (\d+) 名(?:，还可选 (\d+) 名)?。$/))) return 'Đã chọn '+m[1]+' tướng theo giới hạn màn'+(m[2]?'; còn '+m[2]+' vị trí':'')+'.';
+  if ((m=s.match(/^沿用预览\s+(.+)$/))) {
+    const names=m[1].split('、').map(n=>t(n));
+    if(names.every(n=>n!==undefined)) return 'Đội hình trước: '+names.join(', ');
+  }
+  if (s==='本关没有可沿用的武将。') return 'Màn này không có tướng nào từ đội hình trước có thể tham chiến.';
+  if ((m=s.match(/^同类取最高。(随身已满，请先放回一件道具。|同伴的装备须先放回包袱。)$/))) return 'Cùng loại chỉ tính hiệu quả cao nhất. '+label(m[1]);
+  if ((m=s.match(/^(.+?)的(胜场|装备比较)$/)) && t(m[1])) return (m[2]==='胜场'?'Trận thắng của ':'So sánh trang bị: ')+label(m[1]);
+  const gains=s.split('、').map(part=>{
+    const stat=part.match(/^(攻|防|移) (\d+)→(\d+)(%?)$/);
+    if(stat) return ({攻:'Công',防:'Thủ',移:'Di chuyển'} as const)[stat[1] as '攻'|'防'|'移']+' '+stat[2]+'→'+stat[3]+stat[4];
+    if(part==='回兵力')return 'Hồi binh lực';
+    if(part==='回士气')return 'Hồi sĩ khí';
+    return undefined;
+  });
+  if(gains.every(g=>g!==undefined)) return gains.join(' · ');
+  if ((m=s.match(/^(.+?) 转职为(.+?)。$/)) && t(m[1]) && t(m[2])) return label(m[1])+' đã chuyển thành '+label(m[2])+'.';
   if ((m=s.match(/^装备比较 · 攻 \+(\d+)%\s*防 \+(\d+)%\s*移 \+(\d+)$/))) return 'So sánh trang bị · Công +'+m[1]+'% · Thủ +'+m[2]+'% · Di chuyển +'+m[3];
   if ((m=s.match(/^成长与战绩 · (\d+) 胜 · 击退 (\d+)$/))) return 'Trưởng thành và chiến tích · '+m[1]+' thắng · '+m[2]+' đánh lui';
   if ((m=s.match(/^本关\s+(.+?) · 限 (\d+) 回合$/))) return 'Màn này: '+label(m[1])+' · Tối đa '+m[2]+' lượt';

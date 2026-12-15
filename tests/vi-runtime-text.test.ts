@@ -69,6 +69,17 @@ describe('Vietnamese dynamic presentation',()=>{
     expect(vi('兵器')).toBe('Vũ khí');
     expect(vi('歷時 12345 金軍資，17 名武將。')).toBe('Quân phí cuối chiến dịch: 12345 vàng · 17 võ tướng.');
   });
+  it('translates exact camp action and equipment comparison strings reported by the owner',()=>{
+    expect(vi('必須出陣者優先，已按等級編成 3 名。')).toBe('Ưu tiên tướng bắt buộc, đã chọn 3 tướng theo cấp.');
+    expect(vi('已按本關限制編成 4 名，還可選 2 名。')).toBe('Đã chọn 4 tướng theo giới hạn màn; còn 2 vị trí.');
+    expect(vi('沿用預覽　劉備、關羽')).toBe('Đội hình trước: Lưu Bị, Quan Vũ');
+    expect(vi('同類取最高。同伴的裝備須先放回包袱。')).not.toMatch(/\p{Script=Han}/u);
+    expect(vi('同類取最高。隨身已滿，請先放回一件道具。')).not.toMatch(/\p{Script=Han}/u);
+    expect(vi('攻 0→12%')).toBe('Công 0→12%');
+    expect(vi('防 0→22%、移 1→3、回兵力、回士氣')).toBe('Thủ 0→22% · Di chuyển 1→3 · Hồi binh lực · Hồi sĩ khí');
+    expect(vi('劉備的裝備比較')).toBe('So sánh trang bị: Lưu Bị');
+    expect(vi('未知內容、回兵力')).toBe('未知內容、回兵力');
+  });
   it('keeps slot IDs, counts and save summary display separate from save schema',()=>{
     expect(vi('檔 三')).toBe('Ô 3');
     expect(vi('已存入檔六。')).toBe('Đã lưu vào ô 6.');

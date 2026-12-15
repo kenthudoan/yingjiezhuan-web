@@ -19,7 +19,7 @@ export const UI = {
   ],
   "credit": [
     "正常模式採用原版 DOS 戰場；特殊模式改用格子交戰。詳見 docs/assets.md。",
-    "Chế độ thường giữ chiến trường DOS; chế độ đặc biệt giao chiến trực tiếp trên ô. Xem docs/assets.md."
+    "Chế độ thường: chiến trường DOS nguyên bản. Chế độ đặc biệt: giao chiến trực tiếp trên ô."
   ],
   "newGame": [
     "開始新遊戲",
@@ -687,7 +687,7 @@ export const UI = {
   ],
   "firstLineup": [
     "首次出陣後會記住陣容。",
-    "Đội hình được ghi nhớ sau trận xuất quân đầu tiên."
+    "Đội hình sẽ được ghi nhớ sau lần xuất quân đầu tiên."
   ],
   "equipmentEmpty": [
     "取得裝備後可在這裡比較全軍的裝備。",
@@ -959,7 +959,7 @@ export const UI = {
   ],
   "saveNotReady": [
     "当前状态暂不可存档。",
-    "Hiện tại chưa thể lưu game."
+    "Chưa thể lưu ở trạng thái hiện tại."
   ],
   "quickSaved": [
     "已快速存入檔一。",
