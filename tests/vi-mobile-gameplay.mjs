@@ -29,7 +29,19 @@ try {
     await page.locator('#screen [data-go="start"]').click();
     await page.locator('.room-controls').waitFor();
     await page.locator('.actor[data-who="1"]').click();
-    await page.locator('#talk .ask button').first().click();
+    const choice=page.locator('#talk .ask button').first();
+    await choice.waitFor();
+    // A rendered choice is not usable if the fixed rotate control covers it.
+    // Inspect hit testing before actual tap, without force or scripted click.
+    await choice.scrollIntoViewIfNeeded();
+    const hit=await choice.evaluate(el=>{
+      const r=el.getBoundingClientRect();
+      const target=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);
+      return {reachable:!!target&&el.contains(target),target:target?.id??target?.tagName};
+    });
+    await page.screenshot({path:shots+'/'+tag+'-departure-choice.png'});
+    assert.ok(hit.reachable,JSON.stringify(hit));
+    await choice.tap();
     await page.locator('[data-go="deploy"]').click();
     await page.locator('[data-go="auto"]').click();
     await page.locator('[data-go="battle"]').click();

@@ -9,3 +9,10 @@ Product: Tam Quốc Chí Anh Kiệt Truyện — Vietnamese edition. Frontend fi
 - Use locale-aware adaptive layout and verify actual hitboxes/map transforms; no blanket scaling or clipping to hide overflow. Preserve Chinese baseline.
 - Tests: typecheck, unit suite, production build, browser screenshots at multiple viewport sizes and end-to-end lifecycle. Report evidence, failures and remaining work explicitly.
 - Checkpoints are progress markers, not release acceptance. See docs/vi-foundation.md. Do not publish unverified builds.
+
+## Vietnamese game-language and product UX
+
+- Product readability and real interactions take priority over translation counts. Translate the function and context of a command, not each Chinese word mechanically. Keep tactical terminology and established Hán-Việt names consistent; do not replace a term purely to increase the amount of Vietnamese text.
+- Compact commands, clear state labels, useful hierarchy: show essential decision information at the point of action. Place optional explanation in existing contextual surfaces; do not add extra clicks, panels or repeated prose merely to accommodate translations. Never cut meaningful text or remove gameplay information to pass layout checks.
+- Preserve the original visual identity, assets, animation, sound and rules. Verify layout, hit testing, focus, navigation and reading order with actual gameplay and both touch orientations. A visible button that is covered or cannot be tapped is a product defect regardless of translation coverage.
+- Zero Chinese leakage and regression checks are necessary release gates, not proof of quality. Evaluate actual screenshots and player flows; clearly distinguish implementation from verified acceptance.

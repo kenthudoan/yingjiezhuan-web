@@ -3430,7 +3430,11 @@ function fit() {
   const availableW = Math.max(1, width - left - right);
   const vi = currentLocale() === 'vi-VN';
   const portraitHint = touch && portrait ? (vi ? 40 : 32) : 0;
-  const touchBar = touch && (compact || portraitBattle) ? 56 : 0;
+  // Vietnamese touch controls include the fixed rotate button even on title,
+  // camp and story screens. Reserve its real footprint before scaling the
+  // stage; otherwise it intercepts the dialogue's visible choice buttons.
+  const touchBar = touch && (vi || compact || portraitBattle)
+    ? Math.max(56, Math.ceil($('touch-controls').getBoundingClientRect().height) + 12) : 0;
   const availableH = Math.max(1, height - top - bottom - portraitHint - touchBar);
   const management = vi && !touch && !inBattle && !!$('screen').querySelector('.camp,.deploy,.result');
   const sideW = compact ? (vi ? 284 : 252) : (vi ? 320 : 224);

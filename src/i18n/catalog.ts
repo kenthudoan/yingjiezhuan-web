@@ -7,7 +7,7 @@ export const UI = {
   ],
   "subtitle": [
     "PC DOS 繁體中文版 全流程復刻",
-    "Phục dựng trọn vẹn bản PC DOS 1995"
+    "Bản phục dựng PC DOS (1995)"
   ],
   "unofficial": [
     "非官方",
@@ -19,7 +19,7 @@ export const UI = {
   ],
   "credit": [
     "正常模式採用原版 DOS 戰場；特殊模式改用格子交戰。詳見 docs/assets.md。",
-    "Chế độ thường: chiến trường DOS nguyên bản. Chế độ đặc biệt: giao chiến trực tiếp trên ô."
+    "Chiến thuật theo lượt · Hai chế độ chơi"
   ],
   "newGame": [
     "開始新遊戲",
@@ -47,11 +47,11 @@ export const UI = {
   ],
   "normalNote": [
     "原版棋子、交战特写与反击规则。",
-    "Giữ quân cờ, cảnh giao chiến và quy tắc phản kích gốc."
+    "Quân cờ, cảnh giao chiến và phản kích như bản gốc."
   ],
   "specialNote": [
     "曹操传造型，在格子上交锋；按自身射程反击，启用被动技能。",
-    "Tạo hình Tào Tháo Truyện, giao chiến trên ô; phản kích theo tầm đánh, bật kỹ năng bị động."
+    "Tạo hình Tào Tháo Truyện · Giao chiến trên ô, phản kích theo tầm đánh, có kỹ năng bị động."
   ],
   "support": [
     "支持",
@@ -255,7 +255,7 @@ export const UI = {
   ],
   "unitInfo": [
     "部队情报，可滚动查看",
-    "Thông tin quân, có thể cuộn"
+    "Thông tin võ tướng, cuộn để xem thêm"
   ],
   "unitHint": [
     "把光标移到部队上查看状态。",
@@ -999,7 +999,7 @@ export const UI = {
   ],
   "saveArchiveNote": [
     "本地与备份文件均以 AES-GCM 加密，无需密码；密钥随游戏程序公开，主要避免直接阅读 JSON，不能防止主动解密或篡改。旧版 JSON 备份仍可导入；不同剧本的存档不能互换。",
-    "Bản lưu cục bộ và bản sao dùng AES-GCM, không cần mật khẩu. Khóa được công khai cùng game, chủ yếu tránh đọc JSON trực tiếp; không ngăn việc chủ động giải mã hay sửa đổi. Vẫn nhập được bản sao JSON cũ. Không dùng lẫn bản lưu giữa các kịch bản."
+    "Bản lưu mã hóa AES-GCM, không cần mật khẩu. Khóa công khai: vẫn có thể giải mã và sửa dữ liệu. Hỗ trợ JSON cũ; chỉ nhập bản lưu cùng kịch bản."
   ],
   "saveHintWrite": [
     "選一個檔位寫入（已有存檔會被覆蓋）",
@@ -1271,7 +1271,7 @@ export const UI = {
   ],
   "learnOfficer": [
     "研习武将",
-    "Chọn võ tướng học"
+    "Chọn tướng"
   ],
   "noOfficers": [
     "暂无武将",
@@ -1279,7 +1279,7 @@ export const UI = {
   ],
   "booksList": [
     "技能书列表",
-    "Danh sách sách kỹ năng"
+    "Sách kỹ năng"
   ],
   "buyBookHint": [
     "买入即入库；在「研习」中指定武将。",
@@ -1295,7 +1295,7 @@ export const UI = {
   ],
   "booksStored": [
     "技能书入库",
-    "Đã đưa sách vào kho"
+    "Sách thu được"
   ],
   "booksLost": [
     "未带回技能书",
@@ -1435,7 +1435,7 @@ export const UI = {
   ],
   "victoryConditionsChanged": [
     "胜利条件变更",
-    "Mục tiêu chiến đấu thay đổi"
+    "Mục tiêu mới"
   ],
   "gearCompare": [
     "裝備比較",
@@ -1443,7 +1443,7 @@ export const UI = {
   ],
   "historyTitle": [
     "成長與戰績",
-    "Thăng tiến và chiến tích"
+    "Cấp độ và chiến tích"
   ],
   "weatherNewTerrain": [
     "新地形",
@@ -1915,7 +1915,7 @@ export const UI = {
   ],
   "localeHelp": [
     "语言切换只影响显示；越南语仍在完善中，未翻译内容保留原文。",
-    "Đổi ngôn ngữ chỉ thay đổi hiển thị. Tiếng Việt đang được hoàn thiện; nội dung chưa dịch giữ nguyên bản."
+    "Đổi ngôn ngữ không ảnh hưởng tiến độ. Tiếng Việt đang hoàn thiện; phần chưa dịch giữ nguyên."
   ],
   "reportRecords": [
     "战斗记录",
@@ -2999,7 +2999,7 @@ export const UI = {
   ],
   "objectiveChanged": [
     "胜利条件变更",
-    "Mục tiêu chiến đấu thay đổi"
+    "Mục tiêu mới"
   ],
   "eventObjectiveAllOrEscape": [
     "一、全數殲滅敵人． / 二、劉備到達西北鹿砦．",
@@ -3047,7 +3047,7 @@ export const UI = {
   "skillBookCaptured": ["缴获技能书","Thu được sách kỹ năng"],
   "resultAllEnemies": ["敌军全灭","Đã tiêu diệt toàn bộ quân địch"],
   "resultWinCondition": ["达成胜利条件","Đã đạt điều kiện thắng"],
-  "resultLoseCondition": ["达成失败条件","Trận đấu kết thúc theo điều kiện thua"],
+  "resultLoseCondition": ["达成失败条件","Nhiệm vụ thất bại"],
   "archiveNotJson": ["文件不是有效的 JSON 存档。","Tệp không phải bản lưu JSON hợp lệ."],
   "archiveInvalidFormat": ["存档文件格式无效。","Định dạng tệp bản lưu không hợp lệ."],
   "archiveUnsupported": ["存档文件格式或版本不受支持。","Định dạng hoặc phiên bản bản lưu không được hỗ trợ."],

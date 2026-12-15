@@ -169,7 +169,7 @@ function uiLine(s: string, t: Lookup): string | undefined {
   if(gains.every(g=>g!==undefined)) return gains.join(' · ');
   if ((m=s.match(/^(.+?) 转职为(.+?)。$/)) && t(m[1]) && t(m[2])) return label(m[1])+' đã chuyển thành '+label(m[2])+'.';
   if ((m=s.match(/^装备比较 · 攻 \+(\d+)%\s*防 \+(\d+)%\s*移 \+(\d+)$/))) return 'So sánh trang bị · Công +'+m[1]+'% · Thủ +'+m[2]+'% · Di chuyển +'+m[3];
-  if ((m=s.match(/^成长与战绩 · (\d+) 胜 · 击退 (\d+)$/))) return 'Thăng tiến và chiến tích · '+m[1]+' trận thắng · '+m[2]+' đội địch bị đánh lui';
+  if ((m=s.match(/^成长与战绩 · (\d+) 胜 · 击退 (\d+)$/))) return 'Cấp độ và chiến tích · '+m[1]+' trận thắng · '+m[2]+' đội địch bị đánh lui';
   if ((m=s.match(/^本关\s+(.+?) · 限 (\d+) 回合$/))) return 'Màn này: '+label(m[1])+' · Tối đa '+m[2]+' lượt';
   if ((m=s.match(/^目标\s+(.+)$/))) return 'Mục tiêu: '+label(m[1]);
   if ((m=s.match(/^最近一胜\s+(.+?) · (\d+) 回合$/))) return 'Thắng gần nhất: '+label(m[1])+' · '+m[2]+' lượt';
