@@ -95,6 +95,16 @@ export function vietnameseText(text: string, simplify: (s: string) => string, su
   if (!vi && classLevel && lookup(classLevel[2])) vi = 'Cấp ' + classLevel[1] + ' · ' + lookup(classLevel[2]);
   const qty = raw.match(/^(.+?)(\s*×\s*\d+)$/);
   if (!vi && qty && lookup(qty[1])) vi = lookup(qty[1]) + qty[2];
+  // Victory/defeat loot renders several skill-book quantities as one text
+  // node, unlike single-item shop labels. Translate only fully known lists.
+  if (!vi && raw.includes('、')) {
+    const quantities = raw.split('、').map(part => {
+      const match = part.match(/^(.+?)(\s*×\s*\d+)$/);
+      const name = match && lookup(match[1]);
+      return name && match ? name + match[2] : undefined;
+    });
+    if (quantities.every(part => part !== undefined)) vi = quantities.join(', ');
+  }
   const price = canonical.match(/^(\d+)\s*金$/);
   if (!vi && price) vi = price[1] + ' vàng';
   const must = canonical.match(/^(出阵|待命)（必须）$/);

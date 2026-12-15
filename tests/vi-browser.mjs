@@ -44,6 +44,9 @@ try {
     await page.reload();
     await ready(page);
     assert.equal(await page.locator('html').getAttribute('lang'),'vi-VN');
+    assert.equal(await page.title(),'Tam Quốc Chí Anh Kiệt Truyện');
+    assert.equal(await page.locator('link[rel="manifest"]').getAttribute('href'),'/manifest.vi.webmanifest');
+    assert.equal(await page.locator('meta[name="apple-mobile-web-app-title"]').getAttribute('content'),'Anh Kiệt Truyện');
     assert.ok(await page.evaluate(()=>document.fonts.check('20px PixelVN','Tiếng Việt đầy đủ dấu: Ắ Ề Ỡ Ự')));
     const cdp=await context.newCDPSession(page);
     await cdp.send('DOM.enable');
@@ -63,6 +66,8 @@ try {
     await language.click();
     assert.equal(await page.locator('html').getAttribute('lang'),'zh-CN');
     assert.equal(await page.locator('#screen h1').textContent(),'三国志英杰传');
+    assert.equal(await page.locator('link[rel="manifest"]').getAttribute('href'),'/manifest.webmanifest');
+    assert.equal(await page.locator('meta[name="apple-mobile-web-app-title"]').getAttribute('content'),'英傑傳');
     console.log('PASS title / VT323 / persistence / mode / original fallback',tag);
     await context.close();
   }

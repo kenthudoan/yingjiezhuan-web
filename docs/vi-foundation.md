@@ -141,3 +141,8 @@ The CP08B production-offline screenshot revealed that the runtime table and extr
 
 ## CP12C — Nghiệp Thành and all campaign endings
 - All 235 c4_s2 records localized (134 campaign lines/ending labels and 101 battle-scene lines), including alternate final battles, defeat ending, Cao Cao revelation, and Han restoration ending. All 5,351 native narrative records now localized with exact-source guards. This is narrative coverage, not yet full graphical/audio/gameplay playthrough acceptance. Strict c4_s2 inventory gate enabled.
+
+## CP13A — product acceptance: installation metadata, result loot and offline recovery
+- Vietnamese PWA manifest and Apple home-screen title follow the selected locale. Original manifest, app identity, scope, start URL, icons, and original Chinese behavior stay intact. Installed OS shortcuts may retain their previous label until refreshed by the platform; native OS packages are not certified by this change.
+- Battle-result lists of multiple skill-book quantities are now localized as a fully recognized list; unknown entries preserve their original text rather than guessing. No inventory or reward calculation changed.
+- Browser assertions cover installation metadata during locale roundtrips; the production offline test checks both cached manifests and uses the real title/load UI to restore the encrypted round-2 save and advance to round 3. CI must complete on this exact checkpoint before these new acceptance checks are called verified.

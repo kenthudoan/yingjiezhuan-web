@@ -36,10 +36,10 @@ try {
     const cacheName=(await caches.keys()).find(k=>k.startsWith('yingjiezhuan-'));
     if(!cacheName)return [];
     const cache=await caches.open(cacheName);
-    const assets=['/index.html','/assets/title.png','/assets/bgm/title.mp3','/assets/font/vt323/VT323-Regular.ttf'];
+    const assets=['/index.html','/assets/title.png','/assets/bgm/title.mp3','/assets/font/vt323/VT323-Regular.ttf','/manifest.webmanifest','/manifest.vi.webmanifest'];
     return Promise.all(assets.map(async p=>[p,!!await cache.match(p)]));
   });
-  assert.equal(cacheEvidence.length,4);
+  assert.equal(cacheEvidence.length,6);
   assert.ok(cacheEvidence.every(row=>row[1]),JSON.stringify(cacheEvidence));
   await context.setOffline(true);
   await page.reload({waitUntil:'domcontentloaded'});
@@ -49,6 +49,17 @@ try {
   assert.equal(await page.locator('html').getAttribute('lang'),'vi-VN');
   await page.evaluate(()=>document.fonts.ready);
   assert.ok(await page.evaluate(()=>document.fonts.check('20px PixelVN','Tiếng Việt: Ắ Ề Ỡ Ự')));
+  const installation=await page.evaluate(async()=>{
+    const link=document.querySelector('link[rel="manifest"]');
+    const localized=await (await fetch(link.href)).json();
+    const original=await (await fetch('/manifest.webmanifest')).json();
+    return {localized,original,title:document.title,apple:document.querySelector('meta[name="apple-mobile-web-app-title"]').content};
+  });
+  assert.equal(installation.localized.lang,'vi-VN');
+  assert.equal(installation.localized.name,'Tam Quốc Chí Anh Kiệt Truyện');
+  assert.equal(installation.title,installation.localized.name);
+  assert.equal(installation.apple,installation.localized.short_name);
+  for(const key of ['id','start_url','scope','icons','display','orientation','background_color','theme_color','categories'])assert.deepEqual(installation.localized[key],installation.original[key],key);
   await page.screenshot({path:shots+'/offline-title.png'});
   await page.locator('#screen [data-open-mode]').click();
   await page.locator('#mode-picker [data-mode-choice="special"]').click();
@@ -107,5 +118,25 @@ try {
   await page.screenshot({path:shots+'/offline-round-2.png'});
   assert.equal(await page.evaluate(()=>navigator.onLine),false);
   assert.deepEqual(errors,[]);
-  console.log('PASS production offline: cached original assets and VT323, localized title, story, shop, 15 skills, buy/learn, deployment, real battle and encrypted round-2 autosave');
+  // Cold reload while still offline. Restore through the actual title's load
+  // screen, never a dev hook or a newly constructed state.
+  const round2=await page.evaluate(()=>localStorage.getItem('yjz.autosave.v1'));
+  await page.reload({waitUntil:'domcontentloaded'});
+  await page.locator('#screen .title-card').waitFor();
+  assert.equal(await page.evaluate(()=>localStorage.getItem('yjz.autosave.v1')),round2);
+  await page.locator('#screen [data-go="load"]').click();
+  await page.locator('#save-list [data-slot="auto"][data-act="read"]').click();
+  await page.waitForFunction(()=>document.querySelector('#screen').hidden&&document.querySelector('#save-list').hidden&&document.getElementById('turn').textContent.includes('Lượt 2'),null,{timeout:90000});
+  assert.equal(await page.evaluate(()=>navigator.onLine),false);
+  assert.equal(await page.locator('html').getAttribute('lang'),'vi-VN');
+  assert.equal(await page.evaluate(()=>typeof window.__yjz),'undefined');
+  await page.screenshot({path:shots+'/offline-restored-round-2.png'});
+  // The restored battle must still accept real commands and write an autosave.
+  const restoredAuto=await page.evaluate(()=>localStorage.getItem('yjz.autosave.v1'));
+  await page.locator('#sys').getByRole('button',{name:'Kết thúc lượt',exact:true}).click();
+  if(await ask.isVisible())await ask.click();
+  await page.waitForFunction(previous=>document.getElementById('turn').textContent.includes('Lượt 3')&&localStorage.getItem('yjz.autosave.v1')?.startsWith('YJZENC1:')&&localStorage.getItem('yjz.autosave.v1')!==previous,restoredAuto,{timeout:90000});
+  await page.screenshot({path:shots+'/offline-restored-round-3.png'});
+  assert.deepEqual(errors,[]);
+  console.log('PASS production offline: localized installation metadata, native campaign, shop/skills/deployment, encrypted autosave, cold reload, restore and next round');
 } finally {await browser.close();}

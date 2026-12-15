@@ -117,6 +117,14 @@ export function refreshScript(): void {
   document.documentElement.dataset.locale = currentLocale();
   applyNode(document.body);
   document.title = convert(sourceText('title'));
+  // Installation metadata is a presentation surface too. Keep the original
+  // manifest for both Chinese modes and the same PWA identity in Vietnamese.
+  const vietnamese = currentScript() === 'vi';
+  const manifest = document.querySelector<HTMLLinkElement>('link[rel="manifest"]');
+  const manifestPath = vietnamese ? '/manifest.vi.webmanifest' : '/manifest.webmanifest';
+  if (manifest && manifest.getAttribute('href') !== manifestPath) manifest.setAttribute('href', manifestPath);
+  const appTitle = document.querySelector<HTMLMetaElement>('meta[name="apple-mobile-web-app-title"]');
+  if (appTitle) appTitle.content = vietnamese ? 'Anh Kiệt Truyện' : '英傑傳';
   document.dispatchEvent(new Event('yjz:locale-changed'));
 }
 let observer: MutationObserver | undefined;

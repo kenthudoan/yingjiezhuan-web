@@ -16,6 +16,13 @@ describe('Vietnamese dynamic presentation',()=>{
       expect(vi(spec.description)).not.toMatch(/\p{Script=Han}/u);
     }
   });
+  it('localizes the actual multi-book battle-result quantity node without partial guesses',()=>{
+    const ids=SKILL_IDS.slice(0,3);
+    const source=ids.map((id,i)=>PASSIVE_SKILLS[id].name+' ×'+(i+1)).join('、');
+    const want=ids.map((id,i)=>dataLabel('skill',id)!.vi+' ×'+(i+1)).join(', ');
+    expect(vi(source)).toBe(want);
+    expect(vi(PASSIVE_SKILLS[ids[0]].name+' ×1、未知物品 ×2')).toBe(PASSIVE_SKILLS[ids[0]].name+' ×1、未知物品 ×2');
+  });
   it('keeps numeric effects and translates original item-effect combinations',()=>{
     for(const id of Object.keys(ITEM_SPEC)){
       const source=itemEffect(Number(id));
