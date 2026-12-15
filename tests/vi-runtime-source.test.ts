@@ -36,6 +36,7 @@ const fragments:Record<string,string> = {
   'src/main.ts:竖屏':'suffix in the complete orientation label',
   'src/main.ts:[save] 找不到 #stage，存档浮层挂到 body':'developer console diagnostic',
   'src/battle-forecast.ts:，可能被识破':'suffix in the full strategy forecast',
+  'src/pwa.ts:离线支持未启用：':'console.warn diagnostic only; no player-visible DOM or canvas sink',
   'index.html:简体中文':'locale chooser is explicitly updated by refreshScript',
   'index.html:繁體中文':'locale chooser is explicitly updated by refreshScript',
 };
@@ -65,6 +66,9 @@ function sourceRows():{rows:Row[];excluded:Row[]}{
         // existing bridge; OS-only alert titles/toasts are not counted here.
         for(const m of line.matchAll(/\b(?:Error|IllegalArgumentException)\(\s*(['"])((?:\\.|(?!\1)[^\\\r\n])*?)\1/g))add(m[2]);
         for(const m of line.matchAll(/credentialWarning\s*=\s*(['"])(.*?)\1/g))add(m[2]);
+        if(file==='desktop/webdav-credentials.cjs'){
+          for(const m of line.matchAll(/const missing\s*=\s*(['"])(.*?)\1/g))add(m[2]);
+        }
         if(line.includes('"连接失败，请检查网络、地址和 HTTPS 证书。"'))add('连接失败，请检查网络、地址和 HTTPS 证书。');
         continue;
       }

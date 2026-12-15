@@ -1,6 +1,6 @@
 // Real frontend acceptance on title and first battle (no fake game state).
 import assert from 'node:assert/strict';
-import { assertVietnameseSurface } from './vi-dom-audit.mjs';
+import { assertVietnameseSurface, watchVietnameseRuntime } from './vi-dom-audit.mjs';
 import { assertCampLayout } from './vi-camp-layout.mjs';
 import { mkdirSync } from 'node:fs';
 import { chromium } from 'playwright-core';
@@ -108,6 +108,7 @@ try {
 
   // A visible original opening dialogue, not fast mode or a synthetic panel.
   const narrative=await browser.newPage({viewport:{width:1280,height:800}});
+  const finishNarrativeAudit=await watchVietnameseRuntime(narrative,shots,'opening');
   await narrative.addInitScript(()=>localStorage.setItem('yjz.script','vi'));
   await narrative.goto(base+'/?seed=3');
   await ready(narrative);
@@ -137,10 +138,12 @@ try {
   }
   await narrative.locator('#talk p').filter({hasText:'Đổng Trác thao túng triều đình'}).waitFor();
   await assertVietnameseSurface(narrative,'#talk',shots,'opening-next-dialogue');
+  await finishNarrativeAudit();
   await narrative.close();
 
   const page=await browser.newPage({viewport:{width:1280,height:800}});
   const errors=[];
+  const finishGameplayAudit=await watchVietnameseRuntime(page,shots,'desktop-gameplay');
   page.on('pageerror',e=>errors.push(String(e)));
   await page.addInitScript(()=>localStorage.setItem('yjz.script','vi'));
   await page.goto(base+'/?fast&seed=3');
@@ -457,5 +460,6 @@ try {
   await page.screenshot({path:shots+'/actual-defeat.png'});
   assert.deepEqual(errors,[]);
   console.log('PASS first story, camp, deployment, real battle menu, locale roundtrip, save/load and state preservation, special skill and actual defeat');
+  await finishGameplayAudit();
   await page.close();
 } finally { await browser.close(); }

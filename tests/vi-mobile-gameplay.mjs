@@ -6,7 +6,7 @@ import { mkdirSync } from 'node:fs';
 import { chromium } from 'playwright-core';
 import { executablePath } from '../tools/browser.mjs';
 import { boardPoint } from './board-point.mjs';
-import { assertVietnameseSurface } from './vi-dom-audit.mjs';
+import { assertVietnameseSurface, watchVietnameseRuntime } from './vi-dom-audit.mjs';
 import { assertCampLayout } from './vi-camp-layout.mjs';
 const base=process.env.BASE??'http://127.0.0.1:5273';
 const shots=process.env.SHOTS??'artifacts/vi-mobile';
@@ -22,6 +22,7 @@ try {
   for(const [tag,width,height] of [['portrait',390,844],['landscape',844,390]]){
     const context=await browser.newContext({viewport:{width,height},hasTouch:true,isMobile:true,deviceScaleFactor:2,reducedMotion:'reduce'});
     const page=await context.newPage(), errors=[];
+    const finishAudit=await watchVietnameseRuntime(page,shots,tag+'-gameplay');
     page.on('pageerror',e=>errors.push(String(e)));
     await page.addInitScript(()=>localStorage.setItem('yjz.script','vi'));
     await page.goto(base+'/?fast&seed=3');
@@ -174,6 +175,7 @@ try {
     await page.screenshot({path:shots+'/'+tag+'-round2.png'});
     assert.deepEqual(errors,[]);
     console.log('PASS Vietnamese actual touch battle, detail/skill/report, item menu, wait and second round',tag);
+    await finishAudit();
     await context.close();
   }
 } finally {await browser.close();}

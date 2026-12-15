@@ -1,6 +1,6 @@
 // Production PWA acceptance using only real visible controls. No dev hooks.
 import assert from 'node:assert/strict';
-import { assertVietnameseSurface } from './vi-dom-audit.mjs';
+import { assertVietnameseSurface, watchVietnameseRuntime } from './vi-dom-audit.mjs';
 import { mkdirSync } from 'node:fs';
 import { chromium } from 'playwright-core';
 import { executablePath } from '../tools/browser.mjs';
@@ -10,6 +10,7 @@ mkdirSync(shots,{recursive:true});
 const browser=await chromium.launch({executablePath,args:['--no-sandbox','--use-gl=swiftshader','--enable-unsafe-swiftshader']});
 const context=await browser.newContext({viewport:{width:1280,height:800},reducedMotion:'reduce'});
 const page=await context.newPage(), errors=[];
+const finishAudit=await watchVietnameseRuntime(page,shots,'offline-gameplay');
 page.on('pageerror',e=>errors.push(String(e)));
 const txt=selector=>page.locator(selector).textContent();
 const advance=async (until,limit=180000)=>{
@@ -162,5 +163,6 @@ try {
   await page.screenshot({path:shots+'/offline-restored-round-3.png'});
   await assertVietnameseSurface(page,'#side,#log',shots,'offline-restored-round-3');
   assert.deepEqual(errors,[]);
+  await finishAudit();
   console.log('PASS production offline: localized installation metadata, native campaign, shop/skills/deployment, encrypted autosave, cold reload, restore and next round');
 } finally {await browser.close();}
