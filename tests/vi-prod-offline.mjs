@@ -1,5 +1,6 @@
 // Production PWA acceptance using only real visible controls. No dev hooks.
 import assert from 'node:assert/strict';
+import { assertVietnameseSurface } from './vi-dom-audit.mjs';
 import { mkdirSync } from 'node:fs';
 import { chromium } from 'playwright-core';
 import { executablePath } from '../tools/browser.mjs';
@@ -61,6 +62,7 @@ try {
   assert.equal(installation.apple,installation.localized.short_name);
   for(const key of ['id','start_url','scope','icons','display','orientation','background_color','theme_color','categories'])assert.deepEqual(installation.localized[key],installation.original[key],key);
   await page.screenshot({path:shots+'/offline-title.png'});
+  await assertVietnameseSurface(page,'#screen .title-card',shots,'offline-title');
   await page.locator('#screen [data-open-mode]').click();
   await page.locator('#mode-picker [data-mode-choice="special"]').click();
   await page.locator('#screen [data-go="start"]').click();
@@ -78,6 +80,7 @@ try {
   assert.match(await txt('#skill-books [data-book="critical"]'),/15%/);
   assert.ok(!(await txt('#skill-books [data-book="breakthrough"]')).match(/\p{Script=Han}/u));
   await page.screenshot({path:shots+'/offline-skills.png'});
+  await assertVietnameseSurface(page,'#skill-books',shots,'offline-skills');
   await page.locator('[data-skill-tab="buy"]').click();
   await page.locator('[data-key="march"][data-skill-action="buy"]').click();
   await page.locator('[data-skill-tab="learn"]').click();
@@ -87,6 +90,7 @@ try {
   await page.keyboard.press('Escape');
   await page.waitForFunction(()=>document.querySelector('.camp').textContent.includes('Quân phí 140 vàng'));
   await page.screenshot({path:shots+'/offline-camp.png'});
+  await assertVietnameseSurface(page,'.camp',shots,'offline-camp');
   await page.locator('[data-go="camp-go"]').click();
   await page.locator('.room-controls').waitFor();
   await page.locator('.actor[data-who="1"]').click();
@@ -95,6 +99,7 @@ try {
   await page.locator('[data-go="deploy"]').click();
   await page.locator('[data-go="auto"]').click();
   await page.screenshot({path:shots+'/offline-formation.png'});
+  await assertVietnameseSurface(page,'.deploy',shots,'offline-formation');
   await page.locator('[data-go="battle"]').click();
   // Wait for a real encrypted autosave, which happens at the end of the opening scene.
   const started=Date.now();
@@ -111,6 +116,7 @@ try {
   await page.waitForFunction(()=>document.getElementById('turn').textContent.includes('Lượt 1'));
   const auto=await page.evaluate(()=>localStorage.getItem('yjz.autosave.v1'));
   await page.screenshot({path:shots+'/offline-battle.png'});
+  await assertVietnameseSurface(page,'#side,#log',shots,'offline-battle');
   await page.locator('#sys').getByRole('button',{name:'Kết thúc lượt',exact:true}).click();
   const ask=page.locator('#talk .ask button').first();
   if(await ask.isVisible())await ask.click();
@@ -137,6 +143,7 @@ try {
   if(await ask.isVisible())await ask.click();
   await page.waitForFunction(previous=>document.getElementById('turn').textContent.includes('Lượt 3')&&localStorage.getItem('yjz.autosave.v1')?.startsWith('YJZENC1:')&&localStorage.getItem('yjz.autosave.v1')!==previous,restoredAuto,{timeout:90000});
   await page.screenshot({path:shots+'/offline-restored-round-3.png'});
+  await assertVietnameseSurface(page,'#side,#log',shots,'offline-restored-round-3');
   assert.deepEqual(errors,[]);
   console.log('PASS production offline: localized installation metadata, native campaign, shop/skills/deployment, encrypted autosave, cold reload, restore and next round');
 } finally {await browser.close();}

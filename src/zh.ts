@@ -120,6 +120,16 @@ export function refreshScript(): void {
   // Installation metadata is a presentation surface too. Keep the original
   // manifest for both Chinese modes and the same PWA identity in Vietnamese.
   const vietnamese = currentScript() === 'vi';
+  // The chooser is deliberately exempt from automatic localization because
+  // its option values are persistent IDs. Present readable Vietnamese names
+  // in the Vietnamese UI and restore the exact native names otherwise.
+  const languageNames: Record<Script,string> = vietnamese
+    ? { hans: 'Tiếng Trung (giản thể)', hant: 'Tiếng Trung (phồn thể)', vi: 'Tiếng Việt (Beta)' }
+    : { hans: '简体中文', hant: '繁體中文', vi: 'Tiếng Việt (Beta)' };
+  for (const option of document.querySelectorAll<HTMLOptionElement>('#game-locale option')) {
+    const name = languageNames[option.value as Script];
+    if (name && option.textContent !== name) option.textContent = name;
+  }
   const manifest = document.querySelector<HTMLLinkElement>('link[rel="manifest"]');
   const manifestPath = vietnamese ? '/manifest.vi.webmanifest' : '/manifest.webmanifest';
   if (manifest && manifest.getAttribute('href') !== manifestPath) manifest.setAttribute('href', manifestPath);

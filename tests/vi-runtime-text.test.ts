@@ -96,6 +96,22 @@ describe('Vietnamese dynamic presentation',()=>{
     expect(vi('劉備的裝備比較')).toBe('So sánh trang bị: Lưu Bị');
     expect(vi('未知內容、回兵力')).toBe('未知內容、回兵力');
   });
+  it('localizes original archive, crypto and native WebDAV failures, including nested context',()=>{
+    const cases=[
+      ['文件不是有效的 JSON 存档。','Tệp không phải bản lưu JSON hợp lệ.'],
+      ['导入失败：文件不是有效的 JSON 存档。','Không thể nhập bản lưu: Tệp không phải bản lưu JSON hợp lệ.'],
+      ['导入失败：這份存檔屬於其他劇本，無法導入當前進度。','Không thể nhập bản lưu: Bản lưu thuộc kịch bản khác, không thể nhập vào tiến độ hiện tại.'],
+      ['导入失败：檔3的数据格式无效。','Không thể nhập bản lưu: Ô 3: định dạng dữ liệu không hợp lệ.'],
+      ['自动档的数据无效或与当前游戏进度不匹配。','Bản lưu tự động: dữ liệu không hợp lệ hoặc không khớp với tiến độ hiện tại.'],
+      ['存档失败：存档无法解密或数据已损坏。','Không thể lưu game: Không thể giải mã bản lưu hoặc dữ liệu đã bị hỏng.'],
+      ['存档加密初始化失败：当前浏览器不支持存档加密，请使用 HTTPS 或最新版浏览器。','Không thể khởi tạo mã hóa bản lưu: Trình duyệt không hỗ trợ mã hóa bản lưu. Hãy dùng HTTPS hoặc cập nhật trình duyệt.'],
+      ['WebDAV 请求来源无效。','Nguồn yêu cầu WebDAV không hợp lệ.'],
+      ['武將已在我方隊伍中。','Võ tướng đã có trong đội quân ta.']
+    ];
+    for(const [source,want] of cases)expect(vi(source),source).toBe(want);
+    const unrecognized='导入失败：未收录的原始错误。';
+    expect(vi(unrecognized)).toBe(unrecognized);
+  });
   it('keeps slot IDs, counts and save summary display separate from save schema',()=>{
     expect(vi('檔 三')).toBe('Ô 3');
     expect(vi('已存入檔六。')).toBe('Đã lưu vào ô 6.');

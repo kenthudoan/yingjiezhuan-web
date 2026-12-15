@@ -1459,9 +1459,11 @@ function openMenu(items: Item[], u: Unit, back?: () => void, wide = false) {
     btn.className = 'btn';
     btn.role = 'menuitem';
     btn.textContent = it.label;
+    btn.title = it.label;
     btn.disabled = !it.on;
     if (btn.disabled && it.reason) {
       btn.dataset.reason = it.reason;
+      btn.title = `${it.label}，${it.reason}`;
       btn.setAttribute('aria-label', `${it.label}，${it.reason}`);
     }
     const preview = () => {

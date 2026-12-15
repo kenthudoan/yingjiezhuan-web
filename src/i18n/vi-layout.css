@@ -316,3 +316,23 @@ html[data-locale="vi-VN"] body.touch #stage #talk .talk-next { min-height: var(-
 html[data-locale="vi-VN"] body.touch #save-list .save-slot { flex-wrap: wrap; }
 html[data-locale="vi-VN"] body.touch #save-list .save-slot .btn,html[data-locale="vi-VN"] body.touch #save-list .archive-actions .btn { min-height: var(--touch-size); font-size: var(--touch-font); }
 html[data-locale="vi-VN"] body.touch #save-list .slot-info { font-size: calc(16px / var(--stage-scale)); }
+
+/* CP13F — consistent secondary surfaces, explanatory text and accessible
+   command states. Keep the established 18px copy / 16px secondary hierarchy. */
+html[data-locale="vi-VN"] :is(#battle-report,#skill-books,#unit-skill,#support,#more,#mode-picker) {
+  font-size: var(--vi-copy); line-height: 1.3; scrollbar-width: thin;
+  scrollbar-color: #718bb6 #142344;
+}
+html[data-locale="vi-VN"] :is(#battle-report,#skill-books,#unit-skill,#support,#more,#mode-picker) :is(button,select,input:not([type="checkbox"])) {
+  font-family: var(--vi-font); line-height: 1.2;
+}
+html[data-locale="vi-VN"] :is(#unit-skill-owner,#support-help,.skill-book-foot small,#skill-books .skill-books-summary p) {
+  font-size: var(--vi-small); line-height: 1.3;
+}
+html[data-locale="vi-VN"] #unit-skill-description { line-height: 1.35; overflow-wrap: break-word; }
+html[data-locale="vi-VN"] #report-lines { font-size: var(--vi-copy); overflow-wrap: break-word; word-break: normal; }
+html[data-locale="vi-VN"] #guide .guide-card { width: min(640px,100%); scrollbar-width: thin; scrollbar-color: #718bb6 #142344; }
+html[data-locale="vi-VN"] #guide .guide-duels :is(b,span) { min-width: 0; overflow-wrap: break-word; line-height: 1.25; }
+html[data-locale="vi-VN"] #menu .btn[data-reason]::after { font-size: .82em; line-height: 1.2; overflow-wrap: break-word; }
+html[data-locale="vi-VN"] #save-notice { max-width: calc(100% - 28px); line-height: 1.25; overflow-wrap: break-word; }
+html[data-locale="vi-VN"] #game-locale { min-width: 0; max-width: 100%; }

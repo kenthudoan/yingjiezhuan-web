@@ -1,5 +1,6 @@
 // Real frontend acceptance on title and first battle (no fake game state).
 import assert from 'node:assert/strict';
+import { assertVietnameseSurface } from './vi-dom-audit.mjs';
 import { mkdirSync } from 'node:fs';
 import { chromium } from 'playwright-core';
 import { executablePath } from '../tools/browser.mjs';
@@ -58,11 +59,22 @@ try {
     await cdp.detach();
     await boxCheck(page,'#screen .title-card button','#screen .title-card',touch);
     await page.screenshot({path:shots+'/'+tag+'-title.png'});
+    await assertVietnameseSurface(page,'#screen .title-card',shots,tag+'-title');
     await page.locator('[data-go=mode]').click();
     await page.getByRole('dialog',{name:'Chế độ',exact:true}).waitFor();
     await boxCheck(page,'#mode-picker .mode-choice','#mode-picker',touch);
     await page.screenshot({path:shots+'/'+tag+'-mode.png'});
+    await assertVietnameseSurface(page,'#mode-picker',shots,tag+'-mode');
     await page.keyboard.press('Escape');
+    if(tag==='desktop'){
+      await page.locator('[data-go="import"]').click();
+      await page.locator('#save-list:not([hidden]) .archive-file').setInputFiles({
+        name:'invalid-test-save.json',mimeType:'application/json',buffer:Buffer.from('{invalid-json')
+      });
+      await page.locator('#save-notice:not([hidden])').filter({hasText:'Không thể nhập bản lưu: Tệp không phải bản lưu JSON hợp lệ.'}).waitFor();
+      await assertVietnameseSurface(page,'#save-notice',shots,'invalid-save');
+      await page.locator('#save-list [data-act="close"]').click();
+    }
     await language.click();
     assert.equal(await page.locator('html').getAttribute('lang'),'zh-CN');
     assert.equal(await page.locator('#screen h1').textContent(),'三国志英杰传');
@@ -82,6 +94,7 @@ try {
   await narrative.keyboard.press('Enter');
   await narrative.locator('#talk p').filter({hasText:'Bấy giờ là cuối thời Đông Hán'}).waitFor();
   await narrative.screenshot({path:shots+'/opening.png'});
+  await assertVietnameseSurface(narrative,'#talk',shots,'opening-dialogue');
   await narrative.close();
 
   const page=await browser.newPage({viewport:{width:1280,height:800}});
@@ -109,6 +122,7 @@ try {
   await page.locator('#camp-history summary').click();
   await page.waitForFunction(()=>!/\p{Script=Han}/u.test(document.querySelector('.camp').innerText));
   await page.screenshot({path:shots+'/camp-comparison.png'});
+  await assertVietnameseSurface(page,'.camp',shots,'camp-comparison');
   const scrollResult=await page.evaluate(()=>{
     const [roster,shop]=document.querySelectorAll('.camp-cols > section');
     shop.scrollTop=shop.scrollHeight;
@@ -130,6 +144,7 @@ try {
   });
   assert.ok(saveGeometry.fixed&&saveGeometry.inside,JSON.stringify(saveGeometry));
   await page.screenshot({path:shots+'/camp-save-fixed-actions.png'});
+  await assertVietnameseSurface(page,'#save-list',shots,'camp-save');
   await page.locator('#save-list [data-act="close"]').click();
   await page.locator('#save-list').waitFor({state:'hidden'});
   await page.click('[data-go="camp-go"]');
@@ -142,6 +157,7 @@ try {
   assert.ok(await page.locator('.deploy h1').isVisible());
   await page.waitForFunction(()=>document.querySelector('.deploy').scrollTop===0);
   await page.screenshot({path:shots+'/formation.png'});
+  await assertVietnameseSurface(page,'.deploy',shots,'formation');
   await page.click('[data-go="battle"]');
   await page.waitForFunction(()=>window.__yjz?.mode==='idle'&&document.querySelector('#screen').hidden);
   await page.locator('#turn-next').click();
@@ -164,6 +180,7 @@ try {
   });
   assert.ok(side.unit>=180&&side.head<=160&&side.minimap,JSON.stringify(side));
   await page.screenshot({path:shots+'/battle-menu.png'});
+  await assertVietnameseSurface(page,'#side,#menu,#log',shots,'battle-menu');
   // CP13B: real selected unit and command menu, not static fixture markup.
   // Assert every core statistic is visible without scrolling at each desktop
   // geometry. Detailed skills/notes may scroll independently.
@@ -218,12 +235,14 @@ try {
   await page.locator('#battle-report[open]').waitFor();
   await page.waitForFunction(()=>document.querySelector('#report-title').textContent==='Chiến báo trận này');
   await page.screenshot({path:shots+'/battle-report.png'});
+  await assertVietnameseSurface(page,'#battle-report',shots,'battle-report');
   await page.keyboard.press('Escape');
   const saveButton=page.locator('#sys').getByRole('button',{name:'Lưu game',exact:true});
   await saveButton.click();
   await page.locator('#save-list:not([hidden])').waitFor();
   await page.waitForFunction(()=>document.querySelector('#save-list .save-slot:not(.auto-slot) .slot-no').textContent==='Ô 1');
   await page.screenshot({path:shots+'/save-list.png'});
+  await assertVietnameseSurface(page,'#save-list',shots,'battle-save');
   await page.locator('#save-list [data-act="write"][data-slot="0"]').click();
   await page.locator('#save-list').waitFor({state:'hidden'});
   await page.locator('#sys').getByRole('button',{name:'Tải bản lưu',exact:true}).click();

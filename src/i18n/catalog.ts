@@ -3047,7 +3047,29 @@ export const UI = {
   "skillBookCaptured": ["缴获技能书","Thu được sách kỹ năng"],
   "resultAllEnemies": ["敌军全灭","Đã tiêu diệt toàn bộ quân địch"],
   "resultWinCondition": ["达成胜利条件","Đã đạt điều kiện thắng"],
-  "resultLoseCondition": ["达成失败条件","Đã chạm điều kiện thua"]
+  "resultLoseCondition": ["达成失败条件","Trận đấu kết thúc theo điều kiện thua"],
+  "archiveNotJson": ["文件不是有效的 JSON 存档。","Tệp không phải bản lưu JSON hợp lệ."],
+  "archiveInvalidFormat": ["存档文件格式无效。","Định dạng tệp bản lưu không hợp lệ."],
+  "archiveUnsupported": ["存档文件格式或版本不受支持。","Định dạng hoặc phiên bản bản lưu không được hỗ trợ."],
+  "archiveWrongCampaign": ["这份存档属于其他剧本，无法导入当前进度。","Bản lưu thuộc kịch bản khác, không thể nhập vào tiến độ hiện tại."],
+  "archiveMissingSlots": ["存档文件缺少完整的六个手动档位。","Tệp bản lưu thiếu dữ liệu của 6 ô lưu thủ công."],
+  "archiveEmpty": ["存档文件里没有可导入的存档。","Tệp không chứa bản lưu nào có thể nhập."],
+  "archiveInvalidLast": ["存档文件里的最近档位信息无效。","Thông tin ô lưu gần nhất trong tệp không hợp lệ."],
+  "cryptoUnavailable": ["当前浏览器不支持存档加密，请使用 HTTPS 或最新版浏览器。","Trình duyệt không hỗ trợ mã hóa bản lưu. Hãy dùng HTTPS hoặc cập nhật trình duyệt."],
+  "cryptoUnsupported": ["这不是受支持的加密存档。","Định dạng bản lưu mã hóa không được hỗ trợ."],
+  "cryptoInvalidLength": ["密文长度无效。","Độ dài dữ liệu mã hóa không hợp lệ."],
+  "cryptoDecryptFailed": ["存档无法解密或数据已损坏。","Không thể giải mã bản lưu hoặc dữ liệu đã bị hỏng."],
+  "cryptoNotReady": ["存档加密尚未初始化。","Hệ thống mã hóa bản lưu chưa sẵn sàng."],
+  "exportStorageFailure": ["导出失败：浏览器存储不可用。","Không thể xuất bản lưu: bộ nhớ trình duyệt không khả dụng."],
+  "importInvalidFile": ["导入失败：文件内容无效。","Không thể nhập bản lưu: nội dung tệp không hợp lệ."],
+  "cryptoInitFailed": ["存档加密初始化失败。","Không thể khởi tạo hệ thống mã hóa bản lưu."],
+  "davOriginInvalid": ["WebDAV 请求来源无效。","Nguồn yêu cầu WebDAV không hợp lệ."],
+  "davRequestInvalid": ["WebDAV 请求无效。","Yêu cầu WebDAV không hợp lệ."],
+  "davHttpsRequired": ["请使用不含账号、查询参数或片段的 HTTPS WebDAV 地址。","Hãy dùng địa chỉ WebDAV HTTPS không chứa tài khoản, tham số truy vấn hoặc phân đoạn URL."],
+  "davAccountInvalid": ["WebDAV 账号信息无效。","Thông tin tài khoản WebDAV không hợp lệ."],
+  "davBodyInvalid": ["WebDAV 请求内容无效。","Nội dung yêu cầu WebDAV không hợp lệ."],
+  "trainerMissingOfficer": ["武將不存在。","Không tìm thấy võ tướng."],
+  "trainerDuplicateOfficer": ["武將已在我方隊伍中。","Võ tướng đã có trong đội quân ta."]
 } as const;
 export type MessageKey = keyof typeof UI;
 export const sourceText = (key: MessageKey): string => UI[key][0];

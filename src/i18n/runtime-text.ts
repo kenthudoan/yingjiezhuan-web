@@ -87,6 +87,17 @@ function uiLine(s: string, t: Lookup): string | undefined {
   // Original tactical command entries have a full-width separator and a
   // numeric MP cost. Keep the action cost and disabled reason together.
   if ((m=s.match(/^(.+?)\u3000(\d+)(?:，(.+))?$/)) && t(m[1]) && (!m[3]||t(m[3]))) return label(m[1])+' · '+m[2]+' ML'+(m[3]?' — '+label(m[3]):'');
+  // Archive errors are emitted by the actual parser/crypto and can be
+  // nested inside a save/import/export failure. Do not discard unknown details.
+  if ((m=s.match(/^(档([1-6])|自动档)的数据(格式无效|无效或与当前游戏进度不匹配)。$/))) {
+    const slot=m[2]?'Ô '+m[2]:'Bản lưu tự động';
+    return slot+(m[3]==='格式无效'?': định dạng dữ liệu không hợp lệ.':': dữ liệu không hợp lệ hoặc không khớp với tiến độ hiện tại.');
+  }
+  if ((m=s.match(/^(导入失败|导出失败|存档失败|存档加密初始化失败)：(.+)$/s))) {
+    const prefix=({'导入失败':'Không thể nhập bản lưu','导出失败':'Không thể xuất bản lưu','存档失败':'Không thể lưu game','存档加密初始化失败':'Không thể khởi tạo mã hóa bản lưu'} as Record<string,string>)[m[1]];
+    const detail=uiLine(m[2],t);
+    if(detail||!/\p{Script=Han}/u.test(m[2])) return prefix+': '+(detail??m[2]);
+  }
   if ((m=s.match(/^超过 (\d+) 回合，全军撤退$/))) return 'Hết giới hạn '+m[1]+' lượt, toàn quân rút lui.';
   if ((m=s.match(/^击破(.+)$/)) && t(m[1])) return 'Đánh bại '+label(m[1]);
   if ((m=s.match(/^(.+?)到达目的地$/)) && t(m[1])) return label(m[1])+' đã đến đích';
@@ -122,7 +133,7 @@ function uiLine(s: string, t: Lookup): string | undefined {
   if ((m=s.match(/^(.+?)\s+(\d+) 个手动档 \+ (\d+) 个自动档$/))) return label(m[1])+' · '+m[2]+' ô thủ công + '+m[3]+' tự động';
   if ((m=s.match(/^(\d+) 金 · (\d+) 名武将\s*(.+)$/))) return m[1]+' vàng · '+m[2]+' võ tướng · '+m[3];
   if ((m=s.match(/^(.+?) · 第(\d+)回合$/))) return label(m[1])+' · Lượt '+m[2];
-  if ((m=s.match(/^敌军演出 · (.+)$/))) return 'Diễn biến địch · '+label(m[1]);
+  if ((m=s.match(/^敌军演出 · (.+)$/))) return 'Tốc độ quân địch · '+label(m[1]);
   if ((m=s.match(/^格挡 (\d+)%$/))) return 'Đỡ đòn '+m[1]+'%';
   if ((m=s.match(/^被动技能：(.+)$/))) return 'Kỹ năng bị động: '+m[1].split('、').map(label).join(', ');
   if ((m=s.match(/^购买 · (\d+) 金$/))) return 'Mua · '+m[1]+' vàng';

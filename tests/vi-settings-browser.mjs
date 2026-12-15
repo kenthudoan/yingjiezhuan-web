@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { assertVietnameseSurface } from './vi-dom-audit.mjs';
 import { mkdirSync } from 'node:fs';
 import { chromium } from 'playwright-core';
 import { executablePath } from '../tools/browser.mjs';
@@ -42,6 +43,7 @@ try {
     await page.locator('#webdav-password').fill('');
     await dialog.evaluate(el=>el.scrollTop=0);
     await page.screenshot({path:shots+'/'+name+'-settings.png'});
+    await assertVietnameseSurface(page,'#more',shots,name+'-settings');
     await page.keyboard.press('Escape');
     await dialog.waitFor({state:'hidden'});
     await page.reload();
@@ -50,6 +52,7 @@ try {
     await page.locator('#screen [data-go="support"]').click();
     await page.locator('#support[open]').waitFor();
     assert.ok(!(await page.locator('#support-intro').textContent()).match(/\p{Script=Han}/u));
+    await assertVietnameseSurface(page,'#support',shots,name+'-support');
     await page.keyboard.press('Escape');
     await page.locator('#support').waitFor({state:'hidden'});
     assert.deepEqual(errors,[]);
@@ -81,6 +84,7 @@ try {
   });
   assert.ok(layout.inside&&!layout.overflow,JSON.stringify(layout));
   await page.screenshot({path:shots+'/trainer.png'});
+  await assertVietnameseSurface(page,'#trainer',shots,'trainer');
   await page.locator('#trainer [data-tr="close"]').click();
   assert.equal(await page.evaluate(()=>JSON.stringify(window.__yjz.story)),before);
   console.log('PASS actual Trainer, localized option groups, layout, no state change on viewing');
