@@ -27,7 +27,7 @@ export const UI = {
   ],
   "loadGame": [
     "讀取存檔",
-    "Tải game"
+    "Tải bản lưu"
   ],
   "importGame": [
     "导入存档",
@@ -295,7 +295,7 @@ export const UI = {
   ],
   "lead": [
     "统率",
-    "Thống lĩnh"
+    "Thống ngự"
   ],
   "strength": [
     "武力",
@@ -671,7 +671,7 @@ export const UI = {
   ],
   "control": [
     "統御",
-    "Thống lĩnh"
+    "Thống ngự"
   ],
   "required": [
     "（必須）",
@@ -683,7 +683,7 @@ export const UI = {
   ],
   "autoLineup": [
     "按等級編成",
-    "Chọn theo cấp"
+    "Xếp theo cấp"
   ],
   "firstLineup": [
     "首次出陣後會記住陣容。",
@@ -747,11 +747,11 @@ export const UI = {
   ],
   "titleReturn": [
     "回標題",
-    "Về tiêu đề"
+    "Về màn hình chính"
   ],
   "titleReturn2": [
     "回到標題",
-    "Về tiêu đề"
+    "Về màn hình chính"
   ],
   "firstWon": [
     "我軍勝利了．",
@@ -1223,7 +1223,7 @@ export const UI = {
   ],
   "blockRule": [
     "由统率决定，必中可绕过格挡",
-    "Phụ thuộc thống lĩnh; Tất trúng bỏ qua đỡ đòn"
+    "Phụ thuộc thống ngự; Tất trúng bỏ qua đỡ đòn"
   ],
   "noPassive": [
     "这支部队没有被动技能",
@@ -1271,7 +1271,7 @@ export const UI = {
   ],
   "learnOfficer": [
     "研习武将",
-    "Võ tướng học"
+    "Chọn võ tướng học"
   ],
   "noOfficers": [
     "暂无武将",
@@ -1315,7 +1315,7 @@ export const UI = {
   ],
   "eachMorale": [
     "每回合士氣 +統御÷10＋1～5",
-    "Mỗi lượt sĩ khí + thống lĩnh ÷ 10 + 1–5"
+    "Mỗi lượt sĩ khí + thống ngự ÷ 10 + 1–5"
   ],
   "battleGuide": [
     "攻略",
@@ -1443,7 +1443,7 @@ export const UI = {
   ],
   "historyTitle": [
     "成長與戰績",
-    "Trưởng thành và chiến tích"
+    "Thăng tiến và chiến tích"
   ],
   "weatherNewTerrain": [
     "新地形",
@@ -3069,7 +3069,11 @@ export const UI = {
   "davAccountInvalid": ["WebDAV 账号信息无效。","Thông tin tài khoản WebDAV không hợp lệ."],
   "davBodyInvalid": ["WebDAV 请求内容无效。","Nội dung yêu cầu WebDAV không hợp lệ."],
   "trainerMissingOfficer": ["武將不存在。","Không tìm thấy võ tướng."],
-  "trainerDuplicateOfficer": ["武將已在我方隊伍中。","Võ tướng đã có trong đội quân ta."]
+  "trainerDuplicateOfficer": ["武將已在我方隊伍中。","Võ tướng đã có trong đội quân ta."],
+  "unitDetails": ["部队详情","Thông tin chi tiết"],
+  "detailsShort": ["详情","Chi tiết"],
+  "unitDetailsEmpty": ["暂无附加情报。","Không có thông tin bổ sung."],
+  "recentNotices": ["近期通知","Thông báo gần đây"]
 } as const;
 export type MessageKey = keyof typeof UI;
 export const sourceText = (key: MessageKey): string => UI[key][0];

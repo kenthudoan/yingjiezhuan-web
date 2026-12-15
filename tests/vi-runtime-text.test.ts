@@ -51,7 +51,7 @@ describe('Vietnamese dynamic presentation',()=>{
     expect(vi(text,'report')).toBe('Quan Vũ tấn công Hoa Hùng: binh lực −125 · sĩ khí −8');
     expect(vi('—— 第 12 回合，雨 ——','report')).toBe('— Lượt 12 · Mưa —');
     expect(vi('張飛经验 +25，升到 6 级，学会「焦熱」','report')).toBe('Trương Phi · KN +25 · Lên cấp 6 · Học «Tiêu Nhiệt»');
-    expect(vi('劉備恢復了秩序。','report')).toBe('Lưu Bị đã hồi phục trật tự.');
+    expect(vi('劉備恢復了秩序。','report')).toBe('Lưu Bị đã hết hỗn loạn.');
     expect(vi('未收錄的一段劇情。','report')).toBe('未收錄的一段劇情。');
     expect(text).toBe('關羽攻击華雄：兵力 -125，士气 -8');
   });
@@ -111,6 +111,16 @@ describe('Vietnamese dynamic presentation',()=>{
     for(const [source,want] of cases)expect(vi(source),source).toBe(want);
     const unrecognized='导入失败：未收录的原始错误。';
     expect(vi(unrecognized)).toBe(unrecognized);
+  });
+  it('uses consistent Vietnamese tactical terminology and natural event grammar',()=>{
+    for(const source of ['統御','统率'])expect(vi(source)).toBe('Thống ngự');
+    for(const source of ['讀取存檔','读档'])expect(vi(source)).toBe('Tải bản lưu');
+    expect(vi('我军行动。','report')).toBe('Đến lượt quân ta.');
+    expect(vi('敌军行动。','report')).toBe('Đến lượt quân địch.');
+    expect(vi('友軍增援赶到！','report')).toBe('Viện quân đồng minh đã tới!');
+    expect(vi('敌军援军赶到！','report')).toBe('Viện quân địch đã tới!');
+    expect(vi('部队详情')).toBe('Thông tin chi tiết');
+    expect(vi('近期通知')).toBe('Thông báo gần đây');
   });
   it('keeps slot IDs, counts and save summary display separate from save schema',()=>{
     expect(vi('檔 三')).toBe('Ô 3');

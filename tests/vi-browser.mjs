@@ -181,6 +181,17 @@ try {
   assert.ok(side.unit>=180&&side.head<=160&&side.minimap,JSON.stringify(side));
   await page.screenshot({path:shots+'/battle-menu.png'});
   await assertVietnameseSurface(page,'#side,#menu,#log',shots,'battle-menu');
+  const inspectorState=()=>page.evaluate(()=>({battle:JSON.stringify(window.__yjz.b),mode:window.__yjz.mode,cam:[window.__yjz.scene.cameras.main.scrollX,window.__yjz.scene.cameras.main.scrollY]}));
+  const beforeDetails=await inspectorState();
+  await page.locator('#unit [data-unit-details]').click();
+  await page.locator('#unit-details[open]').waitFor();
+  assert.match(await page.locator('#unit-details-content').innerText(),/Vật phẩm|Trang bị|Chiến thuật/);
+  await assertVietnameseSurface(page,'#unit-details',shots,'unit-details');
+  await page.screenshot({path:shots+'/unit-details.png'});
+  await page.keyboard.press('Escape');
+  await page.locator('#unit-details').waitFor({state:'hidden'});
+  assert.deepEqual(await inspectorState(),beforeDetails);
+  assert.ok(await page.locator('#unit [data-unit-details]').evaluate(el=>el===document.activeElement));
   // CP13B: real selected unit and command menu, not static fixture markup.
   // Assert every core statistic is visible without scrolling at each desktop
   // geometry. Detailed skills/notes may scroll independently.
@@ -202,7 +213,11 @@ try {
       const controls=[...sys.querySelectorAll('button:not([hidden])')];
       const reason=[...document.querySelectorAll('#menu [data-reason]')].map(e=>e.dataset.reason);
       const coreText=[...status,...primary,...controls,...document.querySelectorAll('#log p')].map(e=>e.textContent).join(' ');
-      return {stats:unit.querySelectorAll('.stats > div').length,
+      const log=document.querySelector('#log'), lr=rect(log), ls=getComputedStyle(log), scale=parseFloat(getComputedStyle(document.querySelector('#stage')).getPropertyValue('--stage-scale'))||1;
+      const content={left:lr.left,right:lr.right,top:lr.top+(parseFloat(ls.borderTopWidth)+parseFloat(ls.paddingTop))*scale,bottom:lr.bottom-(parseFloat(ls.borderBottomWidth)+parseFloat(ls.paddingBottom))*scale};
+      const logRows=[...log.querySelectorAll('p')].filter(e=>e.getClientRects().length);
+      return {logWhole:logRows.length>0&&logRows.every(e=>within(rect(e),content,2)&&insideText(e,content)),
+        stats:unit.querySelectorAll('.stats > div').length,
         primaryFits:primary.every(e=>within(rect(e),ur)&&insideText(e,ur)),
         turnFits:status.every(e=>within(rect(e),tr)&&insideText(e,rect(e))),
         turnOverlap:status.some((a,i)=>status.slice(i+1).some(b=>{const x=rect(a),y=rect(b);return Math.min(x.right,y.right)-Math.max(x.left,y.left)>1&&Math.min(x.bottom,y.bottom)-Math.max(x.top,y.top)>1;})),
@@ -215,7 +230,7 @@ try {
     });
     await page.screenshot({path:shots+'/hud-'+width+'x'+height+'.png'});
     assert.equal(hud.stats,6,JSON.stringify(hud));
-    assert.ok(hud.primaryFits&&hud.turnFits&&!hud.turnOverlap&&hud.systemFits&&hud.minimapFits&&!hud.han&&hud.unitHorizontal<=1&&hud.sysHorizontal<=1,JSON.stringify({width,height,...hud}));
+    assert.ok(hud.logWhole&&hud.primaryFits&&hud.turnFits&&!hud.turnOverlap&&hud.systemFits&&hud.minimapFits&&!hud.han&&hud.unitHorizontal<=1&&hud.sysHorizontal<=1,JSON.stringify({width,height,...hud}));
     await boxCheck(page,'#menu button','#menu');
     console.log('PASS Vietnamese core HUD, six stats, complete commands, status/minimap bounds, real menu',width,height);
   }
@@ -236,6 +251,11 @@ try {
   await page.waitForFunction(()=>document.querySelector('#report-title').textContent==='Chiến báo trận này');
   await page.screenshot({path:shots+'/battle-report.png'});
   await assertVietnameseSurface(page,'#battle-report',shots,'battle-report');
+  const recentCount=await page.locator('#log p').count();
+  await page.locator('#report-recent summary').click();
+  assert.equal(await page.locator('#report-recent-lines p').count(),recentCount);
+  await assertVietnameseSurface(page,'#report-recent',shots,'recent-notifications');
+  await page.screenshot({path:shots+'/recent-notifications.png'});
   await page.keyboard.press('Escape');
   const saveButton=page.locator('#sys').getByRole('button',{name:'Lưu game',exact:true});
   await saveButton.click();
@@ -249,7 +269,34 @@ try {
   await page.locator('#save-list [data-act="read"][data-slot="0"]').click();
   await page.waitForFunction(()=>window.__yjz.mode==='idle'&&document.querySelector('#save-list').hidden);
   assert.equal(await page.evaluate(()=>JSON.stringify(window.__yjz.b)),before);
+  // Real mode selector and original Guan Yu skill, not injected game state.
+  await page.locator('#sys [data-open-mode]').click();
+  await page.locator('#mode-picker [data-mode-choice="special"]').click();
+  await page.locator('#mode-picker').waitFor({state:'hidden'});
+  const guan=await page.evaluate(()=>{const u=window.__yjz.b.units.find(u=>u.key==='guan_yu');return {x:u.x,y:u.y};});
+  const gp=await boardPoint(page,guan.x,guan.y);
+  await page.mouse.click(gp.x,gp.y);
+  const specialBefore=await inspectorState();
+  await page.locator('#unit [data-unit-details]').click();
+  await page.locator('#unit-details [data-unit-skill="counter-double"]').click();
+  await page.locator('#unit-skill[open]').waitFor();
+  await assertVietnameseSurface(page,'#unit-skill',shots,'special-skill-details');
+  await page.screenshot({path:shots+'/special-skill-details.png'});
+  await page.keyboard.press('Escape');
+  await page.locator('#unit-skill').waitFor({state:'hidden'});
+  assert.equal(await page.evaluate(()=>document.activeElement?.dataset.unitSkill),'counter-double');
+  await page.keyboard.press('Escape');
+  await page.locator('#unit-details').waitFor({state:'hidden'});
+  assert.deepEqual(await inspectorState(),specialBefore);
+  await page.keyboard.press('Escape');
+  await page.waitForFunction(()=>window.__yjz.mode==='idle');
+  await page.locator('#sys').getByRole('button',{name:'Rút toàn quân',exact:true}).click();
+  await page.locator('#talk .ask button').first().click();
+  await page.locator('.result').waitFor();
+  assert.equal(await page.evaluate(()=>window.__yjz.b.stage),'lost');
+  await assertVietnameseSurface(page,'.result',shots,'actual-defeat');
+  await page.screenshot({path:shots+'/actual-defeat.png'});
   assert.deepEqual(errors,[]);
-  console.log('PASS first story, camp, deployment, real battle menu, locale roundtrip, save/load and state preservation');
+  console.log('PASS first story, camp, deployment, real battle menu, locale roundtrip, save/load and state preservation, special skill and actual defeat');
   await page.close();
 } finally { await browser.close(); }

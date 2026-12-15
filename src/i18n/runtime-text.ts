@@ -27,7 +27,7 @@ function reportLine(s: string, t: Lookup): string | undefined {
   let m: RegExpMatchArray | null;
   const label = (s: string) => known(s, t);
   if ((m=s.match(/^—— 第 (\d+) 回合，(.+) ——$/))) return '— Lượt '+m[1]+' · '+label(m[2])+' —';
-  if ((m=s.match(/^(我军|友军|敌军)行动。$/))) return 'Lượt '+label(m[1])+'.';
+  if ((m=s.match(/^(我军|友军|敌军)行动。$/))) return 'Đến lượt '+label(m[1]).toLocaleLowerCase('vi-VN')+'.';
   if ((m=s.match(/^(.+?)移动至（([\d，]+)）。$/))) return label(m[1])+' di chuyển đến ('+m[2].replace(/，/g,', ')+').';
   if ((m=s.match(/^(.+?)施放「(.+)」。$/))) return label(m[1])+' thi triển «'+label(m[2])+'».';
   if (s==='战场剧情。') return 'Cốt truyện chiến trường.';
@@ -47,13 +47,13 @@ function reportLine(s: string, t: Lookup): string | undefined {
     const gain=tail.match(/经验 \+(\d+)/), level=tail.match(/升到 (\d+) 级/), learned=tail.match(/学会「(.+)」/);
     return label(m[1])+' · '+[gain?'KN +'+gain[1]:'',level?'Lên cấp '+level[1]:'',learned?'Học «'+learned[1].split('、').map(label).join(', ')+'»':''].filter(Boolean).join(' · ');
   }
-  if ((m=s.match(/^(.+?)休整：((?:兵力|士气) \+\d+(?:，士气 \+\d+)?)$/))) return label(m[1])+' chỉnh quân: '+changes(m[2]);
+  if ((m=s.match(/^(.+?)休整：((?:兵力|士气) \+\d+(?:，士气 \+\d+)?)$/))) return label(m[1])+' hồi phục: '+changes(m[2]);
   if ((m=s.match(/^(.+?)兵力 ([+-]?\d+)$/))) return label(m[1])+' binh lực '+m[2];
   if ((m=s.match(/^(.+?)陷入混乱！$/))) return label(m[1])+' rơi vào hỗn loạn!';
-  if ((m=s.match(/^(.+?)恢复了秩序。$/))) return label(m[1])+' đã hồi phục trật tự.';
+  if ((m=s.match(/^(.+?)恢复了秩序。$/))) return label(m[1])+' đã hết hỗn loạn.';
   if ((m=s.match(/^(.+?)撤退。$/))) return label(m[1])+' rút lui.';
-  if ((m=s.match(/^(我军|友军|敌军)?援军赶到！$/))) return 'Viện quân'+(m[1]?' '+label(m[1]):'')+' đã tới!';
-  if ((m=s.match(/^(我军|友军|敌军)增援赶到！$/))) return 'Viện quân '+label(m[1])+' đã tới!';
+  if ((m=s.match(/^(我军|友军|敌军)?援军赶到！$/))) return 'Viện quân'+(m[1]?' '+({'我军':'ta','友军':'đồng minh','敌军':'địch'} as Record<string,string>)[m[1]]:'')+' đã tới!';
+  if ((m=s.match(/^(我军|友军|敌军)增援赶到！$/))) return 'Viện quân '+({'我军':'ta','友军':'đồng minh','敌军':'địch'} as Record<string,string>)[m[1]]+' đã tới!';
   if ((m=s.match(/^(胜利条件|目标)：(.+)$/))) return 'Mục tiêu: '+label(m[2]);
   if ((m=s.match(/^(.+?)触发「(.+)」。$/))) return label(m[1])+' kích hoạt «'+label(m[2])+'».';
   if ((m=s.match(/^缴获技能书「(.+)」，获胜后入库。$/))) return 'Thu được sách kỹ năng «'+label(m[1])+'», đưa vào kho sau khi thắng.';
@@ -169,7 +169,7 @@ function uiLine(s: string, t: Lookup): string | undefined {
   if(gains.every(g=>g!==undefined)) return gains.join(' · ');
   if ((m=s.match(/^(.+?) 转职为(.+?)。$/)) && t(m[1]) && t(m[2])) return label(m[1])+' đã chuyển thành '+label(m[2])+'.';
   if ((m=s.match(/^装备比较 · 攻 \+(\d+)%\s*防 \+(\d+)%\s*移 \+(\d+)$/))) return 'So sánh trang bị · Công +'+m[1]+'% · Thủ +'+m[2]+'% · Di chuyển +'+m[3];
-  if ((m=s.match(/^成长与战绩 · (\d+) 胜 · 击退 (\d+)$/))) return 'Trưởng thành và chiến tích · '+m[1]+' thắng · '+m[2]+' đánh lui';
+  if ((m=s.match(/^成长与战绩 · (\d+) 胜 · 击退 (\d+)$/))) return 'Thăng tiến và chiến tích · '+m[1]+' trận thắng · '+m[2]+' đội địch bị đánh lui';
   if ((m=s.match(/^本关\s+(.+?) · 限 (\d+) 回合$/))) return 'Màn này: '+label(m[1])+' · Tối đa '+m[2]+' lượt';
   if ((m=s.match(/^目标\s+(.+)$/))) return 'Mục tiêu: '+label(m[1]);
   if ((m=s.match(/^最近一胜\s+(.+?) · (\d+) 回合$/))) return 'Thắng gần nhất: '+label(m[1])+' · '+m[2]+' lượt';

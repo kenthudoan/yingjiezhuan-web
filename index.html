@@ -59,6 +59,7 @@
         <select id="report-round" aria-label="选择回合"></select>
         <label><input type="checkbox" id="report-key"> 只看要事</label>
       </div>
+      <details id="report-recent"><summary>近期通知</summary><div id="report-recent-lines"></div></details>
       <div id="report-lines" tabindex="0" aria-label="战斗记录"></div>
       <button id="enemy-speed" class="btn" type="button"></button>
     </dialog>
@@ -68,6 +69,13 @@
         <button type="button" class="btn mode-choice" data-mode-choice="normal" aria-pressed="false" aria-labelledby="normal-mode-label" aria-describedby="normal-mode-note"><b id="normal-mode-label">正常模式</b><span id="normal-mode-note">原版棋子、交战特写与反击规则。</span></button>
         <button type="button" class="btn mode-choice" data-mode-choice="special" aria-pressed="false" aria-labelledby="special-mode-label" aria-describedby="special-mode-note"><b id="special-mode-label">特殊模式</b><span id="special-mode-note">曹操传造型，在格子上交锋；按自身射程反击，启用被动技能。</span></button>
       </div>
+    </dialog>
+    <dialog id="unit-details" class="card" aria-labelledby="unit-details-title">
+      <form method="dialog" class="unit-skill-head">
+        <div><p id="unit-details-owner"></p><h2 id="unit-details-title">部队详情</h2></div>
+        <button type="submit" class="btn" autofocus>关闭</button>
+      </form>
+      <div id="unit-details-content"></div>
     </dialog>
     <dialog id="unit-skill" class="card" aria-labelledby="unit-skill-name" aria-describedby="unit-skill-description">
       <form method="dialog" class="unit-skill-head">

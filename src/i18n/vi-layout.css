@@ -336,3 +336,45 @@ html[data-locale="vi-VN"] #guide .guide-duels :is(b,span) { min-width: 0; overfl
 html[data-locale="vi-VN"] #menu .btn[data-reason]::after { font-size: .82em; line-height: 1.2; overflow-wrap: break-word; }
 html[data-locale="vi-VN"] #save-notice { max-width: calc(100% - 28px); line-height: 1.25; overflow-wrap: break-word; }
 html[data-locale="vi-VN"] #game-locale { min-width: 0; max-width: 100%; }
+
+/* CP13G — visible core stats, explicit detail view, whole-message preview.
+   Chinese modes keep the original inspector and log without new controls. */
+#unit .unit-detail-open, #report-recent { display: none; }
+html[data-locale="vi-VN"] #unit .unit-name-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 3px 7px; }
+html[data-locale="vi-VN"] #unit .unit-name-row h2 { margin: 0; min-width: 0; }
+html[data-locale="vi-VN"] #unit .head > div:last-child { flex: 1; }
+html[data-locale="vi-VN"] #unit .unit-detail-open { display: block; width: auto; flex: none; font-size: 15px; padding: 3px 5px; min-height: 22px; white-space: nowrap; }
+html[data-locale="vi-VN"] #unit > :is(.note,.unit-skill-actions) { display: none; }
+html[data-locale="vi-VN"] #unit-details { width: min(480px,calc(100vw - 24px)); max-height: 90dvh; margin: auto; padding: 16px; font: var(--vi-copy)/1.35 var(--vi-font); color: var(--white); }
+html[data-locale="vi-VN"] #unit-details[open] { display: flex; flex-direction: column; gap: 10px; }
+#unit-details::backdrop { background: #050810bc; }
+#unit-details-title { margin: 0; font: 24px/1.2 var(--vi-font); color: var(--gold); }
+#unit-details-owner { margin: 0 0 3px; color: var(--blue-hi); }
+#unit-details .unit-skill-head { flex-shrink: 0; }
+#unit-details .unit-skill-head .btn { min-height: 36px; }
+#unit-details-content { min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #718bb6 #142344; }
+#unit-details-content .note { margin: 0; padding: 7px 0; border-bottom: 1px solid var(--blue); overflow-wrap: break-word; }
+#unit-details .unit-skill-actions { margin-top: 10px; }
+#unit-details .unit-skill-actions h3 { margin: 0 0 6px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px; font: inherit; color: var(--gold); }
+#unit-details .unit-skill-items { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,132px),1fr)); gap: 5px; }
+#unit-details .unit-skill-button { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 2px 5px; align-items: center; min-height: 36px; }
+#unit-details .unit-skill-button b { font-weight: normal; }
+#unit-details .unit-skill-button small { grid-column: 1; color: var(--blue-hi); }
+#unit-details .unit-skill-button i { grid-area: 1/2/3/3; font-style: normal; }
+#unit-details .unit-skill-button small.innate { color: var(--gold); }
+#unit-details .unit-skill-button:is(:hover,:focus-visible) small { color: var(--ink); }
+html[data-locale="vi-VN"] body.touch #stage #unit .unit-detail-open { min-height: var(--touch-size); font-size: var(--touch-font); }
+html[data-locale="vi-VN"] body.touch #unit-details .btn { min-height: 44px; }
+
+html[data-locale="vi-VN"] body:not(.touch):not(.portrait-battle) #stage #log { overflow: hidden; justify-content: flex-end; }
+html[data-locale="vi-VN"] body:not(.touch):not(.portrait-battle) #log p[data-preview-hidden] { display: none; }
+html[data-locale="vi-VN"] body:not(.touch):not(.portrait-battle) #log[data-recent-overflow]::before {
+  content: 'Xem thêm trong Chiến báo'; color: var(--blue-hi); font-size: 14px; line-height: 18px; flex: none;
+}
+html[data-locale="vi-VN"] #report-recent { display: block; flex: none; border: 1px solid var(--blue); padding: 6px 8px; }
+#report-recent summary { cursor: pointer; color: var(--blue-hi); }
+#report-recent-lines { max-height: 22dvh; overflow-y: auto; scrollbar-width: thin; scrollbar-color: #718bb6 #142344; }
+#report-recent-lines p { margin: 5px 0; overflow-wrap: break-word; }
+#report-recent-lines p.important { color: var(--gold); }
+html[data-locale="vi-VN"] #report-lines { flex: 1 1 48dvh; }
+html[data-locale="vi-VN"] #save-notice.battle-notice { left: calc(var(--map-width) / 2); max-width: calc(var(--map-width) - 28px); }

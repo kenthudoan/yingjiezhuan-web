@@ -35,7 +35,7 @@ import {
   BATTLE_HP_PLACEMENT_KEY, battleHpPlacement, DEFAULT_BATTLE_HP_PLACEMENT,
 } from './battle-display';
 import { checkScript, currentStep, nextStep, restoreStoryPosition, startStory, testFlag, type Shown, type Story, type StoryApi, type Step } from './story';
-import { bindStoryText, currentLocale, currentScript, initScript, refreshScript, scriptLabel, setScript, toggleScript } from './zh';
+import { bindStoryText, convert, currentLocale, currentScript, initScript, refreshScript, scriptLabel, setScript, toggleScript } from './zh';
 import { sourceText } from './i18n/catalog';
 import { storyRef, type StoryTextRef } from './i18n/story-localization';
 type DisplayText = string | StoryTextRef;
@@ -130,6 +130,7 @@ const moreDialog = $('more') as HTMLDialogElement;
 const modePicker = $('mode-picker') as HTMLDialogElement;
 const skillBooksDialog = $('skill-books') as HTMLDialogElement;
 const unitSkillDialog = $('unit-skill') as HTMLDialogElement;
+const unitDetailDialog = $('unit-details') as HTMLDialogElement;
 const reportDialog = $('battle-report') as HTMLDialogElement;
 $('stage').addEventListener('dragstart', (e) => e.preventDefault());
 const esc = (s: unknown) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -308,8 +309,8 @@ function battleSkillButtons(u: Unit) {
     }).join('') + '</div></div>';
 }
 
-let unitSkillSource: { slot: number; id: SkillId } | undefined;
-$('unit').addEventListener('click', (event) => {
+let unitSkillSource: { slot: number; id: SkillId; details: boolean } | undefined;
+function openUnitSkill(event: MouseEvent) {
   const button = (event.target as Element).closest<HTMLButtonElement>('[data-unit-skill]');
   const id = button?.dataset.unitSkill;
   if (!button || !isSkillId(id) || !shown || b.combatMode !== 'special' || !$('screen').hidden ||
@@ -317,7 +318,7 @@ $('unit').addEventListener('click', (event) => {
   const { innate, known, active } = battleSkillInfo(shown);
   if (!known.includes(id)) return;
   const spec = PASSIVE_SKILLS[id];
-  unitSkillSource = { slot: shown.slot, id };
+  unitSkillSource = { slot: shown.slot, id, details: unitDetailDialog.open };
   $('unit-skill-owner').textContent = `${shown.name} · ${SIDE[sideOf(shown)][1]}`;
   $('unit-skill-name').textContent = spec.name;
   $('unit-skill-description').textContent = spec.description;
@@ -325,7 +326,9 @@ $('unit').addEventListener('click', (event) => {
     (spec.playerOnly ? '<span class="skill-tag skill-scope">我军限定</span>' : '') +
     (active.includes(id) ? '<span class="skill-tag">被动</span>' : '<span class="skill-tag skill-inactive">当前不可发动</span>');
   unitSkillDialog.showModal();
-});
+}
+$('unit').addEventListener('click', openUnitSkill);
+unitDetailDialog.addEventListener('click', openUnitSkill);
 unitSkillDialog.addEventListener('click', (event) => {
   if (event.target !== unitSkillDialog) return;
   const { left, right, top, bottom } = unitSkillDialog.getBoundingClientRect();
@@ -335,10 +338,38 @@ unitSkillDialog.addEventListener('close', () => {
   const origin = unitSkillSource;
   unitSkillSource = undefined;
   if ($('screen').hidden && origin && shown?.slot === origin.slot) {
-    ($('unit').querySelector<HTMLElement>(`[data-unit-skill="${origin.id}"]`) ?? $('unit')).focus({ preventScroll: true });
+    const host = origin.details && unitDetailDialog.open ? unitDetailDialog : $('unit');
+    (host.querySelector<HTMLElement>(`[data-unit-skill="${origin.id}"]`) ?? host).focus({ preventScroll: true });
   }
 });
 
+/** The original note grammar remains shared by the native inspector and the
+ * Vietnamese detail dialog. This is a view of the current Unit, not a copy
+ * of inventory state or a new gameplay system. */
+function unitNotes(u: Unit): string[] {
+  return [
+    u.acted && u.mode === 7 ? '本回合已行动' : '',
+    u.items.length ? `道具：${u.items.map(itemName).join('、')}` : '',
+    u.items.filter(isEquipment).length ? `装备：${u.items.filter(isEquipment).map(itemEffect).join('、')}` : '',
+    knownStrategies(u).length ? `策略：${knownStrategies(u).map(strategyName).join('、')}` : '',
+  ].filter(Boolean);
+}
+$('unit').addEventListener('click', event => {
+  if (!(event.target as Element).closest('[data-unit-details]') || currentLocale() !== 'vi-VN' ||
+      !shown || !$('screen').hidden || mode === 'busy' || mode === 'over' || answer ||
+      unitDetailDialog.open || unitSkillDialog.open || trainerOpen || gateOpen) return;
+  const u = shown;
+  $('unit-details-owner').textContent = u.name;
+  const notes = unitNotes(u);
+  const skills = battleSkillButtons(u);
+  $('unit-details-content').innerHTML = notes.map(n => `<p class="note">${esc(n)}</p>`).join('') + skills ||
+    '<p class="note">暂无附加情报。</p>';
+  unitDetailDialog.showModal();
+  $('unit-details-content').scrollTop = 0;
+});
+unitDetailDialog.addEventListener('close', () => {
+  if ($('screen').hidden) $('unit').querySelector<HTMLElement>('[data-unit-details]')?.focus({ preventScroll: true });
+});
 function renderUnit(u: Unit | null = shown) {
   const resetScroll = shown !== u;
   shown = u;
@@ -347,17 +378,12 @@ function renderUnit(u: Unit | null = shown) {
   const max = maxHp(u.cls, u.level);
   const mpMax = maxMp(u);
   const bar = (kind: string, v: number, m: number) => `<span class="bar ${kind}"><i style="width:${m ? Math.round((100 * v) / m) : 0}%"></i></span>`;
-  const notes = [
-    u.acted && u.mode === 7 ? '本回合已行动' : '',
-    u.items.length ? `道具：${u.items.map(itemName).join('、')}` : '',
-    u.items.filter(isEquipment).length ? `装备：${u.items.filter(isEquipment).map(itemEffect).join('、')}` : '',
-    knownStrategies(u).length ? `策略：${knownStrategies(u).map(strategyName).join('、')}` : '',
-  ].filter(Boolean);
+  const notes = unitNotes(u);
   const skills = battleSkillButtons(u);
   const warnings = unitWarnings(levelOf(b), u);
   $('unit').innerHTML =
     `<div class="head"><div class="face" style="${faceStyle(u.face)}"></div><div>` +
-    `<h2 class="side-${cls}">${esc(u.name)}</h2><div>${label}　${TB.classNames[u.cls]}</div><div>等级 ${u.level}　经验 ${u.exp}</div></div></div>` +
+    `<div class="unit-name-row"><h2 class="side-${cls}">${esc(u.name)}</h2><button type="button" class="btn unit-detail-open" data-unit-details aria-haspopup="dialog" aria-controls="unit-details" title="部队详情">详情</button></div><div>${label}　${TB.classNames[u.cls]}</div><div>等级 ${u.level}　经验 ${u.exp}</div></div></div>` +
     (warnings.length ? `<div class="unit-warnings">${warnings.join(' · ')}</div>` : '') + skills +
     `<dl><dt>兵力</dt><dd>${hpBar(u.hp, max)}${u.hp}/${max}</dd>` +
     `<dt>士气</dt><dd>${bar('', u.morale, 100)}${u.morale}</dd>` +
@@ -377,15 +403,48 @@ function renderTile(x: number, y: number) {
   $('terrain-info').innerHTML = `<div>${TB.terrainNames[t] ?? ''}</div><span>${d === 255 ? '不能进入' : `防御 ${d}%`}</span>`;
 }
 
+// Keep the last five original notifications, including non-report hints.
+const logSource = new WeakMap<Element, string>();
+let logPreviewFrame = 0;
+function queueLogPreview() {
+  if (logPreviewFrame) return;
+  logPreviewFrame = requestAnimationFrame(() => {
+    logPreviewFrame = 0;
+    const log = $('log');
+    const rows = [...log.querySelectorAll<HTMLElement>('p')];
+    for (const row of rows) row.removeAttribute('data-preview-hidden');
+    log.removeAttribute('data-recent-overflow');
+    if (currentLocale() !== 'vi-VN' || document.body.classList.contains('touch') ||
+        document.body.classList.contains('portrait-battle') || !log.clientHeight) return;
+    const style = getComputedStyle(log);
+    const height = log.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom);
+    const scale = parseFloat(getComputedStyle($('stage')).getPropertyValue('--stage-scale')) || 1;
+    const heights = rows.map(row => row.getBoundingClientRect().height / scale);
+    if (heights.reduce((sum,h)=>sum+h,0) <= height - 1) return;
+    // Reserve the complete notification hint; never expose a partial row.
+    let remaining = height - 20;
+    for (let i = rows.length - 1; i >= 0; i--) {
+      if (heights[i] > remaining) remaining = -1;
+      if (remaining < 0) rows[i].setAttribute('data-preview-hidden','');
+      else remaining -= heights[i];
+    }
+    log.setAttribute('data-recent-overflow','');
+    log.scrollTop = 0;
+  });
+}
+document.addEventListener('yjz:locale-changed', queueLogPreview);
+void document.fonts.ready.then(queueLogPreview);
 function log(text: string, important = false) {
   const p = document.createElement('p');
   if (important) p.className = 'important';
   p.textContent = text;
+  logSource.set(p, text);
   const list = $('log');
   const follow = list.scrollHeight - list.clientHeight - list.scrollTop < 8;
   list.append(p);
   while (list.children.length > 5) list.firstChild!.remove();
-  if (currentLocale() === 'vi-VN' && follow) requestAnimationFrame(() => { list.scrollTop = list.scrollHeight; });
+  if (currentLocale() === 'vi-VN' && follow && document.body.classList.contains('touch')) requestAnimationFrame(() => { list.scrollTop = list.scrollHeight; });
+  queueLogPreview();
 }
 
 /** 战场中央的一条短横幅：敌军增援 / 伏兵出现这类一瞬间的提示。 */
@@ -1728,7 +1787,7 @@ async function endTurn(confirmed = false) {
 }
 
 function cancel() {
-  if (reportDialog.open) return;
+  if (reportDialog.open || unitDetailDialog.open || unitSkillDialog.open) return;
   if (answer) return void (onEsc >= 0 && answer(onEsc));
   if (mode !== 'over') playSfx('cancel', 0.6);
   if (mode === 'target' && pick) return pick.back();
@@ -1747,7 +1806,7 @@ function cancel() {
 }
 
 async function onCell(x: number, y: number, touch = false) {
-  if (reportDialog.open || answer || mode === 'busy' || mode === 'over' || mode === 'menu') return;
+  if (reportDialog.open || unitDetailDialog.open || unitSkillDialog.open || answer || mode === 'busy' || mode === 'over' || mode === 'menu') return;
   const t = unitAt(b, x, y);
   if (mode === 'target' && pick) {
     if (!t || !pick.targets.includes(t)) {
@@ -2051,8 +2110,10 @@ function showSaveNotice(text: string) {
   clearTimeout(saveNoticeTimer);
   const el = $('save-notice');
   el.textContent = text;
+  el.classList.toggle('battle-notice', $('screen').hidden && saveListEl()?.hidden !== false);
   el.hidden = false;
-  saveNoticeTimer = window.setTimeout(() => { el.hidden = true; }, 1800);
+  const duration = currentLocale() === 'vi-VN' ? Math.min(6500, Math.max(2000, convert(text).length * 45)) : 1800;
+  saveNoticeTimer = window.setTimeout(() => { el.hidden = true; }, duration);
 }
 
 async function quickSave() {
@@ -2451,7 +2512,7 @@ let uiRefresh: (() => void) | null = null;
 
 /** 左上角热区里的三下点击。挂在 document 捕获阶段，不挡战场本身的点击。 */
 document.addEventListener('pointerdown', (e) => {
-  if (gateOpen || trainerOpen || moreDialog.open || isSupportOpen() || modePicker.open || skillBooksDialog.open || unitSkillDialog.open || reportDialog.open) return;
+  if (gateOpen || trainerOpen || moreDialog.open || isSupportOpen() || modePicker.open || skillBooksDialog.open || unitSkillDialog.open || unitDetailDialog.open || reportDialog.open) return;
   const r = $('stage').getBoundingClientRect();
   if (!r.width) return;
   const s = parseFloat(getComputedStyle($('stage')).getPropertyValue('--stage-scale')) || r.width / 640;
@@ -3051,6 +3112,9 @@ function begin(d: Battle | null, slots?: Record<string, [number, number]>, saved
   frame.className = '';
   $('stage').classList.remove('story');
   $('log').replaceChildren();
+  queueLogPreview();
+  if (unitSkillDialog.open) unitSkillDialog.close();
+  if (unitDetailDialog.open) unitDetailDialog.close();
   let evs: Ev[] = [];
   const step = currentStep(CAMPAIGN, story) as Extract<Shown, { t: 'battle' }> | null;
   if (d) {
@@ -3121,6 +3185,7 @@ const setCombatMode = (next: CombatMode) => {
     inspected = null;
     if (skillBooksDialog.open) skillBooksDialog.close();
     if (unitSkillDialog.open) unitSkillDialog.close();
+    if (unitDetailDialog.open) unitDetailDialog.close();
   }
   if (typeof b !== 'undefined') {
     b.combatMode = combatMode;
@@ -3212,7 +3277,7 @@ $('sys').replaceChildren(...sysButtons.map(([label, cls, on]) => {
 initScript();
 
 document.addEventListener('keydown', (e) => {
-  if (isSupportOpen() || moreDialog.open || modePicker.open || skillBooksDialog.open || unitSkillDialog.open || reportDialog.open) return;
+  if (isSupportOpen() || moreDialog.open || modePicker.open || skillBooksDialog.open || unitSkillDialog.open || unitDetailDialog.open || reportDialog.open) return;
   if (e.key === 'Escape' && guideOpen) return closeGuide();
   if (e.key === 'Escape' && saveListEl()?.hidden === false) return closeSaveList();
   if (e.key === 'Escape' && trainerOpen) return closeTrainer();
@@ -3315,6 +3380,14 @@ function openReport() {
   reportRound.replaceChildren(new Option('全部回合', '0'), ...rounds.map(n => new Option(`第 ${n} 回合`, String(n))));
   keyOnly.checked = false;
   syncEnemySpeed();
+  const recent = $('report-recent') as HTMLDetailsElement;
+  recent.open = false;
+  $('report-recent-lines').replaceChildren(...[...$('log').querySelectorAll('p')].map(row => {
+    const p = document.createElement('p');
+    p.className = row.className;
+    p.textContent = logSource.get(row) ?? row.textContent;
+    return p;
+  }));
   reportDialog.showModal();
   renderReport();
 }
@@ -3414,6 +3487,7 @@ function fit() {
   game.canvas.style.width = `${mapW}px`;
   game.canvas.style.height = `${mapH}px`;
   anchorBattleMenu();
+  queueLogPreview();
   if ($('screen').querySelector('.scene.field')) frameStoryCamera(storyCamera.x, storyCamera.y);
 }
 addEventListener('resize', fit);
@@ -3477,7 +3551,7 @@ game.events.once('ready', () => {
     scene.onCell = (x, y, touch) => void onCell(x, y, touch);
     scene.onCancel = cancel;
     // 下令菜单、对白与演出进行中锁定手动镜头，避免菜单脱离部队或抢过自动跟随。
-    scene.canPan = () => (mode === 'idle' || mode === 'unit' || mode === 'target') && !answer && !trainerOpen && !gateOpen && !isSupportOpen() && !moreDialog.open && !modePicker.open && !skillBooksDialog.open && !unitSkillDialog.open && !reportDialog.open && $('screen').hidden && saveListEl()?.hidden !== false && !document.body.classList.contains('system-open');
+    scene.canPan = () => (mode === 'idle' || mode === 'unit' || mode === 'target') && !answer && !trainerOpen && !gateOpen && !isSupportOpen() && !moreDialog.open && !modePicker.open && !skillBooksDialog.open && !unitSkillDialog.open && !unitDetailDialog.open && !reportDialog.open && $('screen').hidden && saveListEl()?.hidden !== false && !document.body.classList.contains('system-open');
     scene.onCameraChange = () => scene.drawMinimap(minimap);
     let minimapAt = 0;
     scene.events.on('postupdate', () => {
@@ -3486,7 +3560,7 @@ game.events.once('ready', () => {
       scene.drawMinimap(minimap);
     });
     scene.onHover = (x, y) => {
-      if (reportDialog.open || unitSkillDialog.open) return;
+      if (reportDialog.open || unitSkillDialog.open || unitDetailDialog.open) return;
       renderTile(x, y);
       const target = unitAt(b, x, y);
       if (mode === 'target') pick?.preview(target);
