@@ -129,7 +129,11 @@ try {
   await assertVietnameseSurface(page,'#side,#log',shots,'offline-battle');
   await page.locator('#sys').getByRole('button',{name:'Kết thúc lượt',exact:true}).click();
   const ask=page.locator('#talk .ask button').first();
-  if(await ask.isVisible())await ask.click();
+  await ask.waitFor();
+  await page.locator('#talk .talk-copy').filter({hasText:'Vẫn còn quân chưa hành động. Kết thúc lượt này?'}).waitFor();
+  await assertVietnameseSurface(page,'#talk',shots,'offline-end-turn-confirm');
+  await page.screenshot({path:shots+'/offline-end-turn-confirm.png'});
+  await ask.click();
   await page.waitForFunction(previous=>document.getElementById('turn').textContent.includes('Lượt 2')&&localStorage.getItem('yjz.autosave.v1')?.startsWith('YJZENC1:')&&localStorage.getItem('yjz.autosave.v1')!==previous,auto,{timeout:90000});
   await page.screenshot({path:shots+'/offline-round-2.png'});
   assert.equal(await page.evaluate(()=>navigator.onLine),false);
@@ -150,7 +154,10 @@ try {
   // The restored battle must still accept real commands and write an autosave.
   const restoredAuto=await page.evaluate(()=>localStorage.getItem('yjz.autosave.v1'));
   await page.locator('#sys').getByRole('button',{name:'Kết thúc lượt',exact:true}).click();
-  if(await ask.isVisible())await ask.click();
+  if(await ask.isVisible()){
+    await assertVietnameseSurface(page,'#talk',shots,'offline-restored-end-turn-confirm');
+    await ask.click();
+  }
   await page.waitForFunction(previous=>document.getElementById('turn').textContent.includes('Lượt 3')&&localStorage.getItem('yjz.autosave.v1')?.startsWith('YJZENC1:')&&localStorage.getItem('yjz.autosave.v1')!==previous,restoredAuto,{timeout:90000});
   await page.screenshot({path:shots+'/offline-restored-round-3.png'});
   await assertVietnameseSurface(page,'#side,#log',shots,'offline-restored-round-3');

@@ -137,6 +137,14 @@ export const UI = {
     "回合结束",
     "Kết thúc lượt"
   ],
+  "endTurnAllActed": [
+    "全部队行动完毕。结束本回合吗？",
+    "Toàn quân đã hành động xong. Kết thúc lượt này?"
+  ],
+  "endTurnUnitsRemaining": [
+    "还有部队没有行动。结束本回合吗？",
+    "Vẫn còn quân chưa hành động. Kết thúc lượt này?"
+  ],
   "guide": [
     "本关攻略",
     "Hướng dẫn"

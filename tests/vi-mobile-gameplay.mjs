@@ -159,6 +159,8 @@ try {
     assert.equal(await page.locator('#touch-system').getAttribute('aria-expanded'),'false');
     const confirm=page.locator('#talk .ask button').first();
     await confirm.waitFor();
+    await page.locator('#talk .talk-copy').filter({hasText:'Vẫn còn quân chưa hành động. Kết thúc lượt này?'}).waitFor();
+    await assertVietnameseSurface(page,'#talk',shots,tag+'-end-turn-confirm');
     await confirm.scrollIntoViewIfNeeded();
     const confirmHit=await confirm.evaluate(el=>{
       const r=el.getBoundingClientRect(), target=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);

@@ -381,7 +381,53 @@ try {
   assert.deepEqual(await inspectorState(),specialBefore);
   await page.keyboard.press('Escape');
   await page.waitForFunction(()=>window.__yjz.mode==='idle');
+  // Runtime prompts are not campaign story records. Inspect actual text
+  // before answering, including the automatic last-unit confirmation.
+  const endTurnButton=page.locator('#sys').getByRole('button',{name:'Kết thúc lượt',exact:true});
+  const beforeEndTurn=await page.evaluate(()=>JSON.stringify(window.__yjz.b));
+  await endTurnButton.click();
+  await page.locator('#talk .talk-copy').filter({hasText:'Vẫn còn quân chưa hành động. Kết thúc lượt này?'}).waitFor();
+  await assertVietnameseSurface(page,'#talk',shots,'end-turn-units-remaining');
+  await page.locator('#talk .ask').getByRole('button',{name:'Không',exact:true}).click();
+  await page.waitForFunction(()=>window.__yjz.mode==='idle');
+  assert.equal(await page.evaluate(()=>JSON.stringify(window.__yjz.b)),beforeEndTurn);
+  const remaining=()=>page.evaluate(async()=>{
+    const {canCommand}=await import('/src/rules/turn.ts');
+    const b=window.__yjz.b;
+    return b.units.filter(u=>canCommand(b,u)).length;
+  });
+  const total=await remaining();
+  assert.ok(total>0&&total<=15);
+  for(let left=total;left>0;left--){
+    await page.locator('#turn-next').click();
+    await page.waitForFunction(()=>window.__yjz.mode==='unit');
+    const current=await page.evaluate(async()=>{
+      const {canCommand}=await import('/src/rules/turn.ts');
+      const {convert}=await import('/src/zh.ts');
+      const b=window.__yjz.b, name=document.querySelector('#unit h2').textContent;
+      const u=b.units.find(u=>canCommand(b,u)&&convert(u.name)===name);
+      if(!u)throw Error('Selected unit not found: '+name);
+      return {x:u.x,y:u.y};
+    });
+    const point=await boardPoint(page,current.x,current.y);
+    await page.mouse.click(point.x,point.y);
+    await page.waitForFunction(()=>window.__yjz.mode==='menu');
+    await page.locator('#menu').getByRole('menuitem',{name:'Chờ lệnh',exact:true}).click();
+    if(left>1){
+      await page.waitForFunction(()=>window.__yjz.mode==='idle');
+      assert.equal(await remaining(),left-1);
+    }
+  }
+  await page.locator('#talk .talk-copy').filter({hasText:'Toàn quân đã hành động xong. Kết thúc lượt này?'}).waitFor();
+  await assertVietnameseSurface(page,'#talk',shots,'end-turn-all-acted');
+  await page.screenshot({path:shots+'/end-turn-all-acted.png'});
+  assert.equal(await remaining(),0);
+  const allActed=await page.evaluate(()=>JSON.stringify(window.__yjz.b));
+  await page.locator('#talk .ask').getByRole('button',{name:'Không',exact:true}).click();
+  await page.waitForFunction(()=>window.__yjz.mode==='idle');
+  assert.equal(await page.evaluate(()=>JSON.stringify(window.__yjz.b)),allActed);
   await page.locator('#sys').getByRole('button',{name:'Rút toàn quân',exact:true}).click();
+  await assertVietnameseSurface(page,'#talk',shots,'withdraw-confirm');
   await page.locator('#talk .ask button').first().click();
   await page.locator('.result').waitFor();
   assert.equal(await page.evaluate(()=>window.__yjz.b.stage),'lost');

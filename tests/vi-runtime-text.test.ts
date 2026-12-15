@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
 import { toSimplified } from '../src/zh';
 import { vietnameseText, dataLabel } from '../src/i18n/translate';
 import { PASSIVE_SKILLS, SKILL_IDS } from '../src/rules/skills';
@@ -7,6 +8,17 @@ import { itemName } from '../src/rules/core';
 
 describe('Vietnamese dynamic presentation',()=>{
   const vi = (text:string, surface:'ui'|'report'|'forecast'='ui') => vietnameseText(text,toSimplified,surface);
+  it('localizes every literal runtime confirmBox prompt, including both end-turn paths',()=>{
+    const main=readFileSync(new URL('../src/main.ts',import.meta.url),'utf8');
+    const prompts=[...main.matchAll(/\bconfirmBox\('([^']+)'\)/g)].map(match=>match[1]);
+    expect(prompts).toContain('全部队行动完毕。结束本回合吗？');
+    expect(prompts).toContain('还有部队没有行动。结束本回合吗？');
+    expect(prompts.length).toBeGreaterThanOrEqual(4);
+    for(const source of prompts)expect(vi(source),source).not.toMatch(/\p{Script=Han}/u);
+    expect(vi('全部队行动完毕。结束本回合吗？')).toBe('Toàn quân đã hành động xong. Kết thúc lượt này?');
+    expect(vi('还有部队没有行动。结束本回合吗？')).toBe('Vẫn còn quân chưa hành động. Kết thúc lượt này?');
+    expect(vi('全部隊行動完畢。結束本回合嗎？')).toBe('Toàn quân đã hành động xong. Kết thúc lượt này?');
+  });
   it('covers every passive skill source name and actual balance description',()=>{
     for(const id of SKILL_IDS){
       const spec=PASSIVE_SKILLS[id];
