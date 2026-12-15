@@ -14,6 +14,7 @@ import { chapterTitle, marchChapter, marchMap } from './data/march';
 import { campaignProgress, compareEquipment, officerHistory, recallDeploy, recordVictory, restoreCampaignRecords } from './campaign-record';
 import { AutoSaveBackups } from './auto-save-backups';
 import { readReport, reportBatch, unitWarnings, type ReportLine } from './battle-report';
+import { describeBattleEvent, battleSpawnTitle } from './battle-event-text';
 import { attackForecast, castReason, strategyForecast } from './battle-forecast';
 import { strategyName, strategySpec } from './data/strategies';
 import { DUEL_BGM, TITLE_BGM, battleBgm, isFighting, resultBgm } from './music';
@@ -404,47 +405,7 @@ async function banner(text: string) {
   el.hidden = true;
 }
 
-const name = (slot: number) => bySlot(b, slot)?.name ?? '';
-const spawnTitle = (ev: Extract<Ev, { t: 'spawn' }>) => {
-  const unit = bySlot(b, ev.slots[0]);
-  return unit ? ['我軍增援', '友軍增援', '敵軍增援'][sideOf(unit)] : '援軍';
-};
-
-function describe(ev: Ev): string {
-  switch (ev.t) {
-    case 'round': return `—— 第 ${ev.round} 回合，${weatherName(ev.weather)} ——`;
-    case 'stage': return ev.stage === 'ally' ? '友军行动。' : ev.stage === 'enemy' ? '敌军行动。' : '我军行动。';
-    case 'move': return `${name(ev.slot)}移动至（${ev.path.at(-1)?.join('，')}）。`;
-    case 'castbegin': return `${name(ev.slot)}施放「${strategyName(ev.id)}」。`;
-    case 'talk': return `${ev.who ? ev.who + '：' : ''}${ev.text}`;
-    case 'drama': return '战场剧情。';
-    case 'terrain': return `（${ev.x}，${ev.y}）变为${TB.terrainNames[ev.code] ?? '新地形'}。`;
-    case 'duel': return `${name(ev.a)}与${name(ev.d)}单挑。`;
-    case 'hit': return `${name(ev.a)}${ev.counter ? '反击' : '攻击'}${name(ev.d)}：兵力 -${ev.dmg}${ev.morale ? `，士气 -${ev.morale}` : ''}`;
-    case 'block': return `${name(ev.d)}格挡了${name(ev.a)}的${ev.counter ? '反击' : '攻击'}。`;
-    case 'cast': return ev.ok
-      ? `${name(ev.a)}使出「${strategyName(ev.id)}」：${name(ev.d)}兵力 -${ev.dmg}`
-      : `${name(ev.a)}的「${strategyName(ev.id)}」被${name(ev.d)}识破`;
-    case 'aid': return ev.ok
-      ? `${name(ev.a)}使出「${strategyName(ev.id)}」：${name(ev.d)}${[ev.hp ? `兵力 +${ev.hp}` : '', ev.morale ? `士气 ${ev.morale > 0 ? '+' : ''}${ev.morale}` : ''].filter(Boolean).join('，') || '毫无变化'}`
-      : `${name(ev.a)}的「${strategyName(ev.id)}」被${name(ev.d)}识破`;
-    case 'exp': return name(ev.slot) + [ev.gain ? `经验 +${ev.gain}` : '', ev.levels ? `升到 ${bySlot(b, ev.slot)!.level} 级` : ''].filter(Boolean).join('，') +
-      (ev.learned.length ? `，学会「${ev.learned.map(strategyName).join('、')}」` : '');
-    case 'recover': return `${name(ev.slot)}休整：${[ev.hp ? `兵力 +${ev.hp}` : '', ev.morale ? `士气 +${ev.morale}` : ''].filter(Boolean).join('，')}`;
-    case 'hp': return `${name(ev.slot)}兵力 ${ev.delta}`;
-    case 'confuse': return ev.on ? `${name(ev.slot)}陷入混乱！` : `${name(ev.slot)}恢复了秩序。`;
-    case 'retreat': return `${name(ev.slot)}撤退。`;
-    case 'spawn': return `${spawnTitle(ev)}赶到！`;
-    case 'objective': return `胜利条件：${ev.text}`;
-    case 'gain': return `${name(ev.slot)}${ev.text}`;
-    case 'skill': return `${name(ev.slot)}触发「${PASSIVE_SKILLS[ev.skill].name}」。`;
-    case 'skill-book': return `缴获技能书「${PASSIVE_SKILLS[ev.skill].name}」，获胜后入库。`;
-    case 'give': return `${name(ev.a)}把「${itemName(ev.item)}」交给${name(ev.d)}。`;
-    case 'drop': return `${name(ev.slot)}丢掉了「${itemName(ev.item)}」。`;
-    case 'end': return ev.text;
-    default: return '';
-  }
-}
+const describe = (ev: Ev): string => describeBattleEvent(b, ev);
 
 /** 依次播放一批规则事件；对话要等玩家点击。 */
 async function present(evs: Ev[]) {
@@ -463,8 +424,8 @@ async function present(evs: Ev[]) {
     if (ev.t === 'drama') await playScene(ev.scene);
     else if (ev.t === 'talk') await talk(ev.who, ev.text);
     else if (ev.t === 'spawn') {
-      if (b.combatMode === 'special') await Promise.all([scene.play(ev), banner(spawnTitle(ev))]);
-      else await banner(spawnTitle(ev));
+      if (b.combatMode === 'special') await Promise.all([scene.play(ev), banner(battleSpawnTitle(b, ev))]);
+      else await banner(battleSpawnTitle(b, ev));
     }
     else if (ev.t === 'skill-book') await banner(`缴获技能书・${PASSIVE_SKILLS[ev.skill].name}`);
     else if (ev.t === 'hit' && scene.speed && b.combatMode === 'normal') await clash(ev);

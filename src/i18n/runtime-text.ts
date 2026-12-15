@@ -72,6 +72,7 @@ function forecastLine(s: string, t: Lookup): string | undefined {
   if ((m=s.match(/^(.+?) · (消耗道具|策略值 −\d+)$/))) return label(m[1])+' · '+(m[2]==='消耗道具'?'Tiêu hao vật phẩm':m[2].replace('策略值','Mưu lực'));
   if ((m=s.match(/^(单体|十字|群体)(.+?) · (\d+) 队(，可能被识破)?$/))) return label(m[1])+' · '+m[2].split('、').map(label).join(', ')+' · '+m[3]+' đội'+(m[4]?', có thể bị nhìn thấu':'');
   if ((m=s.match(/^可攻击 (\d+) 队$/))) return 'Có thể tấn công '+m[1]+' đội';
+  if ((m=s.match(/^可选 (\d+) 队 · (十字|单体|群体)$/))) return 'Có thể chọn '+m[1]+' đội · '+label(m[2]);
   if ((m=s.match(/^把(.+?)交给(.+)$/))) return 'Trao '+label(m[1])+' cho '+label(m[2]);
   if ((m=s.match(/^丢弃(.+)$/))) return 'Vứt bỏ '+label(m[1]);
   return undefined;
@@ -83,6 +84,18 @@ function uiLine(s: string, t: Lookup): string | undefined {
   const label = (s: string) => known(s,t);
   const exact = t(s);
   if (exact) return exact;
+  // Original tactical command entries have a full-width separator and a
+  // numeric MP cost. Keep the action cost and disabled reason together.
+  if ((m=s.match(/^(.+?)\u3000(\d+)(?:，(.+))?$/)) && t(m[1]) && (!m[3]||t(m[3]))) return label(m[1])+' · '+m[2]+' ML'+(m[3]?' — '+label(m[3]):'');
+  if ((m=s.match(/^超过 (\d+) 回合，全军撤退$/))) return 'Hết giới hạn '+m[1]+' lượt, toàn quân rút lui.';
+  if ((m=s.match(/^击破(.+)$/)) && t(m[1])) return 'Đánh bại '+label(m[1]);
+  if ((m=s.match(/^(.+?)到达目的地$/)) && t(m[1])) return label(m[1])+' đã đến đích';
+  if ((m=s.match(/^(.+?)撤退$/)) && t(m[1])) return label(m[1])+' rút lui';
+  if ((m=s.match(/^(.+?)得到 (\d+) 金$/)) && t(m[1])) return label(m[1])+' nhận được '+m[2]+' vàng';
+  if ((m=s.match(/^(.+?)得到「(.+)」$/)) && t(m[1]) && t(m[2])) return label(m[1])+' nhận được «'+label(m[2])+'»';
+  if ((m=s.match(/^(.+?)道具已满，放弃了「(.+)」$/)) && t(m[1]) && t(m[2])) return label(m[1])+' đã đầy túi, bỏ lại «'+label(m[2])+'»';
+  if ((m=s.match(/^(.+?) (加入|离队)。$/)) && t(m[1])) return label(m[1])+(m[2]==='加入'?' gia nhập đội.':' rời đội.');
+  if ((m=s.match(/^(.+?) 升到 (\d+) 级。$/)) && t(m[1])) return label(m[1])+' lên cấp '+m[2]+'.';
   if ((m=s.match(/^同步文件：([a-zA-Z0-9_.%\-]+)$/))) return 'Tệp đồng bộ: '+m[1];
   if ((m=s.match(/^WebDAV 请求失败（HTTP (\d{3})），请检查地址、账号和服务器权限。$/))) return 'Yêu cầu WebDAV thất bại (HTTP '+m[1]+'). Hãy kiểm tra địa chỉ, tài khoản và quyền trên máy chủ.';
   if ((m=s.match(/^(.+?) 网页端请确认 WebDAV 服务器已允许当前网站跨域访问（CORS）。$/))) return label(m[1])+' '+label('网页端请确认 WebDAV 服务器已允许当前网站跨域访问（CORS）。');

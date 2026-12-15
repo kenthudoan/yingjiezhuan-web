@@ -3032,7 +3032,22 @@ export const UI = {
   "eventObjectiveXuHuang": [
     "一、徐晃的撤退．",
     "1. Từ Hoảng rút lui."
-  ]
+  ],
+  "floatResisted": ["识破","Nhìn thấu"],
+  "floatRecovered": ["恢复","Hồi phục"],
+  "floatRecoveredLegacy": ["回復","Hồi phục"],
+  "floatLevelUp": ["升级","Lên cấp"],
+  "floatObtained": ["获得","Nhận được"],
+  "floatGranted": ["授予","Được trao"],
+  "floatDiscarded": ["舍弃","Đã bỏ"],
+  "reinforcementNeutral": ["援軍","Viện quân"],
+  "reinforcementPlayer": ["我軍增援","Viện quân ta"],
+  "reinforcementAlly": ["友軍增援","Viện quân đồng minh"],
+  "reinforcementEnemy": ["敵軍增援","Viện quân địch"],
+  "skillBookCaptured": ["缴获技能书","Thu được sách kỹ năng"],
+  "resultAllEnemies": ["敌军全灭","Đã tiêu diệt toàn bộ quân địch"],
+  "resultWinCondition": ["达成胜利条件","Đã đạt điều kiện thắng"],
+  "resultLoseCondition": ["达成失败条件","Đã chạm điều kiện thua"]
 } as const;
 export type MessageKey = keyof typeof UI;
 export const sourceText = (key: MessageKey): string => UI[key][0];

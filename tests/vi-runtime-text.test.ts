@@ -69,6 +69,22 @@ describe('Vietnamese dynamic presentation',()=>{
     expect(vi('兵器')).toBe('Vũ khí');
     expect(vi('歷時 12345 金軍資，17 名武將。')).toBe('Quân phí cuối chiến dịch: 12345 vàng · 17 võ tướng.');
   });
+  it('covers tactical command costs, preview targeting, event loot and battle completion reasons',()=>{
+    expect(vi('焦熱　4')).toBe('Tiêu Nhiệt · 4 ML');
+    expect(vi('焦熱　4，策略值不足')).toBe('Tiêu Nhiệt · 4 ML — Không đủ mưu lực');
+    expect(vi('焦熱 · 策略值 −4\n可选 2 队 · 十字','forecast')).toBe('Tiêu Nhiệt · Mưu lực −4\nCó thể chọn 2 đội · Hình chữ thập');
+    expect(vi('劉備得到 100 金','report')).toBe('Lưu Bị nhận được 100 vàng');
+    expect(vi('劉備得到「豆」','report')).not.toMatch(/\p{Script=Han}/u);
+    expect(vi('劉備道具已满，放弃了「豆」','report')).not.toMatch(/\p{Script=Han}/u);
+    expect(vi('击破華雄')).toBe('Đánh bại Hoa Hùng');
+    expect(vi('劉備到达目的地')).toBe('Lưu Bị đã đến đích');
+    expect(vi('劉備撤退')).toBe('Lưu Bị rút lui');
+    expect(vi('超过 30 回合，全军撤退')).toBe('Hết giới hạn 30 lượt, toàn quân rút lui.');
+    for(const s of ['识破','恢复','回復','升级','获得','授予','舍弃','我軍增援','友軍增援','敵軍增援','援軍','缴获技能书・疾行','敌军全灭','达成胜利条件','达成失败条件','士气+10']){
+      expect(vi(s),s).not.toMatch(/\p{Script=Han}/u);
+    }
+    expect(vi('未收錄的一段劇情。','report')).toBe('未收錄的一段劇情。');
+  });
   it('translates exact camp action and equipment comparison strings reported by the owner',()=>{
     expect(vi('必須出陣者優先，已按等級編成 3 名。')).toBe('Ưu tiên tướng bắt buộc, đã chọn 3 tướng theo cấp.');
     expect(vi('已按本關限制編成 4 名，還可選 2 名。')).toBe('Đã chọn 4 tướng theo giới hạn màn; còn 2 vị trí.');
