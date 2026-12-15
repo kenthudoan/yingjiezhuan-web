@@ -94,3 +94,6 @@ The CP08B production-offline screenshot revealed that the runtime table and extr
 ## CP09C — real Quan Độ browser route acceptance
 - Added a real-browser regression from original interpreter-generated chapter-two room fixtures: Bạch Mã/Nghiệp Thành choices, save and restore after a surviving choice, fatal outcomes, and Tương Dương/Nhữ Nam routes with exact gold and flag checks. Captures actual screen images from the UI. Fixtures skip earlier battles solely to reach the rooms; they do not certify victory or completion of those battles.
 - Included in the existing CI workflow. Verification result is pending until the exact commit completes.
+
+## CP10A — Tân Dã and the search for talent
+- 337 new source-guarded records for the original `c2_s1` section (195 main texts, 42 scene texts, 100 room records): Tương Dương, Lưu Biểu, recruitment, Giang Hạ, Thủy Kính tiên sinh, first two visits to Long Trung, Từ Thứ and Nam Dương. Strict section coverage included in CI. No canonical data changed.
