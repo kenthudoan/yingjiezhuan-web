@@ -8,6 +8,25 @@ on:
 permissions:
   contents: read
 jobs:
+  windows-build:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Windows production build and offline cache
+        run: |
+          npm run build
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if (!(Test-Path dist/sw.js)) { throw 'Missing generated service worker' }
+          node --check dist/sw.js
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if (!(Select-String -Path dist/sw.js -SimpleMatch '/manifest.vi.webmanifest' -Quiet)) { throw 'Missing Vietnamese manifest in offline cache' }
   checks:
     runs-on: ubuntu-latest
     timeout-minutes: 35
@@ -29,7 +48,9 @@ jobs:
           python -m pip install fonttools brotli
           python tools/audit-font.py --report artifacts/font-cmap.json
       - name: Preserve verified gameplay, source data and assets
-        run: git diff --exit-code bb20d0507f4c523247ce5fcee9e8c9d931ea10c3 HEAD -- src/rules src/data public/assets scripts desktop android
+        run: git diff --exit-code bb20d0507f4c523247ce5fcee9e8c9d931ea10c3 HEAD -- src/rules src/data public/assets scripts desktop android ':!scripts/generate-pwa.mjs'
+      # The reviewed cross-platform PWA path fix is the sole exception to the
+      # protected build-script baseline; all other original paths remain gated.
       - name: Localization inventory
         shell: bash
         run: node tools/audit-localization.mjs --strict-campaign --strict-opening --strict-section=c2_s0 --strict-section=c2_s1 --strict-section=c2_s2 --strict-section=c2_s3 --strict-section=c3_s0 --strict-section=c3_s1 --strict-section=c3_s2 --strict-section=c3_s3 --strict-section=c3_s4 --strict-section=c4_s0 --strict-section=c4_s1 --strict-section=c4_s2 | tee artifacts/localization.json

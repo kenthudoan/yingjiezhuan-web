@@ -1,9 +1,12 @@
 import { createHash } from 'node:crypto';
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { join, relative, sep } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 const root = new URL('../dist/', import.meta.url);
-const dist = root.pathname;
+// URL.pathname retains the leading slash before Windows drive letters and
+// percent-encoded characters. Convert the file URL to an OS-native path.
+const dist = fileURLToPath(root);
 async function walk(dir) {
   const entries = await readdir(dir, { withFileTypes: true });
   const files = [];
