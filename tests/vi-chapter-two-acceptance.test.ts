@@ -18,6 +18,10 @@ const api: StoryApi = {
 };
 const choiceState = (pc:number) => {
   const state=startStory(SCRIPT,{party:['liu_bei','guan_yu','zhang_fei','sun_qian','yi_ji','xu_shu']});
+  // Choice fixtures must retain the scene identity already established by the original stage step.
+  const stage = SCRIPT.steps.slice(0,pc).reverse().find(s => s.t==='stage');
+  if (!stage || stage.t!=='stage') throw Error('No original stage for choice '+pc);
+  state.section=stage.id;
   state.pc=pc;
   return state;
 };
