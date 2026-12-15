@@ -117,3 +117,6 @@ The CP08B production-offline screenshot revealed that the runtime table and extr
 
 ## CP11A — Giang Lăng and Southern Jingzhou
 - Localized all 374 native story records in c3_s0: main sequence/choices (182), battle scenes (134), room conversations (58). Original Ma Su recruitment, three-county selection, rewards, Wei Yan/Huang Zhong recruitment and scene ordering remain unchanged. Added strict c3_s0 CI inventory gate.
+
+## CP11B — Jingzhou dispute and Phoenix Chick
+- All 362 c3_s1 records localized (221 campaign/choices, 80 battle scenes, 61 room conversations), including repeated Lu Su dialogue, Gong'an battle branches, optional Jiang Wan/Fei Yi recruitment and Pang Tong's county magistrate scene. Original mixed Chinese/Korean choice labels retained as source guards; Vietnamese labels follow their original destinations. Added strict c3_s1 gate.
