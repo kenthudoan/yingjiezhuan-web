@@ -26,8 +26,8 @@ describe('Full native campaign localization contract', () => {
       const step=SCRIPT.steps[id];
       if(!('text' in step))throw Error('Missing native text '+id);
       const translated=storyText('vi-VN',scope,id,step.text);
-      expect(translated,id).toContain(phrase);
-      expect(translated,id).not.toContain('theo lời dẫn của game');
+      expect(translated,String(id)).toContain(phrase);
+      expect(translated,String(id)).not.toContain('theo lời dẫn của game');
       expect(storyText('zh-TW',scope,id,step.text)).toBe(step.text);
     }
   });
