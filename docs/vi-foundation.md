@@ -110,3 +110,7 @@ The CP08B production-offline screenshot revealed that the runtime table and extr
 
 ## CP10E — semantic camp titles and changing objectives
 - All 69 native camp definitions resolve their localized title from the verified battle ID and original name; no separate conflicting place-name catalog or source title changes. Added exact display coverage for the 8 previously missing dynamic objectives and the change notification (13 objective events across original battles). Tests exercise real title, notification and report inputs across all chapters.
+
+## CP10F — chapter-two interaction and dual-mode battle acceptance
+- Native interpreter tests exercise all five Long Trung questions (including every repeating alternative), exactly-once recruitment, all four Bác Vọng/Tân Dã and Tương Dương/Giang Hạ camp destinations, and stable save anchors. Real-browser fixtures render these choices and use original UI controls.
+- Added 140 per-definition engine regressions (70 battles × normal/special), initialization, first-round advancement, encrypted serialization, restored fixed-unit control and deterministic subsequent event replay. These are engine-level early-round acceptance, not browser rendering of every battlefield or successful completion of every battle.
