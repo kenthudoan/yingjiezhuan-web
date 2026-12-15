@@ -3539,6 +3539,15 @@ function fit() {
   else if (!touch && sys.parentElement !== $('side')) { $('side').append(sys); closeTouchSystem(); }
   const availableW = Math.max(1, width - left - right);
   const vi = currentLocale() === 'vi-VN';
+  // A short landscape display has enough width but very little height.
+  // Reuse the existing minimap in the unused left part of the fixed touch
+  // toolbar. Move the real canvas, not a copy: pointer capture, map data
+  // and camera transforms stay bound to the original element.
+  const dockedMinimap = vi && compact && availableW >= 600;
+  document.body.classList.toggle('vi-landscape-hud', dockedMinimap);
+  const minimapBox = $('minimap-box'), touchControls = $('touch-controls');
+  if (dockedMinimap && minimapBox.parentElement !== touchControls) touchControls.prepend(minimapBox);
+  else if (!dockedMinimap && minimapBox.parentElement !== $('stage')) $('stage').insertBefore(minimapBox, $('log'));
   const portraitHint = touch && portrait ? (vi ? 40 : 32) : 0;
   // Vietnamese touch controls include the fixed rotate button even on title,
   // camp and story screens. Reserve its real footprint before scaling the
@@ -3547,13 +3556,17 @@ function fit() {
     ? Math.max(56, Math.ceil($('touch-controls').getBoundingClientRect().height) + 12) : 0;
   const availableH = Math.max(1, height - top - bottom - portraitHint - touchBar);
   const management = vi && !touch && !inBattle && !!$('screen').querySelector('.camp,.brief,.deploy,.result');
-  const sideW = compact ? (vi ? 284 : 252) : (vi ? 320 : 224);
+  const normalSideW = compact ? (vi ? 284 : 252) : (vi ? 320 : 224);
+  // Give the Vietnamese inspector a screen-pixel width independent of the
+  // DOS stage scale. Keep at least 240 screen pixels of actual map width.
+  const compactSidePixels = Math.min(320, Math.max(280, availableW * .36), availableW - 240);
   const baseW = management ? 864 : vi && inBattle && !portraitBattle ? 800 : 640;
   const baseH = management ? 600 : vi && inBattle && !portraitBattle ? 560 : 480;
   const logHeight = vi && !touch && !portraitBattle ? 116 : 96;
   const s = compact
-    ? Math.min(availableH / VIEW_H, availableW / (VIEW_W + sideW))
+    ? Math.min(availableH / VIEW_H, dockedMinimap ? (availableW - compactSidePixels) / VIEW_W : availableW / (VIEW_W + normalSideW))
     : Math.min(availableW / baseW, availableH / baseH);
+  const sideW = dockedMinimap ? compactSidePixels / s : normalSideW;
   // The DOS scale is uniform. Aspect-ratio slack becomes real map viewport
   // and panel space instead of a pair of opaque strips outside the stage.
   const stageH = availableH / s, stageW = availableW / s;

@@ -632,3 +632,56 @@ html[data-locale="vi-VN"] #skill-books .skill-books-status { flex: none; margin:
   html[data-locale="vi-VN"] #skill-books .skill-books-summary { margin: 4px 0; }
   html[data-locale="vi-VN"] #skill-books .skill-books-head h2 { font-size: 20px; }
 }
+
+/* CP14C — landscape: keep the map, core stats and touch controls usable.
+   The real minimap is docked outside the scaled stage; no covered tiles
+   or hidden officer data are used to satisfy the geometry gate. */
+html[data-locale="vi-VN"] body.touch.vi-landscape-hud #touch-controls #minimap-box {
+  position: static; flex: none; display: flex; align-items: center;
+  width: clamp(120px,18vw,152px); height: 44px; padding: 2px 5px;
+  gap: 5px; margin-right: auto; pointer-events: auto;
+  border: 1px solid var(--blue-hi);
+}
+html[data-locale="vi-VN"] body.touch.vi-landscape-hud #touch-controls #minimap-box .map-label {
+  flex: 1; min-width: 0; margin: 0; font-size: 14px; line-height: 1.05;
+  color: var(--gold); overflow-wrap: normal;
+}
+html[data-locale="vi-VN"] body.touch.vi-landscape-hud #touch-controls #minimap {
+  flex: none; width: auto !important; height: auto !important; max-width: 84px;
+  max-height: 38px; margin: 0;
+}
+html[data-locale="vi-VN"] body.touch.vi-landscape-hud #stage #side {
+  padding: calc(6px / var(--stage-scale)) calc(8px / var(--stage-scale));
+  gap: calc(4px / var(--stage-scale));
+}
+html[data-locale="vi-VN"] body.touch.vi-landscape-hud #stage #unit {
+  font-size: calc(16px / var(--stage-scale)); line-height: 1.15;
+  scrollbar-gutter: auto;
+}
+html[data-locale="vi-VN"] body.touch.vi-landscape-hud #stage #unit .head {
+  align-items: center; gap: calc(5px / var(--stage-scale));
+}
+html[data-locale="vi-VN"] body.touch.vi-landscape-hud #stage #unit .head .face {
+  width: calc(36px / var(--stage-scale)); height: calc(45px / var(--stage-scale));
+}
+html[data-locale="vi-VN"] body.touch.vi-landscape-hud #stage #unit .unit-name-row {
+  flex-wrap: nowrap; align-items: center; gap: calc(4px / var(--stage-scale));
+}
+html[data-locale="vi-VN"] body.touch.vi-landscape-hud #stage #unit .unit-name-row h2 {
+  font-size: calc(18px / var(--stage-scale)); line-height: 1.12;
+}
+html[data-locale="vi-VN"] body.touch.vi-landscape-hud #stage #unit .unit-detail-open {
+  font-size: calc(15px / var(--stage-scale)); min-width: var(--touch-size);
+  min-height: var(--touch-size); padding: 2px 5px;
+}
+html[data-locale="vi-VN"] body.touch.vi-landscape-hud #stage #unit dl {
+  margin-top: calc(4px / var(--stage-scale)); row-gap: calc(1px / var(--stage-scale));
+}
+html[data-locale="vi-VN"] body.touch.vi-landscape-hud #stage #unit .stats {
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  margin-top: calc(4px / var(--stage-scale)); gap: calc(2px / var(--stage-scale)) calc(8px / var(--stage-scale));
+}
+html[data-locale="vi-VN"] body.touch.vi-landscape-hud #stage #tile {
+  align-items: center; padding-block: calc(3px / var(--stage-scale));
+  font-size: calc(15px / var(--stage-scale));
+}

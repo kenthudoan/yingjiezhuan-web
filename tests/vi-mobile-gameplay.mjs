@@ -51,6 +51,20 @@ try {
     await page.screenshot({path:shots+'/'+tag+'-formation.png'});
     await page.locator('[data-go="battle"]').click();
     await page.waitForFunction(()=>window.__yjz.mode==='idle'&&document.querySelector('#screen').hidden);
+    if(tag==='landscape'){
+      const mapLayout=await page.evaluate(()=>{
+        const box=document.querySelector('#minimap-box'), canvas=document.querySelector('#minimap'), nav=document.querySelector('#touch-controls');
+        const r=box.getBoundingClientRect(), c=canvas.getBoundingClientRect(), stage=document.querySelector('#stage').getBoundingClientRect();
+        const buttons=[...nav.querySelectorAll('button')].filter(e=>e.getClientRects().length).map(e=>e.getBoundingClientRect());
+        const hit=document.elementFromPoint(c.left+c.width/2,c.top+c.height/2);
+        return {docked:box.parentElement===nav,below:r.top>=stage.bottom-1,inside:r.left>=0&&r.right<=innerWidth&&r.bottom<=innerHeight,
+          noOverlap:buttons.every(b=>r.right<=b.left+1||r.left>=b.right-1||r.bottom<=b.top+1||r.top>=b.bottom-1),hit:hit===canvas,canvasWidth:c.width,canvasHeight:c.height};
+      });
+      assert.ok(mapLayout.docked&&mapLayout.below&&mapLayout.inside&&mapLayout.noOverlap&&mapLayout.hit&&mapLayout.canvasWidth>0&&mapLayout.canvasHeight>0,JSON.stringify(mapLayout));
+      const beforeMap=await state(page);
+      await page.locator('#minimap').tap();
+      assert.deepEqual(await state(page),beforeMap,'minimap navigation must not modify battle state');
+    }
     await page.locator('#turn-next').tap();
     await page.waitForFunction(()=>window.__yjz.mode==='unit');
     await page.locator('#unit h2').filter({hasText:'Quan Vũ'}).waitFor();
@@ -58,10 +72,11 @@ try {
     assert.equal(await page.locator('#unit .stats > div').count(),6);
     assert.ok(await page.locator('#unit').evaluate(el=>el.scrollWidth<=el.clientWidth+1));
     {
+      await page.screenshot({path:shots+'/'+tag+'-hud-initial.png'});
       const core=await page.locator('#unit').evaluate(el=>{
         const panel=el.getBoundingClientRect();
         return [...el.querySelectorAll('.head,dl,.stats > div')].map(row=>{
-          const r=row.getBoundingClientRect();return {text:row.innerText,visible:r.top>=panel.top-1&&r.bottom<=panel.bottom+1};
+          const r=row.getBoundingClientRect();return {text:row.innerText,visible:r.top>=panel.top-1&&r.bottom<=panel.bottom+1,top:r.top,bottom:r.bottom,panelTop:panel.top,panelBottom:panel.bottom};
         });
       });
       assert.ok(core.every(row=>row.visible),JSON.stringify(core));
