@@ -138,6 +138,17 @@ try {
     return {card:card.height,body:cols.height,footer:footer.top>=card.top&&footer.bottom<=card.bottom+.6};
   });
   assert.ok(campGeometry.body>220&&campGeometry.footer,JSON.stringify(campGeometry));
+  // Both sticky navigation and the underlying native card must use the
+  // same original opaque blue texture, not a flat nearly-black navy strip.
+  const campSurface = await page.evaluate(()=>{
+    const panel=getComputedStyle(document.querySelector('.card.camp'));
+    const header=getComputedStyle(document.querySelector('.camp-jumps'));
+    return {panel:panel.backgroundImage,header:header.backgroundImage,
+      sameColor:panel.backgroundColor===header.backgroundColor,
+      sameRepeat:panel.backgroundRepeat===header.backgroundRepeat,
+      opaque:header.backgroundColor!=='rgba(0, 0, 0, 0)'};
+  });
+  assert.ok(campSurface.panel.includes('/assets/ui/blue.png')&&campSurface.header===campSurface.panel&&campSurface.sameColor&&campSurface.sameRepeat&&campSurface.opaque,JSON.stringify(campSurface));
   await page.screenshot({path:shots+'/camp.png'});
   // Direct navigation within the actual camp leaves roster and resources unchanged.
   const beforeCampJump=await page.evaluate(()=>JSON.stringify(window.__yjz.story));
@@ -246,6 +257,10 @@ try {
   await page.waitForFunction(()=>document.querySelector('#menu .submenu-effect')?.textContent.includes('Công +12%'));
   assert.match(await page.locator('#menu .submenu-context').innerText(),/Thanh Long Yển Nguyệt Đao/);
   await assertVietnameseSurface(page,'#menu',shots,'contextual-item-actions');
+  assert.ok(await page.locator('#menu .submenu-head').evaluate(el=>{
+    const head=getComputedStyle(el), panel=getComputedStyle(el.closest('#menu'));
+    return head.backgroundImage.includes('/assets/ui/blue.png')&&head.backgroundImage===panel.backgroundImage&&head.backgroundColor===panel.backgroundColor;
+  }));
   await page.screenshot({path:shots+'/contextual-item-actions.png'});
   await page.locator('#menu .submenu-back').click();
   await page.locator('#menu .submenu-back').click();

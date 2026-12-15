@@ -437,7 +437,10 @@ html[data-locale="vi-VN"] .camp-jumps {
   position: sticky; top: 0; z-index: 2; display: grid;
   grid-template-columns: .85fr 1.35fr 1fr; gap: 4px;
   padding: 4px 0 6px; margin-bottom: 6px;
-  background: var(--navy); border-bottom: 1px solid var(--blue);
+  /* Match the native camp panel surface. Remain opaque when sticky so
+     scrolled item text cannot bleed through the navigation. */
+  background: var(--navy) url('/assets/ui/blue.png') repeat;
+  border-bottom: 1px solid var(--blue);
 }
 html[data-locale="vi-VN"] .camp-jumps .btn {
   width: auto; min-height: 28px; font-size: 16px; padding: 4px 5px; text-align: center;
@@ -589,7 +592,8 @@ html[data-locale="vi-VN"] body.touch.portrait #stage .deploy-identity small { fo
 html[data-locale="vi-VN"] #menu .submenu-head {
   display: flex; align-items: flex-start; justify-content: space-between; gap: 6px;
   position: sticky; top: 0; z-index: 2; padding: 4px 2px 6px;
-  border-bottom: 1px solid var(--blue-hi); background: var(--navy);
+  border-bottom: 1px solid var(--blue-hi);
+  background: var(--navy) url('/assets/ui/blue.png') repeat;
 }
 html[data-locale="vi-VN"] #menu .submenu-context { flex: 1; min-width: 0; line-height: 1.2; overflow-wrap: break-word; }
 html[data-locale="vi-VN"] #menu .submenu-context b { font-weight: normal; color: var(--gold); }
