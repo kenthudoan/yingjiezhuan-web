@@ -123,3 +123,6 @@ The CP08B production-offline screenshot revealed that the runtime table and extr
 
 ## CP11C — Yi Province campaign sequence
 - Localized the 254 native c3_s2 campaign/choice records: Zhang Song and Fa Zheng, entering Shu, Pang Tong's death, reinforcement, Ma Chao and Ma Dai recruitment, Chengdu surrender/battle choice, and succession. Battle scenes and room conversations still require the remainder of this section; strict section gate deferred until then.
+
+## CP11D — Complete Yi Province battle and room content
+- Remaining 215 c3_s2 records (111 battle scenes, 104 room conversations), including the two Luo campaigns, alternate retreat scenes, persuasion/recruitment of Shu officers, Jiameng Pass and Chengdu. Total 469/469 for c3_s2; enabled strict section gate.

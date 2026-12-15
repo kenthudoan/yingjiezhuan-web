@@ -16430,5 +16430,1121 @@
       "source": "不交給馬超辦",
       "vi": "Không giao cho Mã Siêu"
     }
+  },
+  "scene:orig_c3_s2_b6_2": {
+    "1": {
+      "source": "劉備終於暴露了本性．原來，他還是想奪益州．",
+      "vi": "Cuối cùng Lưu Bị cũng lộ bản chất. Thì ra ông ta vẫn muốn đoạt Ích Châu."
+    },
+    "2": {
+      "source": "是的．看張任的了．",
+      "vi": "Vâng. Hãy xem bản lĩnh Trương Nhiệm."
+    },
+    "3": {
+      "source": "主公，若攻下雒城，離成都就不遠了．請您引軍北上，吸引敵人主力．我趁虛而入，偷襲敵城．嗯……",
+      "vi": "Chủ công, nếu hạ được Lạc Thành thì cách Thành Đô không còn xa. Xin ngài dẫn quân lên phía bắc, thu hút chủ lực địch. Thần sẽ thừa lúc sơ hở đánh úp thành địch. Ừm…"
+    },
+    "4": {
+      "source": "出現敵人伏兵！",
+      "vi": "Phục binh địch xuất hiện!"
+    },
+    "5": {
+      "source": "果不出我所料．有敵軍企圖偷越山道．",
+      "vi": "Quả nhiên không ngoài dự liệu. Có quân địch định lén vượt đường núi."
+    },
+    "6": {
+      "source": "啊……我的計策被識破了．",
+      "vi": "A… Mưu kế của ta đã bị nhìn thấu."
+    },
+    "7": {
+      "source": "副軍師！",
+      "vi": "Phó quân sư!"
+    },
+    "8": {
+      "source": "如果沒有龐統，就不能奪得益州．全軍去營救副軍師！",
+      "vi": "Nếu không có Bàng Thống thì không thể đoạt Ích Châu. Toàn quân đi cứu phó quân sư!"
+    }
+  },
+  "scene:orig_c3_s2_b6_3": {
+    "1": {
+      "source": "我……我要死在這裡了嗎？……事業未成……我死不瞑目……",
+      "vi": "Ta… Ta phải chết ở đây sao?… Đại nghiệp chưa thành… Ta chết không nhắm mắt…"
+    },
+    "2": {
+      "source": "龐統戰死！",
+      "vi": "Bàng Thống tử trận!"
+    }
+  },
+  "scene:orig_c3_s2_b6_3_2": {
+    "1": {
+      "source": "……主公，副軍師已經撤退了，我們也退回涪城吧．",
+      "vi": "… Chủ công, phó quân sư đã rút lui, chúng ta cũng rút về Phù Thành thôi."
+    },
+    "2": {
+      "source": "嗯……那就撤退吧．……龐統，你怎麼樣了？……",
+      "vi": "Ừm… Vậy rút lui thôi… Bàng Thống, ngài sao rồi?…"
+    },
+    "3": {
+      "source": "劉備放棄攻打雒城．",
+      "vi": "Lưu Bị từ bỏ cuộc tiến đánh Lạc Thành."
+    }
+  },
+  "scene:orig_c3_s2_b6_4": {
+    "1": {
+      "source": "……快出來！",
+      "vi": "… Mau ra đây!"
+    },
+    "2": {
+      "source": "什麼！？敵人偷襲我軍軍糧．",
+      "vi": "Cái gì!? Quân địch đánh úp quân lương của ta."
+    },
+    "3": {
+      "source": "主公，這樣會使我軍陷入困境．我們先撤回涪城吧．",
+      "vi": "Chủ công, như vậy quân ta sẽ lâm vào khốn cảnh. Trước hết hãy rút về Phù Thành."
+    },
+    "4": {
+      "source": "唉．也只好如此了．",
+      "vi": "Ôi. Cũng chỉ còn cách ấy."
+    },
+    "5": {
+      "source": "劉貴，敵人好像要撤退．",
+      "vi": "Lưu Quý, hình như quân địch muốn rút lui."
+    },
+    "6": {
+      "source": "喔．張任的第二個計謀好像成功了．張任這小子，真行！",
+      "vi": "Ồ. Hình như kế thứ hai của Trương Nhiệm đã thành công. Trương Nhiệm này thật có bản lĩnh!"
+    },
+    "7": {
+      "source": "劉備軍軍糧已盡，撤退了．",
+      "vi": "Quân Lưu Bị hết quân lương, đã rút lui."
+    }
+  },
+  "scene:orig_c3_s2_b10_3": {
+    "1": {
+      "source": "劉備不顧打了敗仗，又打來了．各位，為了劉璋主公好好打！",
+      "vi": "Lưu Bị bất chấp thất bại, lại đánh tới rồi. Chư vị, vì chủ công Lưu Chương hãy hết sức chiến đấu!"
+    },
+    "2": {
+      "source": "……",
+      "vi": "…"
+    },
+    "3": {
+      "source": "為了劉璋，唉……",
+      "vi": "Vì Lưu Chương, ôi…"
+    }
+  },
+  "scene:orig_c3_s2_b10_4": {
+    "1": {
+      "source": "誰敢與我張飛交手？出來吧．",
+      "vi": "Ai dám giao đấu với Trương Phi ta? Ra đây!"
+    },
+    "2": {
+      "source": "什麼？是張飛？如果我能打敗張飛，會大大提高我軍士氣．好吧，張飛．我張任來與你交手．",
+      "vi": "Cái gì? Là Trương Phi sao? Nếu đánh bại được Trương Phi, sĩ khí quân ta sẽ tăng mạnh. Được, Trương Phi, Trương Nhiệm ta sẽ giao đấu với ngươi."
+    },
+    "3": {
+      "source": "張任？誰都行．過來吧．",
+      "vi": "Trương Nhiệm à? Ai cũng được. Đến đây!"
+    },
+    "4": {
+      "source": "好傢伙，真打不過他．",
+      "vi": "Tên này thật lợi hại, đúng là đánh không lại."
+    },
+    "5": {
+      "source": "別在那裡發呆！",
+      "vi": "Đừng đứng ngẩn ra đấy!"
+    },
+    "6": {
+      "source": "你不是我的對手．",
+      "vi": "Ngươi không phải đối thủ của ta."
+    },
+    "7": {
+      "source": "……你在幹什麼？快過來交手？",
+      "vi": "… Ngươi đang làm gì? Mau lại đây giao đấu!"
+    },
+    "8": {
+      "source": "殺死你真是易如反掌．我說，劉璋大勢已去，你不如投降我們，勝於白白送死．",
+      "vi": "Giết ngươi dễ như trở bàn tay. Ta nói này, đại thế Lưu Chương đã mất. Ngươi hãy đầu hàng chúng ta, còn hơn uổng mạng."
+    },
+    "9": {
+      "source": "……你在說什麼？想要我投降？不！我寧死不降．",
+      "vi": "… Ngươi nói gì? Muốn ta đầu hàng sao? Không! Ta thà chết không hàng."
+    },
+    "10": {
+      "source": "你真是個忠臣，我了解你．那麼，我只有殺死你了！",
+      "vi": "Ngươi quả là trung thần, ta hiểu ngươi. Vậy ta chỉ còn cách giết ngươi!"
+    },
+    "11": {
+      "source": "哎呀！",
+      "vi": "Ôi!"
+    },
+    "12": {
+      "source": "……哼！",
+      "vi": "… Hừ!"
+    },
+    "13": {
+      "source": "殺死我吧……謝謝……",
+      "vi": "Giết ta đi… Đa tạ…"
+    },
+    "14": {
+      "source": "……真可惜．這小子是個武將！",
+      "vi": "… Thật đáng tiếc. Tên này đúng là một võ tướng!"
+    }
+  },
+  "scene:orig_c3_s2_b10_5": {
+    "1": {
+      "source": "不好……這次又要苦戰了．\n哎！那是誰？",
+      "vi": "Không ổn… Lần này lại phải khổ chiến.\nA! Kia là ai?"
+    }
+  },
+  "scene:orig_c3_s2_b10_5_2": {
+    "1": {
+      "source": "我是趙雲，支援您來了！諸位，跟我來！",
+      "vi": "Tôi là Triệu Vân, đến chi viện cho ngài! Chư vị, theo tôi!"
+    },
+    "2": {
+      "source": "主公，我來遲了一步．我馬上來助戰！",
+      "vi": "Chủ công, thần đến muộn một bước. Thần sẽ lập tức trợ chiến!"
+    },
+    "3": {
+      "source": "噢！趙雲、孔明、伊籍、簡雍，你們都來了！",
+      "vi": "Ồ! Triệu Vân, Khổng Minh, Y Tịch, Giản Ung, các ngươi đều đến rồi!"
+    }
+  },
+  "scene:orig_c3_s2_b10_7": {
+    "1": {
+      "source": "那是……敵人援軍嗎？",
+      "vi": "Kia là… viện quân địch sao?"
+    }
+  },
+  "scene:orig_c3_s2_b10_7_2": {
+    "1": {
+      "source": "劉備軍終於來了．諸位，為了蜀國，勇敢地戰鬥啊！",
+      "vi": "Cuối cùng quân Lưu Bị cũng đến. Chư vị, vì nước Thục hãy dũng cảm chiến đấu!"
+    },
+    "2": {
+      "source": "努力啊，我們趕到了！",
+      "vi": "Cố lên, chúng tôi đã tới!"
+    },
+    "3": {
+      "source": "……這一戰有什麼意義呢？",
+      "vi": "… Trận này có ý nghĩa gì chứ?"
+    },
+    "4": {
+      "source": "……",
+      "vi": "…"
+    },
+    "5": {
+      "source": "敵人援軍出現！",
+      "vi": "Viện quân địch xuất hiện!"
+    }
+  },
+  "scene:orig_c3_s2_b10_8": {
+    "1": {
+      "source": "那是……敵人援軍嗎？",
+      "vi": "Kia là… viện quân địch sao?"
+    }
+  },
+  "scene:orig_c3_s2_b10_8_2": {
+    "1": {
+      "source": "敵人援軍出現！",
+      "vi": "Viện quân địch xuất hiện!"
+    },
+    "2": {
+      "source": "劉備軍終於來了．諸位，為了蜀國，勇敢地戰鬥啊！",
+      "vi": "Cuối cùng quân Lưu Bị cũng đến. Chư vị, vì nước Thục hãy dũng cảm chiến đấu!"
+    },
+    "3": {
+      "source": "努力啊，我們趕到了！",
+      "vi": "Cố lên, chúng tôi đã tới!"
+    },
+    "4": {
+      "source": "……這一戰有什麼意義呢？",
+      "vi": "… Trận này có ý nghĩa gì chứ?"
+    },
+    "5": {
+      "source": "……",
+      "vi": "…"
+    }
+  },
+  "scene:orig_c3_s2_b10_9": {
+    "1": {
+      "source": "什麼？部分敵人越過山道，逼近城池了？",
+      "vi": "Cái gì? Một bộ phận quân địch đã vượt đường núi, áp sát thành trì?"
+    },
+    "2": {
+      "source": "劉備這小子怎麼又來了……嗯！？",
+      "vi": "Sao tên Lưu Bị ấy lại đến… Hử!?"
+    }
+  },
+  "scene:orig_c3_s2_b10_9_2": {
+    "1": {
+      "source": "劉備軍終於來了．諸位，為了蜀國，勇敢地戰鬥啊！",
+      "vi": "Cuối cùng quân Lưu Bị cũng đến. Chư vị, vì nước Thục hãy dũng cảm chiến đấu!"
+    },
+    "2": {
+      "source": "努力啊，我們趕到了！",
+      "vi": "Cố lên, chúng tôi đã tới!"
+    },
+    "3": {
+      "source": "……這一戰有什麼意義呢？",
+      "vi": "… Trận này có ý nghĩa gì chứ?"
+    },
+    "4": {
+      "source": "……",
+      "vi": "…"
+    },
+    "5": {
+      "source": "敵人援軍出現！",
+      "vi": "Viện quân địch xuất hiện!"
+    }
+  },
+  "scene:orig_c3_s2_b10_10": {
+    "1": {
+      "source": "吳懿，連嚴顏都投降我們了，你又為什麼要白白流血呢？怎麼樣，投降我們吧？",
+      "vi": "Ngô Ý, đến cả Nghiêm Nhan cũng đã quy thuận chúng ta, sao ngươi còn phải uổng công đổ máu? Thế nào, đầu hàng chúng ta đi?"
+    },
+    "2": {
+      "source": "……明白了，我願為劉備效力．",
+      "vi": "… Tôi hiểu rồi. Tôi nguyện phụng sự Lưu Bị."
+    },
+    "3": {
+      "source": "吳懿成為部下！",
+      "vi": "Ngô Ý đã gia nhập quân ta!"
+    },
+    "4": {
+      "source": "不過，我不想跟以前的同伴交戰，我先撤退了．",
+      "vi": "Tuy nhiên, tôi không muốn giao chiến với đồng đội cũ, tôi xin rút lui trước."
+    }
+  },
+  "scene:orig_c3_s2_b10_11": {
+    "1": {
+      "source": "吳蘭，不想建設新益州嗎？與我們一起努力吧．",
+      "vi": "Ngô Lan, ngươi không muốn xây dựng một Ích Châu mới sao? Hãy cùng chúng ta cố gắng."
+    },
+    "2": {
+      "source": "……有道理．聽說嚴顏也加入了……好吧，我願意加入你們．",
+      "vi": "… Có lý. Nghe nói Nghiêm Nhan cũng đã gia nhập… Được, tôi nguyện gia nhập các ngài."
+    },
+    "3": {
+      "source": "吳蘭成為部下！",
+      "vi": "Ngô Lan đã gia nhập quân ta!"
+    }
+  },
+  "scene:orig_c3_s2_b10_12": {
+    "1": {
+      "source": "雷銅，我不是來這裡搶掠的．而是因為劉璋黯弱，不能抵禦曹操．怎麼樣，與我一起抵禦曹操好嗎？",
+      "vi": "Lôi Đồng, ta không đến đây để cướp bóc, mà vì Lưu Chương nhu nhược, không chống nổi Tào Tháo. Thế nào, hãy cùng ta chống Tào Tháo?"
+    },
+    "2": {
+      "source": "嗯，確實是這樣．劉璋不知何時就會被打垮，不如……好吧，我雷銅從今天起就是劉備的部下了．",
+      "vi": "Ừm, quả thật là vậy. Chẳng biết Lưu Chương sẽ bị đánh bại lúc nào, chi bằng… Được, từ hôm nay Lôi Đồng tôi là thuộc hạ của Lưu Bị."
+    },
+    "3": {
+      "source": "雷銅成為部下！",
+      "vi": "Lôi Đồng đã gia nhập quân ta!"
+    },
+    "4": {
+      "source": "不過，我不忍與過去的朋友交手，我先走了．",
+      "vi": "Tuy nhiên, tôi không nỡ giao đấu với bạn cũ, xin đi trước."
+    }
+  },
+  "scene:orig_c3_s2_b10_13": {
+    "1": {
+      "source": "李嚴，益州的歸屬已定，不如老老實實的投降，勝於白白送死．",
+      "vi": "Lý Nghiêm, Ích Châu sẽ thuộc về ai đã định. Chi bằng thật lòng đầu hàng, còn hơn uổng mạng."
+    },
+    "2": {
+      "source": "嗯……",
+      "vi": "Ừm…"
+    },
+    "3": {
+      "source": "怎麼樣？李嚴，協助我建設蜀國吧．",
+      "vi": "Thế nào, Lý Nghiêm? Hãy giúp ta xây dựng nước Thục."
+    },
+    "4": {
+      "source": "建設蜀國？太好了，我願意投降．",
+      "vi": "Xây dựng nước Thục sao? Tốt quá, tôi nguyện đầu hàng."
+    },
+    "5": {
+      "source": "李嚴成為部下！",
+      "vi": "Lý Nghiêm đã gia nhập quân ta!"
+    }
+  },
+  "scene:orig_c3_s2_b10_14": {
+    "1": {
+      "source": "費觀，同嚴顏一樣，其他的武將都投降了．你投不投降？",
+      "vi": "Phí Quan, cũng như Nghiêm Nhan, các võ tướng khác đều đã đầu hàng. Ngươi có đầu hàng không?"
+    },
+    "2": {
+      "source": "說的不錯．連嚴顏都加入了你們，他是不會看錯人的．好吧，我投降．",
+      "vi": "Nói không sai. Đến cả Nghiêm Nhan cũng gia nhập các ngài, ông ấy sẽ không nhìn nhầm người. Được, tôi đầu hàng."
+    },
+    "3": {
+      "source": "費觀成為部下！",
+      "vi": "Phí Quan đã gia nhập quân ta!"
+    },
+    "4": {
+      "source": "那麼，打完仗再見．",
+      "vi": "Vậy sau khi đánh xong sẽ gặp lại."
+    }
+  },
+  "scene:orig_c3_s2_b14_2": {
+    "1": {
+      "source": "那是劉備軍嗎？如果能打敗他，益州的一半就歸我了．各位，衝啊！",
+      "vi": "Đó là quân Lưu Bị sao? Nếu đánh bại được hắn, một nửa Ích Châu sẽ thuộc về ta. Chư vị, xông lên!"
+    },
+    "2": {
+      "source": "張魯後方被曹操牽制著，如果在此地擊退他，他就暫時不敢動了．好了，把張魯從葭萌關趕出去！",
+      "vi": "Hậu phương Trương Lỗ đang bị Tào Tháo kiềm chế. Nếu đánh lui ông ta tại đây, ông ta sẽ tạm thời không dám động binh. Nào, hãy đánh đuổi Trương Lỗ khỏi Gia Manh Quan!"
+    }
+  },
+  "scene:orig_c3_s2_b14_5": {
+    "1": {
+      "source": "馬超怎麼還不來？嗯，終於來了．",
+      "vi": "Sao Mã Siêu còn chưa đến? Ừm, cuối cùng cũng đến rồi."
+    }
+  },
+  "scene:orig_c3_s2_b14_5_2": {
+    "1": {
+      "source": "馬超軍出現了！",
+      "vi": "Quân Mã Siêu xuất hiện!"
+    },
+    "2": {
+      "source": "張魯好像陷入了苦戰．我要讓劉備知道知道我馬超的厲害！走，跟我來！",
+      "vi": "Hình như Trương Lỗ đang lâm vào khổ chiến. Ta sẽ cho Lưu Bị biết bản lĩnh Mã Siêu! Đi, theo ta!"
+    },
+    "3": {
+      "source": "嗯？那就是馬超嗎？早就聽說他是員勇將，但究竟是何等人物啊……",
+      "vi": "Hử? Kia chính là Mã Siêu sao? Đã nghe danh ông ta là dũng tướng từ lâu, nhưng rốt cuộc là nhân vật thế nào…"
+    }
+  },
+  "scene:orig_c3_s2_b14_6": {
+    "2": {
+      "source": "在那裡的看樣子是有名的武將，我是馬超，敵將通名！",
+      "vi": "Người bên kia xem ra là võ tướng có danh tiếng. Ta là Mã Siêu, tướng địch hãy xưng tên!"
+    },
+    "3": {
+      "source": "我乃張飛是也！你就是馬超嗎？",
+      "vi": "Ta chính là Trương Phi! Ngươi là Mã Siêu sao?"
+    },
+    "4": {
+      "source": "張飛？沒聽說過．山野村夫我可沒聽過．",
+      "vi": "Trương Phi? Chưa từng nghe qua. Hạng thôn phu miền núi ta chưa từng nghe danh."
+    },
+    "5": {
+      "source": "什麼？！你敢如此無禮！我要殺了你！",
+      "vi": "Cái gì?! Ngươi dám vô lễ đến thế! Ta sẽ giết ngươi!"
+    },
+    "6": {
+      "source": "這，挺厲害．這小子還有兩下子．",
+      "vi": "Cái này… lợi hại thật. Tên này cũng có bản lĩnh."
+    },
+    "7": {
+      "source": "他還挺能打．不過越是勇將，能殺死他越過癮．",
+      "vi": "Hắn đánh khá giỏi đấy. Nhưng càng là dũng tướng, giết được hắn càng thống khoái."
+    },
+    "8": {
+      "source": "……好了，今天就打到這裡，收兵！",
+      "vi": "… Được rồi, hôm nay đánh đến đây thôi. Thu binh!"
+    },
+    "9": {
+      "source": "什麼？你想逃跑嗎？",
+      "vi": "Cái gì? Ngươi muốn chạy trốn sao?"
+    },
+    "10": {
+      "source": "日後再分勝負吧！",
+      "vi": "Ngày sau hãy phân thắng bại!"
+    }
+  },
+  "scene:orig_c3_s2_b16_2": {
+    "1": {
+      "source": "劉備打過來了！各位，你們要好好保護我．",
+      "vi": "Lưu Bị đánh tới rồi! Chư vị phải bảo vệ ta thật tốt."
+    },
+    "2": {
+      "source": "唉！劉璋還是不能護衛國家呀！",
+      "vi": "Ôi! Lưu Chương vẫn không thể bảo vệ quốc gia!"
+    },
+    "3": {
+      "source": "劉備，在敵軍裡的孟達是我和張松的至友，請一定設法救出他．",
+      "vi": "Lưu Bị, Mạnh Đạt trong quân địch là bạn thân của tôi và Trương Tùng, xin nhất định tìm cách cứu ông ấy."
+    },
+    "4": {
+      "source": "主公，敵人已經喪失了鬥志，如果能夠說明道理，敵將也許會歸降．",
+      "vi": "Chủ công, quân địch đã mất ý chí chiến đấu. Nếu giảng rõ đạo lý, có lẽ tướng địch sẽ quy hàng."
+    }
+  },
+  "scene:orig_c3_s2_b16_3": {
+    "1": {
+      "source": "您就是劉備嗎？我是張松和法正的至友，名叫孟達．我也想像他們那樣，做您的部下．",
+      "vi": "Ngài chính là Lưu Bị sao? Tôi là bạn thân của Trương Tùng và Pháp Chính, tên Mạnh Đạt. Tôi cũng muốn giống họ, làm thuộc hạ của ngài."
+    },
+    "2": {
+      "source": "孟達成為部下！",
+      "vi": "Mạnh Đạt đã gia nhập quân ta!"
+    }
+  },
+  "scene:orig_c3_s2_b16_4": {
+    "1": {
+      "source": "劉璋不聽我的忠言，才落到今天這個境地．劉備大人，我相信你能挽救益州．",
+      "vi": "Lưu Chương không nghe lời trung của tôi nên mới rơi vào tình cảnh hôm nay. Lưu Bị đại nhân, tôi tin ngài có thể cứu vãn Ích Châu."
+    },
+    "2": {
+      "source": "黃權成為部下！",
+      "vi": "Hoàng Quyền đã gia nhập quân ta!"
+    }
+  },
+  "scene:orig_c3_s2_b16_5": {
+    "1": {
+      "source": "劉備大人，請收我做部下．",
+      "vi": "Lưu Bị đại nhân, xin thu nhận tôi làm thuộc hạ."
+    },
+    "2": {
+      "source": "霍峻成為部下！",
+      "vi": "Hoắc Tuấn đã gia nhập quân ta!"
+    }
+  },
+  "scene:orig_c3_s2_b16_6": {
+    "1": {
+      "source": "劉備大人，我願做您的部下．",
+      "vi": "Lưu Bị đại nhân, tôi nguyện làm thuộc hạ của ngài."
+    },
+    "2": {
+      "source": "吳班成為部下！",
+      "vi": "Ngô Ban đã gia nhập quân ta!"
+    }
+  },
+  "scene:orig_c3_s2_b16_7": {
+    "1": {
+      "source": "我已經對劉璋失去了信心．劉備大人，請收下我做部下吧．",
+      "vi": "Tôi đã mất niềm tin vào Lưu Chương. Lưu Bị đại nhân, xin thu nhận tôi làm thuộc hạ."
+    },
+    "2": {
+      "source": "陳式成為部下！",
+      "vi": "Trần Thức đã gia nhập quân ta!"
+    }
+  },
+  "scene:orig_c3_s2_b16_8": {
+    "1": {
+      "source": "我是劉璋用錢雇用來的．但是，劉璋已經不能再付我錢了．那樣的話，我與其戰死還不如歸降您．",
+      "vi": "Tôi được Lưu Chương dùng tiền thuê đến. Nhưng Lưu Chương đã không thể trả tiền cho tôi nữa. Nếu vậy, thay vì chết trận, chi bằng quy hàng ngài."
+    },
+    "2": {
+      "source": "沙摩可成為部下！",
+      "vi": "Sa Ma Kha đã gia nhập quân ta!"
+    }
+  },
+  "room:c3_s2_story1:b1g1:1": {
+    "0": {
+      "source": "兄長，和張松談談吧．",
+      "vi": "Huynh trưởng, hãy nói chuyện với Trương Tùng."
+    }
+  },
+  "room:c3_s2_story1:b1g1:2": {
+    "0": {
+      "source": "大哥，要先招呼客人．",
+      "vi": "Đại ca, phải tiếp khách trước."
+    }
+  },
+  "room:c3_s2_story1:b1g1:53": {
+    "0": {
+      "source": "先與張松談談吧．",
+      "vi": "Trước hết hãy nói chuyện với Trương Tùng."
+    }
+  },
+  "room:c3_s2_story1:b1g1:125": {
+    "0": {
+      "source": "和張松談談吧．",
+      "vi": "Hãy nói chuyện với Trương Tùng."
+    }
+  },
+  "room:c3_s2_story1:b1g1:132": {
+    "0": {
+      "source": "主公，要先招呼客人呀．",
+      "vi": "Chủ công, phải tiếp khách trước chứ."
+    }
+  },
+  "room:c3_s2_story1:b1g1:174": {
+    "0": {
+      "source": "先接見張松吧．",
+      "vi": "Trước hết hãy tiếp kiến Trương Tùng."
+    }
+  },
+  "room:c3_s2_story1:b1g2:1": {
+    "0": {
+      "source": "為了能與曹操抗衡，一定要得到益州．",
+      "vi": "Muốn chống lại Tào Tháo, nhất định phải có được Ích Châu."
+    }
+  },
+  "room:c3_s2_story1:b1g2:2": {
+    "0": {
+      "source": "大哥，這樣的好事錯過太可惜了．",
+      "vi": "Đại ca, bỏ lỡ việc tốt như vậy thật đáng tiếc."
+    }
+  },
+  "room:c3_s2_story1:b1g2:53": {
+    "0": {
+      "source": "如果我們不僅得到了荊州，而且得到了益州，就足以與曹操對抗了．",
+      "vi": "Nếu chúng ta không chỉ có Kinh Châu mà còn có Ích Châu, thì đủ sức đối đầu Tào Tháo."
+    }
+  },
+  "room:c3_s2_story1:b1g2:132": {
+    "0": {
+      "source": "主公，這不是很好的事嗎？這樣的好事一定要接受．",
+      "vi": "Chủ công, đây chẳng phải chuyện rất tốt sao? Việc tốt như vậy nhất định phải nhận lời."
+    }
+  },
+  "room:c3_s2_story1:b1g2:174": {
+    "0": {
+      "source": "荊州確實是兵家用武之地，然而也容易被外敵窺伺．如果只有荊州……",
+      "vi": "Kinh Châu quả thật là nơi dụng binh, nhưng cũng dễ bị ngoại địch dòm ngó. Nếu chỉ có Kinh Châu…"
+    }
+  },
+  "room:c3_s2_story3:b3g1:125": {
+    "0": {
+      "source": "主公，和法正談談吧．",
+      "vi": "Chủ công, hãy nói chuyện với Pháp Chính."
+    }
+  },
+  "room:c3_s2_story3:b3g1:132": {
+    "0": {
+      "source": "既然是張松的好友，那麼就是與張松有同樣想法的人吧．",
+      "vi": "Đã là bạn thân của Trương Tùng thì hẳn cũng có cùng suy nghĩ với Trương Tùng."
+    }
+  },
+  "room:c3_s2_story3:b3g4:1": {
+    "0": {
+      "source": "益州是險要之地．要想攻取，必須先做好充分的準備．",
+      "vi": "Ích Châu là vùng đất hiểm yếu. Muốn đánh lấy, nhất định phải chuẩn bị đầy đủ trước."
+    }
+  },
+  "room:c3_s2_story3:b3g4:2": {
+    "0": {
+      "source": "大哥，帶我去打益州吧．",
+      "vi": "Đại ca, hãy đưa đệ đi đánh Ích Châu."
+    }
+  },
+  "room:c3_s2_story3:b3g4:53": {
+    "0": {
+      "source": "益州雖重要，但荊州也同樣重要，必須要留能征慣戰的武將把守．",
+      "vi": "Ích Châu tuy quan trọng nhưng Kinh Châu cũng quan trọng không kém. Phải để lại võ tướng thiện chiến trấn giữ."
+    }
+  },
+  "room:c3_s2_story3:b3g4:126": {
+    "0": {
+      "source": "請務必讓我當先鋒．",
+      "vi": "Xin nhất định cho tôi làm tiên phong."
+    }
+  },
+  "room:c3_s2_story3:b3g4:132": {
+    "0": {
+      "source": "主公，有這等好事，為何不行動呢？張松和法正已經把話說明了，您不認為這是天賜之物嗎？",
+      "vi": "Chủ công, có việc tốt đến thế, sao không hành động? Trương Tùng và Pháp Chính đã nói rõ. Ngài không cho rằng đây là món quà trời ban sao?"
+    },
+    "1": {
+      "source": "嗯……",
+      "vi": "Ừm…"
+    },
+    "2": {
+      "source": "荊州經常被外敵窺伺，而益州四面環山，正是與曹操、孫權爭雄的好地方．",
+      "vi": "Kinh Châu luôn bị ngoại địch dòm ngó, còn Ích Châu bốn mặt có núi bao quanh, chính là nơi tốt để tranh hùng với Tào Tháo và Tôn Quyền."
+    },
+    "3": {
+      "source": "我平生最恨曹操．如果我討伐同宗的劉璋，不就與曹操一樣了嗎？",
+      "vi": "Cả đời ta ghét nhất Tào Tháo. Nếu ta thảo phạt Lưu Chương cùng tông tộc, chẳng phải cũng giống Tào Tháo sao?"
+    },
+    "4": {
+      "source": "如今亂世，只拘泥於同宗就無法生存下去．您的想法只在太平時代行得通．主公，您應該有復興漢室的大志，如果忘了這一點而拘泥於小節，部下會離您而去的．",
+      "vi": "Nay là loạn thế, chỉ câu nệ đồng tông thì không thể tồn tại. Suy nghĩ ấy của ngài chỉ thích hợp với thời thái bình. Chủ công nên có chí lớn phục hưng Hán thất. Nếu quên điều đó mà câu nệ tiểu tiết, thuộc hạ sẽ rời bỏ ngài."
+    },
+    "5": {
+      "source": "……你說得有道理，我明白了．我會把這些話牢記於心的．謝謝．",
+      "vi": "… Ngài nói có lý. Ta hiểu rồi. Ta sẽ khắc ghi những lời ấy. Đa tạ."
+    },
+    "6": {
+      "source": "喔，既然已經下了決心，就集合部下吧．",
+      "vi": "Ồ, đã quyết tâm rồi thì hãy tập hợp thuộc hạ."
+    }
+  },
+  "room:c3_s2_story3:b3g4:169": {
+    "0": {
+      "source": "主公，我雖然上了年紀，但武藝絲毫未減退．請一定要帶我去益州．",
+      "vi": "Chủ công, tôi tuy đã có tuổi nhưng võ nghệ không hề suy giảm. Xin nhất định cho tôi đi Ích Châu cùng ngài."
+    }
+  },
+  "room:c3_s2_story3:b3g4:174": {
+    "0": {
+      "source": "聽從主公的調遣．",
+      "vi": "Xin nghe theo sự điều động của chủ công."
+    }
+  },
+  "room:c3_s2_story4:b4g1:23": {
+    "0": {
+      "source": "我叫黃權，我不想見到你．",
+      "vi": "Ta tên Hoàng Quyền. Ta không muốn gặp ngươi."
+    }
+  },
+  "room:c3_s2_story4:b4g1:187": {
+    "0": {
+      "source": "劉備大人，請先問候我家主公．",
+      "vi": "Lưu Bị đại nhân, xin trước hết hãy vấn an chủ công của tôi."
+    }
+  },
+  "room:c3_s2_story4:b4g1:193": {
+    "0": {
+      "source": "你最好不要在這惹事生非．蜀民可不好惹．",
+      "vi": "Tốt nhất ngươi chớ gây chuyện ở đây. Dân Thục không dễ bắt nạt đâu."
+    }
+  },
+  "room:c3_s2_story4:b4g1:194": {
+    "0": {
+      "source": "張魯來攻，我們並不怕．總之一句話，我國不需要外來者．",
+      "vi": "Trương Lỗ đến đánh, chúng ta không sợ. Tóm lại, nước ta không cần người ngoài."
+    }
+  },
+  "room:c3_s2_story4:b4g1:195": {
+    "0": {
+      "source": "遠道而來辛苦了．可是，你為什麼來此呢？",
+      "vi": "Ngài từ xa đến đây thật vất vả. Nhưng vì sao ngài lại tới đây?"
+    }
+  },
+  "room:c3_s2_story4:b4g1:196": {
+    "0": {
+      "source": "哼！你不就是為了益州而來的嗎？",
+      "vi": "Hừ! Chẳng phải ngươi vì Ích Châu mà đến sao?"
+    }
+  },
+  "room:c3_s2_story4:b4g2:23": {
+    "0": {
+      "source": "我們的敵人太多了．有外患，有內奸……",
+      "vi": "Kẻ địch của chúng ta quá nhiều. Có ngoại hoạn, có nội gian…"
+    }
+  },
+  "room:c3_s2_story4:b4g2:187": {
+    "0": {
+      "source": "在這裡行動不自在．快去涪城吧．",
+      "vi": "Ở đây hành động không được tự do. Hãy mau đi Phù Thành."
+    }
+  },
+  "room:c3_s2_story4:b4g2:188": {
+    "0": {
+      "source": "那麼，請您去北面的涪城整頓兵馬．",
+      "vi": "Vậy xin ngài đến Phù Thành phía bắc để chỉnh đốn binh mã."
+    }
+  },
+  "room:c3_s2_story4:b4g2:193": {
+    "0": {
+      "source": "你最好不要在這惹事生非．蜀民可不好惹．",
+      "vi": "Tốt nhất ngươi chớ gây chuyện ở đây. Dân Thục không dễ bắt nạt đâu."
+    }
+  },
+  "room:c3_s2_story4:b4g2:194": {
+    "0": {
+      "source": "張魯來攻，我們並不怕．總之一句話，我國不需要外來者．",
+      "vi": "Trương Lỗ đến đánh, chúng ta không sợ. Tóm lại, nước ta không cần người ngoài."
+    }
+  },
+  "room:c3_s2_story4:b4g2:195": {
+    "0": {
+      "source": "那就去打張魯吧．",
+      "vi": "Vậy hãy đi đánh Trương Lỗ."
+    }
+  },
+  "room:c3_s2_story4:b4g2:196": {
+    "0": {
+      "source": "哼！你不就是為了益州而來的嗎？",
+      "vi": "Hừ! Chẳng phải ngươi vì Ích Châu mà đến sao?"
+    }
+  },
+  "room:c3_s2_story5:b5g0:116": {
+    "0": {
+      "source": "主公，如果能奪取益州，就有了與曹操抗衡的力量了．",
+      "vi": "Chủ công, nếu đoạt được Ích Châu thì sẽ có đủ lực lượng chống Tào Tháo."
+    }
+  },
+  "room:c3_s2_story5:b5g0:127": {
+    "0": {
+      "source": "主公，一定要把益州拿下！",
+      "vi": "Chủ công, nhất định phải lấy được Ích Châu!"
+    }
+  },
+  "room:c3_s2_story5:b5g0:132": {
+    "0": {
+      "source": "主公，到了這個地步，請下決斷！攻打益州吧．",
+      "vi": "Chủ công, sự việc đến nước này, xin hãy quyết đoán! Đánh Ích Châu thôi."
+    }
+  },
+  "room:c3_s2_story5:b5g0:169": {
+    "0": {
+      "source": "為了主公，我們百死不辭！",
+      "vi": "Vì chủ công, chúng tôi trăm chết không từ!"
+    }
+  },
+  "room:c3_s2_story5:b5g0:187": {
+    "0": {
+      "source": "劉備大人，請一定為張松報仇．不能讓張松死的沒有代價！",
+      "vi": "Lưu Bị đại nhân, xin nhất định báo thù cho Trương Tùng. Không thể để Trương Tùng chết vô ích!"
+    }
+  },
+  "room:c3_s2_story5:b5g1:116": {
+    "0": {
+      "source": "是軍師派來的使者嗎？怎麼回事？",
+      "vi": "Là sứ giả do quân sư phái đến sao? Có chuyện gì?"
+    }
+  },
+  "room:c3_s2_story5:b5g1:126": {
+    "0": {
+      "source": "先聽聽使者說什麼．",
+      "vi": "Trước hết hãy nghe sứ giả nói gì."
+    }
+  },
+  "room:c3_s2_story5:b5g1:127": {
+    "0": {
+      "source": "是軍師派來的使者嗎？怎麼回事？",
+      "vi": "Là sứ giả do quân sư phái đến sao? Có chuyện gì?"
+    }
+  },
+  "room:c3_s2_story5:b5g1:132": {
+    "0": {
+      "source": "孔明想說什麼？主公，聽聽使者的話吧．",
+      "vi": "Khổng Minh muốn nói gì? Chủ công, hãy nghe lời sứ giả."
+    }
+  },
+  "room:c3_s2_story5:b5g1:169": {
+    "0": {
+      "source": "軍師不知有什麼事．",
+      "vi": "Không biết quân sư có việc gì."
+    }
+  },
+  "room:c3_s2_story5:b5g1:187": {
+    "0": {
+      "source": "劉備大人，請一定要為張松報仇．不能讓張松死的無價值！",
+      "vi": "Lưu Bị đại nhân, xin nhất định báo thù cho Trương Tùng. Không thể để cái chết của Trương Tùng trở nên vô nghĩa!"
+    }
+  },
+  "room:c3_s2_story5:b5g2:116": {
+    "0": {
+      "source": "我聽人說過，軍師會看星象．",
+      "vi": "Tôi từng nghe người ta nói quân sư biết xem tinh tượng."
+    }
+  },
+  "room:c3_s2_story5:b5g2:126": {
+    "0": {
+      "source": "既然軍師這麼說，就不要出征了．",
+      "vi": "Quân sư đã nói vậy thì đừng xuất chinh nữa."
+    }
+  },
+  "room:c3_s2_story5:b5g2:127": {
+    "0": {
+      "source": "難道星象真那麼重要嗎？",
+      "vi": "Chẳng lẽ tinh tượng thật sự quan trọng đến thế sao?"
+    }
+  },
+  "room:c3_s2_story5:b5g2:169": {
+    "0": {
+      "source": "星象？我真不能理解．",
+      "vi": "Tinh tượng à? Tôi thật không hiểu được."
+    }
+  },
+  "room:c3_s2_story5:b5g2:187": {
+    "0": {
+      "source": "劉備大人，請一定要為張松報仇．不能讓張松死的沒有價值！",
+      "vi": "Lưu Bị đại nhân, xin nhất định báo thù cho Trương Tùng. Không thể để Trương Tùng chết vô nghĩa!"
+    }
+  },
+  "room:c3_s2_story5:b5g2:364": {
+    "0": {
+      "source": "軍師是說，出征作戰最好等一下．",
+      "vi": "Quân sư nói việc xuất chinh tốt nhất nên đợi thêm một chút."
+    }
+  },
+  "room:c3_s2_story5:b5g3:116": {
+    "0": {
+      "source": "我也要加入戰鬥．",
+      "vi": "Tôi cũng muốn tham chiến."
+    }
+  },
+  "room:c3_s2_story5:b5g3:126": {
+    "0": {
+      "source": "出征吧．",
+      "vi": "Xuất chinh thôi."
+    }
+  },
+  "room:c3_s2_story5:b5g3:127": {
+    "0": {
+      "source": "主公，出征吧．",
+      "vi": "Chủ công, xuất chinh thôi."
+    }
+  },
+  "room:c3_s2_story5:b5g3:169": {
+    "0": {
+      "source": "既然決定出征，我聽從就是了．",
+      "vi": "Đã quyết định xuất chinh thì tôi xin tuân theo."
+    }
+  },
+  "room:c3_s2_story5:b5g3:187": {
+    "0": {
+      "source": "劉備大人，請一定要為張松報仇．不能讓張松死的沒有價值！",
+      "vi": "Lưu Bị đại nhân, xin nhất định báo thù cho Trương Tùng. Không thể để Trương Tùng chết vô nghĩa!"
+    }
+  },
+  "room:c3_s2_story5:b5g3:364": {
+    "0": {
+      "source": "那我告辭了．",
+      "vi": "Vậy tôi xin cáo từ."
+    }
+  },
+  "room:c3_s2_story7:b7g1:116": {
+    "0": {
+      "source": "雒城是很難攻下的．",
+      "vi": "Lạc Thành rất khó đánh hạ."
+    }
+  },
+  "room:c3_s2_story7:b7g1:126": {
+    "0": {
+      "source": "話雖如此，可是益州兵比想像得厲害．",
+      "vi": "Nói vậy nhưng quân Ích Châu lợi hại hơn tưởng tượng."
+    }
+  },
+  "room:c3_s2_story7:b7g1:169": {
+    "0": {
+      "source": "主公，重整隊伍，進攻雒城吧，",
+      "vi": "Chủ công, hãy chỉnh đốn lại đội ngũ rồi tiến đánh Lạc Thành."
+    }
+  },
+  "room:c3_s2_story13:b13g0:2": {
+    "0": {
+      "source": "怎麼回事？這時候會有什麼事？",
+      "vi": "Chuyện gì vậy? Lúc này còn có việc gì sao?"
+    }
+  },
+  "room:c3_s2_story13:b13g0:53": {
+    "0": {
+      "source": "猜不出來發生了什麼事．還是先聽聽報告吧．",
+      "vi": "Không đoán được đã xảy ra chuyện gì. Trước hết hãy nghe báo cáo."
+    }
+  },
+  "room:c3_s2_story13:b13g0:125": {
+    "0": {
+      "source": "主公，先聽聽使者說什麼．",
+      "vi": "Chủ công, trước hết hãy nghe sứ giả nói gì."
+    }
+  },
+  "room:c3_s2_story13:b13g0:126": {
+    "0": {
+      "source": "主公，聽聽使者的匯報吧．",
+      "vi": "Chủ công, hãy nghe sứ giả báo cáo."
+    }
+  },
+  "room:c3_s2_story13:b13g0:132": {
+    "0": {
+      "source": "主公，先聽聽使者說什麼．",
+      "vi": "Chủ công, trước hết hãy nghe sứ giả nói gì."
+    }
+  },
+  "room:c3_s2_story13:b13g0:169": {
+    "0": {
+      "source": "發生了什麼事？",
+      "vi": "Đã xảy ra chuyện gì?"
+    }
+  },
+  "room:c3_s2_story13:b13g1:2": {
+    "0": {
+      "source": "聽說馬超很厲害．大哥，務必帶我去．",
+      "vi": "Nghe nói Mã Siêu rất lợi hại. Đại ca, nhất định phải đưa đệ đi."
+    }
+  },
+  "room:c3_s2_story13:b13g1:53": {
+    "0": {
+      "source": "徵求一下軍師的意見．",
+      "vi": "Hãy hỏi ý kiến quân sư."
+    }
+  },
+  "room:c3_s2_story13:b13g1:126": {
+    "0": {
+      "source": "馬上就要進攻蜀都了，又遇見了麻煩．",
+      "vi": "Sắp tiến đánh kinh đô nước Thục thì lại gặp phiền phức."
+    }
+  },
+  "room:c3_s2_story13:b13g1:132": {
+    "0": {
+      "source": "果然來了．這大概是劉璋策劃的．",
+      "vi": "Quả nhiên đã đến. Chắc đây là kế hoạch của Lưu Chương."
+    }
+  },
+  "room:c3_s2_story13:b13g1:169": {
+    "0": {
+      "source": "趕快制定對策．",
+      "vi": "Hãy mau định đối sách."
+    }
+  },
+  "room:c3_s2_story13:b13g1:364": {
+    "0": {
+      "source": "張魯軍人數不少．",
+      "vi": "Quân Trương Lỗ có không ít người."
+    }
+  },
+  "room:c3_s2_story13:b13g2:2": {
+    "0": {
+      "source": "聽說馬超很厲害．大哥，一定要帶我去．",
+      "vi": "Nghe nói Mã Siêu rất lợi hại. Đại ca, nhất định hãy đưa đệ đi."
+    }
+  },
+  "room:c3_s2_story13:b13g2:53": {
+    "0": {
+      "source": "主公，請做好出征的準備．",
+      "vi": "Chủ công, xin chuẩn bị xuất chinh."
+    }
+  },
+  "room:c3_s2_story13:b13g2:126": {
+    "0": {
+      "source": "馬上就要進攻蜀都了，又遇見了麻煩．",
+      "vi": "Sắp tiến đánh kinh đô nước Thục thì lại gặp phiền phức."
+    }
+  },
+  "room:c3_s2_story13:b13g2:132": {
+    "0": {
+      "source": "主公，請做好準備．",
+      "vi": "Chủ công, xin chuẩn bị chu đáo."
+    }
+  },
+  "room:c3_s2_story13:b13g2:169": {
+    "0": {
+      "source": "聽說馬超是個武藝出眾的人．可是主公，沒人能打敗我．",
+      "vi": "Nghe nói Mã Siêu có võ nghệ xuất chúng. Nhưng chủ công, không ai có thể đánh bại tôi."
+    }
+  },
+  "room:c3_s2_story13:b13g2:364": {
+    "0": {
+      "source": "張魯軍人數不少．",
+      "vi": "Quân Trương Lỗ có không ít người."
+    }
+  },
+  "room:c3_s2_story15:b15g1:2": {
+    "0": {
+      "source": "大哥，軍師來了．",
+      "vi": "Đại ca, quân sư đến rồi."
+    }
+  },
+  "room:c3_s2_story15:b15g1:53": {
+    "0": {
+      "source": "軍師來了，與他談談吧．",
+      "vi": "Quân sư đã đến, hãy nói chuyện với ông ấy."
+    }
+  },
+  "room:c3_s2_story15:b15g1:126": {
+    "0": {
+      "source": "軍師駕到．",
+      "vi": "Quân sư giá lâm."
+    }
+  },
+  "room:c3_s2_story15:b15g1:132": {
+    "0": {
+      "source": "孔明來了．",
+      "vi": "Khổng Minh đến rồi."
+    }
+  },
+  "room:c3_s2_story15:b15g1:169": {
+    "0": {
+      "source": "軍師駕到．",
+      "vi": "Quân sư giá lâm."
+    }
+  },
+  "room:c3_s2_story15:b15g2:2": {
+    "0": {
+      "source": "是個勇將，可以大增戰鬥力．",
+      "vi": "Là một dũng tướng, có thể tăng mạnh sức chiến đấu."
+    }
+  },
+  "room:c3_s2_story15:b15g2:53": {
+    "0": {
+      "source": "能這樣增強戰鬥力是一件大好事．",
+      "vi": "Tăng được sức chiến đấu như thế là việc rất tốt."
+    }
+  },
+  "room:c3_s2_story15:b15g2:125": {
+    "0": {
+      "source": "主公，馬超投降來了．",
+      "vi": "Chủ công, Mã Siêu đến quy hàng rồi."
+    }
+  },
+  "room:c3_s2_story15:b15g2:126": {
+    "0": {
+      "source": "我雖然也算強者，可是在劉備軍中，確實有不少勇將．",
+      "vi": "Tôi tuy cũng được coi là người mạnh, nhưng trong quân Lưu Bị quả thật có không ít dũng tướng."
+    }
+  },
+  "room:c3_s2_story15:b15g2:132": {
+    "0": {
+      "source": "馬超可以成為我軍中少有的勇猛之將，從而大大增強我軍戰鬥力．",
+      "vi": "Mã Siêu có thể trở thành một trong những dũng tướng hiếm có của quân ta, qua đó tăng mạnh sức chiến đấu."
+    }
+  },
+  "room:c3_s2_story15:b15g2:169": {
+    "0": {
+      "source": "看上去，他還是個年輕人，我應該比他強．",
+      "vi": "Xem ra ông ấy vẫn còn trẻ. Tôi hẳn phải mạnh hơn ông ấy."
+    }
+  },
+  "room:c3_s2_story15:b15g2:203": {
+    "0": {
+      "source": "我是馬超的親戚，名叫馬岱．",
+      "vi": "Tôi là họ hàng Mã Siêu, tên Mã Đại."
+    }
+  },
+  "room:c3_s2_story15:b15g3:2": {
+    "0": {
+      "source": "我寧願選擇戰爭．",
+      "vi": "Tôi thà chọn chiến đấu."
+    }
+  },
+  "room:c3_s2_story15:b15g3:53": {
+    "0": {
+      "source": "到底選擇那個，您看著辦吧．",
+      "vi": "Rốt cuộc chọn cách nào, xin ngài tự quyết."
+    }
+  },
+  "room:c3_s2_story15:b15g3:125": {
+    "0": {
+      "source": "馬超說的不錯，現在可以使劉璋不戰而降．不過，你要是想用武力征服他，也是可行的．",
+      "vi": "Mã Siêu nói không sai. Nay có thể khiến Lưu Chương không đánh mà hàng. Tuy nhiên, nếu chủ công muốn dùng vũ lực chinh phục ông ta thì cũng khả thi."
+    }
+  },
+  "room:c3_s2_story15:b15g3:126": {
+    "0": {
+      "source": "聽從主公的意願．",
+      "vi": "Xin tuân theo ý nguyện của chủ công."
+    }
+  },
+  "room:c3_s2_story15:b15g3:132": {
+    "0": {
+      "source": "劉璋已無戰鬥力．不論降伏還是打敗他，都不是件困難事．",
+      "vi": "Lưu Chương đã không còn sức chiến đấu. Dù khiến ông ta đầu hàng hay đánh bại ông ta đều không khó."
+    }
+  },
+  "room:c3_s2_story15:b15g3:169": {
+    "0": {
+      "source": "我想戰．軍人就應該戰爭．",
+      "vi": "Tôi muốn chiến đấu. Quân nhân phải ra trận."
+    }
+  },
+  "room:c3_s2_story15:b15g3:203": {
+    "0": {
+      "source": "我們西涼人是馬上民族，與叫做羌族的異族有血緣關係．",
+      "vi": "Người Tây Lương chúng tôi là dân tộc sống trên lưng ngựa, có quan hệ huyết thống với dị tộc gọi là người Khương."
+    }
+  },
+  "room:c3_s2_story15:b15g5:189": {
+    "0": {
+      "source": "馳騁疆場，建立功勳．",
+      "vi": "Tung hoành sa trường, lập nên công trạng."
+    }
+  },
+  "room:c3_s2_story15:b15g5:203": {
+    "0": {
+      "source": "請多關照我和馬超．",
+      "vi": "Xin ngài chiếu cố tôi và Mã Siêu."
+    }
   }
 }
