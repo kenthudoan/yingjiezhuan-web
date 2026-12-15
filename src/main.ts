@@ -1406,9 +1406,7 @@ function camp(step: Extract<Shown, { t: 'camp' }>, returnToRoom = false, shopOnl
     el.innerHTML = `<div class="card camp"><h1 style="font-size:24px;line-height:30px">${esc(step.title)}</h1>` +
       `<p class="sub">軍資 ${story.gold} 金${shopOnly ? '' : `　出征 ${story.deploy.length}/${max} 名`}</p>${progressHtml}` +
       `<div class="camp-cols"><section><h2>${shopOnly ? '武將' : '編成'}</h2>${lineup()}${rows()}</section>` +
-      '<section><nav class="camp-jumps"><button type="button" class="btn" data-camp-jump="items">道具</button>' +
-      '<button type="button" class="btn" data-camp-jump="info">武將情報</button><button type="button" class="btn" data-camp-jump="shop">商店</button></nav>' +
-      `<h2 id="camp-items-anchor">道具・${esc(officers[pick]?.name ?? '')}<small class="camp-held-count">${rosterOf(pick).items.length}/8</small></h2><div class="items">${carried()}</div><h2>包袱</h2><div class="items">${bag()}</div>` +
+      `<section><h2 id="camp-items-anchor">道具・${esc(officers[pick]?.name ?? '')}<small class="camp-held-count">${rosterOf(pick).items.length}/8</small></h2><div class="items">${carried()}</div><h2>包袱</h2><div class="items">${bag()}</div>` +
       `${equipment()}${info()}<h2 id="camp-shop-anchor">商店</h2>${skillBookEntry()}${shop}</section></div>` +
       `<div class="row end"><button class="btn" data-go="camp-save">存檔</button>` +
       `<button class="btn" data-go="camp-go"${story.deploy.length || returnToRoom ? '' : ' disabled'}>${returnToRoom ? '返回' : '出陣'}</button></div>`;
@@ -1425,20 +1423,6 @@ function camp(step: Extract<Shown, { t: 'camp' }>, returnToRoom = false, shopOnl
   return new Promise<void>((done) => {
     el.onclick = (e) => {
       const t = e.target as HTMLElement;
-      const jump = t.closest<HTMLElement>('[data-camp-jump]')?.dataset.campJump;
-      if (jump && currentLocale() === 'vi-VN') {
-        const target = el.querySelector<HTMLElement>('#camp-' + jump + '-anchor');
-        const panel = target?.closest('section');
-        if (!target || !panel) return;
-        const scroll = panel.scrollHeight > panel.clientHeight + 2 ? panel : el.querySelector<HTMLElement>('.camp');
-        const bar = panel.querySelector<HTMLElement>('.camp-jumps');
-        if (scroll && bar) {
-          const scale = parseFloat(getComputedStyle($('stage')).getPropertyValue('--stage-scale')) || 1;
-          const offset = (target.getBoundingClientRect().top - scroll.getBoundingClientRect().top - bar.getBoundingClientRect().height) / scale;
-          scroll.scrollTop += offset - 6;
-        }
-        return;
-      }
       const pickId = t.closest<HTMLElement>('[data-pick]')?.dataset.pick;
       const toggle = t.closest<HTMLElement>('[data-toggle]')?.dataset.toggle;
       const buy = t.closest<HTMLElement>('[data-buy]')?.dataset.buy;

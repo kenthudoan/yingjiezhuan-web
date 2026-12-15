@@ -147,31 +147,28 @@ try {
   await page.setViewportSize({width:1280,height:800});
   await assertCampLayout(page,'desktop-restored');
   assert.equal(await page.evaluate(()=>JSON.stringify(window.__yjz.story)),campResizeState);
-  // Both sticky navigation and the underlying native card must use the
-  // same original opaque blue texture, not a flat nearly-black navy strip.
-  const campSurface = await page.evaluate(()=>{
-    const panel=getComputedStyle(document.querySelector('.card.camp'));
-    const header=getComputedStyle(document.querySelector('.camp-jumps'));
-    return {panel:panel.backgroundImage,header:header.backgroundImage,
-      sameColor:panel.backgroundColor===header.backgroundColor,
-      sameRepeat:panel.backgroundRepeat===header.backgroundRepeat,
-      opaque:header.backgroundColor!=='rgba(0, 0, 0, 0)'};
-  });
-  assert.ok(campSurface.panel.includes('/assets/ui/blue.png')&&campSurface.header===campSurface.panel&&campSurface.sameColor&&campSurface.sameRepeat&&campSurface.opaque,JSON.stringify(campSurface));
+  // Preserve the original panel texture; the owner removed the added shortcut bar.
+  const campSurface=await page.locator('.card.camp').evaluate(el=>getComputedStyle(el).backgroundImage);
+  assert.ok(campSurface.includes('/assets/ui/blue.png'),campSurface);
   await page.screenshot({path:shots+'/camp.png'});
-  // Direct navigation within the actual camp leaves roster and resources unchanged.
-  const beforeCampJump=await page.evaluate(()=>JSON.stringify(window.__yjz.story));
-  await page.locator('.camp-jumps [data-camp-jump="shop"]').click();
-  const shopJump=await page.evaluate(()=>{
-    const [left,right]=document.querySelectorAll('.camp-cols > section');
-    const heading=document.querySelector('#camp-shop-anchor').getBoundingClientRect();
-    const panel=right.getBoundingClientRect(), bar=document.querySelector('.camp-jumps').getBoundingClientRect();
-    return {left:left.scrollTop,right:right.scrollTop,reachable:heading.top>=bar.bottom-2&&heading.bottom<=panel.bottom+1};
-  });
-  assert.ok(shopJump.left===0&&shopJump.right>0&&shopJump.reachable,JSON.stringify(shopJump));
-  await page.screenshot({path:shots+'/camp-direct-shop.png'});
-  await page.locator('.camp-jumps [data-camp-jump="items"]').click();
-  assert.equal(await page.evaluate(()=>JSON.stringify(window.__yjz.story)),beforeCampJump);
+  // All three original sections remain reachable through ordinary panel scrolling.
+  const beforeCampScroll=await page.evaluate(()=>JSON.stringify(window.__yjz.story));
+  const rosterScroll=await page.locator('.camp-cols > section').first().evaluate(el=>el.scrollTop);
+  for(const id of ['camp-items-anchor','camp-info-anchor','camp-shop-anchor','camp-items-anchor']){
+    const heading=page.locator('#'+id);
+    await heading.scrollIntoViewIfNeeded();
+    const geometry=await heading.evaluate(el=>{
+      const [left,right]=document.querySelectorAll('.camp-cols > section');
+      const r=el.getBoundingClientRect(), panel=right.getBoundingClientRect();
+      return {left:left.scrollTop,right:right.scrollTop,reachable:r.top>=panel.top-2&&r.bottom<=panel.bottom+2};
+    });
+    assert.ok(geometry.left===rosterScroll&&geometry.reachable,JSON.stringify({id,...geometry}));
+    if(id==='camp-shop-anchor'){
+      assert.ok(geometry.right>0,JSON.stringify(geometry));
+      await page.screenshot({path:shots+'/camp-shop-scroll.png'});
+    }
+  }
+  assert.equal(await page.evaluate(()=>JSON.stringify(window.__yjz.story)),beforeCampScroll);
   assert.equal(await page.locator('.camp [data-toggle="guan_yu"]').isDisabled(),true);
   // Owner-reported screens: use actual camp controls and expanded panels.
   await page.locator('[data-go="default-deploy"]').click();

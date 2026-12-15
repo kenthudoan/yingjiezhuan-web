@@ -396,7 +396,7 @@ html[data-locale="vi-VN"] body.touch #stage #unit .unit-detail-open {
   html[data-locale="vi-VN"] #unit-details { padding: 10px; gap: 6px; }
 }
 
-/* CP13J — compact touch command hierarchy and in-panel camp navigation.
+/* CP13J — compact touch command hierarchy and camp control readability.
    Keep full names and core statistics; use screen-pixel touch targets. */
 html[data-locale="vi-VN"] body.touch:has(#talk:not([hidden])) #sys { display: none; }
 html[data-locale="vi-VN"] body.touch.portrait-battle #stage #side {
@@ -432,21 +432,9 @@ html[data-locale="vi-VN"] body.touch.portrait-battle #stage #unit .stats {
 }
 html[data-locale="vi-VN"] body.touch.portrait-battle #stage #tile { font-size: calc(16px / var(--stage-scale)); }
 
-.camp-jumps, .camp-held-count { display: none; }
-html[data-locale="vi-VN"] .camp-jumps {
-  position: sticky; top: 0; z-index: 2; display: grid;
-  grid-template-columns: .85fr 1.35fr 1fr; gap: 4px;
-  padding: 4px 0 6px; margin-bottom: 6px;
-  /* Match the native camp panel surface. Remain opaque when sticky so
-     scrolled item text cannot bleed through the navigation. */
-  background: var(--navy) url('/assets/ui/blue.png') repeat;
-  border-bottom: 1px solid var(--blue);
-}
-html[data-locale="vi-VN"] .camp-jumps .btn {
-  width: auto; min-height: 28px; font-size: 16px; padding: 4px 5px; text-align: center;
-}
+.camp-held-count { display: none; }
 html[data-locale="vi-VN"] .camp :is(#camp-items-anchor,#camp-info-anchor,#camp-shop-anchor) {
-  margin-top: 8px; scroll-margin-top: 40px;
+  margin-top: 8px;
 }
 html[data-locale="vi-VN"] .camp #camp-items-anchor {
   display: flex; align-items: baseline; justify-content: space-between; gap: 8px;
@@ -455,7 +443,6 @@ html[data-locale="vi-VN"] .camp-held-count { display: inline; color: var(--blue-
 html[data-locale="vi-VN"] .camp .row .name[aria-pressed="true"] { background: #243b73; border-color: var(--gold); }
 html[data-locale="vi-VN"] .camp .row .tog { text-align: center; }
 html[data-locale="vi-VN"] .camp .row .tog[title]:disabled { cursor: not-allowed; }
-html[data-locale="vi-VN"] body.touch #stage .camp-jumps .btn { min-height: var(--touch-size); font-size: var(--touch-font); }
 
 /* CP14A — actual landscape HUD and battle preparation/result hierarchy.
    Retain the DOS artwork, map dimensions and canonical placement coordinates. */
@@ -813,9 +800,6 @@ html[data-locale="vi-VN"] body.touch.portrait #stage .camp .info {
   }
   html[data-locale="vi-VN"] body.touch #stage #screen .camp .end {
     margin: 5px 0 0; padding-top: 5px; border-top: 1px solid var(--blue);
-  }
-  html[data-locale="vi-VN"] body.touch #stage #screen .camp .camp-jumps .btn {
-    font-size: calc(15px / var(--stage-scale)); overflow-wrap: normal; word-break: normal;
   }
 }
 @media (orientation: landscape) and (min-width: 720px) and (max-height: 520px) {

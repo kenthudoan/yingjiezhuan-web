@@ -2,6 +2,11 @@
 import assert from 'node:assert/strict';
 export async function assertCampLayout(page,tag,touch=false){
   await page.locator('.card.camp').waitFor();
+  // CP14G: no added camp shortcut controls in any desktop or touch layout.
+  assert.equal(await page.locator('.camp .camp-jumps, .camp [data-camp-jump]').count(),0,tag);
+  for(const id of ['camp-items-anchor','camp-info-anchor','camp-shop-anchor']){
+    assert.equal(await page.locator('.camp #'+id).count(),1,tag+' '+id);
+  }
   await page.evaluate(()=>document.fonts.ready);
   await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
   const result=await page.locator('.card.camp').evaluate(card=>{
