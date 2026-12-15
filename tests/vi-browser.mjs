@@ -208,6 +208,52 @@ try {
   });
   assert.ok(scrollResult.shop>0&&scrollResult.roster===0&&scrollResult.visible,JSON.stringify(scrollResult));
   await page.screenshot({path:shots+'/camp-shop-independent-scroll.png'});
+  const buy=page.locator('.camp [data-buy="30"]');
+  const purchaseState=()=>page.evaluate(()=>({
+    gold:window.__yjz.story.gold,
+    bag:window.__yjz.story.bag.filter(id=>id===30).length,
+    held:window.__yjz.story.roster.liu_bei.items
+  }));
+  const startPurchase=await purchaseState();
+  assert.ok(startPurchase.gold>=100);
+  await buy.click();
+  await page.waitForFunction(gold=>window.__yjz.story.gold===gold-100,startPurchase.gold);
+  const firstPurchase=await purchaseState();
+  assert.equal(firstPurchase.bag,startPurchase.bag+1);
+  await page.locator('.camp [data-pick="liu_bei"]').click();
+  const give=page.locator('.camp [data-bag="30"]');
+  const heldCount=firstPurchase.held.length;
+  assert.ok(heldCount<8);
+  await give.click();
+  const given=await purchaseState();
+  assert.equal(given.gold,firstPurchase.gold);
+  assert.equal(given.bag,firstPurchase.bag-1);
+  assert.deepEqual(given.held,[...firstPurchase.held,30]);
+  await page.locator('.camp [data-drop="'+heldCount+'"]').click();
+  assert.deepEqual(await purchaseState(),firstPurchase);
+  let current=firstPurchase;
+  while(current.gold>=100){
+    assert.equal(await buy.isEnabled(),true);
+    await buy.click();
+    const next=await purchaseState();
+    assert.equal(next.gold,current.gold-100);
+    assert.equal(next.bag,current.bag+1);
+    current=next;
+  }
+  assert.equal(await buy.isDisabled(),true);
+  await page.waitForFunction(()=>document.querySelector('.camp [data-buy="30"]').title==='Không đủ quân phí');
+  assert.equal(await buy.getAttribute('aria-label'),'Mua · 100 vàng: Đậu');
+  const finalPriceState=await page.evaluate(async()=>{
+    const {priceOf}=await import('/src/data/items.ts');
+    return [...document.querySelectorAll('.camp [data-buy]')].map(btn=>({
+      id:Number(btn.dataset.buy),disabled:btn.disabled,
+      expected:window.__yjz.story.gold<(priceOf(Number(btn.dataset.buy))??100)
+    }));
+  });
+  assert.ok(finalPriceState.length&&finalPriceState.every(row=>row.disabled===row.expected),JSON.stringify(finalPriceState));
+  await assertVietnameseSurface(page,'.camp',shots,'camp-purchase-sync');
+  await page.screenshot({path:shots+'/camp-insufficient-gold.png'});
+  console.log('PASS native camp buy / transfer / return / insufficient gold / live price controls');
   await page.locator('[data-go="camp-save"]').click();
   await page.locator('#save-list:not([hidden]) .save-body').waitFor();
   const saveGeometry=await page.evaluate(()=>{
@@ -269,6 +315,8 @@ try {
   await page.mouse.click(point.x,point.y);
   await page.waitForFunction(()=>window.__yjz.mode==='menu');
   await page.getByRole('menuitem',{name:'Chờ lệnh',exact:true}).waitFor();
+  await page.waitForFunction(()=>document.querySelector('#menu .menu-action[title="Kết thúc hành động của đội này trong lượt hiện tại."]'));
+  assert.deepEqual(await page.locator('#unit .stats > div > span').allTextContents(),['Công','Thủ','Di chuyển','Võ lực','Trí lực','Thống ngự']);
   await boxCheck(page,'#menu button','#menu');
   await page.waitForFunction(()=>[...document.querySelectorAll('#menu [data-reason]')].every(e=>!/\p{Script=Han}/u.test(e.dataset.reason)));
   const side=await page.evaluate(()=>{

@@ -65,6 +65,7 @@ function applyText(node: Text): void {
   const parent = node.parentElement;
   const surface: TextSurface = parent?.closest('#log,#report-lines,#report-recent-lines') ? 'report' :
     parent?.closest('#forecast') ? 'forecast' :
+    parent?.closest('#unit .stats > div > span') ? 'battle-stat' :
     parent?.closest('.camp .name i') ? 'camp-status' :
     parent?.closest('.camp .tog') ? 'camp-action' : 'ui';
   const ref = storyRefs.get(node);

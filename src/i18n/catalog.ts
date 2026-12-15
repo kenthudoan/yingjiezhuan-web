@@ -105,6 +105,10 @@ export const UI = {
     "待命",
     "Chờ lệnh"
   ],
+  "waitActionHint": [
+    "结束当前部队的行动。",
+    "Kết thúc hành động của đội này trong lượt hiện tại."
+  ],
   "use": [
     "使用",
     "Sử dụng"
@@ -211,11 +215,11 @@ export const UI = {
   ],
   "nextUnitHint": [
     "选择下一支可行动部队（N）",
-    "Chọn đội còn lượt tiếp theo (N)"
+    "Chọn đội chưa hành động tiếp theo (N)"
   ],
   "noReady": [
     "当前没有可行动部队",
-    "Không còn đội có thể hành động"
+    "Không còn đội nào có thể hành động"
   ],
   "system": [
     "系统",
@@ -296,6 +300,10 @@ export const UI = {
   "defense": [
     "防御",
     "Phòng thủ"
+  ],
+  "defenseStat": [
+    "防御力",
+    "Thủ"
   ],
   "move": [
     "移动",
@@ -447,7 +455,7 @@ export const UI = {
   ],
   "hpPlace": [
     "血条位置",
-    "Vị trí thanh máu"
+    "Vị trí thanh binh lực"
   ],
   "originalSize": [
     "原大小 · 100%",

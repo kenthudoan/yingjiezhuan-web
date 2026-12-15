@@ -102,6 +102,13 @@ try {
   await page.waitForFunction(()=>document.querySelector('.camp').textContent.includes('Quân phí 140 vàng'));
   await page.screenshot({path:shots+'/offline-camp.png'});
   await assertVietnameseSurface(page,'.camp',shots,'offline-camp');
+  // Spending on books must refresh ordinary item affordability too.
+  await page.locator('.camp [data-buy="30"]').click();
+  await page.waitForFunction(()=>document.querySelector('.camp').textContent.includes('Quân phí 40 vàng'));
+  assert.equal(await page.locator('.camp [data-buy="30"]').isDisabled(),true);
+  await page.waitForFunction(()=>document.querySelector('.camp [data-buy="30"]').title==='Không đủ quân phí');
+  await assertVietnameseSurface(page,'.camp',shots,'offline-shop-affordability');
+  await page.screenshot({path:shots+'/offline-shop-affordability.png'});
   await page.locator('[data-go="camp-go"]').click();
   await page.locator('.room-controls').waitFor();
   await page.locator('.actor[data-who="1"]').click();

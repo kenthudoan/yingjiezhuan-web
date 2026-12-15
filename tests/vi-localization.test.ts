@@ -119,6 +119,20 @@ describe('Vietnamese foundation', () => {
     expect(vietnameseText('出陣',toSimplified,'camp-action')).toBe('Xuất trận');
     expect(vietnameseText('出阵名额已满',toSimplified)).toBe('Đội hình đã đủ quân');
   });
+  it('keeps compact combat statistics, commands and help semantically distinct', () => {
+    const vn = (s: string) => vietnameseText(s,toSimplified);
+    expect(vn('攻击')).toBe('Tấn công');
+    expect(vietnameseText('攻擊',toSimplified,'battle-stat')).toBe('Công');
+    expect(vietnameseText('防禦',toSimplified,'battle-stat')).toBe('Thủ');
+    expect(vn('防禦 100%')).toBe('Phòng thủ 100%');
+    expect(vn('攻擊 +12%')).toBe('Công +12%');
+    expect(vn('防禦 +22%')).toBe('Thủ +22%');
+    expect(vn(sourceText('mp'))).toBe('Mưu lực');
+    expect(vn(sourceText('hpPlace'))).toBe('Vị trí thanh binh lực');
+    expect(vn(sourceText('waitActionHint'))).toBe('Kết thúc hành động của đội này trong lượt hiện tại.');
+    expect(vn('定位并选择下一支可行动部队，剩余 3 支')).toBe('Chọn đội tiếp theo · Còn 3 đội có thể hành động');
+    expect(vn('购买 · 100 金：豆')).toBe('Mua · 100 vàng: Đậu');
+  });
   it('keeps game-language skill descriptions faithful to the original balance and tactical conditions', () => {
     const vn = (s: string) => vietnameseText(s,toSimplified);
     expect(vn(data.skill.assist.source)).toBe('Hiệp kích');

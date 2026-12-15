@@ -3,7 +3,7 @@
  * Values are read from the original message; save/report text stays canonical.
  * Unknown lines fall through unchanged rather than machine-translating prose.
  */
-export type TextSurface = 'ui' | 'report' | 'forecast' | 'camp-status' | 'camp-action';
+export type TextSurface = 'ui' | 'report' | 'forecast' | 'camp-status' | 'camp-action' | 'battle-stat';
 type Lookup = (text: string) => string | undefined;
 const zhSlots = '一二三四五六七八九十';
 const slot = (s: string) => String(zhSlots.indexOf(s) + 1);

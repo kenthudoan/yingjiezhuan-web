@@ -50,6 +50,10 @@ export function vietnameseText(text: string, simplify: (s: string) => string, su
   const lookup = (s: string): string | undefined => index!.get(s) ?? index!.get(simplify(s));
   let vi = lookup(raw);
   const canonical = simplify(raw);
+  // The same source word names a command in menus and a numeric stat in the HUD.
+  // Keep compact combat labels consistent with equipment, without changing actions.
+  if (surface === 'battle-stat' && canonical === '攻击') vi = UI.attackStat[1];
+  if (surface === 'battle-stat' && canonical === '防御') vi = UI.defenseStat[1];
   if (surface === 'camp-status' && canonical === '待命') vi = 'Dự bị';
   if (surface === 'camp-action' && canonical === '待命') vi = 'Cho dự bị';
   const pair = canonical.match(/^等级\s*(\d+)\s*经验\s*(\d+)$/);
@@ -59,7 +63,7 @@ export function vietnameseText(text: string, simplify: (s: string) => string, su
   const limit = canonical.match(/^限\s*(\d+)\s*回$/);
   if (!vi && limit) vi = 'Giới hạn ' + limit[1] + ' lượt';
   const ready = canonical.match(/^定位并选择下一支可行动部队，剩余\s*(\d+)\s*支$/);
-  if (!vi && ready) vi = 'Chọn đội tiếp theo, còn ' + ready[1] + ' đội';
+  if (!vi && ready) vi = 'Chọn đội tiếp theo · Còn ' + ready[1] + ' đội có thể hành động';
   const defense = canonical.match(/^防御\s*(\d+)%$/);
   if (!vi && defense) vi = 'Phòng thủ ' + defense[1] + '%';
   const speed = canonical.match(/^移动速度\s+(.+)$/);

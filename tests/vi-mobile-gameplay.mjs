@@ -126,6 +126,7 @@ try {
       assert.deepEqual(await state(page),beforeResize,'resize must not change selected battle state');
     }
     await assertVietnameseSurface(page,'#side,#touch-controls',shots,tag+'-hud');
+    assert.deepEqual(await page.locator('#unit .stats > div > span').allTextContents(),['Công','Thủ','Di chuyển','Võ lực','Trí lực','Thống ngự']);
     assert.equal(await page.locator('#unit .stats > div').count(),6);
     assert.ok(await page.locator('#unit').evaluate(el=>el.scrollWidth<=el.clientWidth+1));
     {

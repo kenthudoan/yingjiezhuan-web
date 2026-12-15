@@ -1388,8 +1388,15 @@ function camp(step: Extract<Shown, { t: 'camp' }>, returnToRoom = false, shopOnl
   };
   const skillBookEntry = () => combatMode === 'special'
     ? `<div class="camp-skillbooks"><button class="btn" data-go="skill-books" aria-haspopup="dialog" aria-controls="skill-books">技能书</button><span>购买 · 研习｜库存 ${totalBooks(story.skillBooks)} 本</span></div>` : '';
-  const shop = step.shop.map((id) => `<div class="buy"><span>${esc(itemName(id))}<em>${esc(itemEffect(id))}</em></span>` +
-    `<button class="btn" data-buy="${id}"${story.gold < (priceOf(id) ?? 100) ? ' disabled' : ''}>${priceOf(id) ?? 100} 金</button></div>`).join('');
+  const shop = () => step.shop.map((id) => {
+    const price = priceOf(id) ?? 100;
+    const affordable = story.gold >= price;
+    const name = itemName(id);
+    const vi = currentLocale() === 'vi-VN';
+    const accessible = vi ? ` aria-label="${esc(sourceText('buy') + ' · ' + price + ' 金：' + name)}"${affordable ? '' : ` title="${esc(sourceText('notEnoughGold'))}"`}` : '';
+    return `<div class="buy"><span>${esc(name)}<em>${esc(itemEffect(id))}</em></span>` +
+      `<button class="btn" data-buy="${id}"${accessible}${affordable ? '' : ' disabled'}>${price} 金</button></div>`;
+  }).join('');
   const render = () => {
     party = story.party.filter((id) => officers[id]);
     // 真正滚动的是营地卡片，重建卡片前保存位置。
@@ -1407,7 +1414,7 @@ function camp(step: Extract<Shown, { t: 'camp' }>, returnToRoom = false, shopOnl
       `<p class="sub">軍資 ${story.gold} 金${shopOnly ? '' : `　出征 ${story.deploy.length}/${max} 名`}</p>${progressHtml}` +
       `<div class="camp-cols"><section><h2>${shopOnly ? '武將' : '編成'}</h2>${lineup()}${rows()}</section>` +
       `<section><h2 id="camp-items-anchor">道具・${esc(officers[pick]?.name ?? '')}<small class="camp-held-count">${rosterOf(pick).items.length}/8</small></h2><div class="items">${carried()}</div><h2>包袱</h2><div class="items">${bag()}</div>` +
-      `${equipment()}${info()}<h2 id="camp-shop-anchor">商店</h2>${skillBookEntry()}${shop}</section></div>` +
+      `${equipment()}${info()}<h2 id="camp-shop-anchor">商店</h2>${skillBookEntry()}${shop()}</section></div>` +
       `<div class="row end"><button class="btn" data-go="camp-save">存檔</button>` +
       `<button class="btn" data-go="camp-go"${story.deploy.length || returnToRoom ? '' : ' disabled'}>${returnToRoom ? '返回' : '出陣'}</button></div>`;
     el.hidden = false;
@@ -1415,7 +1422,7 @@ function camp(step: Extract<Shown, { t: 'camp' }>, returnToRoom = false, shopOnl
     if (currentLocale() === 'vi-VN') fit();
     campScrollers().forEach((panel,i) => { panel.scrollTop = scrollPositions[i] ?? 0; });
     const restoredFocus = currentLocale() === 'vi-VN' && focusKey && focusValue !== undefined
-      ? el.querySelector<HTMLElement>(`[data-${focusKey}="${CSS.escape(focusValue)}"]`) : null;
+      ? el.querySelector<HTMLElement>(`[data-${focusKey}="${CSS.escape(focusValue)}"]:not(:disabled)`) : null;
     (restoredFocus ?? el.querySelector<HTMLElement>(`[data-go="${action ?? 'camp-go'}"]`))?.focus({ preventScroll: true });
   };
   render();
@@ -1513,7 +1520,7 @@ function camp(step: Extract<Shown, { t: 'camp' }>, returnToRoom = false, shopOnl
 }
 
 // ---------------------------------------------------------------- 指令菜单 ----
-interface Item { label: string; on?: () => void; reason?: string; preview?: () => void; group?: boolean; cost?: { name: string; mp: number } }
+interface Item { label: string; on?: () => void; reason?: string; hint?: string; preview?: () => void; group?: boolean; cost?: { name: string; mp: number } }
 let menuAnchor: Unit | undefined;
 let menuBack: (() => void) | undefined;
 function forecast(text = '') {
@@ -1542,10 +1549,11 @@ function openMenu(items: Item[], u: Unit, back?: () => void, wide = false, headi
       name.textContent = it.cost.name;
       cost.className = 'menu-action-cost';
       cost.textContent = it.cost.mp + ' ML';
+      cost.title = sourceText('mp');
       btn.replaceChildren(name, cost);
       btn.setAttribute('aria-label', it.label);
     }
-    btn.title = it.label;
+    btn.title = currentLocale() === 'vi-VN' && it.hint ? it.hint : it.label;
     btn.disabled = !it.on;
     if (btn.disabled && it.reason) {
       btn.dataset.reason = it.reason;
@@ -1720,7 +1728,7 @@ function openCommand() {
     { label: sourceText('attack'), on: foes.length ? () => aimAttack(u, foes) : undefined, reason: range.length ? '无目标' : '无射程' },
     { label: sourceText('strategy'), on: casts.length ? openCasts : undefined, reason: '未习得' },
     { label: sourceText('item'), on: bag.length ? openBag : undefined, reason: '未携带' },
-    { label: sourceText('wait'), on: () => act(doWait(b, u.slot)) },
+    { label: sourceText('wait'), hint: sourceText('waitActionHint'), on: () => act(doWait(b, u.slot)) },
   ], u);
   if (foes.length) forecast(`可攻击 ${foes.length} 队\n${foes.map(t => t.name).join('、')}`);
   renderTurn();
