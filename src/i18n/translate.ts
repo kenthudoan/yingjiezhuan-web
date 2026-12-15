@@ -1,6 +1,7 @@
 import { UI } from './catalog';
 import data from './vi-data.json';
 import tables from '../data/tables.json';
+import game from '../data/game.json';
 import { formatRuntime, itemEffectText, type TextSurface } from './runtime-text';
 
 type Entry = { source: string; vi: string };
@@ -19,6 +20,17 @@ function buildIndex(simplify: (s: string) => string) {
   };
   for (const [source, vi] of Object.values(UI)) add(source, vi);
   for (const group of Object.values(data)) for (const entry of Object.values(group)) add(entry.source, entry.vi);
+  // A camp title is derived from the canonical battle identity, not guessed
+  // from a place name. Variants can share a source title only when the
+  // localized battle names agree (checked by the native inventory test).
+  const battles = game.battles as Record<string, { name: string }>;
+  for (const step of game.steps) {
+    if (step.t !== 'camp' || !step.battle || !step.title?.endsWith(' — 出兵準備')) continue;
+    const entry = dataLabel('battle', step.battle);
+    if (entry && entry.source === battles[step.battle]?.name) {
+      add(step.title, entry.vi.replace(/^Trận /, '') + ' — Chuẩn bị xuất quân');
+    }
+  }
   // The runtime uses TB.items[id].name, while the extracted item spec may use a
   // different historical name. Resolve both by the same original numeric ID.
   for (const [id, entry] of Object.entries(data.item)) {

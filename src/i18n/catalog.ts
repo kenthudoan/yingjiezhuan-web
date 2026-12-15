@@ -2996,6 +2996,42 @@ export const UI = {
   "nativeDisplay170": [
     "司馬懿手刃了曹丕！",
     "Tư Mã Ý tự tay giết Tào Phi!"
+  ],
+  "objectiveChanged": [
+    "胜利条件变更",
+    "Mục tiêu chiến đấu thay đổi"
+  ],
+  "eventObjectiveAllOrEscape": [
+    "一、全數殲滅敵人． / 二、劉備到達西北鹿砦．",
+    "1. Tiêu diệt toàn bộ quân địch. / 2. Lưu Bị đến lũy gỗ phía tây bắc."
+  ],
+  "eventObjectiveLuBu": [
+    "一、擊潰呂布．",
+    "1. Đánh bại Lữ Bố."
+  ],
+  "eventObjectiveXuzhou": [
+    "一、劉備進入徐州．",
+    "1. Lưu Bị vào Từ Châu."
+  ],
+  "eventObjectiveCaoCao": [
+    "一、曹操撤退． / 二、劉備到達西南村．",
+    "1. Tào Tháo rút lui. / 2. Lưu Bị đến làng phía tây nam."
+  ],
+  "eventObjectiveCaoRen": [
+    "一、曹仁敗退． / 二、劉備到達西南鹿砦．",
+    "1. Đánh lui Tào Nhân. / 2. Lưu Bị đến lũy gỗ phía tây nam."
+  ],
+  "eventObjectiveZhouYu": [
+    "一、周瑜退卻",
+    "1. Chu Du rút lui."
+  ],
+  "eventObjectiveZhouYuRetreat": [
+    "一、周瑜撤退．",
+    "1. Chu Du rút lui."
+  ],
+  "eventObjectiveXuHuang": [
+    "一、徐晃的撤退．",
+    "1. Từ Hoảng rút lui."
   ]
 } as const;
 export type MessageKey = keyof typeof UI;

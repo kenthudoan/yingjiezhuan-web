@@ -77,6 +77,35 @@ describe('Vietnamese foundation', () => {
     expect(vietnameseText('與劉辟交談', toSimplified)).toBe('Nói chuyện với Lưu Tích');
     expect(vietnameseText('得到黃金２０００．', toSimplified)).toBe('Nhận được 2.000 vàng.');
   });
+  it('covers every native camp title and objective changed by battle events', () => {
+    const vn = (s: string) => vietnameseText(s, toSimplified);
+    type CampStep = { t: string; battle?: string; title?: string };
+    const camps = (game.steps as unknown as CampStep[]).filter(s=>s.t==='camp');
+    expect(camps).toHaveLength(69);
+    const titles = new Map<string,string>();
+    for (const s of camps) {
+      const entry = dataLabel('battle', s.battle!)!;
+      expect(entry).toBeDefined();
+      const want = entry.vi.replace(/^Trận /, '')+' — Chuẩn bị xuất quân';
+      expect(titles.get(s.title!) ?? want, s.battle).toBe(want);
+      titles.set(s.title!,want);
+      expect(vn(s.title!), s.battle).toBe(want);
+    }
+    const objectives: string[] = [];
+    const collect = (x: unknown) => {
+      if (!x || typeof x !== 'object') return;
+      const node = x as Record<string,unknown>;
+      if (node.op === 'objective' && typeof node.text === 'string') objectives.push(node.text);
+      for (const child of Object.values(node)) collect(child);
+    };
+    collect(game.battles);
+    expect(objectives).toHaveLength(13);
+    for (const text of objectives) {
+      expect(vn(text),text).not.toMatch(/\p{Script=Han}/u);
+      expect(vn('胜利条件变更 · '+text),text).not.toMatch(/\p{Script=Han}/u);
+      expect(vietnameseText('胜利条件：'+text,toSimplified,'report'),text).not.toMatch(/\p{Script=Han}/u);
+    }
+  });
   it('uses legacy persisted script value, no save/schema mutation', () => {
     for (const [stored, locale, text] of [['hans','zh-CN','刘备'],['hant','zh-TW','劉備'],['vi','vi-VN','Lưu Bị']]) {
       vi.stubGlobal('localStorage',{getItem: () => stored});

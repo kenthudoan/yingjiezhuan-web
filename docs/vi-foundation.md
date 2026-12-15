@@ -107,3 +107,6 @@ The CP08B production-offline screenshot revealed that the runtime table and extr
 ## CP10D — reversible runtime story presentation
 - Preserve canonical source identity on rendered text nodes for campaign, room dialogue, choices, battle drama and ending. Locale refresh now resolves the same semantic reference instead of losing the source by pre-translating; no data, flag, choice or save mutation.
 - Vietnamese continuation button uses the same scroll-first action as click/keyboard; synchronize the existing locale-specific control and focus metadata on a locale change without rebuilding active choice buttons. Browser regression verifies original traditional/simplified/Vietnamese labels and unchanged choice indices and story state.
+
+## CP10E — semantic camp titles and changing objectives
+- All 69 native camp definitions resolve their localized title from the verified battle ID and original name; no separate conflicting place-name catalog or source title changes. Added exact display coverage for the 8 previously missing dynamic objectives and the change notification (13 objective events across original battles). Tests exercise real title, notification and report inputs across all chapters.
