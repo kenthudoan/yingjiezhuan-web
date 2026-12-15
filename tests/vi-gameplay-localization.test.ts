@@ -1,3 +1,4 @@
+/// <reference types="node" />
 // Evidence-producing gameplay localization inventory. This exercises the
 // actual canonical render text, not a parallel hand-translated report engine.
 import { mkdirSync, writeFileSync } from 'node:fs';
@@ -18,7 +19,7 @@ import raw from '../src/data/game.json';
 
 const ids = SCRIPT.steps.flatMap(s=>s.t==='battle'?[s.level]:[]);
 const modes: CombatMode[] = ['normal','special'];
-const roster: Roster = Object.fromEntries(Object.entries(officers).map(([id,o])=>[id,{level:o.level,exp:0,items:[...o.items]}]));
+const roster: Roster = Object.fromEntries(Object.entries(officers).map(([id,o])=>[id,{level:o.level,exp:0,items:[...(o.items??[])]}]));
 const han=/\p{Script=Han}/u;
 
 describe('Native gameplay Vietnamese presentation inventory',()=>{
