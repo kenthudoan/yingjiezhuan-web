@@ -1374,12 +1374,16 @@ function camp(step: Extract<Shown, { t: 'camp' }>, returnToRoom = false, shopOnl
     const cls = clsOf(pick);
     const equips = r.items.filter(isEquipment).map(itemName);
     const strs = knownStrategies({ cls, level: r.level });
-    return `<h2 id="camp-info-anchor">情報・${esc(o.name)}</h2><div class="info"><div><span>武力</span>${r.str ?? o.str}</div>` +
-      `<div><span>統御</span>${r.lead ?? o.lead}</div><div><span>智力</span>${r.int ?? o.int}</div>` +
-      `<div><span>等級</span>${r.level}</div><div><span>兵種</span>${esc(TB.classNames[cls])}</div>` +
-      `<div><span>經驗</span>${r.exp}/100</div><div><span>兵力</span>${maxHp(cls, r.level)}</div>` +
-      `<div><span>策略</span><i title="${esc(strs.map(strategyName).join('、'))}">${strs.length} 條</i></div>` +
-      `<div><span>裝備</span>${equips.length ? esc(equips.join('、')) : '—'}</div></div>` + history() +
+    const vi = currentLocale() === 'vi-VN';
+    const field = (label: string, value: string | number, wide = false) =>
+      `<div${vi && wide ? ' class="camp-info-wide"' : ''}><span>${label}</span>${vi ? `<span class="camp-value">${value}</span>` : value}</div>`;
+    return `<h2 id="camp-info-anchor">情報・${esc(o.name)}</h2><div class="info">` +
+      field('武力',r.str ?? o.str) + field('統御',r.lead ?? o.lead) +
+      field('智力',r.int ?? o.int) + field('等級',r.level) +
+      field('兵種',esc(TB.classNames[cls])) + field('經驗',`${r.exp}/100`) +
+      field('兵力',maxHp(cls,r.level)) +
+      field('策略',`<i title="${esc(strs.map(strategyName).join('、'))}">${strs.length} 條</i>`) +
+      field('裝備',equips.length ? esc(equips.join('、')) : '—',true) + '</div>' + history() +
       passiveDetails(combatMode, { key: pick, name: o.name, face: o.face, cls, learnedSkills: r.learnedSkills, isPlayer: true });
   };
   const skillBookEntry = () => combatMode === 'special'

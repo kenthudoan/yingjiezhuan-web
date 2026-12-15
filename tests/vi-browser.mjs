@@ -1,6 +1,7 @@
 // Real frontend acceptance on title and first battle (no fake game state).
 import assert from 'node:assert/strict';
 import { assertVietnameseSurface } from './vi-dom-audit.mjs';
+import { assertCampLayout } from './vi-camp-layout.mjs';
 import { mkdirSync } from 'node:fs';
 import { chromium } from 'playwright-core';
 import { executablePath } from '../tools/browser.mjs';
@@ -138,6 +139,14 @@ try {
     return {card:card.height,body:cols.height,footer:footer.top>=card.top&&footer.bottom<=card.bottom+.6};
   });
   assert.ok(campGeometry.body>220&&campGeometry.footer,JSON.stringify(campGeometry));
+  await assertCampLayout(page,'desktop-1280x800');
+  const campResizeState=await page.evaluate(()=>JSON.stringify(window.__yjz.story));
+  await page.setViewportSize({width:962,height:393});
+  await assertCampLayout(page,'desktop-962x393');
+  await page.screenshot({path:shots+'/camp-962x393.png'});
+  await page.setViewportSize({width:1280,height:800});
+  await assertCampLayout(page,'desktop-restored');
+  assert.equal(await page.evaluate(()=>JSON.stringify(window.__yjz.story)),campResizeState);
   // Both sticky navigation and the underlying native card must use the
   // same original opaque blue texture, not a flat nearly-black navy strip.
   const campSurface = await page.evaluate(()=>{

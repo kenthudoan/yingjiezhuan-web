@@ -7,6 +7,7 @@ import { chromium } from 'playwright-core';
 import { executablePath } from '../tools/browser.mjs';
 import { boardPoint } from './board-point.mjs';
 import { assertVietnameseSurface } from './vi-dom-audit.mjs';
+import { assertCampLayout } from './vi-camp-layout.mjs';
 const base=process.env.BASE??'http://127.0.0.1:5273';
 const shots=process.env.SHOTS??'artifacts/vi-mobile';
 mkdirSync(shots,{recursive:true});
@@ -27,6 +28,22 @@ try {
     await page.locator('#screen [data-open-mode]').click();
     await page.locator('#mode-picker [data-mode-choice="special"]').click();
     await page.locator('#screen [data-go="start"]').click();
+    await page.locator('.room-controls').waitFor();
+    await page.locator('.actor[data-who="374"]').click();
+    await page.locator('.camp').waitFor();
+    await assertVietnameseSurface(page,'.camp',shots,tag+'-camp');
+    await assertCampLayout(page,tag+'-camp',true);
+    await page.screenshot({path:shots+'/'+tag+'-camp.png'});
+    if(tag==='landscape'){
+      const beforeCampResize=await page.evaluate(()=>JSON.stringify(window.__yjz.story));
+      await page.setViewportSize({width:962,height:393});
+      await assertCampLayout(page,'touch-962x393',true);
+      await page.screenshot({path:shots+'/landscape-camp-962x393.png'});
+      await page.setViewportSize({width,height});
+      await assertCampLayout(page,'touch-landscape-restored',true);
+      assert.equal(await page.evaluate(()=>JSON.stringify(window.__yjz.story)),beforeCampResize);
+    }
+    await page.locator('[data-go="camp-go"]').click();
     await page.locator('.room-controls').waitFor();
     await page.locator('.actor[data-who="1"]').click();
     const choice=page.locator('#talk .ask button').first();
