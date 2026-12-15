@@ -42,8 +42,13 @@ try {
     await page.screenshot({path:shots+'/'+tag+'-departure-choice.png'});
     assert.ok(hit.reachable,JSON.stringify(hit));
     await choice.tap();
+    await assertVietnameseSurface(page,'.brief',shots,tag+'-brief');
+    await page.screenshot({path:shots+'/'+tag+'-brief.png'});
     await page.locator('[data-go="deploy"]').click();
     await page.locator('[data-go="auto"]').click();
+    await assertVietnameseSurface(page,'.deploy',shots,tag+'-formation');
+    await bounds(page,'[data-go="battle"]',true);
+    await page.screenshot({path:shots+'/'+tag+'-formation.png'});
     await page.locator('[data-go="battle"]').click();
     await page.waitForFunction(()=>window.__yjz.mode==='idle'&&document.querySelector('#screen').hidden);
     await page.locator('#turn-next').tap();
@@ -52,7 +57,7 @@ try {
     await assertVietnameseSurface(page,'#side,#touch-controls',shots,tag+'-hud');
     assert.equal(await page.locator('#unit .stats > div').count(),6);
     assert.ok(await page.locator('#unit').evaluate(el=>el.scrollWidth<=el.clientWidth+1));
-    if(tag==='portrait'){
+    {
       const core=await page.locator('#unit').evaluate(el=>{
         const panel=el.getBoundingClientRect();
         return [...el.querySelectorAll('.head,dl,.stats > div')].map(row=>{

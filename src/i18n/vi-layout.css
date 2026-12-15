@@ -453,3 +453,134 @@ html[data-locale="vi-VN"] .camp .row .name[aria-pressed="true"] { background: #2
 html[data-locale="vi-VN"] .camp .row .tog { text-align: center; }
 html[data-locale="vi-VN"] .camp .row .tog[title]:disabled { cursor: not-allowed; }
 html[data-locale="vi-VN"] body.touch #stage .camp-jumps .btn { min-height: var(--touch-size); font-size: var(--touch-font); }
+
+/* CP14A — actual landscape HUD and battle preparation/result hierarchy.
+   Retain the DOS artwork, map dimensions and canonical placement coordinates. */
+html[data-locale="vi-VN"] body.touch.compact-battle #stage #side {
+  padding: calc(5px / var(--stage-scale)) calc(7px / var(--stage-scale)) calc(59px / var(--stage-scale));
+  gap: calc(4px / var(--stage-scale));
+}
+html[data-locale="vi-VN"] body.touch.compact-battle #stage #turn {
+  display: grid; grid-template-columns: minmax(0,1fr) auto;
+  column-gap: calc(5px / var(--stage-scale)); align-items: center;
+  font-size: calc(15px / var(--stage-scale)); padding-bottom: calc(3px / var(--stage-scale));
+}
+html[data-locale="vi-VN"] body.touch.compact-battle #stage #turn-status {
+  width: auto; grid-template-columns: minmax(0,1fr) auto; gap: calc(2px / var(--stage-scale)) calc(4px / var(--stage-scale));
+}
+html[data-locale="vi-VN"] body.touch.compact-battle #stage #turn-status b { font-size: calc(17px / var(--stage-scale)); }
+html[data-locale="vi-VN"] body.touch.compact-battle #stage #turn-next {
+  width: auto; min-width: calc(70px / var(--stage-scale)); min-height: var(--touch-size);
+  font-size: calc(15px / var(--stage-scale)); padding: 2px 4px; white-space: nowrap;
+}
+html[data-locale="vi-VN"] body.touch.compact-battle #stage #unit {
+  font-size: calc(15px / var(--stage-scale)); line-height: 1.12;
+}
+html[data-locale="vi-VN"] body.touch.compact-battle #stage #unit h2 { font-size: calc(18px / var(--stage-scale)); }
+html[data-locale="vi-VN"] body.touch.compact-battle #stage #unit .head .face {
+  width: calc(36px / var(--stage-scale)); height: calc(45px / var(--stage-scale));
+}
+html[data-locale="vi-VN"] body.touch.compact-battle #stage #unit .head { gap: calc(5px / var(--stage-scale)); }
+html[data-locale="vi-VN"] body.touch.compact-battle #stage #unit dl {
+  grid-template-columns: max-content minmax(0,1fr); margin-top: calc(3px / var(--stage-scale));
+  row-gap: calc(1px / var(--stage-scale));
+}
+html[data-locale="vi-VN"] body.touch.compact-battle #stage #unit .stats {
+  margin-top: calc(4px / var(--stage-scale)); gap: calc(2px / var(--stage-scale)) calc(7px / var(--stage-scale));
+}
+html[data-locale="vi-VN"] body.touch.compact-battle #stage #tile { font-size: calc(15px / var(--stage-scale)); }
+html[data-locale="vi-VN"] body.touch.compact-battle #stage #minimap-box {
+  top: calc(var(--stage-height) - 54px / var(--stage-scale));
+  height: calc(54px / var(--stage-scale)); padding: calc(3px / var(--stage-scale)) calc(6px / var(--stage-scale));
+  display: flex; align-items: center; justify-content: space-between; gap: 6px;
+}
+html[data-locale="vi-VN"] body.touch.compact-battle #stage #minimap-box .map-label {
+  font-size: calc(14px / var(--stage-scale)); line-height: 1.15; margin: 0; white-space: normal;
+}
+html[data-locale="vi-VN"] body.touch.compact-battle #stage #minimap {
+  width: auto !important; height: auto !important; max-width: calc(108px / var(--stage-scale));
+  max-height: calc(46px / var(--stage-scale)); margin: 0;
+}
+
+html[data-locale="vi-VN"] #stage :is(.card.brief,.card.deploy,.card.result) {
+  display: flex; flex-direction: column; gap: 8px;
+  width: min(760px,calc(var(--stage-width) - 24px)); max-height: calc(var(--stage-height) - 24px);
+  overflow: hidden; padding: 14px 18px;
+}
+html[data-locale="vi-VN"] #stage :is(.brief,.deploy,.result) .section-kicker {
+  color: var(--blue-hi); font-size: var(--vi-small); line-height: 1.2; margin: 0 0 3px;
+}
+html[data-locale="vi-VN"] #stage :is(.brief,.deploy,.result) h1 { font-size: 26px; line-height: 1.15; letter-spacing: 0; }
+html[data-locale="vi-VN"] :is(.brief-head,.deploy-head,.result-head) { flex: none; }
+html[data-locale="vi-VN"] :is(.brief-body,.deploy-body,.result-body) {
+  min-height: 0; overflow: auto; overscroll-behavior: contain;
+  scrollbar-width: thin; scrollbar-color: #718bb6 #142344;
+}
+html[data-locale="vi-VN"] .brief-objectives { display: grid; grid-template-columns: 1.1fr 1fr; gap: 8px; }
+html[data-locale="vi-VN"] .brief-objectives section { border: 1px solid var(--blue); padding: 8px 10px; background: #142754; min-width: 0; }
+html[data-locale="vi-VN"] .brief h2 { font: var(--vi-copy)/1.2 var(--vi-font); color: var(--gold); margin: 0 0 5px; }
+html[data-locale="vi-VN"] .brief-risk h2 { color: var(--orange); }
+html[data-locale="vi-VN"] .brief-objectives p { margin: 0; line-height: 1.3; overflow-wrap: break-word; }
+html[data-locale="vi-VN"] .brief-intel { display: grid; grid-template-columns: .8fr .8fr 1.4fr; gap: 8px; margin: 10px 0; }
+html[data-locale="vi-VN"] .brief-intel > div { border-block: 1px solid var(--blue); padding: 6px 4px; min-width: 0; }
+html[data-locale="vi-VN"] .brief-intel span { display: block; color: var(--blue-hi); font-size: var(--vi-small); }
+html[data-locale="vi-VN"] .brief-intel b { display: block; font: 22px/1.15 var(--vi-font); color: var(--white); overflow-wrap: break-word; }
+html[data-locale="vi-VN"] .brief-party h2 small { color: var(--blue-hi); font: inherit; }
+html[data-locale="vi-VN"] .brief-roster { display: flex; flex-wrap: wrap; gap: 4px; }
+html[data-locale="vi-VN"] .brief-roster span { border: 1px solid var(--blue); background: #1b305e; padding: 3px 8px; }
+html[data-locale="vi-VN"] .brief-help { margin-top: 10px; color: var(--blue-hi); }
+html[data-locale="vi-VN"] .brief-help summary { cursor: pointer; }
+html[data-locale="vi-VN"] .brief-help p { margin: 5px 0; font-size: var(--vi-small); line-height: 1.3; }
+html[data-locale="vi-VN"] #stage :is(.brief-actions,.deploy .row.end,.result-actions) {
+  flex: none; border-top: 1px solid var(--blue); padding-top: 8px; margin: 0; justify-content: flex-end; gap: 6px;
+}
+html[data-locale="vi-VN"] .primary-action:not(:disabled) { border-color: var(--gold); color: var(--gold); background: #263d73; }
+html[data-locale="vi-VN"] .primary-action:is(:hover,:focus-visible):not(:disabled) { color: var(--ink); background: var(--gold); }
+html[data-locale="vi-VN"] .deploy-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+html[data-locale="vi-VN"] .deploy-count { font: 24px/1.2 var(--vi-font); color: var(--gold); white-space: nowrap; }
+html[data-locale="vi-VN"] .deploy-instruction { flex: none; color: var(--blue-hi); margin: 0; font-size: var(--vi-small); line-height: 1.25; }
+html[data-locale="vi-VN"] .deploy-body { display: grid; grid-template-columns: 416px minmax(0,1fr); gap: 12px; align-items: start; }
+html[data-locale="vi-VN"] .deploy .queue { display: flex; flex-direction: column; gap: 5px; min-width: 0; width: auto; }
+html[data-locale="vi-VN"] .deploy .queue .deploy-officer {
+  width: 100%; display: flex; align-items: center; justify-content: flex-start; gap: 7px;
+  margin: 0; padding: 4px 6px; text-align: left; border: 1px solid var(--blue-hi); min-height: 48px;
+}
+html[data-locale="vi-VN"] .deploy-officer[aria-pressed="true"] { border-color: var(--gold); background: #263d73; color: var(--white); }
+html[data-locale="vi-VN"] .deploy .deploy-officer.on:disabled { color: #b6c7dc; background: #142754; border-color: #52688e; opacity: 1; }
+html[data-locale="vi-VN"] .deploy-index { color: var(--gold); font-size: 18px; flex: none; }
+html[data-locale="vi-VN"] .deploy-officer .face { width: 32px; height: 40px; flex: none; }
+html[data-locale="vi-VN"] .deploy-identity { display: flex; flex-direction: column; min-width: 0; gap: 2px; }
+html[data-locale="vi-VN"] .deploy-identity b { font-weight: normal; overflow-wrap: break-word; }
+html[data-locale="vi-VN"] .deploy-identity small { font-size: 14px; color: var(--blue-hi); }
+html[data-locale="vi-VN"] .deploy-officer[aria-pressed="true"] small { color: var(--gold); }
+html[data-locale="vi-VN"] .deploy .cell:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
+.result-battle-name { display: none; }
+html[data-locale="vi-VN"] .result-battle-name { display: block; margin: 0 0 4px; color: var(--blue-hi); font-size: 16px; }
+html[data-locale="vi-VN"] .result-head .sub { margin: 4px 0 0; }
+html[data-locale="vi-VN"] .result .tally { flex-wrap: wrap; gap: 4px 8px; }
+html[data-locale="vi-VN"] .result .tally b { font: 23px/1.2 var(--vi-font); }
+html[data-locale="vi-VN"] .result .tally em { font-size: 16px; }
+html[data-locale="vi-VN"] .result table.squad { table-layout: fixed; }
+html[data-locale="vi-VN"] .result table.squad th { color: var(--blue-hi); font-size: 16px; background: #1b305e; }
+html[data-locale="vi-VN"] .result table.squad :is(th,td) { padding: 6px 4px; vertical-align: middle; overflow-wrap: break-word; }
+html[data-locale="vi-VN"] .result table.squad th:nth-child(1) { width: 26%; }
+html[data-locale="vi-VN"] .result table.squad th:nth-child(2) { width: 24%; }
+html[data-locale="vi-VN"] .result table.squad th:nth-child(3) { width: 10%; }
+html[data-locale="vi-VN"] .result table.squad th:nth-child(4) { width: 17%; }
+html[data-locale="vi-VN"] .result table.squad tbody tr { border-bottom: 1px solid var(--blue); }
+html[data-locale="vi-VN"] .result table.squad tbody tr:nth-child(even) { background: #142754; }
+html[data-locale="vi-VN"] .result table.squad tr.off td { color: #b3c2d6; }
+html[data-locale="vi-VN"] .result table.squad :is(th,td):nth-child(n+3) { text-align: right; }
+html[data-locale="vi-VN"] .result .rounds { margin: 8px 0 0; display: flex; flex-wrap: wrap; gap: 4px 12px; }
+html[data-locale="vi-VN"] .result .rounds em { margin: 0; }
+html[data-locale="vi-VN"] body.touch #stage :is(.brief,.deploy,.result) :is(.row.end,.result-actions) .btn {
+  min-height: var(--touch-size); font-size: var(--touch-font);
+}
+html[data-locale="vi-VN"] body.touch #stage .deploy-officer { min-height: var(--touch-size); font-size: var(--touch-font); }
+html[data-locale="vi-VN"] body.touch #stage .brief-help summary { min-height: var(--touch-size); display: flex; align-items: center; }
+html[data-locale="vi-VN"] body.touch.portrait #stage :is(.brief,.deploy,.result) { padding: 12px; }
+html[data-locale="vi-VN"] body.touch.portrait #stage .brief-objectives { grid-template-columns: 1fr; }
+html[data-locale="vi-VN"] body.touch.portrait #stage .deploy-body { grid-template-columns: 1fr; }
+html[data-locale="vi-VN"] body.touch.portrait #stage .deploy .grid { justify-self: center; }
+html[data-locale="vi-VN"] body.touch.portrait #stage .deploy .queue { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+html[data-locale="vi-VN"] body.touch.portrait #stage .deploy-identity small { font-size: calc(12px / var(--stage-scale)); }

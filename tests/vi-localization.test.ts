@@ -95,6 +95,17 @@ describe('Vietnamese foundation', () => {
     expect(vietnameseText('出陣',toSimplified,'camp-action')).toBe('Xuất trận');
     expect(vietnameseText('出阵名额已满',toSimplified)).toBe('Đội hình đã đủ quân');
   });
+  it('keeps game-language skill descriptions faithful to the original balance and tactical conditions', () => {
+    const vn = (s: string) => vietnameseText(s,toSimplified);
+    expect(vn(data.skill.assist.source)).toBe('Hiệp kích');
+    for(const [id,numbers] of Object.entries({lifesteal:[20,8],double:[45],"counter-double":[45],assist:[40],guard:[12,1],charge:[15],recovery:[5],focus:[3],critical:[15],bodyguard:[18],insight:[25]})){
+      const entry=data.skillDescription[id as keyof typeof data.skillDescription];
+      for(const n of numbers)expect(entry.vi,id).toContain(String(n));
+    }
+    expect(vn('空闲出征位')).toBe('Ô xuất trận trống');
+    expect(vn('当前选择')).toBe('Đang chọn');
+    expect(vn('開始戰鬥')).toBe('Vào trận');
+  });
   it('covers every native camp title and objective changed by battle events', () => {
     const vn = (s: string) => vietnameseText(s, toSimplified);
     type CampStep = { t: string; battle?: string; title?: string };

@@ -2982,6 +2982,21 @@ function showBrief(levelId: string) {
   const foes = lv.units.filter((u) => u.slot >= 15 && !u.off);
   const boss = foes.find((u) => u.commander);
   const intel = `敵軍 ${foes.length} 隊${boss ? `・主將 ${boss.name}` : ''}　回合上限 ${lv.turnLimit}`;
+  if (currentLocale() === 'vi-VN') {
+    return screen(
+      `<header class="brief-head"><p class="section-kicker">戰前說明</p><h1>${esc(lv.name)}</h1></header>` +
+      '<div class="brief-body"><div class="brief-objectives">' +
+      `<section class="brief-goal"><h2>胜利条件</h2><p>${esc(lv.goal || '擊破敵軍主將')}</p></section>` +
+      `<section class="brief-risk"><h2>失敗條件</h2><p>${esc(lose)}</p></section></div>` +
+      '<div class="brief-intel">' +
+      `<div><span>回合上限</span><b>${lv.turnLimit}</b></div><div><span>敵軍部隊</span><b>${foes.length}</b></div>` +
+      `<div><span>主將</span><b>${esc(boss?.name ?? '—')}</b></div></div>` +
+      `<section class="brief-party"><h2>出征部隊 <small>${deploy.length}</small></h2><div class="brief-roster">${deploy.map(id=>`<span>${esc(officers[id]?.name ?? id)}</span>`).join('') || '—'}</div></section>` +
+      '<details class="brief-help"><summary>操作說明</summary><p>' +
+      (touchLayout.matches ? '點選部隊與目標；點取消撤回未確認的指令，拖動戰場移動鏡頭。' : '左键选择部队、移动、下令；右键或 Esc 取消；方向键卷动地图；回车结束回合。') +
+      '</p></details></div>' +
+      '<div class="row end brief-actions"><button class="btn" data-go="guide">本关攻略</button><button class="btn primary-action" data-go="deploy">部隊配置</button></div>', false, 'brief');
+  }
   screen(
     `<h1 style="font-size:24px;line-height:28px">${esc(lv.name)}</h1>` +
     `<ul><li>勝利：${esc(lv.goal || '擊破敵軍主將')}</li><li>失敗：${esc(lose)}</li><li>出征：${esc(who)}</li>` +
@@ -3000,7 +3015,9 @@ function showDeploy(levelId: string) {
   const placed: Record<string, [number, number]> = {};
   const el = $('screen');
   const at = (x: number, y: number) => Object.keys(placed).find((k) => placed[k][0] === x && placed[k][1] === y);
-  const next = () => order.find((k) => !placed[k]);
+  const vi = currentLocale() === 'vi-VN';
+  let pendingOfficer: string | undefined;
+  const next = () => pendingOfficer && !placed[pendingOfficer] ? pendingOfficer : order.find((k) => !placed[k]);
   const UNIT = CELL / RES; // 一格 32px
   const xs = slots.length ? slots.map(([x]) => x) : [Math.floor(lv.w / 2)];
   const ys = slots.length ? slots.map(([, y]) => y) : [Math.floor(lv.h / 2)];
@@ -3017,48 +3034,82 @@ function showDeploy(levelId: string) {
   const px = (x: number) => Number((x * size + bgx).toFixed(2));
   const py = (y: number) => Number((y * size + bgy).toFixed(2));
   const render = () => {
-    const top = el.querySelector<HTMLElement>('.deploy')?.scrollTop ?? 0;
+    const oldCard = el.querySelector<HTMLElement>('.deploy');
+    const oldBody = oldCard?.querySelector<HTMLElement>('.deploy-body');
+    const top = oldCard?.scrollTop ?? 0, bodyTop = oldBody?.scrollTop ?? 0;
+    const oldFocus = document.activeElement instanceof HTMLElement && oldCard?.contains(document.activeElement) ? document.activeElement : undefined;
+    const oldCell = oldFocus?.dataset.cell, oldPick = oldFocus?.dataset.deployPick;
     el.className = '';
     const marks = slots.map(([x, y]) => {
       const who = at(x, y);
-      return `<button class="cell${who ? ' on' : ''}" data-cell="${x},${y}" style="left:${px(x)}px;top:${py(y)}px;width:${size}px;height:${size}px">` +
-        `${who ? `<b title="${esc(officers[who]?.name ?? who)}">${currentLocale() === 'vi-VN' ? order.indexOf(who) + 1 : esc(officers[who]?.name ?? who)}</b>` : ''}</button>`;
+      const label = who ? officers[who]?.name ?? who : '空闲出征位';
+      const attrs = vi ? ` data-officer="${esc(who ?? '')}" title="${esc(label)}" aria-label="${esc(label)}"` : '';
+      return `<button class="cell${who ? ' on' : ''}" data-cell="${x},${y}"${attrs} style="left:${px(x)}px;top:${py(y)}px;width:${size}px;height:${size}px">` +
+        `${who ? `<b title="${esc(officers[who]?.name ?? who)}">${vi ? order.indexOf(who) + 1 : esc(officers[who]?.name ?? who)}</b>` : ''}</button>`;
     }).join('');
     const left = next();
-    el.innerHTML = `<div class="card deploy"><h1 style="font-size:18px;line-height:22px">${esc(lv.name)}・部隊配置</h1>` +
-      `<p class="sub">${left ? `點藍色格擺放「${esc(officers[left]?.name ?? left)}」，點已擺好的部隊收回。` : '全軍配置完畢。'}　${Object.keys(placed).length}/${order.length}</p>` +
-      `<div class="deploy-body"><div class="grid" style="background-image:url(/assets/${lv.map});background-size:${lv.w * size}px ${lv.h * size}px;background-position:${bgx}px ${bgy}px">${marks}</div>` +
-      `<div class="queue">${order.map((id) => `<div class="row${placed[id] ? ' on' : ''}"><span>${currentLocale() === 'vi-VN' ? (order.indexOf(id) + 1) + '. ' : ''}${esc(officers[id]?.name ?? id)}</span>` +
-        `<i>${placed[id] ? `${placed[id][0]},${placed[id][1]}` : '未配置'}</i></div>`).join('')}</div></div>` +
-      `<div class="row end"><button class="btn" data-go="auto">自動配置</button>` +
-      `<button class="btn" data-go="battle"${Object.keys(placed).length === order.length ? '' : ' disabled'}>開始</button></div>`;
+    const count = Object.keys(placed).length;
+    const grid = `<div class="grid" style="background-image:url(/assets/${lv.map});background-size:${lv.w * size}px ${lv.h * size}px;background-position:${bgx}px ${bgy}px">${marks}</div>`;
+    if (vi) {
+      el.innerHTML = `<div class="card deploy"><header class="deploy-head"><div><p class="section-kicker">部隊配置</p><h1>${esc(lv.name)}</h1></div><b class="deploy-count" aria-live="polite">${count}/${order.length}</b></header>` +
+        `<p class="deploy-instruction">${left ? '選擇部隊，再點藍色出征位；點已放置的部隊可收回。' : '全軍配置完畢。'}</p>` +
+        `<div class="deploy-body">${grid}<div class="queue" aria-label="出征部隊">${order.map((id,i) => {
+          const on = !!placed[id], active = id === left;
+          return `<button type="button" class="btn deploy-officer row${on ? ' on' : ''}" data-deploy-pick="${esc(id)}" aria-pressed="${active}"${on ? ' disabled' : ''}>` +
+            `<span class="deploy-index">${i+1}</span><span class="face" aria-hidden="true" style="${faceStyle(officers[id]?.face)}"></span>` +
+            `<span class="deploy-identity"><b>${esc(officers[id]?.name ?? id)}</b><small>${on ? '已配置' : active ? '当前选择' : '未配置'}</small></span></button>`;
+        }).join('')}</div></div>` +
+        `<div class="row end"><button class="btn" data-go="auto">自動配置</button><button class="btn primary-action" data-go="battle"${count === order.length ? '' : ' disabled'}>開始戰鬥</button></div></div>`;
+    } else {
+      el.innerHTML = `<div class="card deploy"><h1 style="font-size:18px;line-height:22px">${esc(lv.name)}・部隊配置</h1>` +
+        `<p class="sub">${left ? `點藍色格擺放「${esc(officers[left]?.name ?? left)}」，點已擺好的部隊收回。` : '全軍配置完畢。'}　${Object.keys(placed).length}/${order.length}</p>` +
+        `<div class="deploy-body"><div class="grid" style="background-image:url(/assets/${lv.map});background-size:${lv.w * size}px ${lv.h * size}px;background-position:${bgx}px ${bgy}px">${marks}</div>` +
+        `<div class="queue">${order.map((id) => `<div class="row${placed[id] ? ' on' : ''}"><span>${currentLocale() === 'vi-VN' ? (order.indexOf(id) + 1) + '. ' : ''}${esc(officers[id]?.name ?? id)}</span>` +
+          `<i>${placed[id] ? `${placed[id][0]},${placed[id][1]}` : '未配置'}</i></div>`).join('')}</div></div>` +
+        `<div class="row end"><button class="btn" data-go="auto">自動配置</button>` +
+        `<button class="btn" data-go="battle"${Object.keys(placed).length === order.length ? '' : ' disabled'}>開始</button></div>`;
+    }
     el.hidden = false;
     if (currentLocale() === 'vi-VN') {
       fit();
       const card = el.querySelector<HTMLElement>('.deploy');
       if (card) card.scrollTop = top;
-    }
-    (el.querySelector('[data-go="battle"]') as HTMLElement | null)?.focus({ preventScroll: currentLocale() === 'vi-VN' });
+      const body = card?.querySelector<HTMLElement>('.deploy-body');
+      if (body) body.scrollTop = bodyTop;
+      const target = oldCell ? el.querySelector<HTMLElement>(`[data-cell="${CSS.escape(oldCell)}"]`)
+        : oldPick && !placed[oldPick] ? el.querySelector<HTMLElement>(`[data-deploy-pick="${CSS.escape(oldPick)}"]`)
+        : left ? el.querySelector<HTMLElement>(`[data-deploy-pick="${CSS.escape(left)}"]`) : el.querySelector<HTMLElement>('[data-go="battle"]');
+      target?.focus({ preventScroll: true });
+    } else (el.querySelector('[data-go="battle"]') as HTMLElement | null)?.focus();
   };
   render();
   el.onclick = (e) => {
     const t = e.target as HTMLElement;
     const cell = t.closest<HTMLElement>('[data-cell]')?.dataset.cell;
     const go = t.closest<HTMLElement>('[data-go]')?.dataset.go;
+    const chosen = t.closest<HTMLElement>('[data-deploy-pick]')?.dataset.deployPick;
+    if (vi && chosen && order.includes(chosen) && !placed[chosen]) {
+      pendingOfficer = chosen;
+      render();
+      return;
+    }
+    if (!cell && !go) return;
     if (cell) {
       const [x, y] = cell.split(',').map(Number);
       const who = at(x, y);
-      if (who) delete placed[who];
+      if (who) { delete placed[who]; if (vi) pendingOfficer = who; }
       else {
         const k = next();
-        if (k) placed[k] = [x, y];
+        if (k) { placed[k] = [x, y]; pendingOfficer = undefined; }
       }
     }
     if (go === 'auto') {
+      pendingOfficer = undefined;
       for (const k of Object.keys(placed)) delete placed[k];
       order.forEach((k, i) => { const s = slots[i]; if (s) placed[k] = s; });
     }
     if (go === 'battle') {
+      if (Object.keys(placed).length !== order.length) return;
       el.onclick = null;
       el.hidden = true;
       return begin(null, placed);
@@ -3101,11 +3152,11 @@ function showResult() {
     ? `歷時 ${t.rounds} 回合<em>軍資 ${story.gold} → ${story.gold + t.gold}</em>`
     : `歷時 ${t.rounds} 回合<em>上限 ${lv.turnLimit} 回合</em>`;
   screen(
-    `<h1 class="${t.won ? '' : 'lost'}">${t.won ? '勝利' : '敗北'}</h1><p class="sub">${esc(b.reason)}</p>` +
-    money + battleLoot +
-    `<table class="squad"><tr><th>武將</th><th>兵種</th><th>等級</th><th>經驗</th><th>兵力</th></tr>${rows}</table>` +
-    `<p class="rounds">${tail}</p>` +
-    `<div class="row"><button class="btn" data-go="next">${t.won || step?.lose !== undefined ? '續' : '重新開始'}</button>` +
+    `<header class="result-head"><p class="result-battle-name">${esc(lv.name)}</p><h1 class="${t.won ? '' : 'lost'}">${t.won ? '勝利' : '敗北'}</h1><p class="sub">${esc(b.reason)}</p></header>` +
+    '<div class="result-body">' + money + battleLoot +
+    `<table class="squad"><thead><tr><th scope="col">武將</th><th scope="col">兵種</th><th scope="col">等級</th><th scope="col">經驗</th><th scope="col">兵力</th></tr></thead><tbody>${rows}</tbody></table>` +
+    `<p class="rounds">${tail}</p></div>` +
+    `<div class="row result-actions"><button class="btn primary-action" data-go="next">${t.won || step?.lose !== undefined ? '續' : '重新開始'}</button>` +
     '<button class="btn" data-go="report">战报</button>' +
     (t.won ? '' : '<button class="btn" data-go="title">回標題</button>') + '</div>', true, 'result');
 }
@@ -3461,7 +3512,7 @@ function fit() {
   const touchBar = touch && (vi || compact || portraitBattle)
     ? Math.max(56, Math.ceil($('touch-controls').getBoundingClientRect().height) + 12) : 0;
   const availableH = Math.max(1, height - top - bottom - portraitHint - touchBar);
-  const management = vi && !touch && !inBattle && !!$('screen').querySelector('.camp,.deploy,.result');
+  const management = vi && !touch && !inBattle && !!$('screen').querySelector('.camp,.brief,.deploy,.result');
   const sideW = compact ? (vi ? 284 : 252) : (vi ? 320 : 224);
   const baseW = management ? 864 : vi && inBattle && !portraitBattle ? 800 : 640;
   const baseH = management ? 600 : vi && inBattle && !portraitBattle ? 560 : 480;

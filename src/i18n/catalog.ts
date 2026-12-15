@@ -703,7 +703,7 @@ export const UI = {
   ],
   "defeatBrief": [
     "主將撤退，或超過回合上限",
-    "Chủ tướng rút lui hoặc hết giới hạn lượt"
+    "Chủ tướng rút lui hoặc hết lượt mà chưa thắng"
   ],
   "killBoss": [
     "擊破敵軍主將",
@@ -711,7 +711,7 @@ export const UI = {
   ],
   "briefHelp": [
     "左键选择部队、移动、下令；右键或 Esc 取消；方向键卷动地图；回车结束回合。",
-    "Chuột trái: chọn quân, di chuyển, ra lệnh. Chuột phải/Esc: hủy. Phím mũi tên: cuộn bản đồ. Enter: kết thúc lượt."
+    "Chuột trái: chọn quân, di chuyển, ra lệnh. Chuột phải/Esc: hủy. Phím mũi tên: di chuyển góc nhìn. Enter: kết thúc lượt."
   ],
   "briefEnemy": [
     "敵情",
@@ -1327,15 +1327,15 @@ export const UI = {
   ],
   "duels": [
     "本关单挑",
-    "Đấu tay đôi màn này"
+    "Đấu tay đôi"
   ],
   "guideEmpty": [
     "关卡资料未收录单挑事件；按当前胜利目标推进即可。",
-    "Dữ liệu màn này không có sự kiện đấu tay đôi; hãy tiếp tục theo mục tiêu thắng."
+    "Không có sự kiện đấu tay đôi trong dữ liệu màn này."
   ],
   "guideNote": [
     "单挑按列表条件触发；让指定武将与对手相邻，或满足所列剧情条件。",
-    "Đấu tay đôi kích hoạt theo các điều kiện trong danh sách: đưa võ tướng chỉ định đến cạnh đối thủ hoặc đáp ứng điều kiện cốt truyện."
+    "Đưa đúng hai tướng đến cạnh nhau hoặc đáp ứng điều kiện cốt truyện để kích hoạt đấu tay đôi."
   ],
   "scriptTrigger": [
     "剧情推进时",
@@ -3076,7 +3076,20 @@ export const UI = {
   "recentNotices": ["近期通知","Thông báo gần đây"],
   "campRequired": ["本关必须出阵","Tướng bắt buộc xuất trận"],
   "campForbidden": ["本关不能出阵","Không được xuất trận ở màn này"],
-  "campRosterFull": ["出阵名额已满","Đội hình đã đủ quân"]
+  "campRosterFull": ["出阵名额已满","Đội hình đã đủ quân"],
+  "briefHeading": ["戰前說明","Trước trận"],
+  "briefDefeatCondition": ["失敗條件","Điều kiện thua"],
+  "briefTurnLimit": ["回合上限","Giới hạn lượt"],
+  "briefEnemyUnits": ["敵軍部隊","Quân địch"],
+  "briefCommander": ["主將","Chủ tướng"],
+  "briefParty": ["出征部隊","Đội xuất trận"],
+  "briefControls": ["操作說明","Điều khiển"],
+  "briefTouchHelp": ["點選部隊與目標；點取消撤回未確認的指令，拖動戰場移動鏡頭。","Chạm để chọn quân và mục tiêu; Hủy để rút lại lệnh chưa xác nhận. Kéo bản đồ để quan sát."],
+  "deployFreeSlot": ["空闲出征位","Ô xuất trận trống"],
+  "deployInstruction": ["選擇部隊，再點藍色出征位；點已放置的部隊可收回。","Chọn tướng, rồi chọn ô xanh. Chạm lại ô đã xếp để thu quân."],
+  "deployPlaced": ["已配置","Đã bố trí"],
+  "deployCurrent": ["当前选择","Đang chọn"],
+  "deployBegin": ["開始戰鬥","Vào trận"]
 } as const;
 export type MessageKey = keyof typeof UI;
 export const sourceText = (key: MessageKey): string => UI[key][0];
