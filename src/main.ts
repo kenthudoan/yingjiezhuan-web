@@ -3,6 +3,7 @@ import './style.css';
 import './campaign-ui.css';
 import './backup.css';
 import './battle-ui.css';
+import './i18n/vi-layout.css';
 import './pwa';
 import { playSfx, preloadSfx, sfxDiagnostics, sfxEnabled, sfxLog, toggleSfx, unlockSfx } from './audio';
 import { sfxOf } from './sfx-map';
@@ -13,6 +14,7 @@ import { chapterTitle, marchChapter, marchMap } from './data/march';
 import { campaignProgress, compareEquipment, officerHistory, recallDeploy, recordVictory, restoreCampaignRecords } from './campaign-record';
 import { AutoSaveBackups } from './auto-save-backups';
 import { readReport, reportBatch, unitWarnings, type ReportLine } from './battle-report';
+import { describeBattleEvent, battleSpawnTitle } from './battle-event-text';
 import { attackForecast, castReason, strategyForecast } from './battle-forecast';
 import { strategyName, strategySpec } from './data/strategies';
 import { DUEL_BGM, TITLE_BGM, battleBgm, isFighting, resultBgm } from './music';
@@ -33,7 +35,13 @@ import {
   BATTLE_HP_PLACEMENT_KEY, battleHpPlacement, DEFAULT_BATTLE_HP_PLACEMENT,
 } from './battle-display';
 import { checkScript, currentStep, nextStep, restoreStoryPosition, startStory, testFlag, type Shown, type Story, type StoryApi, type Step } from './story';
-import { initScript, scriptLabel, toggleScript } from './zh';
+import { bindStoryText, convert, currentLocale, currentScript, initScript, refreshScript, scriptLabel, setScript, toggleScript } from './zh';
+import { sourceText } from './i18n/catalog';
+import { storyRef, type StoryTextRef } from './i18n/story-localization';
+type DisplayText = string | StoryTextRef;
+const localizedStory = storyRef;
+const displaySource = (text: DisplayText): string => typeof text === 'string' ? text : text.source;
+const bindDisplayText = (el: Element, text: DisplayText) => { if (typeof text !== 'string') bindStoryText(el, text); };
 import { compileStory } from './story-source';
 import { makeSaveArchive, parseSaveArchive } from './save-archive';
 import { decryptSaveText, encryptSaveText, EncryptedSaveStorage, isEncryptedSaveText } from './save-crypto';
@@ -122,6 +130,7 @@ const moreDialog = $('more') as HTMLDialogElement;
 const modePicker = $('mode-picker') as HTMLDialogElement;
 const skillBooksDialog = $('skill-books') as HTMLDialogElement;
 const unitSkillDialog = $('unit-skill') as HTMLDialogElement;
+const unitDetailDialog = $('unit-details') as HTMLDialogElement;
 const reportDialog = $('battle-report') as HTMLDialogElement;
 $('stage').addEventListener('dragstart', (e) => e.preventDefault());
 const esc = (s: unknown) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -300,8 +309,8 @@ function battleSkillButtons(u: Unit) {
     }).join('') + '</div></div>';
 }
 
-let unitSkillSource: { slot: number; id: SkillId } | undefined;
-$('unit').addEventListener('click', (event) => {
+let unitSkillSource: { slot: number; id: SkillId; details: boolean } | undefined;
+function openUnitSkill(event: MouseEvent) {
   const button = (event.target as Element).closest<HTMLButtonElement>('[data-unit-skill]');
   const id = button?.dataset.unitSkill;
   if (!button || !isSkillId(id) || !shown || b.combatMode !== 'special' || !$('screen').hidden ||
@@ -309,7 +318,7 @@ $('unit').addEventListener('click', (event) => {
   const { innate, known, active } = battleSkillInfo(shown);
   if (!known.includes(id)) return;
   const spec = PASSIVE_SKILLS[id];
-  unitSkillSource = { slot: shown.slot, id };
+  unitSkillSource = { slot: shown.slot, id, details: unitDetailDialog.open };
   $('unit-skill-owner').textContent = `${shown.name} · ${SIDE[sideOf(shown)][1]}`;
   $('unit-skill-name').textContent = spec.name;
   $('unit-skill-description').textContent = spec.description;
@@ -317,7 +326,9 @@ $('unit').addEventListener('click', (event) => {
     (spec.playerOnly ? '<span class="skill-tag skill-scope">我军限定</span>' : '') +
     (active.includes(id) ? '<span class="skill-tag">被动</span>' : '<span class="skill-tag skill-inactive">当前不可发动</span>');
   unitSkillDialog.showModal();
-});
+}
+$('unit').addEventListener('click', openUnitSkill);
+unitDetailDialog.addEventListener('click', openUnitSkill);
 unitSkillDialog.addEventListener('click', (event) => {
   if (event.target !== unitSkillDialog) return;
   const { left, right, top, bottom } = unitSkillDialog.getBoundingClientRect();
@@ -327,10 +338,38 @@ unitSkillDialog.addEventListener('close', () => {
   const origin = unitSkillSource;
   unitSkillSource = undefined;
   if ($('screen').hidden && origin && shown?.slot === origin.slot) {
-    ($('unit').querySelector<HTMLElement>(`[data-unit-skill="${origin.id}"]`) ?? $('unit')).focus({ preventScroll: true });
+    const host = origin.details && unitDetailDialog.open ? unitDetailDialog : $('unit');
+    (host.querySelector<HTMLElement>(`[data-unit-skill="${origin.id}"]`) ?? host).focus({ preventScroll: true });
   }
 });
 
+/** The original note grammar remains shared by the native inspector and the
+ * Vietnamese detail dialog. This is a view of the current Unit, not a copy
+ * of inventory state or a new gameplay system. */
+function unitNotes(u: Unit): string[] {
+  return [
+    u.acted && u.mode === 7 ? '本回合已行动' : '',
+    u.items.length ? `道具：${u.items.map(itemName).join('、')}` : '',
+    u.items.filter(isEquipment).length ? `装备：${u.items.filter(isEquipment).map(itemEffect).join('、')}` : '',
+    knownStrategies(u).length ? `策略：${knownStrategies(u).map(strategyName).join('、')}` : '',
+  ].filter(Boolean);
+}
+$('unit').addEventListener('click', event => {
+  if (!(event.target as Element).closest('[data-unit-details]') || currentLocale() !== 'vi-VN' ||
+      !shown || !$('screen').hidden || mode === 'busy' || mode === 'over' || answer ||
+      unitDetailDialog.open || unitSkillDialog.open || trainerOpen || gateOpen) return;
+  const u = shown;
+  $('unit-details-owner').textContent = u.name;
+  const notes = unitNotes(u);
+  const skills = battleSkillButtons(u);
+  $('unit-details-content').innerHTML = notes.map(n => `<p class="note">${esc(n)}</p>`).join('') + skills ||
+    '<p class="note">暂无附加情报。</p>';
+  unitDetailDialog.showModal();
+  $('unit-details-content').scrollTop = 0;
+});
+unitDetailDialog.addEventListener('close', () => {
+  if ($('screen').hidden) $('unit').querySelector<HTMLElement>('[data-unit-details]')?.focus({ preventScroll: true });
+});
 function renderUnit(u: Unit | null = shown) {
   const resetScroll = shown !== u;
   shown = u;
@@ -339,21 +378,16 @@ function renderUnit(u: Unit | null = shown) {
   const max = maxHp(u.cls, u.level);
   const mpMax = maxMp(u);
   const bar = (kind: string, v: number, m: number) => `<span class="bar ${kind}"><i style="width:${m ? Math.round((100 * v) / m) : 0}%"></i></span>`;
-  const notes = [
-    u.acted && u.mode === 7 ? '本回合已行动' : '',
-    u.items.length ? `道具：${u.items.map(itemName).join('、')}` : '',
-    u.items.filter(isEquipment).length ? `装备：${u.items.filter(isEquipment).map(itemEffect).join('、')}` : '',
-    knownStrategies(u).length ? `策略：${knownStrategies(u).map(strategyName).join('、')}` : '',
-  ].filter(Boolean);
+  const notes = unitNotes(u);
   const skills = battleSkillButtons(u);
   const warnings = unitWarnings(levelOf(b), u);
   $('unit').innerHTML =
-    `<div class="head"><div class="face" style="${faceStyle(u.face)}"></div><div>` +
-    `<h2 class="side-${cls}">${esc(u.name)}</h2><div>${label}　${TB.classNames[u.cls]}</div><div>等级 ${u.level}　经验 ${u.exp}</div></div></div>` +
+    `<div class="head" data-unit-slot="${u.slot}"><div class="face" style="${faceStyle(u.face)}"></div><div class="unit-identity">` +
+    `<div class="unit-name-row"><h2 class="side-${cls}">${esc(u.name)}</h2><button type="button" class="btn vi-aux-action unit-detail-open" data-unit-details aria-haspopup="dialog" aria-controls="unit-details" title="部队详情">详情</button></div><div class="unit-affiliation">${label}　${TB.classNames[u.cls]}</div><div class="unit-level">等级 ${u.level}　经验 ${u.exp}</div></div></div>` +
     (warnings.length ? `<div class="unit-warnings">${warnings.join(' · ')}</div>` : '') + skills +
-    `<dl><dt>兵力</dt><dd>${hpBar(u.hp, max)}${u.hp}/${max}</dd>` +
-    `<dt>士气</dt><dd>${bar('', u.morale, 100)}${u.morale}</dd>` +
-    `<dt>策略值</dt><dd>${bar('mp', u.mp, mpMax)}${u.mp}/${mpMax}</dd></dl>` +
+    `<dl class="unit-meters"><dt>兵力</dt><dd data-meter="hp">${hpBar(u.hp, max)}<span class="unit-meter-value">${u.hp}/${max}</span></dd>` +
+    `<dt>士气</dt><dd data-meter="morale">${bar('', u.morale, 100)}<span class="unit-meter-value">${u.morale}</span></dd>` +
+    `<dt>策略值</dt><dd data-meter="mp">${bar('mp', u.mp, mpMax)}<span class="unit-meter-value">${u.mp}/${mpMax}</span></dd></dl>` +
     `<div class="stats"><div><span>攻击</span>${atk(u)}</div><div><span>防御</span>${def(u)}</div><div><span>移动</span>${moveBudget(u, b)}</div>` +
     `<div><span>武力</span>${u.str}</div><div><span>智力</span>${u.int}</div><div><span>统御</span>${u.lead}</div></div>` +
     notes.map((n) => `<p class="note">${esc(n)}</p>`).join('');
@@ -369,12 +403,48 @@ function renderTile(x: number, y: number) {
   $('terrain-info').innerHTML = `<div>${TB.terrainNames[t] ?? ''}</div><span>${d === 255 ? '不能进入' : `防御 ${d}%`}</span>`;
 }
 
+// Keep the last five original notifications, including non-report hints.
+const logSource = new WeakMap<Element, string>();
+let logPreviewFrame = 0;
+function queueLogPreview() {
+  if (logPreviewFrame) return;
+  logPreviewFrame = requestAnimationFrame(() => {
+    logPreviewFrame = 0;
+    const log = $('log');
+    const rows = [...log.querySelectorAll<HTMLElement>('p')];
+    for (const row of rows) row.removeAttribute('data-preview-hidden');
+    log.removeAttribute('data-recent-overflow');
+    if (currentLocale() !== 'vi-VN' || document.body.classList.contains('touch') ||
+        document.body.classList.contains('portrait-battle') || !log.clientHeight) return;
+    const style = getComputedStyle(log);
+    const height = log.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom);
+    const scale = parseFloat(getComputedStyle($('stage')).getPropertyValue('--stage-scale')) || 1;
+    const heights = rows.map(row => row.getBoundingClientRect().height / scale);
+    if (heights.reduce((sum,h)=>sum+h,0) <= height - 1) return;
+    // Reserve the complete notification hint; never expose a partial row.
+    let remaining = height - 20;
+    for (let i = rows.length - 1; i >= 0; i--) {
+      if (heights[i] > remaining) remaining = -1;
+      if (remaining < 0) rows[i].setAttribute('data-preview-hidden','');
+      else remaining -= heights[i];
+    }
+    log.setAttribute('data-recent-overflow','');
+    log.scrollTop = 0;
+  });
+}
+document.addEventListener('yjz:locale-changed', queueLogPreview);
+void document.fonts.ready.then(queueLogPreview);
 function log(text: string, important = false) {
   const p = document.createElement('p');
   if (important) p.className = 'important';
   p.textContent = text;
-  $('log').append(p);
-  while ($('log').children.length > 5) $('log').firstChild!.remove();
+  logSource.set(p, text);
+  const list = $('log');
+  const follow = list.scrollHeight - list.clientHeight - list.scrollTop < 8;
+  list.append(p);
+  while (list.children.length > 5) list.firstChild!.remove();
+  if (currentLocale() === 'vi-VN' && follow && document.body.classList.contains('touch')) requestAnimationFrame(() => { list.scrollTop = list.scrollHeight; });
+  queueLogPreview();
 }
 
 /** 战场中央的一条短横幅：敌军增援 / 伏兵出现这类一瞬间的提示。 */
@@ -394,47 +464,7 @@ async function banner(text: string) {
   el.hidden = true;
 }
 
-const name = (slot: number) => bySlot(b, slot)?.name ?? '';
-const spawnTitle = (ev: Extract<Ev, { t: 'spawn' }>) => {
-  const unit = bySlot(b, ev.slots[0]);
-  return unit ? ['我軍增援', '友軍增援', '敵軍增援'][sideOf(unit)] : '援軍';
-};
-
-function describe(ev: Ev): string {
-  switch (ev.t) {
-    case 'round': return `—— 第 ${ev.round} 回合，${weatherName(ev.weather)} ——`;
-    case 'stage': return ev.stage === 'ally' ? '友军行动。' : ev.stage === 'enemy' ? '敌军行动。' : '我军行动。';
-    case 'move': return `${name(ev.slot)}移动至（${ev.path.at(-1)?.join('，')}）。`;
-    case 'castbegin': return `${name(ev.slot)}施放「${strategyName(ev.id)}」。`;
-    case 'talk': return `${ev.who ? ev.who + '：' : ''}${ev.text}`;
-    case 'drama': return '战场剧情。';
-    case 'terrain': return `（${ev.x}，${ev.y}）变为${TB.terrainNames[ev.code] ?? '新地形'}。`;
-    case 'duel': return `${name(ev.a)}与${name(ev.d)}单挑。`;
-    case 'hit': return `${name(ev.a)}${ev.counter ? '反击' : '攻击'}${name(ev.d)}：兵力 -${ev.dmg}${ev.morale ? `，士气 -${ev.morale}` : ''}`;
-    case 'block': return `${name(ev.d)}格挡了${name(ev.a)}的${ev.counter ? '反击' : '攻击'}。`;
-    case 'cast': return ev.ok
-      ? `${name(ev.a)}使出「${strategyName(ev.id)}」：${name(ev.d)}兵力 -${ev.dmg}`
-      : `${name(ev.a)}的「${strategyName(ev.id)}」被${name(ev.d)}识破`;
-    case 'aid': return ev.ok
-      ? `${name(ev.a)}使出「${strategyName(ev.id)}」：${name(ev.d)}${[ev.hp ? `兵力 +${ev.hp}` : '', ev.morale ? `士气 ${ev.morale > 0 ? '+' : ''}${ev.morale}` : ''].filter(Boolean).join('，') || '毫无变化'}`
-      : `${name(ev.a)}的「${strategyName(ev.id)}」被${name(ev.d)}识破`;
-    case 'exp': return name(ev.slot) + [ev.gain ? `经验 +${ev.gain}` : '', ev.levels ? `升到 ${bySlot(b, ev.slot)!.level} 级` : ''].filter(Boolean).join('，') +
-      (ev.learned.length ? `，学会「${ev.learned.map(strategyName).join('、')}」` : '');
-    case 'recover': return `${name(ev.slot)}休整：${[ev.hp ? `兵力 +${ev.hp}` : '', ev.morale ? `士气 +${ev.morale}` : ''].filter(Boolean).join('，')}`;
-    case 'hp': return `${name(ev.slot)}兵力 ${ev.delta}`;
-    case 'confuse': return ev.on ? `${name(ev.slot)}陷入混乱！` : `${name(ev.slot)}恢复了秩序。`;
-    case 'retreat': return `${name(ev.slot)}撤退。`;
-    case 'spawn': return `${spawnTitle(ev)}赶到！`;
-    case 'objective': return `胜利条件：${ev.text}`;
-    case 'gain': return `${name(ev.slot)}${ev.text}`;
-    case 'skill': return `${name(ev.slot)}触发「${PASSIVE_SKILLS[ev.skill].name}」。`;
-    case 'skill-book': return `缴获技能书「${PASSIVE_SKILLS[ev.skill].name}」，获胜后入库。`;
-    case 'give': return `${name(ev.a)}把「${itemName(ev.item)}」交给${name(ev.d)}。`;
-    case 'drop': return `${name(ev.slot)}丢掉了「${itemName(ev.item)}」。`;
-    case 'end': return ev.text;
-    default: return '';
-  }
-}
+const describe = (ev: Ev): string => describeBattleEvent(b, ev);
 
 /** 依次播放一批规则事件；对话要等玩家点击。 */
 async function present(evs: Ev[]) {
@@ -453,8 +483,8 @@ async function present(evs: Ev[]) {
     if (ev.t === 'drama') await playScene(ev.scene);
     else if (ev.t === 'talk') await talk(ev.who, ev.text);
     else if (ev.t === 'spawn') {
-      if (b.combatMode === 'special') await Promise.all([scene.play(ev), banner(spawnTitle(ev))]);
-      else await banner(spawnTitle(ev));
+      if (b.combatMode === 'special') await Promise.all([scene.play(ev), banner(battleSpawnTitle(b, ev))]);
+      else await banner(battleSpawnTitle(b, ev));
     }
     else if (ev.t === 'skill-book') await banner(`缴获技能书・${PASSIVE_SKILLS[ev.skill].name}`);
     else if (ev.t === 'hit' && scene.speed && b.combatMode === 'normal') await clash(ev);
@@ -500,24 +530,70 @@ async function clash(ev: Extract<Ev, { t: 'hit' }>) {
 
 // ---------------------------------------------------------------- 对话与询问 ----
 /** 对话框。who 为空是旁白；给了 options 就得点其中一项，返回它的序号，没给就点任意处继续。 */
-function talk(who: string, text: string, options: string[] = [], face = '', esc_ = options.length ? -1 : 0): Promise<number> {
+function syncTalkLocale() {
   const el = $('talk');
-  el.innerHTML = (who ? `<div class="face" style="${faceStyle(face)}"></div>` : '') + `<div>${who ? `<h3>${esc(who)}</h3>` : ''}<p>${esc(text)}</p>` +
-    (options.length ? `<div class="ask">${options.map((o, i) => `<button class="btn" data-i="${i}">${esc(o)}</button>`).join('')}</div>` : '') + '</div>';
+  if (el.hidden) return;
+  const vi = currentLocale() === 'vi-VN';
+  const next = el.querySelector('.talk-next');
+  const copy = el.querySelector<HTMLElement>('.talk-copy');
+  if (vi) {
+    el.tabIndex = 0;
+    if (copy) copy.tabIndex = 0;
+    el.setAttribute('aria-label','對話');
+    if (!el.querySelector('.ask') && !next) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'btn vi-aux-action talk-next';
+      button.dataset.i = '0';
+      button.textContent = '繼續';
+      el.lastElementChild?.append(button);
+    }
+  } else {
+    next?.remove();
+    copy?.removeAttribute('tabindex');
+    el.removeAttribute('tabindex');
+    el.removeAttribute('aria-label');
+  }
+}
+document.addEventListener('yjz:locale-changed', syncTalkLocale);
+function talk(who: string, text: DisplayText, options: DisplayText[] = [], face = '', esc_ = options.length ? -1 : 0): Promise<number> {
+  closeTouchSystem();
+  const el = $('talk');
+  el.innerHTML = (who ? `<div class="face" style="${faceStyle(face)}"></div>` : '') + `<div class="talk-body">${who ? `<h3>${esc(who)}</h3>` : ''}<p class="talk-copy">${esc(displaySource(text))}</p>` +
+    (options.length ? `<div class="ask">${options.map((o, i) => `<button class="btn" data-i="${i}">${esc(displaySource(o))}</button>`).join('')}</div>` : '') + '</div>';
+  bindDisplayText(el.querySelector('p')!, text);
+  el.querySelectorAll('.ask button').forEach((button, i) => bindDisplayText(button, options[i]));
   el.hidden = false;
+  el.scrollTop = 0;
   onEsc = esc_;
-  (el.querySelector('button') as HTMLElement | null)?.focus();
+  syncTalkLocale();
+  if (currentLocale() === 'vi-VN') el.focus({ preventScroll: true });
+  else (el.querySelector('button') as HTMLElement | null)?.focus();
   return new Promise((done) => {
     answer = (i) => ((answer = null), (el.hidden = true), done(i));
     if (autoTalk && !options.length) answer(0);
   });
 }
+function advanceTalk() {
+  const el = $('talk');
+  if (currentLocale() === 'vi-VN') {
+    // A long line can be read without moving the choices/Continue button.
+    // Advancing first reveals any unread portion; it never skips that text.
+    const copy = el.querySelector<HTMLElement>('.talk-copy');
+    const reader = copy && copy.scrollHeight > copy.clientHeight + 4 ? copy : el;
+    if (reader.scrollHeight - reader.clientHeight - reader.scrollTop > 4) {
+      reader.scrollBy({ top: Math.max(24, reader.clientHeight - 24), behavior: 'instant' });
+      return;
+    }
+  }
+  answer?.(0);
+}
 $('talk').addEventListener('click', (e) => {
   if (aside) return; // 点人问话时，这一下只用来翻那一句
   const btn = (e.target as HTMLElement).closest('button');
   if ($('talk').querySelector('.ask') && !btn) return; // 有选项时必须点按钮
-  if (!btn) playSfx('cursor', 0.55); // 翻到下一句
-  answer?.(Number(btn?.dataset.i ?? 0));
+  if (!btn || btn.classList.contains('talk-next')) { playSfx('cursor', 0.55); advanceTalk(); }
+  else answer?.(Number(btn.dataset.i ?? 0));
 });
 // 整屏点击转给当前对白，捕获阶段拦住后面的场景人物和按钮。
 document.addEventListener('click', (e) => {
@@ -527,7 +603,7 @@ document.addEventListener('click', (e) => {
   e.stopPropagation();
   el.click();
 }, true);
-const say = (who: string, text: string) => {
+const say = (who: string, text: DisplayText) => {
   speaking = nameOf(who);
   spotSpeaker();
   return talk(speaking, text, [], faceOf(who) ?? '');
@@ -884,14 +960,15 @@ async function continueRoom(answer = 0) {
   const run = storyRun;
   try {
     const prompt = next.prompt;
-    const yes = !prompt || await talk(nameOf(prompt.who), prompt.text, ['是', '否'], faceOf(prompt.who) ?? '', 1) === 0;
+    const scope = step?.t === 'room' ? 'room:' + step.id + (step.options?.length ? ':option:' + answer + ':prompt' : ':next:prompt') : '';
+    const yes = !prompt || await talk(nameOf(prompt.who), localizedStory(scope, 0, prompt.text), ['是', '否'], faceOf(prompt.who) ?? '', 1) === 0;
     if (run === storyRun && yes) roomDone?.(answer);
   } finally {
     if (run === storyRun) { roomBusy = false; speaking = ''; renderStoryView(); }
   }
 }
 
-async function roomSteps(steps: Step[]) {
+async function roomSteps(steps: Step[], scope: string) {
   const script = { id: 'room-talk', title: '', steps };
   const local = { ...story, pc: -1, cast: [...story.cast] };
   let step: Shown | null;
@@ -899,8 +976,8 @@ async function roomSteps(steps: Step[]) {
   while (run === storyRun && (step = nextStep(script, local, 0, API))) {
     Object.assign(story, { flags: local.flags, gold: local.gold, roster: local.roster, party: local.party, bag: local.bag, deploy: local.deploy, bgm: local.bgm });
     playBgm(local.bgm);
-    if (step.t === 'say') await say(step.who, step.text);
-    else if (step.t === 'text') await talk('', step.text);
+    if (step.t === 'say') await say(step.who, localizedStory(scope, local.pc, step.text));
+    else if (step.t === 'text') await talk('', localizedStory(scope, local.pc, step.text));
     else if (step.t === 'action') await playStageOp(step.op);
     else if (step.t === 'wait') await storyPause(step.ms);
   }
@@ -950,7 +1027,8 @@ async function roomTalk(who: number) {
   renderStoryView();
   const run = storyRun;
   try {
-    await roomSteps(entry.steps);
+    const scope = 'room:' + (step?.t === 'room' ? step.id : story.section) + ':' + who;
+    await roomSteps(entry.steps, scope);
     if (run !== storyRun) return;
     if (entry.shop) {
       roomBusy = false;
@@ -958,10 +1036,10 @@ async function roomTalk(who: number) {
     }
     if (entry.depart) {
       const name = info?.names?.[who] ?? '關羽';
-      const i = await talk(name, entry.prompt ?? '準備好了嗎？', ['是', '否'], faceOf('guan_yu') ?? '', 1);
+      const i = await talk(name, localizedStory(scope + ':prompt', 0, entry.prompt ?? '準備好了嗎？'), ['是', '否'], faceOf('guan_yu') ?? '', 1);
       if (run !== storyRun) return;
       if (i === 0) {
-        await roomSteps(entry.after ?? []);
+        await roomSteps(entry.after ?? [], scope + ':after');
         if (run !== storyRun) return;
         if (!story.deploy.length) story.deploy = defaultDeploy(info!.room!.battle, story.party, story.roster);
         roomDone?.();
@@ -1081,11 +1159,11 @@ async function playScene(id: string) {
       else if (st.t === 'label') { pc++; continue; }
       else if (st.t === 'picture') { st.key ? (el.innerHTML = `<img class="pic" src="/assets/pictures/${st.key}.png" alt="">`) : (el.innerHTML = ''); pc++; }
       else if (st.t === 'bgm') { playBgm(st.key); pc++; }
-      else if (st.t === 'text') { await talk('', st.text); pc++; }
+      else if (st.t === 'text') { await talk('', localizedStory('scene:' + id, pc, st.text)); pc++; }
       else if (st.t === 'title') { await chapter(st.text); pc++; }
-      else if (st.t === 'say') { await say(st.who, st.text); pc++; }
+      else if (st.t === 'say') { await say(st.who, localizedStory('scene:' + id, pc, st.text)); pc++; }
       else if (st.t === 'choice') {
-        const i = await talk(st.who ? nameOf(st.who) : '', st.text, st.options.map((o) => o.label));
+        const i = await talk(st.who ? nameOf(st.who) : '', localizedStory('scene:' + id, pc, st.text), st.options.map((o, n) => localizedStory('scene:' + id + ':choice:' + pc, n, o.label)));
         const o = st.options[i];
         for (const [k, v] of Object.entries(o?.set ?? {})) b.vars[k] = v;
         to(o?.goto);
@@ -1150,24 +1228,25 @@ async function playStory(step: Shown | null) {
         step = nextStep(CAMPAIGN, story, answer, API);
         continue;
       }
-      case 'say': await say(step.who, step.text); stageLine++; break;
+      case 'say': await say(step.who, localizedStory('campaign:' + CAMPAIGN.id, story.pc, step.text)); stageLine++; break;
       case 'text': {
         // 地名条不是台词：画面上已经写在左上角，停一下就走，不占对话框
         if (stageScript.place && step.text === stageScript.place) await captionBeat();
-        else await talk('', step.text);
+        else await talk('', localizedStory('campaign:' + CAMPAIGN.id, story.pc, step.text));
         stageLine++;
         break;
       }
       case 'title': await chapter(step.text); break;
       case 'choice': {
-        const i = await talk(step.who ? nameOf(step.who) : '', step.text, step.options.map((o) => o.label));
+        const scope = 'campaign:' + CAMPAIGN.id;
+        const i = await talk(step.who ? nameOf(step.who) : '', localizedStory(scope, story.pc, step.text), step.options.map((o, n) => localizedStory(scope + ':choice:' + story.pc, n, o.label)));
         if (run !== storyRun) return;
         step = nextStep(CAMPAIGN, story, i, API);
         continue;
       }
       case 'duel': await playDuel(step.a, step.b, step.acts); break;
       case 'camp': await camp(step); if (run !== storyRun) return; step = nextStep(CAMPAIGN, story, 0, API); continue;
-      case 'ending': return showEnding(step.text);
+      case 'ending': return showEnding(localizedStory('campaign:' + CAMPAIGN.id, story.pc, step.text));
       case 'battle': hideStoryFrame(); return showBrief(step.level);
     }
     if (run !== storyRun) return;
@@ -1258,16 +1337,19 @@ function camp(step: Extract<Shown, { t: 'camp' }>, returnToRoom = false, shopOnl
     const o = officers[id];
     const out = story.deploy.includes(id);
     const locked = required.includes(id);
-    return `<div class="row${pick === id ? ' on' : ''}"><button class="btn name" data-pick="${id}">` +
+    const blocked = locked || forbidden.includes(id) || (!out && story.deploy.length >= max);
+    const reason = locked ? '本关必须出阵' : forbidden.includes(id) ? '本关不能出阵' : blocked ? '出阵名额已满' : '';
+    return `<div class="row${pick === id ? ' on' : ''}"><button class="btn name" data-pick="${id}" aria-pressed="${pick === id}">` +
       `<b>${esc(o.name)}</b><span>Lv${story.roster[id]?.level ?? o.level}　${TB.classNames[clsOf(id)]}</span>` +
       `${shopOnly ? '' : `<i>${out ? '出陣' : '待命'}${locked ? '（必須）' : ''}</i>`}</button>` +
-      (shopOnly ? '' : `<button class="btn tog" data-toggle="${id}"${locked || forbidden.includes(id) ? ' disabled' : ''}>${out ? '待命' : '出陣'}</button>`) + '</div>';
+      (shopOnly ? '' : `<button class="btn tog" data-toggle="${id}"${blocked ? ' disabled' : ''}${reason ? ` title="${reason}"` : ''}>${out ? '待命' : '出陣'}</button>`) + '</div>';
   }).join('');
   const bag = () => {
     const counts = new Map<number, number>();
     for (const id of story.bag) counts.set(id, (counts.get(id) ?? 0) + 1);
     if (!counts.size) return '<p class="note">包袱里沒有道具。</p>';
-    return [...counts].map(([id, n]) => `<button class="btn item" data-bag="${id}" title="${esc(itemEffect(id))}">${esc(itemName(id))}×${n}</button>`).join('');
+    const full = rosterOf(pick).items.length >= 8;
+    return [...counts].map(([id, n]) => `<button class="btn item" data-bag="${id}" title="${esc(full ? '隨身已滿，請先放回一件道具。' : itemEffect(id))}"${full ? ' disabled' : ''}>${esc(itemName(id))}×${n}</button>`).join('');
   };
   /** 选中武将随身带的道具：点名字放回包袱；能转职的道具旁边多一个按钮。 */
   const carried = () => {
@@ -1293,36 +1375,56 @@ function camp(step: Extract<Shown, { t: 'camp' }>, returnToRoom = false, shopOnl
     const cls = clsOf(pick);
     const equips = r.items.filter(isEquipment).map(itemName);
     const strs = knownStrategies({ cls, level: r.level });
-    return `<h2>情報・${esc(o.name)}</h2><div class="info"><div><span>武力</span>${r.str ?? o.str}</div>` +
-      `<div><span>統御</span>${r.lead ?? o.lead}</div><div><span>智力</span>${r.int ?? o.int}</div>` +
-      `<div><span>等級</span>${r.level}</div><div><span>兵種</span>${esc(TB.classNames[cls])}</div>` +
-      `<div><span>經驗</span>${r.exp}/100</div><div><span>兵力</span>${maxHp(cls, r.level)}</div>` +
-      `<div><span>策略</span><i title="${esc(strs.map(strategyName).join('、'))}">${strs.length} 條</i></div>` +
-      `<div><span>裝備</span>${equips.length ? esc(equips.join('、')) : '—'}</div></div>` + history() +
+    const vi = currentLocale() === 'vi-VN';
+    const field = (label: string, value: string | number, wide = false) =>
+      `<div${vi && wide ? ' class="camp-info-wide"' : ''}><span>${label}</span>${vi ? `<span class="camp-value">${value}</span>` : value}</div>`;
+    return `<h2 id="camp-info-anchor">情報・${esc(o.name)}</h2><div class="info">` +
+      field('武力',r.str ?? o.str) + field('統御',r.lead ?? o.lead) +
+      field('智力',r.int ?? o.int) + field('等級',r.level) +
+      field('兵種',esc(TB.classNames[cls])) + field('經驗',`${r.exp}/100`) +
+      field('兵力',maxHp(cls,r.level)) +
+      field('策略',`<i title="${esc(strs.map(strategyName).join('、'))}">${strs.length} 條</i>`) +
+      field('裝備',equips.length ? esc(equips.join('、')) : '—',true) + '</div>' + history() +
       passiveDetails(combatMode, { key: pick, name: o.name, face: o.face, cls, learnedSkills: r.learnedSkills, isPlayer: true });
   };
   const skillBookEntry = () => combatMode === 'special'
     ? `<div class="camp-skillbooks"><button class="btn" data-go="skill-books" aria-haspopup="dialog" aria-controls="skill-books">技能书</button><span>购买 · 研习｜库存 ${totalBooks(story.skillBooks)} 本</span></div>` : '';
-  const shop = step.shop.map((id) => `<div class="buy"><span>${esc(itemName(id))}<em>${esc(itemEffect(id))}</em></span>` +
-    `<button class="btn" data-buy="${id}"${story.gold < (priceOf(id) ?? 100) ? ' disabled' : ''}>${priceOf(id) ?? 100} 金</button></div>`).join('');
+  const shop = () => step.shop.map((id) => {
+    const price = priceOf(id) ?? 100;
+    const affordable = story.gold >= price;
+    const name = itemName(id);
+    const vi = currentLocale() === 'vi-VN';
+    const accessible = vi ? ` aria-label="${esc(sourceText('buy') + ' · ' + price + ' 金：' + name)}"${affordable ? '' : ` title="${esc(sourceText('notEnoughGold'))}"`}` : '';
+    return `<div class="buy"><span>${esc(name)}<em>${esc(itemEffect(id))}</em></span>` +
+      `<button class="btn" data-buy="${id}"${accessible}${affordable ? '' : ' disabled'}>${price} 金</button></div>`;
+  }).join('');
   const render = () => {
     party = story.party.filter((id) => officers[id]);
     // 真正滚动的是营地卡片，重建卡片前保存位置。
-    const top = el.querySelector<HTMLElement>('.camp')?.scrollTop ?? 0;
+    const campScrollers = () => [...el.querySelectorAll<HTMLElement>('.camp,.camp-cols,.camp-cols > section')];
+    const scrollPositions = campScrollers().map(panel => panel.scrollTop);
+    const focused = document.activeElement;
+    const focusKey = focused instanceof HTMLElement && el.contains(focused)
+      ? ['go','pick','toggle','buy','bag','drop','up'].find(key => focused.dataset[key] !== undefined)
+      : undefined;
+    const focusValue = focusKey && focused instanceof HTMLElement ? focused.dataset[focusKey] : undefined;
     const open = [...el.querySelectorAll('.camp-report[open]')].map(panel => panel.id);
     const action = el.querySelector<HTMLButtonElement>('.camp-lineup button:focus')?.dataset.go;
     el.className = '';
     el.innerHTML = `<div class="card camp"><h1 style="font-size:24px;line-height:30px">${esc(step.title)}</h1>` +
       `<p class="sub">軍資 ${story.gold} 金${shopOnly ? '' : `　出征 ${story.deploy.length}/${max} 名`}</p>${progressHtml}` +
       `<div class="camp-cols"><section><h2>${shopOnly ? '武將' : '編成'}</h2>${lineup()}${rows()}</section>` +
-      `<section><h2>道具・${esc(officers[pick]?.name ?? '')}</h2><div class="items">${carried()}</div><h2>包袱</h2><div class="items">${bag()}</div>` +
-      `${equipment()}${info()}<h2>商店</h2>${skillBookEntry()}${shop}</section></div>` +
+      `<section><h2 id="camp-items-anchor">道具・${esc(officers[pick]?.name ?? '')}<small class="camp-held-count">${rosterOf(pick).items.length}/8</small></h2><div class="items">${carried()}</div><h2>包袱</h2><div class="items">${bag()}</div>` +
+      `${equipment()}${info()}<h2 id="camp-shop-anchor">商店</h2>${skillBookEntry()}${shop()}</section></div>` +
       `<div class="row end"><button class="btn" data-go="camp-save">存檔</button>` +
       `<button class="btn" data-go="camp-go"${story.deploy.length || returnToRoom ? '' : ' disabled'}>${returnToRoom ? '返回' : '出陣'}</button></div>`;
     el.hidden = false;
     for (const id of open) el.querySelector(`#${id}`)?.setAttribute('open', '');
-    el.querySelector<HTMLElement>('.camp')!.scrollTop = top;
-    el.querySelector<HTMLElement>(`[data-go="${action ?? 'camp-go'}"]`)?.focus({ preventScroll: true });
+    if (currentLocale() === 'vi-VN') fit();
+    campScrollers().forEach((panel,i) => { panel.scrollTop = scrollPositions[i] ?? 0; });
+    const restoredFocus = currentLocale() === 'vi-VN' && focusKey && focusValue !== undefined
+      ? el.querySelector<HTMLElement>(`[data-${focusKey}="${CSS.escape(focusValue)}"]:not(:disabled)`) : null;
+    (restoredFocus ?? el.querySelector<HTMLElement>(`[data-go="${action ?? 'camp-go'}"]`))?.focus({ preventScroll: true });
   };
   render();
   uiRefresh = render; // 修改器改军资 / 等级 / 兵种后，营地跟着重画
@@ -1419,7 +1521,7 @@ function camp(step: Extract<Shown, { t: 'camp' }>, returnToRoom = false, shopOnl
 }
 
 // ---------------------------------------------------------------- 指令菜单 ----
-interface Item { label: string; on?: () => void; reason?: string; preview?: () => void; group?: boolean }
+interface Item { label: string; on?: () => void; reason?: string; hint?: string; preview?: () => void; group?: boolean; cost?: { name: string; mp: number } }
 let menuAnchor: Unit | undefined;
 let menuBack: (() => void) | undefined;
 function forecast(text = '') {
@@ -1428,7 +1530,7 @@ function forecast(text = '') {
   el.textContent = text;
   el.scrollTop = 0;
 }
-function openMenu(items: Item[], u: Unit, back?: () => void, wide = false) {
+function openMenu(items: Item[], u: Unit, back?: () => void, wide = false, heading = '', effect = '') {
   mode = 'menu';
   pick = null;
   menuBack = back;
@@ -1438,12 +1540,25 @@ function openMenu(items: Item[], u: Unit, back?: () => void, wide = false) {
   el.className = wide ? 'list' : '';
   el.replaceChildren(...items.map((it) => {
     const btn = document.createElement('button');
-    btn.className = 'btn';
+    btn.className = 'btn menu-action';
     btn.role = 'menuitem';
     btn.textContent = it.label;
+    if (currentLocale() === 'vi-VN' && it.cost) {
+      btn.classList.add('menu-cost-row');
+      const name = document.createElement('span'), cost = document.createElement('span');
+      name.className = 'menu-action-name';
+      name.textContent = it.cost.name;
+      cost.className = 'menu-action-cost';
+      cost.textContent = it.cost.mp + ' ML';
+      cost.title = sourceText('mp');
+      btn.replaceChildren(name, cost);
+      btn.setAttribute('aria-label', it.label);
+    }
+    btn.title = currentLocale() === 'vi-VN' && it.hint ? it.hint : it.label;
     btn.disabled = !it.on;
     if (btn.disabled && it.reason) {
       btn.dataset.reason = it.reason;
+      btn.title = `${it.label}，${it.reason}`;
       btn.setAttribute('aria-label', `${it.label}，${it.reason}`);
     }
     const preview = () => {
@@ -1467,15 +1582,41 @@ function openMenu(items: Item[], u: Unit, back?: () => void, wide = false) {
     };
     return btn;
   }));
+  if (currentLocale() === 'vi-VN' && back) {
+    const header = document.createElement('div');
+    header.className = 'submenu-head';
+    const title = document.createElement('div');
+    title.className = 'submenu-context';
+    const name = document.createElement('b');
+    name.textContent = heading;
+    title.append(name);
+    if (effect) {
+      const detail = document.createElement('small');
+      detail.className = 'submenu-effect';
+      detail.textContent = effect;
+      title.append(detail);
+    }
+    const previous = document.createElement('button');
+    previous.type = 'button';
+    previous.className = 'btn vi-aux-action submenu-back';
+    previous.role = 'menuitem';
+    previous.textContent = sourceText('return');
+    previous.title = sourceText('return');
+    previous.onclick = back;
+    header.append(title, previous);
+    el.prepend(header);
+  }
   el.hidden = false;
   el.scrollTop = 0;
   menuAnchor = u;
   anchorBattleMenu();
-  (el.querySelector('button:not(:disabled)') as HTMLElement | null)?.focus();
+  (el.querySelector<HTMLElement>('.menu-action:not(:disabled)') ?? el.querySelector<HTMLElement>('button:not(:disabled)'))?.focus({ preventScroll: currentLocale() === 'vi-VN' });
 }
 function anchorBattleMenu() {
   const el = $('menu'), u = menuAnchor;
   if (el.hidden || !u || !scene) return;
+  const header = el.querySelector<HTMLElement>('.submenu-head');
+  el.style.scrollPaddingTop = header ? `${header.offsetHeight + 2}px` : '';
   const cam = scene.cameras.main;
   const w = el.offsetWidth;
   const cell = CELL / RES * mapScale; // 菜单贴着缩放后的部队，放不下就放左侧。
@@ -1483,6 +1624,7 @@ function anchorBattleMenu() {
   el.style.left = `${Math.max(8, Math.min(viewW - w - 8, left + w > viewW ? left - cell - w - 4 : left))}px`;
   el.style.top = `${Math.max(0, Math.min(viewH - el.offsetHeight, (u.y * CELL - cam.scrollY) / RES * mapScale))}px`;
 }
+new ResizeObserver(anchorBattleMenu).observe($('menu'));
 const closeMenu = () => { menuAnchor = menuBack = undefined; $('menu').hidden = true; forecast(); };
 $('menu').addEventListener('keydown', (e) => {
   if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
@@ -1561,7 +1703,7 @@ function openCommand() {
   const foes = attackTargets(b, u);
   const range = rangeCells(b, u.x, u.y, TB.range[u.cls]);
   scene.mark(cellsOf(foes), 'attack', { cells: range, kind: 'attack' });
-  const openCasts = () => openMenu(casts, u, openCommand, true);
+  const openCasts = () => openMenu(casts, u, openCommand, true, sourceText('strategy'));
   const casts = knownStrategies(u).map((id) => {
     const ts = castTargets(b, u, id);
     const spec = strategySpec(id)!;
@@ -1575,21 +1717,21 @@ function openCommand() {
       forecast(!ts.length ? castReason(b, u, id) : group ? strategyForecast(b, u, id).text
         : `${spec.name} · 策略值 −${spec.mp}\n可选 ${ts.length} 队 · ${spec.area === 'cross' ? '十字' : '单体'}`);
     };
-    return { label: `${spec.name}　${spec.mp}`, on: ts.length ? run : undefined, reason: castReason(b, u, id), preview, group };
+    return { label: `${spec.name}　${spec.mp}`, cost: {name: spec.name, mp: spec.mp}, on: ts.length ? run : undefined, reason: castReason(b, u, id), preview, group };
   });
   const openBag = () => {
     scene.unmark();
-    openMenu(bag, u, openCommand, true);
+    openMenu(bag, u, openCommand, true, sourceText('item'));
   };
   const bag = u.items.map((id) => {
     const st = strategySpec(specOf(id)?.strategyId ?? -1);
     return { label: st ? `${itemName(id)}・${st.name}` : itemName(id), on: () => openItemMenu(u, id, openBag) };
   });
   openMenu([
-    { label: '攻击', on: foes.length ? () => aimAttack(u, foes) : undefined, reason: range.length ? '无目标' : '无射程' },
-    { label: '策略', on: casts.length ? openCasts : undefined, reason: '未习得' },
-    { label: '道具', on: bag.length ? openBag : undefined, reason: '未携带' },
-    { label: '待命', on: () => act(doWait(b, u.slot)) },
+    { label: sourceText('attack'), on: foes.length ? () => aimAttack(u, foes) : undefined, reason: range.length ? '无目标' : '无射程' },
+    { label: sourceText('strategy'), on: casts.length ? openCasts : undefined, reason: '未习得' },
+    { label: sourceText('item'), on: bag.length ? openBag : undefined, reason: '未携带' },
+    { label: sourceText('wait'), hint: sourceText('waitActionHint'), on: () => act(doWait(b, u.slot)) },
   ], u);
   if (foes.length) forecast(`可攻击 ${foes.length} 队\n${foes.map(t => t.name).join('、')}`);
   renderTurn();
@@ -1611,15 +1753,15 @@ function openItemMenu(u: Unit, id: number, back: () => void) {
     : () => aim(ts, kind, (t) => doItem(b, u.slot, id, t.slot), reopen, preview);
   const mates = giveTargets(b, u, id);
   openMenu([
-    { label: '使用', on: use, group, reason: !it?.battle ? '不可用' : '无目标', preview: () => {
+    { label: '使用', on: use, group, reason: !it?.battle ? (currentLocale() === 'vi-VN' && isEquipment(id) ? '装备自动生效' : '不可用') : '无目标', preview: () => {
       scene.mark(cellsOf(ts), kind);
       forecast(group && use ? preview().text : itemName(id));
     } },
-    { label: '给予', reason: '无对象', preview: () => { scene.mark(cellsOf(mates), 'aid'); forecast('选择给予对象'); },
+    { label: '给予', reason: currentLocale() === 'vi-VN' ? '身边无可接收部队' : '无对象', preview: () => { scene.mark(cellsOf(mates), 'aid'); forecast('选择给予对象'); },
       on: mates.length ? () => aim(mates, 'aid', t => doGive(b, u.slot, id, t.slot), reopen,
         t => ({ units: [t], text: `把${itemName(id)}交给${t.name}` })) : undefined },
     { label: '丢弃', on: () => act(doDrop(b, u.slot, id)), preview: () => { scene.unmark(); forecast(`丢弃${itemName(id)}`); } },
-  ], u, back);
+  ], u, back, currentLocale() === 'vi-VN', itemName(id), itemEffect(id));
 }
 function aimAttack(u: Unit, foes: Unit[], quick?: Unit) {
   aim(foes, 'attack', t => doAttack(b, u.slot, t.slot), quick ? () => select(u) : openCommand,
@@ -1707,7 +1849,7 @@ async function endTurn(confirmed = false) {
 }
 
 function cancel() {
-  if (reportDialog.open) return;
+  if (reportDialog.open || unitDetailDialog.open || unitSkillDialog.open) return;
   if (answer) return void (onEsc >= 0 && answer(onEsc));
   if (mode !== 'over') playSfx('cancel', 0.6);
   if (mode === 'target' && pick) return pick.back();
@@ -1726,7 +1868,7 @@ function cancel() {
 }
 
 async function onCell(x: number, y: number, touch = false) {
-  if (reportDialog.open || answer || mode === 'busy' || mode === 'over' || mode === 'menu') return;
+  if (reportDialog.open || unitDetailDialog.open || unitSkillDialog.open || answer || mode === 'busy' || mode === 'over' || mode === 'menu') return;
   const t = unitAt(b, x, y);
   if (mode === 'target' && pick) {
     if (!t || !pick.targets.includes(t)) {
@@ -1922,7 +2064,7 @@ const hasSaves = () => !!readAutoSave() || readSaveList().slots.some(Boolean);
 const hasLoadableSaves = () => autoBackups.entries.length > 0 || hasSaves();
 const saveSummary = (e: SaveEntry) => {
   const where = e.battle ? `${esc(lvOf(e.battle.level)?.name ?? e.battle.level)} · 第${esc(e.battle.round)}回合` : '出兵準備 / 劇情';
-  const when = new Date(e.at).toLocaleString('zh-CN', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' });
+  const when = new Date(e.at).toLocaleString(currentLocale(), { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' });
   return `${where}<br><span>${esc(e.story.gold)} 金 · ${e.story.party.length} 名武將　${esc(when)}</span>`;
 };
 
@@ -2030,8 +2172,10 @@ function showSaveNotice(text: string) {
   clearTimeout(saveNoticeTimer);
   const el = $('save-notice');
   el.textContent = text;
+  el.classList.toggle('battle-notice', $('screen').hidden && saveListEl()?.hidden !== false);
   el.hidden = false;
-  saveNoticeTimer = window.setTimeout(() => { el.hidden = true; }, 1800);
+  const duration = currentLocale() === 'vi-VN' ? Math.min(6500, Math.max(2000, convert(text).length * 45)) : 1800;
+  saveNoticeTimer = window.setTimeout(() => { el.hidden = true; }, duration);
 }
 
 async function quickSave() {
@@ -2112,11 +2256,11 @@ function renderSaveList() {
       `<span class="slot-info" id="backup-info-${i}">${saveSummary(entry)}</span>` +
       `<button class="btn" data-act="read-backup" data-backup="${i}" aria-label="讀取自動檔備份${SLOT_NAMES[i]}" aria-describedby="backup-info-${i}">讀取</button></div>`).join('') +
     '</details>' : '';
-  const hint = saveMode === 'save' ? '選一個檔位寫入（已有存檔會被覆蓋）' : hasExport ? '選一個檔位讀取'
+  const hint = saveMode === 'save' ? (canSave ? '選一個檔位寫入（已有存檔會被覆蓋）' : '当前状态暂不可存档。') : hasExport ? '選一個檔位讀取'
     : hasLoadableSaves() ? '可從本機備份恢復進度' : '暫無存檔，可匯入存檔檔案';
   el.innerHTML = `<div class="card saves"><h1>${saveMode === 'save' ? '存檔' : '讀取存檔'}</h1>` +
     `<p class="sub">${hint}　${SAVE_SLOTS} 个手动档 + 1 个自动档</p>` +
-    `<div class="save-slots">${autoRow}${backupRows}${list.slots.map((e, i) => {
+    `<div class="save-body"><div class="save-slots">${autoRow}${backupRows}${list.slots.map((e, i) => {
       const del = pendingDelete === i;
       return `<div class="save-slot${e ? '' : ' empty'}"><span class="slot-no">檔 ${SLOT_NAMES[i]}</span>` +
         `<span class="slot-info">${e ? saveSummary(e) : '— 空 —'}</span>` +
@@ -2126,7 +2270,7 @@ function renderSaveList() {
         (e ? `<button class="btn del${del ? ' sure' : ''}" data-slot="${i}" data-act="delete">${del ? '確認刪除' : '刪除'}</button>` : '') +
         '</div>';
     }).join('')}</div>` +
-    '<p class="archive-note">本地与备份文件均以 AES-GCM 加密，无需密码；密钥随游戏程序公开，主要避免直接阅读 JSON，不能防止主动解密或篡改。旧版 JSON 备份仍可导入；不同剧本的存档不能互换。</p>' +
+    '<p class="archive-note">本地与备份文件均以 AES-GCM 加密，无需密码；密钥随游戏程序公开，主要避免直接阅读 JSON，不能防止主动解密或篡改。旧版 JSON 备份仍可导入；不同剧本的存档不能互换。</p></div>' +
     '<input class="archive-file" type="file" accept=".yjzsave,.json,application/json" aria-label="选择存档文件">' +
     '<div class="row end archive-actions"><button class="btn" data-act="export"' + (hasExport ? '' : ' disabled') + '>导出存档</button>' +
     '<button class="btn" data-act="import">导入存档</button><button class="btn" data-act="close">返回</button></div></div>';
@@ -2269,7 +2413,16 @@ function webDavError(error: unknown): string {
     : message;
 }
 
+const gameLocaleControl = $('game-locale') as HTMLSelectElement;
+gameLocaleControl.addEventListener('change', () => {
+  const value = gameLocaleControl.value;
+  if (value !== 'hans' && value !== 'hant' && value !== 'vi') return;
+  setScript(value); refreshScript(); syncScriptButton(); fit();
+  playSfx('confirm', 0.75);
+});
+
 function openMore() {
+  gameLocaleControl.value = currentScript();
   battleUnitSizeControl.value = String(preferredBattleUnitSize);
   battleAttackRateControl.value = String(preferredBattleAttackRate);
   battleHpPlacementControl.value = preferredBattleHpPlacement;
@@ -2421,10 +2574,10 @@ let uiRefresh: (() => void) | null = null;
 
 /** 左上角热区里的三下点击。挂在 document 捕获阶段，不挡战场本身的点击。 */
 document.addEventListener('pointerdown', (e) => {
-  if (gateOpen || trainerOpen || modePicker.open || skillBooksDialog.open || unitSkillDialog.open || reportDialog.open) return;
+  if (gateOpen || trainerOpen || moreDialog.open || isSupportOpen() || modePicker.open || skillBooksDialog.open || unitSkillDialog.open || unitDetailDialog.open || reportDialog.open) return;
   const r = $('stage').getBoundingClientRect();
   if (!r.width) return;
-  const s = r.width / 640;
+  const s = parseFloat(getComputedStyle($('stage')).getPropertyValue('--stage-scale')) || r.width / 640;
   const x = (e.clientX - r.left) / s;
   const y = (e.clientY - r.top) / s;
   if (x < 0 || y < 0 || x > TRAINER_ZONE || y > TRAINER_ZONE) return;
@@ -2760,7 +2913,8 @@ function screen(html: string, veil = false, cls = '') {
   el.style.backgroundImage = '';
   el.innerHTML = `<div class="card${cls ? ` ${cls}` : ''}">${html}</div>`;
   el.hidden = false;
-  (el.querySelector('button') as HTMLElement | null)?.focus();
+  if (currentLocale() === 'vi-VN') fit();
+  (el.querySelector('button') as HTMLElement | null)?.focus({ preventScroll: currentLocale() === 'vi-VN' });
 }
 $('screen').addEventListener('click', async (e) => {
   const btn = (e.target as HTMLElement).closest('button');
@@ -2798,17 +2952,20 @@ function showTitle(note = '') {
   mode = 'over';
   bgmKey = '';
   playBgm(TITLE_BGM, true);
+  const canLoad = hasLoadableSaves();
   screen(
-    '<div class="seal">非官方<br>復刻</div><h1>三國志英傑傳</h1>' +
+    '<div class="seal"><span>非官方</span><br><span>復刻</span></div><h1>' + sourceText('title') + '</h1>' +
     `<p class="sub">${selectedStory ? `獨立劇情：${esc(CAMPAIGN.title)}` : 'PC DOS 繁體中文版 全流程復刻'}</p>` +
     '<p class="credit">正常模式採用原版 DOS 戰場；特殊模式改用格子交戰。詳見 docs/assets.md。</p>' +
-    '<div class="row title-primary"><button class="btn" data-go="start">開始新遊戲</button>' +
-    `<button class="btn" data-go="load"${hasLoadableSaves() ? '' : ' disabled'}>讀取存檔</button>` +
+    `<div class="row title-primary"><button class="btn${canLoad ? '' : ' title-main-action'}" data-go="start">開始新遊戲</button>` +
+    `<button class="btn${canLoad ? ' title-main-action' : ''}" data-go="load"${canLoad ? '' : ' disabled'}>讀取存檔</button>` +
     '<button class="btn" data-go="import">导入存档</button></div>' +
     '<div class="row title-extras"><button class="btn" data-go="mode" data-open-mode aria-haspopup="dialog" aria-controls="mode-picker">模式</button>' +
     `<button class="btn" data-go="script" data-script-label>${scriptLabel()}</button>` +
     '<button class="btn" data-go="support">支持</button><button class="btn" data-go="more">更多</button></div>' +
     (note ? `<p class="sub title-note">${esc(note)}</p>` : ''), false, 'title-card');
+  syncTitleMode();
+  if (currentLocale() === 'vi-VN') $('screen').querySelector<HTMLElement>('.title-main-action')?.focus({ preventScroll: true });
 }
 function closeGuide() {
   guideOpen = false;
@@ -2870,6 +3027,21 @@ function showBrief(levelId: string) {
   const foes = lv.units.filter((u) => u.slot >= 15 && !u.off);
   const boss = foes.find((u) => u.commander);
   const intel = `敵軍 ${foes.length} 隊${boss ? `・主將 ${boss.name}` : ''}　回合上限 ${lv.turnLimit}`;
+  if (currentLocale() === 'vi-VN') {
+    return screen(
+      `<header class="brief-head"><p class="section-kicker">戰前說明</p><h1>${esc(lv.name)}</h1></header>` +
+      '<div class="brief-body"><div class="brief-objectives">' +
+      `<section class="brief-goal"><h2>胜利条件</h2><p>${esc(lv.goal || '擊破敵軍主將')}</p></section>` +
+      `<section class="brief-risk"><h2>失敗條件</h2><p>${esc(lose)}</p></section></div>` +
+      '<div class="brief-intel">' +
+      `<div><span>回合上限</span><b>${lv.turnLimit}</b></div><div><span>敵軍部隊</span><b>${foes.length}</b></div>` +
+      `<div><span>主將</span><b>${esc(boss?.name ?? '—')}</b></div></div>` +
+      `<section class="brief-party"><h2>出征部隊 <small>${deploy.length}</small></h2><div class="brief-roster">${deploy.map(id=>`<span>${esc(officers[id]?.name ?? id)}</span>`).join('') || '—'}</div></section>` +
+      '<details class="brief-help"><summary>操作說明</summary><p>' +
+      (touchLayout.matches ? '點選部隊與目標；點取消撤回未確認的指令，拖動戰場移動鏡頭。' : '左键选择部队、移动、下令；右键或 Esc 取消；方向键卷动地图；回车结束回合。') +
+      '</p></details></div>' +
+      '<div class="row end brief-actions"><button class="btn" data-go="guide">本关攻略</button><button class="btn primary-action" data-go="deploy">部隊配置</button></div>', false, 'brief');
+  }
   screen(
     `<h1 style="font-size:24px;line-height:28px">${esc(lv.name)}</h1>` +
     `<ul><li>勝利：${esc(lv.goal || '擊破敵軍主將')}</li><li>失敗：${esc(lose)}</li><li>出征：${esc(who)}</li>` +
@@ -2888,7 +3060,9 @@ function showDeploy(levelId: string) {
   const placed: Record<string, [number, number]> = {};
   const el = $('screen');
   const at = (x: number, y: number) => Object.keys(placed).find((k) => placed[k][0] === x && placed[k][1] === y);
-  const next = () => order.find((k) => !placed[k]);
+  const vi = currentLocale() === 'vi-VN';
+  let pendingOfficer: string | undefined;
+  const next = () => pendingOfficer && !placed[pendingOfficer] ? pendingOfficer : order.find((k) => !placed[k]);
   const UNIT = CELL / RES; // 一格 32px
   const xs = slots.length ? slots.map(([x]) => x) : [Math.floor(lv.w / 2)];
   const ys = slots.length ? slots.map(([, y]) => y) : [Math.floor(lv.h / 2)];
@@ -2905,42 +3079,88 @@ function showDeploy(levelId: string) {
   const px = (x: number) => Number((x * size + bgx).toFixed(2));
   const py = (y: number) => Number((y * size + bgy).toFixed(2));
   const render = () => {
+    const oldCard = el.querySelector<HTMLElement>('.deploy');
+    const oldBody = oldCard?.querySelector<HTMLElement>('.deploy-body');
+    const top = oldCard?.scrollTop ?? 0, bodyTop = oldBody?.scrollTop ?? 0;
+    const oldFocus = document.activeElement instanceof HTMLElement && oldCard?.contains(document.activeElement) ? document.activeElement : undefined;
+    const oldCell = oldFocus?.dataset.cell, oldPick = oldFocus?.dataset.deployPick;
     el.className = '';
     const marks = slots.map(([x, y]) => {
       const who = at(x, y);
-      return `<button class="cell${who ? ' on' : ''}" data-cell="${x},${y}" style="left:${px(x)}px;top:${py(y)}px;width:${size}px;height:${size}px">` +
-        `${who ? `<b>${esc(officers[who]?.name ?? who)}</b>` : ''}</button>`;
+      const label = who ? officers[who]?.name ?? who : '空闲出征位';
+      const attrs = vi ? ` data-officer="${esc(who ?? '')}" title="${esc(label)}" aria-label="${esc(label)}"` : '';
+      return `<button class="cell${who ? ' on' : ''}" data-cell="${x},${y}"${attrs} style="left:${px(x)}px;top:${py(y)}px;width:${size}px;height:${size}px">` +
+        `${who ? `<b title="${esc(officers[who]?.name ?? who)}">${vi ? order.indexOf(who) + 1 : esc(officers[who]?.name ?? who)}</b>` : ''}</button>`;
     }).join('');
     const left = next();
-    el.innerHTML = `<div class="card deploy"><h1 style="font-size:18px;line-height:22px">${esc(lv.name)}・部隊配置</h1>` +
-      `<p class="sub">${left ? `點藍色格擺放「${esc(officers[left]?.name ?? left)}」，點已擺好的部隊收回。` : '全軍配置完畢。'}　${Object.keys(placed).length}/${order.length}</p>` +
-      `<div class="deploy-body"><div class="grid" style="background-image:url(/assets/${lv.map});background-size:${lv.w * size}px ${lv.h * size}px;background-position:${bgx}px ${bgy}px">${marks}</div>` +
-      `<div class="queue">${order.map((id) => `<div class="row${placed[id] ? ' on' : ''}"><span>${esc(officers[id]?.name ?? id)}</span>` +
-        `<i>${placed[id] ? `${placed[id][0]},${placed[id][1]}` : '未配置'}</i></div>`).join('')}</div></div>` +
-      `<div class="row end"><button class="btn" data-go="auto">自動配置</button>` +
-      `<button class="btn" data-go="battle"${Object.keys(placed).length === order.length ? '' : ' disabled'}>開始</button></div>`;
+    const count = Object.keys(placed).length;
+    const grid = `<div class="grid" style="background-image:url(/assets/${lv.map});background-size:${lv.w * size}px ${lv.h * size}px;background-position:${bgx}px ${bgy}px">${marks}</div>`;
+    if (vi) {
+      el.innerHTML = `<div class="card deploy"><header class="deploy-head"><div><p class="section-kicker">部隊配置</p><h1>${esc(lv.name)}</h1></div><b class="deploy-count" aria-live="polite">${count}/${order.length}</b></header>` +
+        `<p class="deploy-instruction">${left ? '選擇部隊，再點藍色出征位；點已放置的部隊可收回。' : '全軍配置完畢。'}</p>` +
+        `<div class="deploy-body">${grid}<div class="queue" aria-label="出征部隊">${order.map((id,i) => {
+          const on = !!placed[id], active = id === left;
+          return `<button type="button" class="btn deploy-officer row${on ? ' on' : ''}" data-deploy-pick="${esc(id)}" aria-pressed="${active}"${on ? ' disabled' : ''}>` +
+            `<span class="deploy-index">${i+1}</span><span class="face" aria-hidden="true" style="${faceStyle(officers[id]?.face)}"></span>` +
+            `<span class="deploy-identity"><b>${esc(officers[id]?.name ?? id)}</b><small>${on ? '已配置' : active ? '当前选择' : '未配置'}</small></span></button>`;
+        }).join('')}</div></div>` +
+        `<div class="row end"><button class="btn" data-go="auto">自動配置</button><button class="btn primary-action" data-go="battle"${count === order.length ? '' : ' disabled'}>開始戰鬥</button></div></div>`;
+    } else {
+      el.innerHTML = `<div class="card deploy"><h1 style="font-size:18px;line-height:22px">${esc(lv.name)}・部隊配置</h1>` +
+        `<p class="sub">${left ? `點藍色格擺放「${esc(officers[left]?.name ?? left)}」，點已擺好的部隊收回。` : '全軍配置完畢。'}　${Object.keys(placed).length}/${order.length}</p>` +
+        `<div class="deploy-body"><div class="grid" style="background-image:url(/assets/${lv.map});background-size:${lv.w * size}px ${lv.h * size}px;background-position:${bgx}px ${bgy}px">${marks}</div>` +
+        `<div class="queue">${order.map((id) => `<div class="row${placed[id] ? ' on' : ''}"><span>${currentLocale() === 'vi-VN' ? (order.indexOf(id) + 1) + '. ' : ''}${esc(officers[id]?.name ?? id)}</span>` +
+          `<i>${placed[id] ? `${placed[id][0]},${placed[id][1]}` : '未配置'}</i></div>`).join('')}</div></div>` +
+        `<div class="row end"><button class="btn" data-go="auto">自動配置</button>` +
+        `<button class="btn" data-go="battle"${Object.keys(placed).length === order.length ? '' : ' disabled'}>開始</button></div>`;
+    }
     el.hidden = false;
-    (el.querySelector('[data-go="battle"]') as HTMLElement | null)?.focus();
+    if (currentLocale() === 'vi-VN') {
+      fit();
+      const card = el.querySelector<HTMLElement>('.deploy');
+      if (card) card.scrollTop = top;
+      const body = card?.querySelector<HTMLElement>('.deploy-body');
+      if (body) body.scrollTop = bodyTop;
+      const target = oldCell ? el.querySelector<HTMLElement>(`[data-cell="${CSS.escape(oldCell)}"]`)
+        : oldPick && !placed[oldPick] ? el.querySelector<HTMLElement>(`[data-deploy-pick="${CSS.escape(oldPick)}"]`)
+        : left ? el.querySelector<HTMLElement>(`[data-deploy-pick="${CSS.escape(left)}"]`) : el.querySelector<HTMLElement>('[data-go="battle"]');
+      target?.focus({ preventScroll: true });
+    } else (el.querySelector('[data-go="battle"]') as HTMLElement | null)?.focus();
   };
   render();
   el.onclick = (e) => {
     const t = e.target as HTMLElement;
     const cell = t.closest<HTMLElement>('[data-cell]')?.dataset.cell;
     const go = t.closest<HTMLElement>('[data-go]')?.dataset.go;
+    const chosen = t.closest<HTMLElement>('[data-deploy-pick]')?.dataset.deployPick;
+    if (vi && chosen && order.includes(chosen) && !placed[chosen]) {
+      pendingOfficer = chosen;
+      for (const button of el.querySelectorAll<HTMLButtonElement>('[data-deploy-pick]')) {
+        const id = button.dataset.deployPick!;
+        const active = id === next();
+        button.setAttribute('aria-pressed', String(active));
+        const status = button.querySelector('small');
+        if (status) status.textContent = placed[id] ? '已配置' : active ? '当前选择' : '未配置';
+      }
+      return;
+    }
+    if (!cell && !go) return;
     if (cell) {
       const [x, y] = cell.split(',').map(Number);
       const who = at(x, y);
-      if (who) delete placed[who];
+      if (who) { delete placed[who]; if (vi) pendingOfficer = who; }
       else {
         const k = next();
-        if (k) placed[k] = [x, y];
+        if (k) { placed[k] = [x, y]; pendingOfficer = undefined; }
       }
     }
     if (go === 'auto') {
+      pendingOfficer = undefined;
       for (const k of Object.keys(placed)) delete placed[k];
       order.forEach((k, i) => { const s = slots[i]; if (s) placed[k] = s; });
     }
     if (go === 'battle') {
+      if (Object.keys(placed).length !== order.length) return;
       el.onclick = null;
       el.hidden = true;
       return begin(null, placed);
@@ -2983,22 +3203,23 @@ function showResult() {
     ? `歷時 ${t.rounds} 回合<em>軍資 ${story.gold} → ${story.gold + t.gold}</em>`
     : `歷時 ${t.rounds} 回合<em>上限 ${lv.turnLimit} 回合</em>`;
   screen(
-    `<h1 class="${t.won ? '' : 'lost'}">${t.won ? '勝利' : '敗北'}</h1><p class="sub">${esc(b.reason)}</p>` +
-    money + battleLoot +
-    `<table class="squad"><tr><th>武將</th><th>兵種</th><th>等級</th><th>經驗</th><th>兵力</th></tr>${rows}</table>` +
-    `<p class="rounds">${tail}</p>` +
-    `<div class="row"><button class="btn" data-go="next">${t.won || step?.lose !== undefined ? '續' : '重新開始'}</button>` +
+    `<header class="result-head"><p class="result-battle-name">${esc(lv.name)}</p><h1 class="${t.won ? '' : 'lost'}">${t.won ? '勝利' : '敗北'}</h1><p class="sub">${esc(b.reason)}</p></header>` +
+    '<div class="result-body">' + money + battleLoot +
+    `<table class="squad"><thead><tr><th scope="col">武將</th><th scope="col">兵種</th><th scope="col">等級</th><th scope="col">經驗</th><th scope="col">兵力</th></tr></thead><tbody>${rows}</tbody></table>` +
+    `<p class="rounds">${tail}</p></div>` +
+    `<div class="row result-actions"><button class="btn primary-action" data-go="next">${t.won || step?.lose !== undefined ? '續' : '重新開始'}</button>` +
     '<button class="btn" data-go="report">战报</button>' +
     (t.won ? '' : '<button class="btn" data-go="title">回標題</button>') + '</div>', true, 'result');
 }
-function showEnding(text: string) {
+function showEnding(text: DisplayText) {
   mode = 'over';
   hideStoryFrame();
   playBgm('ending');
   screen(
-    `<h1>${esc(TITLE)} 完</h1><p class="sub">${esc(text || '全劇終。')}</p>` +
+    `<h1>${esc(TITLE)} 完</h1><p class="sub">${esc(displaySource(text) || '全劇終。')}</p>` +
     `<p>歷時 ${story.gold} 金軍資，${story.party.length} 名武將。</p>` +
     '<div class="row"><button class="btn" data-go="title">回到標題</button></div>');
+  if (displaySource(text)) bindDisplayText($('screen').querySelector('.sub')!, text);
 }
 
 /** 开始一场战斗：d 为读档数据；null 表示新开流程当前停着的那一关，带上此前的成长与布阵。 */
@@ -3013,6 +3234,9 @@ function begin(d: Battle | null, slots?: Record<string, [number, number]>, saved
   frame.className = '';
   $('stage').classList.remove('story');
   $('log').replaceChildren();
+  queueLogPreview();
+  if (unitSkillDialog.open) unitSkillDialog.close();
+  if (unitDetailDialog.open) unitDetailDialog.close();
   let evs: Ev[] = [];
   const step = currentStep(CAMPAIGN, story) as Extract<Shown, { t: 'battle' }> | null;
   if (d) {
@@ -3057,8 +3281,16 @@ let scriptBtn: HTMLButtonElement | null = null;
 const syncSfxButton = () => { if (sfxBtn) sfxBtn.textContent = sfxEnabled() ? '音效 開' : '音效 關'; };
 const syncCameraButton = () => { if (cameraBtn) cameraBtn.textContent = cameraFollow ? '镜头跟随 开' : '镜头跟随 关'; };
 const syncSpeedButton = () => { if (speedBtn) speedBtn.textContent = `移动速度 ${ANIM_SPEEDS[animSpeedIndex].label}`; };
+function syncTitleMode() {
+  const button = $('screen').querySelector<HTMLButtonElement>('.title-card [data-open-mode]');
+  if (!button) return;
+  const label = currentLocale() === 'vi-VN' ? sourceText(combatMode === 'special' ? 'specialMode' : 'normalMode') : sourceText('mode');
+  if (button.textContent !== convert(label)) button.textContent = label;
+}
+document.addEventListener('yjz:locale-changed', syncTitleMode);
 const syncCombatModeButton = () => {
   $('stage').dataset.combatMode = combatMode;
+  syncTitleMode();
   $('skill-guide-toggle')?.toggleAttribute('hidden', combatMode !== 'special');
   for (const el of modePicker.querySelectorAll<HTMLButtonElement>('[data-mode-choice]')) {
     el.setAttribute('aria-pressed', String(el.dataset.modeChoice === combatMode));
@@ -3083,6 +3315,7 @@ const setCombatMode = (next: CombatMode) => {
     inspected = null;
     if (skillBooksDialog.open) skillBooksDialog.close();
     if (unitSkillDialog.open) unitSkillDialog.close();
+    if (unitDetailDialog.open) unitDetailDialog.close();
   }
   if (typeof b !== 'undefined') {
     b.combatMode = combatMode;
@@ -3101,7 +3334,7 @@ const syncScriptButton = () => {
   if (scriptBtn) scriptBtn.textContent = scriptLabel();
   document.querySelectorAll<HTMLElement>('[data-script-label]').forEach((el) => (el.textContent = scriptLabel()));
 };
-const toggleScriptMode = () => { toggleScript(); syncScriptButton(); playSfx('confirm', 0.75); };
+const toggleScriptMode = () => { toggleScript(); syncScriptButton(); fit(); playSfx('confirm', 0.75); };
 const cycleAnimSpeed = () => {
   animSpeedIndex = (animSpeedIndex + 1) % ANIM_SPEEDS.length;
   localStorage.setItem(ANIM_SPEED_KEY, String(ANIM_SPEEDS[animSpeedIndex].v));
@@ -3151,7 +3384,11 @@ $('sys').replaceChildren(...sysButtons.map(([label, cls, on]) => {
   const btn = document.createElement('button');
   btn.className = `btn ${cls}`;
   btn.textContent = label;
-  btn.onclick = on;
+  btn.onclick = () => {
+    if (btn.disabled) return;
+    closeTouchSystem();
+    on();
+  };
   if (label.startsWith('音效')) (btn.dataset.sfx = '1'), (sfxBtn = btn);
   if (label.startsWith('镜头跟随')) (btn.dataset.camera = '1'), (cameraBtn = btn);
   if (label.startsWith('移动速度')) (btn.dataset.speed = '1'), (speedBtn = btn);
@@ -3166,7 +3403,7 @@ $('sys').replaceChildren(...sysButtons.map(([label, cls, on]) => {
     btn.setAttribute('aria-haspopup', 'dialog');
     btn.setAttribute('aria-controls', 'skill-books');
   }
-  if (label.startsWith('文字')) (btn.dataset.script = '1'), (scriptBtn = btn);
+  if (cls === 'script-toggle') (btn.dataset.script = '1'), (scriptBtn = btn);
   return btn;
 }));
 
@@ -3174,7 +3411,7 @@ $('sys').replaceChildren(...sysButtons.map(([label, cls, on]) => {
 initScript();
 
 document.addEventListener('keydown', (e) => {
-  if (isSupportOpen() || moreDialog.open || modePicker.open || skillBooksDialog.open || unitSkillDialog.open || reportDialog.open) return;
+  if (isSupportOpen() || moreDialog.open || modePicker.open || skillBooksDialog.open || unitSkillDialog.open || unitDetailDialog.open || reportDialog.open) return;
   if (e.key === 'Escape' && guideOpen) return closeGuide();
   if (e.key === 'Escape' && saveListEl()?.hidden === false) return closeSaveList();
   if (e.key === 'Escape' && trainerOpen) return closeTrainer();
@@ -3188,7 +3425,10 @@ document.addEventListener('keydown', (e) => {
     return quickSave();
   }
   if (e.key === 'Escape') cancel();
-  else if ((e.key === 'Enter' || e.key === ' ') && answer && !$('talk').querySelector('.ask')) answer(0); // 键盘翻对话
+  else if ((e.key === 'Enter' || e.key === ' ') && answer && !$('talk').querySelector('.ask')) {
+    if (currentLocale() === 'vi-VN') { e.preventDefault(); advanceTalk(); }
+    else answer(0);
+  }
   else if (e.key === 'Enter' && !answer && mode === 'idle' && !(document.activeElement instanceof HTMLButtonElement)) void endTurn();
 });
 
@@ -3208,6 +3448,25 @@ let mapScale = 1;
 
 /** 仍用原版内部坐标；安全区、浏览器工具栏和触屏操作条只影响外层可用空间。 */
 const touchLayout = matchMedia('(pointer: coarse)');
+// Mobile Chromium may enlarge the visual viewport to contain the previous
+// transformed stage after a narrower resize. Never feed that overflow back
+// into stage sizing. A smaller visual viewport (keyboard or pinch zoom) is
+// still respected, as are its offsets inside the actual layout viewport.
+function gameViewport() {
+  const v = visualViewport;
+  let width = v?.width ?? innerWidth, height = v?.height ?? innerHeight;
+  let x = v?.offsetLeft ?? 0, y = v?.offsetTop ?? 0;
+  if (touchLayout.matches && currentLocale() === 'vi-VN') {
+    const root = document.documentElement;
+    const layoutWidth = root.clientWidth || innerWidth;
+    const layoutHeight = root.clientHeight || innerHeight;
+    x = Math.max(0, Math.min(x, layoutWidth - 1));
+    y = Math.max(0, Math.min(y, layoutHeight - 1));
+    width = Math.max(1, Math.min(width, layoutWidth - x));
+    height = Math.max(1, Math.min(height, layoutHeight - y));
+  }
+  return { width, height, x, y };
+}
 document.addEventListener('contextmenu', (e) => {
   if (touchLayout.matches && e.target instanceof Element && !e.target.closest('input, textarea, [contenteditable]')) e.preventDefault();
 });
@@ -3216,13 +3475,15 @@ const rotateMessage = $('rotate-message');
 const defaultRotateMessage = '横屏游玩更清楚 · 单指拖动战场移动镜头';
 let rotateHintTimer = 0;
 function syncRotateButton() {
-  const portrait = (visualViewport?.height ?? innerHeight) > (visualViewport?.width ?? innerWidth);
+  const { width, height } = gameViewport();
+  const portrait = height > width;
   const label = portrait ? '转横屏' : '转竖屏';
   rotateButton.textContent = label;
   rotateButton.setAttribute('aria-label', `切换至${portrait ? '横屏' : '竖屏'}`);
 }
 rotateButton.onclick = async () => {
-  const target = (visualViewport?.height ?? innerHeight) > (visualViewport?.width ?? innerWidth) ? 'landscape' : 'portrait';
+  const { width, height } = gameViewport();
+  const target = height > width ? 'landscape' : 'portrait';
   try {
     if (window.AndroidOrientation) window.AndroidOrientation.setOrientation(target);
     else {
@@ -3274,12 +3535,22 @@ function openReport() {
   reportRound.replaceChildren(new Option('全部回合', '0'), ...rounds.map(n => new Option(`第 ${n} 回合`, String(n))));
   keyOnly.checked = false;
   syncEnemySpeed();
+  const recent = $('report-recent') as HTMLDetailsElement;
+  recent.open = false;
+  $('report-recent-lines').replaceChildren(...[...$('log').querySelectorAll('p')].map(row => {
+    const p = document.createElement('p');
+    p.className = row.className;
+    p.textContent = logSource.get(row) ?? row.textContent;
+    return p;
+  }));
   reportDialog.showModal();
   renderReport();
 }
 reportRound.onchange = keyOnly.onchange = renderReport;
 $('report-open').onclick = $('touch-log').onclick = openReport;
 $('touch-system').onclick = () => {
+  if (document.body.classList.contains('system-open')) return closeTouchSystem();
+  if (answer || !$('talk').hidden || mode === 'busy' || !$('screen').hidden || saveListEl()?.hidden === false || trainerOpen || guideOpen || gateOpen) return;
   const open = document.body.classList.toggle('system-open');
   $('touch-system').setAttribute('aria-expanded', String(open));
 };
@@ -3290,10 +3561,8 @@ $('touch-cancel').onclick = () => {
   if (guideOpen) return closeGuide();
   cancel();
 };
-$('sys').addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('button:not(:disabled)')) closeTouchSystem(); });
 function fit() {
-  const v = visualViewport;
-  const [width, height, x, y] = [v?.width ?? innerWidth, v?.height ?? innerHeight, v?.offsetLeft ?? 0, v?.offsetTop ?? 0];
+  const { width, height, x, y } = gameViewport();
   const safe = getComputedStyle($('safe-area'));
   const [left, right, top, bottom] = [safe.paddingLeft, safe.paddingRight, safe.paddingTop, safe.paddingBottom].map(parseFloat);
   const touch = touchLayout.matches;
@@ -3310,23 +3579,46 @@ function fit() {
   const sys = $('sys');
   nextUnitButton.inert = !inBattle || overlaysOpen;
   $('report-open').inert = !inBattle || overlaysOpen;
-  sys.inert = !inBattle; // prevent keyboard/screen reader from reaching commands behind the title or story
+  sys.inert = !inBattle || (touch && !$('talk').hidden); // keep the touch system out of a pending dialogue
   if (touch && sys.parentElement !== document.body) document.body.append(sys);
   else if (!touch && sys.parentElement !== $('side')) { $('side').append(sys); closeTouchSystem(); }
   const availableW = Math.max(1, width - left - right);
-  const portraitHint = touch && portrait ? 32 : 0;
-  const touchBar = touch && (compact || portraitBattle) ? 56 : 0;
+  const vi = currentLocale() === 'vi-VN';
+  // A short landscape display has enough width but very little height.
+  // Reuse the existing minimap in the unused left part of the fixed touch
+  // toolbar. Move the real canvas, not a copy: pointer capture, map data
+  // and camera transforms stay bound to the original element.
+  const dockedMinimap = vi && compact && availableW >= 600;
+  document.body.classList.toggle('vi-landscape-hud', dockedMinimap);
+  const minimapBox = $('minimap-box'), touchControls = $('touch-controls');
+  if (dockedMinimap && minimapBox.parentElement !== touchControls) touchControls.prepend(minimapBox);
+  else if (!dockedMinimap && minimapBox.parentElement !== $('stage')) $('stage').insertBefore(minimapBox, $('log'));
+  const portraitHint = touch && portrait ? (vi ? 40 : 32) : 0;
+  // Vietnamese touch controls include the fixed rotate button even on title,
+  // camp and story screens. Reserve its real footprint before scaling the
+  // stage; otherwise it intercepts the dialogue's visible choice buttons.
+  const touchBar = touch && (vi || compact || portraitBattle)
+    ? Math.max(56, Math.ceil($('touch-controls').getBoundingClientRect().height) + 12) : 0;
   const availableH = Math.max(1, height - top - bottom - portraitHint - touchBar);
+  const management = vi && !touch && !inBattle && !!$('screen').querySelector('.camp,.brief,.deploy,.result');
+  const normalSideW = compact ? (vi ? 284 : 252) : (vi ? 320 : 224);
+  // Give the Vietnamese inspector a screen-pixel width independent of the
+  // DOS stage scale. Keep at least 240 screen pixels of actual map width.
+  const compactSidePixels = Math.min(320, Math.max(280, availableW * .36), availableW - 240);
+  const baseW = management ? 864 : vi && inBattle && !portraitBattle ? 800 : 640;
+  const baseH = management ? 600 : vi && inBattle && !portraitBattle ? 560 : 480;
+  const logHeight = vi && !touch && !portraitBattle ? 116 : 96;
   const s = compact
-    ? Math.min(availableH / VIEW_H, availableW / (VIEW_W + 252))
-    : Math.min(availableW / 640, availableH / 480);
+    ? Math.min(availableH / VIEW_H, dockedMinimap ? (availableW - compactSidePixels) / VIEW_W : availableW / (VIEW_W + normalSideW))
+    : Math.min(availableW / baseW, availableH / baseH);
+  const sideW = dockedMinimap ? compactSidePixels / s : normalSideW;
   // The DOS scale is uniform. Aspect-ratio slack becomes real map viewport
   // and panel space instead of a pair of opaque strips outside the stage.
   const stageH = availableH / s, stageW = availableW / s;
-  const mapW = portraitBattle ? stageW : stageW - (compact ? 252 : 224);
+  const mapW = portraitBattle ? stageW : stageW - sideW;
   const mapH = portraitBattle
     ? Math.max(140, Math.min(stageH - 250, stageH * 0.56))
-    : compact ? stageH : stageH - 96;
+    : compact ? stageH : stageH - logHeight;
   viewW = mapW;
   viewH = mapH;
   // 手机至少 48 个屏幕像素一格。平常只增加可见格数；当窗口长宽
@@ -3342,10 +3634,12 @@ function fit() {
   st.setProperty('--stage-width', `${stageW}px`);
   st.setProperty('--stage-height', `${stageH}px`);
   st.setProperty('--map-width', `${mapW}px`);
+  st.setProperty('--side-width', `${sideW}px`);
+  st.setProperty('--log-height', `${logHeight}px`);
   st.setProperty('--map-height', `${mapH}px`);
   st.setProperty('--stage-scale', String(s));
   st.setProperty('--touch-size', `${44 / s}px`);
-  st.setProperty('--touch-font', `${14 / s}px`);
+  st.setProperty('--touch-font', `${(vi ? 18 : 14) / s}px`);
   st.transform = `scale(${s})`;
   st.left = `${x + left}px`;
   st.top = `${y + top + portraitHint}px`;
@@ -3365,6 +3659,7 @@ function fit() {
   game.canvas.style.width = `${mapW}px`;
   game.canvas.style.height = `${mapH}px`;
   anchorBattleMenu();
+  queueLogPreview();
   if ($('screen').querySelector('.scene.field')) frameStoryCamera(storyCamera.x, storyCamera.y);
 }
 addEventListener('resize', fit);
@@ -3428,7 +3723,7 @@ game.events.once('ready', () => {
     scene.onCell = (x, y, touch) => void onCell(x, y, touch);
     scene.onCancel = cancel;
     // 下令菜单、对白与演出进行中锁定手动镜头，避免菜单脱离部队或抢过自动跟随。
-    scene.canPan = () => (mode === 'idle' || mode === 'unit' || mode === 'target') && !answer && !trainerOpen && !gateOpen && !isSupportOpen() && !moreDialog.open && !modePicker.open && !skillBooksDialog.open && !unitSkillDialog.open && !reportDialog.open && $('screen').hidden && saveListEl()?.hidden !== false && !document.body.classList.contains('system-open');
+    scene.canPan = () => (mode === 'idle' || mode === 'unit' || mode === 'target') && !answer && !trainerOpen && !gateOpen && !isSupportOpen() && !moreDialog.open && !modePicker.open && !skillBooksDialog.open && !unitSkillDialog.open && !unitDetailDialog.open && !reportDialog.open && $('screen').hidden && saveListEl()?.hidden !== false && !document.body.classList.contains('system-open');
     scene.onCameraChange = () => scene.drawMinimap(minimap);
     let minimapAt = 0;
     scene.events.on('postupdate', () => {
@@ -3437,7 +3732,7 @@ game.events.once('ready', () => {
       scene.drawMinimap(minimap);
     });
     scene.onHover = (x, y) => {
-      if (reportDialog.open || unitSkillDialog.open) return;
+      if (reportDialog.open || unitSkillDialog.open || unitDetailDialog.open) return;
       renderTile(x, y);
       const target = unitAt(b, x, y);
       if (mode === 'target') pick?.preview(target);
@@ -3477,7 +3772,7 @@ game.events.once('ready', () => {
     void scene.setBattle(b);
     renderUnit(null);
     fit();
-    void Promise.all([document.fonts.load('12px Pixel'), initializeSaveStorage()])
+    void Promise.all([document.fonts.load('12px Pixel'), document.fonts.load('20px PixelVN').catch(() => []), initializeSaveStorage()])
       .then(() => showTitle(saveStorage.invalidKeys.length ? '检测到无法解密的本地存档；可尝试导入备份。' : ''))
       .catch((error) => showTitle(error instanceof Error ? `存档加密初始化失败：${error.message}` : '存档加密初始化失败。'));
   };

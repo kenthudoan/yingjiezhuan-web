@@ -1,0 +1,949 @@
+/* Vietnamese-only presentation. Never scale the tile/actor assets independently.
+   VT323 is a verified NFC/NFD-capable OFL font; original CJK artwork is unchanged. */
+@font-face {
+  font-family: PixelVN;
+  src: url('/assets/font/vt323/VT323-Regular.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+html[data-locale="vi-VN"] { --vi-font: PixelVN, Pixel, monospace; }
+html[data-locale="vi-VN"] body { font: 20px/1.2 var(--vi-font); }
+/* The touch stage is a viewport surface, not scrolling document content.
+   A stale absolute, scaled stage must not expand mobile page width and
+   trigger Chromium's automatic zoom-out on landscape resize. */
+html[data-locale="vi-VN"] body.touch #stage { position: fixed; }
+html[data-locale="vi-VN"] :is(button,select,input,textarea) { font-family: var(--vi-font); }
+html[data-locale="vi-VN"] :is(#side,#unit,.card,#talk,#menu,#forecast,#turn,#clash) { overflow-wrap: anywhere; }
+html[data-locale="vi-VN"] .btn { white-space: normal; min-width: 0; line-height: 1.15; }
+html[data-locale="vi-VN"] #turn { flex-wrap: wrap; white-space: normal; }
+html[data-locale="vi-VN"] #turn-status { grid-template-columns: minmax(0,1fr) auto; min-width: 0; flex: 1 1 150px; }
+html[data-locale="vi-VN"] #turn-next { min-width: 72px; flex: 0 1 auto; }
+html[data-locale="vi-VN"] #unit .head > div:last-child { min-width: 0; }
+html[data-locale="vi-VN"] #unit h2 { font-size: 25px; line-height: 1.15; }
+html[data-locale="vi-VN"] #unit dl { grid-template-columns: minmax(4em,max-content) minmax(0,1fr); }
+html[data-locale="vi-VN"] #unit dd { white-space: normal; flex-wrap: wrap; }
+html[data-locale="vi-VN"] #unit .stats { grid-template-columns: repeat(2,minmax(0,1fr)); }
+html[data-locale="vi-VN"] #unit .unit-skill-button b { white-space: normal; }
+html[data-locale="vi-VN"] body:not(.touch) #sys { grid-template-columns: repeat(2,minmax(0,1fr)); max-height: 46%; overflow-y: auto; flex: 0 0 auto; }
+html[data-locale="vi-VN"] #stage #menu { width: min(172px,calc(var(--map-width) - 16px)); max-height: calc(var(--map-height) - 8px); overflow: auto; overscroll-behavior: contain; }
+html[data-locale="vi-VN"] #stage #menu.list { width: min(290px,calc(var(--map-width) - 16px)); }
+html[data-locale="vi-VN"] body.touch #stage #menu { width: min(calc(200px / var(--stage-scale)),calc(var(--map-width) - 16px)); }
+html[data-locale="vi-VN"] body.touch #stage #menu.list { width: min(calc(260px / var(--stage-scale)),calc(var(--map-width) - 16px)); }
+html[data-locale="vi-VN"] #stage #talk { left: max(8px,calc((var(--map-width) - 520px)/2)); width: min(520px,calc(var(--map-width) - 16px)); top: auto;
+  bottom: calc(var(--stage-height) - var(--map-height) + 8px); min-height: 0; max-height: calc(var(--map-height) - 16px); overflow-y: auto; overscroll-behavior: contain; }
+html[data-locale="vi-VN"] #stage.story #talk { left: max(8px,calc((var(--stage-width) - 580px)/2)); width: min(580px,calc(var(--stage-width) - 16px)); top: auto; bottom: 10px; max-height: min(45%,calc(var(--stage-height) - 20px)); }
+html[data-locale="vi-VN"] #talk > div:last-child { min-width: 0; flex: 1; }
+html[data-locale="vi-VN"] #talk p { white-space: pre-wrap; }
+html[data-locale="vi-VN"] #talk .ask { flex-wrap: wrap; }
+html[data-locale="vi-VN"] #log p { white-space: normal; overflow: visible; text-overflow: clip; }
+html[data-locale="vi-VN"] #log { overflow-y: auto; justify-content: flex-start; }
+html[data-locale="vi-VN"] #minimap-box .map-label { font-size: 16px; line-height: 18px; }
+html[data-locale="vi-VN"] :is(#banner,.chapter-band b,.chapter-band span) { letter-spacing: .04em; text-indent: 0; }
+html[data-locale="vi-VN"] #screen .title-card { width: min(570px,calc(100% - 28px)); max-height: calc(var(--stage-height) - 24px); overflow: auto; }
+html[data-locale="vi-VN"] #screen .title-card h1 { font-size: clamp(26px,5vw,38px); line-height: 1.05; letter-spacing: 0; }
+html[data-locale="vi-VN"] #screen .title-card .seal { width: auto; max-width: 90px; height: auto; min-height: 44px; padding: 3px; font-size: 14px; line-height: 1; }
+html[data-locale="vi-VN"] #screen .title-card .row .btn { white-space: normal; min-height: 32px; }
+html[data-locale="vi-VN"] #screen .title-card .title-extras { grid-template-columns: repeat(2,minmax(0,1fr)); }
+html[data-locale="vi-VN"] #stage .card:not(.deploy) { max-width: calc(var(--stage-width) - 24px); max-height: calc(var(--stage-height) - 24px); overflow: auto; }
+html[data-locale="vi-VN"] .card .row { flex-wrap: wrap; }
+html[data-locale="vi-VN"] .card .camp-cols { grid-template-columns: repeat(2,minmax(0,1fr)); }
+html[data-locale="vi-VN"] .camp .row .tog { width: auto; min-width: 70px; }
+html[data-locale="vi-VN"] #save-list .save-slot { flex-wrap: wrap; }
+html[data-locale="vi-VN"] #save-list .slot-info { flex-basis: 40%; line-height: 1.2; }
+html[data-locale="vi-VN"] #save-list .slot-info span { font-size: 17px; }
+html[data-locale="vi-VN"] :is(#mode-picker,#support,#more,#battle-report,#skill-books,#unit-skill) { font-family: var(--vi-font); font-size: 20px; line-height: 1.25; }
+html[data-locale="vi-VN"] :is(.skill-books-head h2,.skill-book h3,#unit-skill-name) { font-family: var(--vi-font); }
+html[data-locale="vi-VN"] #mode-picker .mode-choice[aria-pressed=true]::after { content: 'Đã chọn'; }
+html[data-locale="vi-VN"] .skill-books-tabs .btn { white-space: normal; }
+html[data-locale="vi-VN"] body.touch #stage { font-size: calc(20px / var(--stage-scale)); line-height: 1.2; }
+html[data-locale="vi-VN"] body.touch #stage .btn { min-height: var(--touch-size); font-size: var(--touch-font); }
+html[data-locale="vi-VN"] body.touch #touch-controls .btn { font: 18px/1.1 var(--vi-font); flex: 1 1 0; min-width: 44px; width: auto; padding-inline: 3px; }
+html[data-locale="vi-VN"] body.touch #touch-controls #touch-rotate { width: auto; white-space: normal; }
+html[data-locale="vi-VN"] body.touch #rotate-hint { font: 18px/19px var(--vi-font); }
+html[data-locale="vi-VN"] body.touch.compact-battle #stage :is(#side,#minimap-box) { width: var(--side-width); }
+html[data-locale="vi-VN"] body.touch.portrait #stage .title-card .row { grid-template-columns: repeat(2,minmax(0,1fr)); }
+html[data-locale="vi-VN"] body.touch.portrait #stage .camp-cols { grid-template-columns: 1fr; }
+html[data-locale="vi-VN"] body.portrait-battle #stage #unit { font-size: calc(19px / var(--stage-scale)); }
+html[data-locale="vi-VN"] body.portrait-battle #stage :is(#turn,#tile) { font-size: calc(18px / var(--stage-scale)); }
+
+/* Keep deployment grid coordinates unchanged; use numbered unit markers plus
+   the full queue names and accessible title, not truncated Vietnamese labels. */
+html[data-locale="vi-VN"] #stage .card.deploy { width: min(680px,calc(var(--stage-width) - 20px)); max-height: calc(var(--stage-height) - 20px); overflow: auto; }
+html[data-locale="vi-VN"] .deploy-body { flex-wrap: wrap; }
+html[data-locale="vi-VN"] .deploy .queue { flex: 1 1 160px; width: auto; min-width: 0; }
+html[data-locale="vi-VN"] .deploy .cell b { font-size: 17px; line-height: 1; }
+html[data-locale="vi-VN"] .room-controls { flex-wrap: wrap; }
+html[data-locale="vi-VN"] #screen .room-controls span { white-space: normal; }
+html[data-locale="vi-VN"] .camp .row .name { min-width: 0; flex-wrap: wrap; }
+html[data-locale="vi-VN"] .camp .row .name i { white-space: normal; }
+html[data-locale="vi-VN"] #mode-picker .mode-choice b { font-size: 22px; }
+html[data-locale="vi-VN"] #mode-picker .mode-choice span { font: 18px/1.2 var(--vi-font); }
+html[data-locale="vi-VN"] body.touch #screen .title-card h1 { font-size: calc(26px / var(--stage-scale)); }
+html[data-locale="vi-VN"] #stage .card.result { width: min(560px,calc(var(--stage-width) - 24px)); }
+
+html[data-locale="vi-VN"] body.touch #screen .title-card .row .btn { min-height: var(--touch-size); }
+html[data-locale="vi-VN"] body.touch #screen .room-controls .btn { min-height: var(--touch-size); }
+html[data-locale="vi-VN"] #stage #talk:focus-within { overscroll-behavior: contain; }
+
+/* Keep long narrative readable without cutting text or skipping it on click. */
+html[data-locale="vi-VN"] #talk .talk-next { margin: 8px 0 0 auto; }
+html[data-locale="vi-VN"] #talk:focus-visible { outline: 1px solid var(--gold); outline-offset: -3px; }
+html[data-locale="vi-VN"] #log p { flex: none; }
+html[data-locale="vi-VN"] #save-list .card.saves { width: min(620px,calc(var(--stage-width) - 24px)); max-height: calc(var(--stage-height) - 24px); }
+html[data-locale="vi-VN"] #save-list .slot-no { width: 76px; white-space: normal; }
+html[data-locale="vi-VN"] #save-list .archive-note { line-height: 1.25; }
+html[data-locale="vi-VN"] #save-list .save-slot .btn { min-width: 60px; text-align: center; }
+html[data-locale="vi-VN"] #save-list .slot-info { min-width: min(120px,100%); }
+html[data-locale="vi-VN"] #battle-report #report-lines { overflow-wrap: anywhere; line-height: 1.25; }
+html[data-locale="vi-VN"] #skill-books .skill-book p,html[data-locale="vi-VN"] #skill-books .skill-books-summary p { font-size: 18px; line-height: 1.25; }
+html[data-locale="vi-VN"] .skill-book h3 { font-size: 22px; line-height: 1.1; }
+html[data-locale="vi-VN"] .skill-book-title,html[data-locale="vi-VN"] .skill-book-foot { flex-wrap: wrap; }
+html[data-locale="vi-VN"] .skill-book-foot .btn { white-space: normal; }
+html[data-locale="vi-VN"] .skill-books-summary select { max-width: 100%; }
+html[data-locale="vi-VN"] .camp .info,html[data-locale="vi-VN"] .camp .buy { overflow-wrap: anywhere; }
+html[data-locale="vi-VN"] body.touch #save-list .save-slot .btn { min-height: var(--touch-size); }
+
+/* CP06: reviewed actual CI screenshots, not just element geometry. The
+   management cards have their own larger logical profile; world tiles and
+   deployment coordinates are unchanged. */
+html[data-locale="vi-VN"] #side { gap: 5px; }
+html[data-locale="vi-VN"] body:not(.touch) #side { font-size: 18px; line-height: 1.15; }
+html[data-locale="vi-VN"] #turn { display: grid; grid-template-columns: minmax(0,1fr); gap: 4px; }
+html[data-locale="vi-VN"] #turn-status { grid-template-columns: minmax(0,1fr) minmax(0,1fr); width: 100%; column-gap: 8px; }
+html[data-locale="vi-VN"] #turn-status b { font-size: 21px; line-height: 1.1; }
+html[data-locale="vi-VN"] #turn-status > * { min-width: 0; }
+html[data-locale="vi-VN"] #turn-next { min-height: 26px; width: 100%; justify-self: stretch; align-self: auto; }
+html[data-locale="vi-VN"] #unit { scrollbar-gutter: stable; }
+html[data-locale="vi-VN"] #unit .head { align-items: center; gap: 8px; }
+html[data-locale="vi-VN"] #unit .head .face { width: 56px; height: 70px; }
+html[data-locale="vi-VN"] #unit dl { grid-template-columns: minmax(0,5em) minmax(0,1fr); row-gap: 3px; }
+html[data-locale="vi-VN"] #unit dl dd { flex-wrap: nowrap; min-width: 0; }
+html[data-locale="vi-VN"] #unit .stats { gap: 4px 6px; }
+html[data-locale="vi-VN"] #unit .stats > div { min-width: 0; display:flex; justify-content: space-between; gap: 2px; }
+html[data-locale="vi-VN"] #unit .stats span { margin:0; }
+html[data-locale="vi-VN"] #forecast { max-height: 24%; line-height: 1.15; }
+html[data-locale="vi-VN"] body:not(.touch) #sys { max-height: 43%; gap: 3px; scrollbar-gutter: stable; }
+html[data-locale="vi-VN"] body:not(.touch) #sys .btn { min-height: 26px; padding: 3px 5px; font-size: 17px; line-height: 1.1; }
+html[data-locale="vi-VN"] #menu .btn[data-reason]::after { font-size: .82em; color: #c9d6ed; margin-top: 2px; }
+html[data-locale="vi-VN"] body:not(.touch):not(.portrait-battle) #stage #log { height: var(--log-height); padding-right: 156px; padding-bottom: 10px; }
+html[data-locale="vi-VN"] body:not(.touch):not(.portrait-battle) #stage #minimap-box { left: calc(var(--map-width) - 144px); width: 144px; height: var(--log-height); }
+html[data-locale="vi-VN"] #report-title { font-family: var(--vi-font); font-size: 26px; }
+html[data-locale="vi-VN"] .camp .row .name { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:3px 7px; }
+html[data-locale="vi-VN"] .camp .row .name b { grid-column:1; font-size:20px; }
+html[data-locale="vi-VN"] .camp .row .name span { grid-column:1/-1; font-size:17px; }
+html[data-locale="vi-VN"] .camp .row .name i { grid-column:2; grid-row:1; font-size:15px; text-align:right; margin:0; }
+html[data-locale="vi-VN"] .camp .row .tog { align-self:stretch; font-size:18px; padding-inline:8px; }
+html[data-locale="vi-VN"] .camp h2 { font-size:20px; line-height:1.1; }
+html[data-locale="vi-VN"] .camp .info { grid-template-columns:repeat(2,minmax(0,1fr)); gap:5px 10px; }
+html[data-locale="vi-VN"] .camp .info > div { display:flex; gap:6px; align-items:baseline; justify-content:space-between; min-width:0; }
+html[data-locale="vi-VN"] .camp .info > div > span { flex:0 0 auto; }
+html[data-locale="vi-VN"] .camp .buy { padding:5px 0; gap:6px; border-bottom:1px solid #2d4370; }
+html[data-locale="vi-VN"] .camp .buy > span { min-width:0; }
+html[data-locale="vi-VN"] .camp .buy em { display:block; margin:2px 0 0; font-size:17px; }
+html[data-locale="vi-VN"] .camp .buy .btn { flex:none; }
+html[data-locale="vi-VN"] body:not(.touch) #stage .card.camp { width:min(824px,calc(var(--stage-width) - 24px)); height:min(560px,calc(var(--stage-height) - 24px)); max-height:none; overflow:hidden; display:flex; flex-direction:column; padding:14px 18px; }
+html[data-locale="vi-VN"] body:not(.touch) .camp .camp-cols { flex:1; min-height:0; overflow:auto; overscroll-behavior:contain; scrollbar-gutter:stable; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); align-items:start; padding-right:6px; }
+html[data-locale="vi-VN"] body:not(.touch) .camp .camp-progress { max-height:25%; overflow:auto; flex:0 0 auto; }
+html[data-locale="vi-VN"] body:not(.touch) .camp .end { flex:0 0 auto; border-top:1px solid var(--blue); padding-top:6px; margin-top:8px; }
+html[data-locale="vi-VN"] body:not(.touch) #stage .card.deploy { width:min(780px,calc(var(--stage-width) - 24px)); padding:12px 16px; }
+html[data-locale="vi-VN"] body:not(.touch) .deploy .queue { flex:1 1 200px; min-width:0; }
+html[data-locale="vi-VN"] .deploy h1 { letter-spacing:0; }
+html[data-locale="vi-VN"] .deploy .grid { box-sizing:border-box; }
+html[data-locale="vi-VN"] body:not(.touch) #stage .card.result { width:min(740px,calc(var(--stage-width) - 24px)); }
+html[data-locale="vi-VN"] body.touch.portrait-battle #stage #turn-next { min-height:var(--touch-size); }
+html[data-locale="vi-VN"] body.touch.compact-battle #stage #turn-next { min-height:var(--touch-size); }
+
+/* Settings / Trainer: retain native controls and original rule state, give Vietnamese copy room. */
+html[data-locale="vi-VN"] #more { width:min(620px,calc(100vw - 24px - env(safe-area-inset-left) - env(safe-area-inset-right))); font:20px/1.2 var(--vi-font); }
+html[data-locale="vi-VN"] #more .more-display { grid-template-columns:minmax(100px,.7fr) minmax(0,1fr); gap:8px 12px; }
+html[data-locale="vi-VN"] #more .more-display h3,html[data-locale="vi-VN"] #more .more-storage-title { font-size:23px; }
+html[data-locale="vi-VN"] #more .more-display p,html[data-locale="vi-VN"] #more .webdav-path { font-size:17px; line-height:1.25; }
+html[data-locale="vi-VN"] #more :is(input,select,.btn) { font-size:19px; }
+html[data-locale="vi-VN"] #more .webdav-actions .btn { flex-basis:200px; }
+html[data-locale="vi-VN"] #trainer .card.trainer { width:min(790px,calc(var(--stage-width) - 24px)); max-height:calc(var(--stage-height) - 24px); padding:14px 18px; scrollbar-gutter:stable; }
+html[data-locale="vi-VN"] #trainer .tr-head { position:sticky; top:0; z-index:2; background:var(--navy); }
+html[data-locale="vi-VN"] #trainer h2 { font-size:22px; line-height:1.2; margin:14px 0 5px; }
+html[data-locale="vi-VN"] #trainer .tr-x { min-width:40px; min-height:34px; }
+html[data-locale="vi-VN"] #trainer :is(.tr-gold,.tr-give,.tr-skill-line) { flex-wrap:wrap; }
+html[data-locale="vi-VN"] #trainer .tr-give select { flex:1 1 220px; }
+html[data-locale="vi-VN"] #trainer .tr-officers { max-height:240px; }
+html[data-locale="vi-VN"] #trainer .tr-row { display:grid; grid-template-columns:minmax(90px,1.1fr) minmax(0,.65fr) minmax(0,.85fr) minmax(110px,1fr) auto; gap:5px 8px; padding:5px 0; border-bottom:1px solid var(--blue); }
+html[data-locale="vi-VN"] #trainer .tr-row b { width:auto; min-width:0; }
+html[data-locale="vi-VN"] #trainer .tr-row label { display:flex; flex-direction:column; gap:2px; min-width:0; font-size:16px; }
+html[data-locale="vi-VN"] #trainer .tr-row input { width:100%; min-width:0; }
+html[data-locale="vi-VN"] #trainer .tr-row select { max-width:100%; min-width:0; }
+html[data-locale="vi-VN"] #trainer :is(input,select,.btn) { min-height:32px; }
+html[data-locale="vi-VN"] #trainer .tr-acts .btn { min-height:34px; }
+html[data-locale="vi-VN"] #trainer .tr-bag { max-height:90px; }
+html[data-locale="vi-VN"] #trainer .tr-skill-note { font-size:18px; line-height:1.25; }
+html[data-locale="vi-VN"] body.touch #trainer :is(input,select,.btn) { min-height:var(--touch-size); }
+html[data-locale="vi-VN"] body.touch.portrait #trainer .tr-row { grid-template-columns:repeat(2,minmax(0,1fr)); }
+html[data-locale="vi-VN"] body.touch.portrait #trainer .tr-row b { grid-column:1/-1; }
+@media (max-width:420px) {
+  html[data-locale="vi-VN"] #more .more-display { grid-template-columns:minmax(0,1fr); }
+  html[data-locale="vi-VN"] #more .more-display select { width:100%; }
+  html[data-locale="vi-VN"] #more { padding:12px; }
+}
+
+/* CP13B: Vietnamese tactical information hierarchy. Keep the original art,
+   world geometry and pointer transforms; reserve space for primary stats. */
+html[data-locale="vi-VN"] #turn,html[data-locale="vi-VN"] #tile { flex: none; }
+html[data-locale="vi-VN"] #turn-status > *,html[data-locale="vi-VN"] #unit .head > div:last-child { overflow-wrap: normal; word-break: normal; }
+html[data-locale="vi-VN"] #unit { display: flex; flex-direction: column; scrollbar-width: thin; scrollbar-color: #718bb6 var(--navy); }
+html[data-locale="vi-VN"] #unit > * { flex-shrink: 0; }
+html[data-locale="vi-VN"] #unit .head { order: 0; }
+html[data-locale="vi-VN"] #unit .unit-warnings { order: 1; }
+html[data-locale="vi-VN"] #unit dl { order: 2; }
+html[data-locale="vi-VN"] #unit .stats { order: 3; }
+html[data-locale="vi-VN"] #unit .unit-skill-actions { order: 4; position: static; }
+html[data-locale="vi-VN"] #unit .note { order: 5; }
+html[data-locale="vi-VN"] #unit .stats > div { align-items: baseline; }
+html[data-locale="vi-VN"] #unit .stats > div > span { overflow-wrap: normal; word-break: normal; }
+html[data-locale="vi-VN"] #unit .stats { font-variant-numeric: tabular-nums; }
+html[data-locale="vi-VN"] #unit dd { font-variant-numeric: tabular-nums; }
+html[data-locale="vi-VN"] #unit dd .bar { min-width: 16px; }
+html[data-locale="vi-VN"] :is(#sys,.card) .btn:disabled,html[data-locale="vi-VN"] #turn-next:disabled { color: #aabbd0; background: #1a305b; border-color: #52688e; }
+html[data-locale="vi-VN"] #menu .btn:disabled { color: #b0cbea; }
+html[data-locale="vi-VN"] #menu .btn[data-reason]::after { color: #d0dced; line-height: 1.15; }
+html[data-locale="vi-VN"] #log { scrollbar-width: thin; scrollbar-color: #718bb6 var(--navy); }
+html[data-locale="vi-VN"] #log p { color: #c2cfe1; line-height: 1.2; overflow-wrap: break-word; }
+html[data-locale="vi-VN"] #log p.important { color: var(--gold); }
+html[data-locale="vi-VN"] #log p:last-child { color: var(--white); }
+html[data-locale="vi-VN"] #terrain-info { min-width: 0; column-gap: 6px; row-gap: 2px; }
+html[data-locale="vi-VN"] #report-open { flex: none; white-space: nowrap; }
+html[data-locale="vi-VN"] #screen .title-card h1 { text-wrap: balance; overflow-wrap: normal; }
+
+/* Desktop: two compact status rows, with a dedicated next-unit column. */
+html[data-locale="vi-VN"] body:not(.touch):not(.portrait-battle) #stage #turn { grid-template-columns: minmax(0,1fr) max-content max-content; grid-template-rows: auto auto; column-gap: 7px; row-gap: 3px; align-items: center; padding-bottom: 5px; overflow-wrap: normal; }
+html[data-locale="vi-VN"] body:not(.touch):not(.portrait-battle) #stage #turn-status { display: contents; }
+html[data-locale="vi-VN"] body:not(.touch):not(.portrait-battle) #stage #turn-status > :nth-child(1) { grid-area: 1/1; }
+html[data-locale="vi-VN"] body:not(.touch):not(.portrait-battle) #stage #turn-status > :nth-child(2) { grid-area: 1/2/2/4; justify-self: end; white-space: nowrap; }
+html[data-locale="vi-VN"] body:not(.touch):not(.portrait-battle) #stage #turn-status > :nth-child(3) { grid-area: 2/1; white-space: nowrap; }
+html[data-locale="vi-VN"] body:not(.touch):not(.portrait-battle) #stage #turn-status > :nth-child(4) { grid-area: 2/2; white-space: nowrap; }
+html[data-locale="vi-VN"] body:not(.touch):not(.portrait-battle) #stage #turn-next { grid-area: 2/3; width: auto; min-width: 0; min-height: 26px; font-size: 17px; padding: 3px 6px; white-space: nowrap; }
+html[data-locale="vi-VN"] body:not(.touch):not(.portrait-battle) #stage #unit { font-size: 18px; line-height: 1.15; }
+html[data-locale="vi-VN"] body:not(.touch):not(.portrait-battle) #stage #unit dl { margin-top: 6px; row-gap: 3px; grid-template-columns: max-content minmax(0,1fr); column-gap: 8px; }
+html[data-locale="vi-VN"] body:not(.touch):not(.portrait-battle) #stage #unit .stats { margin-top: 6px; gap: 4px 10px; }
+html[data-locale="vi-VN"] body:not(.touch):not(.portrait-battle) #stage #unit .note { margin-top: 5px; }
+html[data-locale="vi-VN"] body:not(.touch):not(.portrait-battle) #stage #sys { flex: 0 1 auto; max-height: 39%; grid-auto-rows: minmax(24px,auto); gap: 3px; scrollbar-width: thin; scrollbar-color: #718bb6 var(--navy); }
+html[data-locale="vi-VN"] body:not(.touch):not(.portrait-battle) #stage #sys .btn { min-height: 24px; padding: 3px 6px; font-size: 17px; line-height: 1.1; overflow-wrap: normal; }
+html[data-locale="vi-VN"] body:not(.touch):not(.portrait-battle) #stage #forecast:not([hidden]) { flex: 0 1 auto; max-height: min(80px,17%); }
+html[data-locale="vi-VN"] body:not(.touch):not(.portrait-battle) #stage #tile { align-items: center; padding-block: 4px; gap: 6px; }
+
+/* Touch: full-size hitboxes; scroll detailed officer information as needed. */
+html[data-locale="vi-VN"] body.touch #sys .btn { font-family: var(--vi-font); overflow-wrap: normal; }
+html[data-locale="vi-VN"] body.touch.compact-battle #stage #turn-status { grid-template-columns: minmax(0,1fr) max-content; }
+html[data-locale="vi-VN"] body.touch.compact-battle #stage #unit .head { align-items: flex-start; }
+html[data-locale="vi-VN"] body.touch.compact-battle #stage #unit .head .face { width: 48px; height: 60px; }
+
+/* CP13D — shared Vietnamese typography and stable panel composition.
+   The world/camera scale stays untouched; text metrics are locale-specific. */
+html[data-locale="vi-VN"] {
+  --vi-copy: 18px;
+  --vi-small: 16px;
+  --vi-heading: 24px;
+  --vi-muted: #b3c2d6;
+}
+html[data-locale="vi-VN"] body { font-size: var(--vi-copy); line-height: 1.2; }
+html[data-locale="vi-VN"] :is(.card,#talk,#unit,#side,#menu) { overflow-wrap: break-word; word-break: normal; }
+html[data-locale="vi-VN"] :is(.card h1,.card h2,#screen .place) { letter-spacing: .02em; }
+html[data-locale="vi-VN"] .card h1 { font-size: 30px; line-height: 1.15; }
+html[data-locale="vi-VN"] .card .sub { margin: 6px 0 10px; }
+html[data-locale="vi-VN"] :is(.card,#unit,#log,#sys,#menu,#talk,#report-lines,.save-body,.camp-cols > section) { scrollbar-width: thin; scrollbar-color: #718bb6 #142344; }
+html[data-locale="vi-VN"] :is(.card .credit,.camp .note,.camp .buy em,.camp .row .name span,#unit dt,#unit .stats span,#save-list .archive-note,#save-list .slot-info span) { color: var(--vi-muted); }
+html[data-locale="vi-VN"] #screen .place { font-size: 19px; }
+html[data-locale="vi-VN"] #talk { line-height: 1.25; padding: 10px; }
+html[data-locale="vi-VN"] #screen .title-card h1 { font-size: 32px; line-height: 1.15; letter-spacing: 0; }
+html[data-locale="vi-VN"] #screen .title-card .seal { font-size: 13px; line-height: 1.1; max-width: 90px; padding: 5px 6px; }
+html[data-locale="vi-VN"] #screen .title-card .credit { font-size: var(--vi-small); line-height: 1.25; }
+html[data-locale="vi-VN"] #screen .title-card .row .btn { font-size: var(--vi-copy); min-height: 30px; }
+html[data-locale="vi-VN"] :is(#mode-picker,#support,#more,#battle-report,#skill-books,#unit-skill) { font-size: 18px; line-height: 1.25; }
+html[data-locale="vi-VN"] #more :is(input,select,.btn) { font-size: 18px; }
+
+/* The roster and inventory are two independently scrollable regions on desktop.
+   Scrolling the shop must not scroll the roster out of the visible frame. */
+html[data-locale="vi-VN"] body:not(.touch) #stage .card.camp { padding: 12px 16px; }
+html[data-locale="vi-VN"] body:not(.touch) #stage .camp .camp-cols { overflow: hidden; align-items: stretch; padding: 0; gap: 12px; scrollbar-gutter: auto; }
+html[data-locale="vi-VN"] body:not(.touch) #stage .camp-cols > section { overflow-y: auto; overflow-x: hidden; min-width: 0; min-height: 0; padding-right: 6px; overscroll-behavior: contain; scrollbar-gutter: stable; }
+html[data-locale="vi-VN"] .camp .camp-report summary { line-height: 1.2; }
+html[data-locale="vi-VN"] .camp .camp-report table { table-layout: fixed; font-size: 17px; overflow-wrap: break-word; }
+html[data-locale="vi-VN"] .camp .camp-report :is(th,td) { vertical-align: middle; padding: 5px 3px; }
+html[data-locale="vi-VN"] .camp-equipment :is(th,td):nth-child(2) { width: 25%; }
+html[data-locale="vi-VN"] .camp-equipment :is(th,td):last-child { width: 29%; }
+html[data-locale="vi-VN"] .camp .row .name { grid-template-columns: minmax(0,1fr) auto; align-items: start; gap: 3px 6px; }
+html[data-locale="vi-VN"] .camp .row .name b { font-size: 18px; }
+html[data-locale="vi-VN"] .camp .row .name span { font-size: 16px; }
+html[data-locale="vi-VN"] .camp .row .name i { font-size: 14px; }
+html[data-locale="vi-VN"] .camp .row .tog { font-size: 16px; min-width: 64px; }
+html[data-locale="vi-VN"] .camp h2 { font-size: 18px; margin: 8px 0 5px; }
+html[data-locale="vi-VN"] .camp .buy { padding-block: 4px; gap: 6px; }
+html[data-locale="vi-VN"] .camp .buy > span { flex: 1 1 0; min-width: 0; overflow-wrap: normal; word-break: normal; }
+html[data-locale="vi-VN"] .camp .buy em { display: block; margin-left: 0; font-size: 16px; line-height: 1.2; }
+html[data-locale="vi-VN"] .camp .buy .btn { flex: 0 0 auto; white-space: nowrap; text-align: center; }
+html[data-locale="vi-VN"] .camp .buy .btn:disabled { color: var(--vi-muted); }
+html[data-locale="vi-VN"] .camp .row.on .name { border-color: var(--gold); }
+html[data-locale="vi-VN"] .camp .info { gap: 5px 8px; }
+html[data-locale="vi-VN"] .camp .info > div { min-width: 0; overflow-wrap: break-word; }
+
+/* Save/load: fixed heading and actions, scroll the list and explanation only.
+   An empty slot is writable when the engine permits saving; never dim it as
+   though the entire row were disabled. Keep the original archive explanation. */
+html[data-locale="vi-VN"] #save-list .card.saves { width: min(640px,calc(var(--stage-width) - 28px)); max-height: calc(var(--stage-height) - 28px); display: flex; flex-direction: column; overflow: hidden; padding: 14px 18px; }
+html[data-locale="vi-VN"] #save-list .card.saves > :not(.save-body) { flex-shrink: 0; }
+html[data-locale="vi-VN"] #save-list .save-body { min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding-right: 5px; scrollbar-gutter: stable; }
+html[data-locale="vi-VN"] #save-list .save-slot { min-width: 0; flex-wrap: nowrap; gap: 7px; padding: 4px 7px; }
+html[data-locale="vi-VN"] #save-list .save-slot.empty { opacity: 1; }
+html[data-locale="vi-VN"] #save-list .slot-no { width: 58px; }
+html[data-locale="vi-VN"] #save-list .slot-info { flex: 1 1 0; min-width: 0; font-size: 17px; line-height: 1.2; }
+html[data-locale="vi-VN"] #save-list .slot-info span { font-size: 15px; }
+html[data-locale="vi-VN"] #save-list .save-slot .btn { font-size: 17px; min-width: 57px; min-height: 27px; white-space: nowrap; }
+html[data-locale="vi-VN"] #save-list .archive-note { font-size: 15px; line-height: 1.3; margin: 8px 0 2px; }
+html[data-locale="vi-VN"] #save-list .archive-actions { border-top: 1px solid var(--blue); padding-top: 8px; margin-top: 8px; gap: 6px; }
+html[data-locale="vi-VN"] #save-list .archive-actions .btn { font-size: 17px; padding: 4px 10px; }
+
+/* Core HUD: the failed CP13B screenshot clipped the last two stats.
+   Reclaim space from portrait, leading and seven command rows rather than
+   hiding data or weakening the six-stat acceptance assertion. */
+html[data-locale="vi-VN"] body:not(.touch):not(.portrait-battle) #stage #side { font-size: 17px; gap: 4px; }
+html[data-locale="vi-VN"] body:not(.touch):not(.portrait-battle) #stage #unit { font-size: 16.5px; line-height: 1.15; }
+html[data-locale="vi-VN"] body:not(.touch):not(.portrait-battle) #stage #unit h2 { font-size: 22px; line-height: 1.12; }
+html[data-locale="vi-VN"] body:not(.touch):not(.portrait-battle) #stage #unit .head .face { width: 48px; height: 60px; }
+html[data-locale="vi-VN"] body:not(.touch):not(.portrait-battle) #stage #unit dl { margin-top: 5px; row-gap: 2px; }
+html[data-locale="vi-VN"] body:not(.touch):not(.portrait-battle) #stage #unit .stats { margin-top: 5px; gap: 2px 10px; }
+html[data-locale="vi-VN"] body:not(.touch):not(.portrait-battle) #stage #sys { grid-auto-rows: minmax(23px,auto); gap: 2px; max-height: 37%; }
+html[data-locale="vi-VN"] body:not(.touch):not(.portrait-battle) #stage #sys .btn { font-size: 16px; min-height: 23px; padding: 3px 5px; }
+html[data-locale="vi-VN"] body:not(.touch):not(.portrait-battle) #stage #turn-next { font-size: 16px; min-height: 24px; }
+/* Keep touch typography measured in screen pixels and hit targets >=44px. */
+html[data-locale="vi-VN"] body.touch #stage { font-size: calc(18px / var(--stage-scale)); }
+html[data-locale="vi-VN"] body.touch #stage .title-card h1 { font-size: calc(24px / var(--stage-scale)); }
+html[data-locale="vi-VN"] body.touch #stage .title-card .row .btn { min-height: var(--touch-size); font-size: var(--touch-font); }
+html[data-locale="vi-VN"] body.touch #save-list .save-slot { flex-wrap: wrap; }
+html[data-locale="vi-VN"] body.touch #save-list .save-slot .btn,html[data-locale="vi-VN"] body.touch #save-list .archive-actions .btn { min-height: var(--touch-size); font-size: var(--touch-font); }
+html[data-locale="vi-VN"] body.touch #save-list .slot-info { font-size: calc(16px / var(--stage-scale)); }
+
+/* CP13F — consistent secondary surfaces, explanatory text and accessible
+   command states. Keep the established 18px copy / 16px secondary hierarchy. */
+html[data-locale="vi-VN"] :is(#battle-report,#skill-books,#unit-skill,#support,#more,#mode-picker) {
+  font-size: var(--vi-copy); line-height: 1.3; scrollbar-width: thin;
+  scrollbar-color: #718bb6 #142344;
+}
+html[data-locale="vi-VN"] :is(#battle-report,#skill-books,#unit-skill,#support,#more,#mode-picker) :is(button,select,input:not([type="checkbox"])) {
+  font-family: var(--vi-font); line-height: 1.2;
+}
+html[data-locale="vi-VN"] :is(#unit-skill-owner,#support-help,.skill-book-foot small,#skill-books .skill-books-summary p) {
+  font-size: var(--vi-small); line-height: 1.3;
+}
+html[data-locale="vi-VN"] #unit-skill-description { line-height: 1.35; overflow-wrap: break-word; }
+html[data-locale="vi-VN"] #report-lines { font-size: var(--vi-copy); overflow-wrap: break-word; word-break: normal; }
+html[data-locale="vi-VN"] #guide .guide-card { width: min(640px,100%); scrollbar-width: thin; scrollbar-color: #718bb6 #142344; }
+html[data-locale="vi-VN"] #guide .guide-duels :is(b,span) { min-width: 0; overflow-wrap: break-word; line-height: 1.25; }
+html[data-locale="vi-VN"] #menu .btn[data-reason]::after { font-size: .82em; line-height: 1.2; overflow-wrap: break-word; }
+html[data-locale="vi-VN"] #save-notice { max-width: calc(100% - 28px); line-height: 1.25; overflow-wrap: break-word; }
+html[data-locale="vi-VN"] #game-locale { min-width: 0; max-width: 100%; width: 100%; }
+#more .locale-setting h3 { grid-column: 1; }
+#more .locale-setting #game-locale { grid-column: 2; }
+@media (max-width: 420px) {
+  html[data-locale="vi-VN"] #more .locale-setting h3,
+  html[data-locale="vi-VN"] #more .locale-setting #game-locale { grid-column: 1; }
+}
+
+/* CP13G — visible core stats, explicit detail view, whole-message preview.
+   Chinese modes keep the original inspector and log without new controls. */
+#unit .unit-detail-open, #report-recent { display: none; }
+html[data-locale="vi-VN"] #unit .unit-name-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 3px 7px; }
+html[data-locale="vi-VN"] #unit .unit-name-row h2 { margin: 0; min-width: 0; }
+html[data-locale="vi-VN"] #unit .head > div:last-child { flex: 1; }
+html[data-locale="vi-VN"] #unit .unit-detail-open { display: block; }
+html[data-locale="vi-VN"] #unit > :is(.note,.unit-skill-actions) { display: none; }
+html[data-locale="vi-VN"] #unit-details { width: min(480px,calc(100vw - 24px)); max-height: 90dvh; margin: auto; padding: 16px; font: var(--vi-copy)/1.35 var(--vi-font); color: var(--white); }
+html[data-locale="vi-VN"] #unit-details[open] { display: flex; flex-direction: column; gap: 10px; }
+#unit-details::backdrop { background: #050810bc; }
+#unit-details-title { margin: 0; font: 24px/1.2 var(--vi-font); color: var(--gold); }
+#unit-details-owner { margin: 0 0 3px; color: var(--blue-hi); }
+#unit-details .unit-skill-head { flex-shrink: 0; }
+html[data-locale="vi-VN"] #unit-details .unit-skill-head > div { min-width: 0; }
+html[data-locale="vi-VN"] #unit-details .unit-skill-head { align-items: flex-start; }
+#unit-details-content { flex: 1 1 auto; min-width: 0; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #718bb6 #142344; }
+#unit-details-content .note { margin: 0; padding: 7px 0; border-bottom: 1px solid var(--blue); overflow-wrap: break-word; }
+#unit-details .unit-skill-actions { margin-top: 10px; }
+#unit-details .unit-skill-actions h3 { margin: 0 0 6px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px; font: inherit; color: var(--gold); }
+#unit-details .unit-skill-items { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,132px),1fr)); gap: 5px; }
+#unit-details .unit-skill-button { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 2px 5px; align-items: center; min-height: 36px; }
+#unit-details .unit-skill-button b { font-weight: normal; min-width: 0; overflow-wrap: break-word; word-break: normal; }
+#unit-details .unit-skill-button small { grid-column: 1; min-width: 0; color: var(--blue-hi); overflow-wrap: break-word; word-break: normal; }
+#unit-details .unit-skill-button i { grid-area: 1/2/3/3; font-style: normal; }
+#unit-details .unit-skill-button small.innate { color: var(--gold); }
+#unit-details .unit-skill-button:is(:hover,:focus-visible) small { color: var(--ink); }
+html[data-locale="vi-VN"] body.touch #unit-details .btn { min-height: 44px; }
+
+html[data-locale="vi-VN"] body:not(.touch):not(.portrait-battle) #stage #log { overflow: hidden; justify-content: flex-end; }
+html[data-locale="vi-VN"] body:not(.touch):not(.portrait-battle) #log p[data-preview-hidden] { display: none; }
+html[data-locale="vi-VN"] body:not(.touch):not(.portrait-battle) #log[data-recent-overflow]::before {
+  content: 'Xem thêm trong Chiến báo'; color: var(--blue-hi); font-size: 14px; line-height: 18px; flex: none;
+}
+html[data-locale="vi-VN"] #report-recent { display: block; flex: none; border: 1px solid var(--blue); padding: 0 8px; }
+#report-recent summary { cursor: pointer; color: var(--blue-hi); display: list-item; }
+html[data-locale="vi-VN"] :is(#report-recent,.brief-help) summary {
+  touch-action: manipulation; overflow-wrap: normal; word-break: normal;
+  line-height: 1.2; padding-block: 4px; background: transparent;
+}
+html[data-locale="vi-VN"] :is(#report-recent,.brief-help)[open] > summary,
+html[data-locale="vi-VN"] :is(#report-recent,.brief-help) summary:hover { color: var(--gold); }
+html[data-locale="vi-VN"] :is(#report-recent,.brief-help) summary:focus-visible {
+  outline: 1px solid var(--gold); outline-offset: -1px;
+}
+html[data-locale="vi-VN"] #battle-report > :is(form,.report-filters,#enemy-speed) { flex: none; }
+html[data-locale="vi-VN"] #battle-report { overflow-y: auto; }
+html[data-locale="vi-VN"] #battle-report .report-filters select { max-width: 100%; min-width: 0; }
+#report-recent-lines { max-height: 22dvh; overflow-y: auto; scrollbar-width: thin; scrollbar-color: #718bb6 #142344; }
+#report-recent-lines p { margin: 5px 0; overflow-wrap: break-word; }
+#report-recent-lines p.important { color: var(--gold); }
+html[data-locale="vi-VN"] #report-lines { flex: 1 1 48dvh; }
+html[data-locale="vi-VN"] #save-notice.battle-notice { left: calc(var(--map-width) / 2); max-width: calc(var(--map-width) - 28px); }
+
+/* Touch acceptance: keep explicit controls reachable in both orientations.
+   Do not change the existing board/camera scale or engine geometry. */
+html[data-locale="vi-VN"] body.touch #report-recent summary {
+  min-height: 44px; padding: 10px 0; box-sizing: border-box;
+}
+html[data-locale="vi-VN"] body.touch #unit-details {
+  max-height: calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+}
+@media (max-height: 460px) {
+  html[data-locale="vi-VN"] #battle-report { padding: 10px; gap: 6px; }
+  html[data-locale="vi-VN"] #report-recent-lines { max-height: 16dvh; }
+  html[data-locale="vi-VN"] #unit-details { padding: 10px; gap: 6px; }
+}
+
+/* CP13J — compact touch command hierarchy and camp control readability.
+   Keep full names and core statistics; use screen-pixel touch targets. */
+html[data-locale="vi-VN"] body.touch:has(#talk:not([hidden])) #sys { display: none; }
+html[data-locale="vi-VN"] body.touch.portrait-battle #stage #side {
+  padding: calc(7px / var(--stage-scale)) calc(10px / var(--stage-scale));
+  gap: calc(5px / var(--stage-scale));
+}
+html[data-locale="vi-VN"] body.touch.portrait-battle #stage #turn {
+  display: grid; grid-template-columns: minmax(0,1fr) auto;
+  column-gap: calc(7px / var(--stage-scale)); align-items: center;
+  font-size: calc(16px / var(--stage-scale)); padding-bottom: calc(4px / var(--stage-scale));
+}
+html[data-locale="vi-VN"] body.touch.portrait-battle #stage #turn-status {
+  grid-template-columns: minmax(0,1fr) auto; gap: calc(2px / var(--stage-scale)) calc(6px / var(--stage-scale));
+}
+html[data-locale="vi-VN"] body.touch.portrait-battle #stage #turn-status b { font-size: calc(18px / var(--stage-scale)); }
+html[data-locale="vi-VN"] body.touch.portrait-battle #stage #turn-next {
+  width: auto; min-width: calc(86px / var(--stage-scale)); min-height: var(--touch-size);
+  font-size: calc(16px / var(--stage-scale)); white-space: nowrap; padding: 3px 6px;
+}
+html[data-locale="vi-VN"] body.touch.portrait-battle #stage #unit {
+  font-size: calc(17px / var(--stage-scale)); line-height: 1.15;
+}
+html[data-locale="vi-VN"] body.touch.portrait-battle #stage #unit h2 { font-size: calc(20px / var(--stage-scale)); }
+html[data-locale="vi-VN"] body.touch.portrait-battle #stage #unit .head .face {
+  width: calc(40px / var(--stage-scale)); height: calc(50px / var(--stage-scale));
+}
+html[data-locale="vi-VN"] body.touch.portrait-battle #stage #unit dl {
+  grid-template-columns: max-content minmax(0,1fr);
+  margin-top: calc(4px / var(--stage-scale)); row-gap: calc(2px / var(--stage-scale));
+}
+html[data-locale="vi-VN"] body.touch.portrait-battle #stage #unit .stats {
+  margin-top: calc(4px / var(--stage-scale)); gap: calc(2px / var(--stage-scale)) calc(10px / var(--stage-scale));
+}
+html[data-locale="vi-VN"] body.touch.portrait-battle #stage #tile { font-size: calc(16px / var(--stage-scale)); }
+
+.camp-held-count { display: none; }
+html[data-locale="vi-VN"] .camp :is(#camp-items-anchor,#camp-info-anchor,#camp-shop-anchor) {
+  margin-top: 8px;
+}
+html[data-locale="vi-VN"] .camp #camp-items-anchor {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 8px;
+}
+html[data-locale="vi-VN"] .camp-held-count { display: inline; color: var(--blue-hi); font: inherit; white-space: nowrap; }
+html[data-locale="vi-VN"] .camp .row .name[aria-pressed="true"] { background: #243b73; border-color: var(--gold); }
+html[data-locale="vi-VN"] .camp .row .tog { text-align: center; }
+html[data-locale="vi-VN"] .camp .row .tog[title]:disabled { cursor: not-allowed; }
+
+/* CP14A — actual landscape HUD and battle preparation/result hierarchy.
+   Retain the DOS artwork, map dimensions and canonical placement coordinates. */
+html[data-locale="vi-VN"] body.touch.compact-battle #stage #side {
+  padding: calc(5px / var(--stage-scale)) calc(7px / var(--stage-scale)) calc(59px / var(--stage-scale));
+  gap: calc(4px / var(--stage-scale));
+}
+html[data-locale="vi-VN"] body.touch.compact-battle #stage #turn {
+  display: grid; grid-template-columns: minmax(0,1fr) auto;
+  column-gap: calc(5px / var(--stage-scale)); align-items: center;
+  font-size: calc(15px / var(--stage-scale)); padding-bottom: calc(3px / var(--stage-scale));
+}
+html[data-locale="vi-VN"] body.touch.compact-battle #stage #turn-status {
+  width: auto; grid-template-columns: minmax(0,1fr) auto; gap: calc(2px / var(--stage-scale)) calc(4px / var(--stage-scale));
+}
+html[data-locale="vi-VN"] body.touch.compact-battle #stage #turn-status b { font-size: calc(17px / var(--stage-scale)); }
+html[data-locale="vi-VN"] body.touch.compact-battle #stage #turn-next {
+  width: auto; min-width: calc(70px / var(--stage-scale)); min-height: var(--touch-size);
+  font-size: calc(15px / var(--stage-scale)); padding: 2px 4px; white-space: nowrap;
+}
+html[data-locale="vi-VN"] body.touch.compact-battle #stage #unit {
+  font-size: calc(15px / var(--stage-scale)); line-height: 1.12;
+}
+html[data-locale="vi-VN"] body.touch.compact-battle #stage #unit h2 { font-size: calc(18px / var(--stage-scale)); }
+html[data-locale="vi-VN"] body.touch.compact-battle #stage #unit .head .face {
+  width: calc(36px / var(--stage-scale)); height: calc(45px / var(--stage-scale));
+}
+html[data-locale="vi-VN"] body.touch.compact-battle #stage #unit .head { gap: calc(5px / var(--stage-scale)); }
+html[data-locale="vi-VN"] body.touch.compact-battle #stage #unit dl {
+  grid-template-columns: max-content minmax(0,1fr); margin-top: calc(3px / var(--stage-scale));
+  row-gap: calc(1px / var(--stage-scale));
+}
+html[data-locale="vi-VN"] body.touch.compact-battle #stage #unit .stats {
+  margin-top: calc(4px / var(--stage-scale)); gap: calc(2px / var(--stage-scale)) calc(7px / var(--stage-scale));
+}
+html[data-locale="vi-VN"] body.touch.compact-battle #stage #tile { font-size: calc(15px / var(--stage-scale)); }
+html[data-locale="vi-VN"] body.touch.compact-battle #stage #minimap-box {
+  top: calc(var(--stage-height) - 54px / var(--stage-scale));
+  height: calc(54px / var(--stage-scale)); padding: calc(3px / var(--stage-scale)) calc(6px / var(--stage-scale));
+  display: flex; align-items: center; justify-content: space-between; gap: 6px;
+}
+html[data-locale="vi-VN"] body.touch.compact-battle #stage #minimap-box .map-label {
+  font-size: calc(14px / var(--stage-scale)); line-height: 1.15; margin: 0; white-space: normal;
+}
+html[data-locale="vi-VN"] body.touch.compact-battle #stage #minimap {
+  width: auto !important; height: auto !important; max-width: calc(108px / var(--stage-scale));
+  max-height: calc(46px / var(--stage-scale)); margin: 0;
+}
+
+html[data-locale="vi-VN"] #stage :is(.card.brief,.card.deploy,.card.result) {
+  display: flex; flex-direction: column; gap: 8px;
+  width: min(760px,calc(var(--stage-width) - 24px)); max-height: calc(var(--stage-height) - 24px);
+  overflow: hidden; padding: 14px 18px;
+}
+html[data-locale="vi-VN"] #stage :is(.brief,.deploy,.result) .section-kicker {
+  color: var(--blue-hi); font-size: var(--vi-small); line-height: 1.2; margin: 0 0 3px;
+}
+html[data-locale="vi-VN"] #stage :is(.brief,.deploy,.result) h1 { font-size: 26px; line-height: 1.15; letter-spacing: 0; }
+html[data-locale="vi-VN"] :is(.brief-head,.deploy-head,.result-head) { flex: none; }
+html[data-locale="vi-VN"] :is(.brief-body,.deploy-body,.result-body) {
+  min-height: 0; overflow: auto; overscroll-behavior: contain;
+  scrollbar-width: thin; scrollbar-color: #718bb6 #142344;
+}
+html[data-locale="vi-VN"] .brief-objectives { display: grid; grid-template-columns: 1.1fr 1fr; gap: 8px; }
+html[data-locale="vi-VN"] .brief-objectives section { border: 1px solid var(--blue); padding: 8px 10px; background: #142754; min-width: 0; }
+html[data-locale="vi-VN"] .brief h2 { font: var(--vi-copy)/1.2 var(--vi-font); color: var(--gold); margin: 0 0 5px; }
+html[data-locale="vi-VN"] .brief-risk h2 { color: var(--orange); }
+html[data-locale="vi-VN"] .brief-objectives p { margin: 0; line-height: 1.3; overflow-wrap: break-word; }
+html[data-locale="vi-VN"] .brief-intel { display: grid; grid-template-columns: .8fr .8fr 1.4fr; gap: 8px; margin: 10px 0; }
+html[data-locale="vi-VN"] .brief-intel > div { border-block: 1px solid var(--blue); padding: 6px 4px; min-width: 0; }
+html[data-locale="vi-VN"] .brief-intel span { display: block; color: var(--blue-hi); font-size: var(--vi-small); }
+html[data-locale="vi-VN"] .brief-intel b { display: block; font: 22px/1.15 var(--vi-font); color: var(--white); overflow-wrap: break-word; }
+html[data-locale="vi-VN"] .brief-party h2 small { color: var(--blue-hi); font: inherit; }
+html[data-locale="vi-VN"] .brief-roster { display: flex; flex-wrap: wrap; gap: 4px; }
+html[data-locale="vi-VN"] .brief-roster span { border: 1px solid var(--blue); background: #1b305e; padding: 3px 8px; }
+html[data-locale="vi-VN"] .brief-help { margin-top: 10px; color: var(--blue-hi); }
+html[data-locale="vi-VN"] .brief-help summary { cursor: pointer; display: list-item; }
+html[data-locale="vi-VN"] .brief-help p { margin: 5px 0; font-size: var(--vi-small); line-height: 1.3; }
+html[data-locale="vi-VN"] #stage :is(.brief-actions,.deploy .row.end,.result-actions) {
+  flex: none; border-top: 1px solid var(--blue); padding-top: 8px; margin: 0; justify-content: flex-end; gap: 6px;
+}
+html[data-locale="vi-VN"] .primary-action:not(:disabled) { border-color: var(--gold); color: var(--gold); background: #263d73; }
+html[data-locale="vi-VN"] .primary-action:is(:hover,:focus-visible):not(:disabled) { color: var(--ink); background: var(--gold); }
+html[data-locale="vi-VN"] .deploy-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+html[data-locale="vi-VN"] .deploy-count { font: 24px/1.2 var(--vi-font); color: var(--gold); white-space: nowrap; }
+html[data-locale="vi-VN"] .deploy-instruction { flex: none; color: var(--blue-hi); margin: 0; font-size: var(--vi-small); line-height: 1.25; }
+html[data-locale="vi-VN"] .deploy-body { display: grid; grid-template-columns: 416px minmax(0,1fr); gap: 12px; align-items: start; }
+html[data-locale="vi-VN"] .deploy .queue { display: flex; flex-direction: column; gap: 5px; min-width: 0; width: auto; }
+html[data-locale="vi-VN"] .deploy .queue .deploy-officer {
+  width: 100%; display: grid; grid-template-columns: max-content max-content minmax(0,1fr);
+  align-items: center; gap: 7px; min-width: 0;
+  margin: 0; padding: 4px 6px; text-align: left; border: 1px solid var(--blue-hi); min-height: 48px;
+}
+html[data-locale="vi-VN"] .deploy .queue .deploy-officer[aria-pressed="true"] { border-color: var(--gold); }
+html[data-locale="vi-VN"] .deploy .deploy-officer.on:disabled {
+  color: var(--vi-muted); background: var(--navy) url('/assets/ui/blue.png') repeat;
+  border-color: var(--blue); opacity: 1;
+}
+html[data-locale="vi-VN"] .deploy-index { color: var(--gold); font-size: 18px; flex: none; }
+html[data-locale="vi-VN"] .deploy-officer .face { width: 32px; height: 40px; flex: none; }
+html[data-locale="vi-VN"] .deploy-identity {
+  display: flex; flex-direction: column; min-width: 0; max-width: 100%;
+  gap: 2px; overflow-wrap: break-word; word-break: normal;
+}
+html[data-locale="vi-VN"] .deploy-identity b { font-weight: normal; overflow-wrap: break-word; }
+html[data-locale="vi-VN"] .deploy-identity small { font-size: 14px; color: var(--blue-hi); }
+html[data-locale="vi-VN"] .deploy-officer[aria-pressed="true"] small { color: var(--gold); }
+html[data-locale="vi-VN"] .deploy-officer:is(:hover,:active,:focus-visible):not(:disabled) :is(.deploy-index,.deploy-identity small) { color: var(--ink); }
+html[data-locale="vi-VN"] .deploy .cell:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
+.result-battle-name { display: none; }
+html[data-locale="vi-VN"] .result-battle-name { display: block; margin: 0 0 4px; color: var(--blue-hi); font-size: 16px; }
+html[data-locale="vi-VN"] .result-head .sub { margin: 4px 0 0; }
+html[data-locale="vi-VN"] .result .tally { flex-wrap: wrap; gap: 4px 8px; }
+html[data-locale="vi-VN"] .result .tally b { font: 23px/1.2 var(--vi-font); }
+html[data-locale="vi-VN"] .result .tally em { font-size: 16px; }
+html[data-locale="vi-VN"] .result table.squad { table-layout: fixed; }
+html[data-locale="vi-VN"] .result table.squad th { color: var(--blue-hi); font-size: 16px; background: #1b305e; }
+html[data-locale="vi-VN"] .result table.squad :is(th,td) { padding: 6px 4px; vertical-align: middle; overflow-wrap: break-word; }
+html[data-locale="vi-VN"] .result table.squad th:nth-child(1) { width: 26%; }
+html[data-locale="vi-VN"] .result table.squad th:nth-child(2) { width: 24%; }
+html[data-locale="vi-VN"] .result table.squad th:nth-child(3) { width: 10%; }
+html[data-locale="vi-VN"] .result table.squad th:nth-child(4) { width: 17%; }
+html[data-locale="vi-VN"] .result table.squad tbody tr { border-bottom: 1px solid var(--blue); }
+html[data-locale="vi-VN"] .result table.squad tbody tr:nth-child(even) { background: #142754; }
+html[data-locale="vi-VN"] .result table.squad tr.off td { color: #b3c2d6; }
+html[data-locale="vi-VN"] .result table.squad :is(th,td):nth-child(n+3) { text-align: right; }
+html[data-locale="vi-VN"] .result .rounds { margin: 8px 0 0; display: flex; flex-wrap: wrap; gap: 4px 12px; }
+html[data-locale="vi-VN"] .result .rounds em { margin: 0; }
+html[data-locale="vi-VN"] body.touch #stage :is(.brief,.deploy,.result) :is(.row.end,.result-actions) .btn {
+  min-height: var(--touch-size); font-size: var(--touch-font);
+}
+html[data-locale="vi-VN"] body.touch #stage .deploy-officer { min-height: var(--touch-size); font-size: var(--touch-font); }
+html[data-locale="vi-VN"] body.touch #stage .brief-help summary {
+  min-height: var(--touch-size); display: list-item;
+  padding-block: calc(9px / var(--stage-scale)); line-height: 1.25;
+}
+html[data-locale="vi-VN"] body.touch.portrait #stage :is(.brief,.deploy,.result) { padding: 12px; }
+html[data-locale="vi-VN"] body.touch.portrait #stage .brief-objectives { grid-template-columns: 1fr; }
+html[data-locale="vi-VN"] body.touch.portrait #stage .deploy-body { grid-template-columns: 1fr; }
+html[data-locale="vi-VN"] body.touch.portrait #stage .deploy .grid { justify-self: center; }
+html[data-locale="vi-VN"] body.touch.portrait #stage .deploy .queue {
+  display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,calc(144px / var(--stage-scale))),1fr));
+}
+html[data-locale="vi-VN"] body.touch.portrait #stage .deploy-identity small { font-size: calc(12px / var(--stage-scale)); }
+
+/* CP14B / CP15B — contextual tactical commands, not extra screens. */
+html[data-locale="vi-VN"] #menu .submenu-head {
+  display: grid; grid-template-columns: minmax(0,1fr) max-content; align-items: start; gap: 6px;
+  position: sticky; top: 0; z-index: 2; padding: 4px 2px 6px;
+  border-bottom: 1px solid var(--blue-hi);
+  background: var(--navy) url('/assets/ui/blue.png') repeat;
+}
+html[data-locale="vi-VN"] #menu .submenu-context {
+  min-width: 0; line-height: 1.2; overflow-wrap: break-word; word-break: normal;
+}
+html[data-locale="vi-VN"] body.touch #stage #menu .submenu-context {
+  max-height: calc(var(--map-height) * .30); overflow-y: auto; overscroll-behavior: contain;
+}
+html[data-locale="vi-VN"] #menu .submenu-context b { font-weight: normal; color: var(--gold); }
+html[data-locale="vi-VN"] #menu .submenu-effect { display: block; color: var(--blue-hi); font-size: .9em; margin-top: 2px; }
+html[data-locale="vi-VN"] #menu .submenu-back { align-self: start; }
+html[data-locale="vi-VN"] #menu .menu-cost-row { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 2px 8px; align-items: baseline; }
+html[data-locale="vi-VN"] #menu .menu-action-name { min-width: 0; overflow-wrap: break-word; }
+html[data-locale="vi-VN"] #menu .menu-action-cost { color: var(--gold); white-space: nowrap; font-variant-numeric: tabular-nums; }
+html[data-locale="vi-VN"] #menu .menu-cost-row[data-reason]::after { grid-column: 1 / -1; }
+html[data-locale="vi-VN"] #menu .menu-cost-row:disabled .menu-action-cost { color: var(--vi-muted); }
+html[data-locale="vi-VN"] #menu .menu-cost-row:is(:hover,:focus-visible):not(:disabled) .menu-action-cost { color: var(--ink); }
+html[data-locale="vi-VN"] #forecast { scrollbar-width: thin; scrollbar-color: #718bb6 #142344; }
+
+/* Scroll the actual book catalog, not the navigation, selected officer,
+   money or transaction feedback. */
+html[data-locale="vi-VN"] #skill-books[open] {
+  display: flex; flex-direction: column; gap: 8px; overflow: hidden;
+  width: min(740px,calc(100vw - 28px - env(safe-area-inset-left) - env(safe-area-inset-right)));
+}
+html[data-locale="vi-VN"] #skill-books .skill-books-head { flex: none; margin: 0; }
+html[data-locale="vi-VN"] #skill-books-body { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
+html[data-locale="vi-VN"] #skill-books-body :is(.skill-books-tabs,.skill-books-summary) { flex: none; }
+html[data-locale="vi-VN"] #skill-books .skill-books-summary { margin: 7px 0; }
+html[data-locale="vi-VN"] #skill-books .skill-books-list {
+  flex: 1 1 auto; min-height: 0; max-height: none; align-content: start; gap: 8px;
+  scrollbar-width: thin; scrollbar-color: #718bb6 #142344;
+}
+html[data-locale="vi-VN"] #skill-books .skill-book { grid-template-rows: auto 1fr auto; gap: 6px; padding: 10px; }
+html[data-locale="vi-VN"] #skill-books .skill-book h3 { font: 20px/1.2 var(--vi-font); }
+html[data-locale="vi-VN"] #skill-books .skill-book p { font-size: 17px; line-height: 1.3; overflow-wrap: break-word; }
+html[data-locale="vi-VN"] #skill-books .skill-book-foot { border-top: 1px solid var(--blue); padding-top: 6px; }
+html[data-locale="vi-VN"] #skill-books .skill-book-foot .btn { min-height: 36px; }
+html[data-locale="vi-VN"] #skill-books .skill-books-status { flex: none; margin: 0; font-size: 16px; line-height: 1.2; }
+@media (pointer: coarse) {
+  html[data-locale="vi-VN"] #skill-books .skill-book-foot .btn { min-height: 44px; }
+}
+@media (max-height: 460px) {
+  html[data-locale="vi-VN"] #skill-books[open] { padding: 10px; gap: 5px; }
+  html[data-locale="vi-VN"] #skill-books .skill-books-summary { margin: 4px 0; }
+  html[data-locale="vi-VN"] #skill-books .skill-books-head h2 { font-size: 20px; }
+}
+
+/* CP14C — landscape: keep the map, core stats and touch controls usable.
+   The real minimap is docked outside the scaled stage; no covered tiles
+   or hidden officer data are used to satisfy the geometry gate. */
+html[data-locale="vi-VN"] body.touch.vi-landscape-hud #touch-controls #minimap-box {
+  position: static; flex: none; display: flex; align-items: center;
+  width: clamp(120px,18vw,152px); height: 44px; padding: 2px 5px;
+  gap: 5px; margin-right: auto; pointer-events: auto;
+  border: 1px solid var(--blue-hi);
+}
+html[data-locale="vi-VN"] body.touch.vi-landscape-hud #touch-controls #minimap-box .map-label {
+  flex: 1; min-width: 0; margin: 0; font-size: 14px; line-height: 1.05;
+  color: var(--gold); overflow-wrap: normal;
+}
+html[data-locale="vi-VN"] body.touch.vi-landscape-hud #touch-controls #minimap {
+  flex: none; width: auto !important; height: auto !important; max-width: 84px;
+  max-height: 38px; margin: 0;
+}
+html[data-locale="vi-VN"] body.touch.vi-landscape-hud #stage #side {
+  padding: calc(6px / var(--stage-scale)) calc(8px / var(--stage-scale));
+  gap: calc(4px / var(--stage-scale));
+}
+html[data-locale="vi-VN"] body.touch.vi-landscape-hud #stage #unit {
+  font-size: calc(16px / var(--stage-scale)); line-height: 1.15;
+  scrollbar-gutter: auto;
+}
+html[data-locale="vi-VN"] body.touch.vi-landscape-hud #stage #unit .head {
+  align-items: center; gap: calc(5px / var(--stage-scale));
+}
+html[data-locale="vi-VN"] body.touch.vi-landscape-hud #stage #unit .head .face {
+  width: calc(36px / var(--stage-scale)); height: calc(45px / var(--stage-scale));
+}
+html[data-locale="vi-VN"] body.touch.vi-landscape-hud #stage #unit .unit-name-row {
+  flex-wrap: nowrap; align-items: center; gap: calc(4px / var(--stage-scale));
+}
+html[data-locale="vi-VN"] body.touch.vi-landscape-hud #stage #unit .unit-name-row h2 {
+  font-size: calc(18px / var(--stage-scale)); line-height: 1.12;
+}
+html[data-locale="vi-VN"] body.touch.vi-landscape-hud #stage #unit dl {
+  margin-top: calc(4px / var(--stage-scale)); row-gap: calc(1px / var(--stage-scale));
+}
+html[data-locale="vi-VN"] body.touch.vi-landscape-hud #stage #unit .stats {
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  margin-top: calc(4px / var(--stage-scale)); gap: calc(2px / var(--stage-scale)) calc(8px / var(--stage-scale));
+}
+html[data-locale="vi-VN"] body.touch.vi-landscape-hud #stage #tile {
+  align-items: center; padding-block: calc(3px / var(--stage-scale));
+  font-size: calc(15px / var(--stage-scale));
+}
+
+/* CP14D — readable dialogue and meaningful title actions. Keep the
+   original portraits, background illustrations, framed panels and labels. */
+html[data-locale="vi-VN"] #stage #talk:has(.talk-body):not([hidden]) { overflow: hidden; }
+html[data-locale="vi-VN"] #talk .talk-body {
+  display: flex; flex-direction: column; flex: 1 1 auto; min-width: 0; min-height: 0;
+}
+html[data-locale="vi-VN"] #talk .talk-body h3 {
+  flex: none; margin: 0 0 5px; color: var(--gold); font-size: 1.14em; line-height: 1.15;
+}
+html[data-locale="vi-VN"] #talk .talk-copy {
+  flex: 1 1 auto; min-height: 1.25em; overflow: auto;
+  white-space: pre-wrap; overflow-wrap: break-word; line-height: 1.35;
+  overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #718bb6 #142344;
+}
+html[data-locale="vi-VN"] #talk .talk-copy:focus-visible { outline: 1px solid var(--blue-hi); outline-offset: -1px; }
+html[data-locale="vi-VN"] #talk .talk-body .talk-next {
+  flex: none; align-self: flex-end; max-width: 100%; margin-top: 8px;
+}
+html[data-locale="vi-VN"] body.touch #stage #talk .talk-body .talk-next {
+  margin-top: calc(6px / var(--stage-scale));
+}
+html[data-locale="vi-VN"] #talk .talk-body .ask {
+  flex: 0 1 auto; min-height: 0; max-height: 54%; overflow-y: auto;
+  overscroll-behavior: contain; gap: 5px; margin-top: 8px; padding: 4px 0 1px;
+  border-top: 1px solid var(--blue);
+}
+html[data-locale="vi-VN"] #talk .talk-body .ask .btn {
+  max-width: 100%; flex: 0 1 auto; text-align: center; overflow-wrap: break-word;
+}
+html[data-locale="vi-VN"] body.touch #stage #talk .talk-body .ask .btn { min-height: var(--touch-size); }
+html[data-locale="vi-VN"] body.touch:not(.portrait) #stage.story #talk:has(.talk-body) {
+  max-height: min(65%,calc(var(--stage-height) - 20px));
+}
+html[data-locale="vi-VN"] #screen .title-card .seal {
+  float: none; display: flex; flex-direction: row-reverse; align-items: center;
+  justify-content: flex-end; gap: 4px; margin: 0 0 7px auto;
+  width: max-content; min-height: 0; max-width: 100%;
+  padding: 3px 7px; font-size: 13px; line-height: 1.15;
+  background: #713b23; border-color: var(--gold);
+}
+html[data-locale="vi-VN"] #screen .title-card .seal br { display: none; }
+html[data-locale="vi-VN"] #screen .title-card .seal span:first-child { text-transform: lowercase; }
+html[data-locale="vi-VN"] #screen .title-card .title-main-action:not(:disabled) { border-color: var(--gold); color: var(--gold); }
+html[data-locale="vi-VN"] #screen .title-card .title-main-action:is(:hover,:focus-visible):not(:disabled) { color: var(--ink); background: var(--gold); }
+html[data-locale="vi-VN"] #screen .title-card .title-primary { margin-top: 12px; }
+html[data-locale="vi-VN"] #screen .title-card .title-extras .btn { font-size: var(--vi-small); }
+html[data-locale="vi-VN"] body.touch #stage .title-card .title-extras .btn { font-size: var(--touch-font); }
+
+/* CP14F — roster names must not be squeezed by deployment status.
+   Allow the status to wrap to another row, never break a name into letters. */
+html[data-locale="vi-VN"] #stage .camp .camp-cols > section:first-child .row:has(> .name) {
+  display: flex; flex-wrap: nowrap; align-items: stretch; min-width: 0; gap: 6px;
+}
+html[data-locale="vi-VN"] #stage .camp .row .name {
+  display: flex; flex: 1 1 0; min-width: 0; flex-wrap: wrap;
+  justify-content: space-between; align-items: baseline; gap: 3px 6px;
+  overflow-wrap: normal; word-break: normal;
+}
+html[data-locale="vi-VN"] #stage .camp .row .name b {
+  flex: 1 1 auto; min-width: min-content; max-width: 100%;
+  white-space: normal; overflow-wrap: normal; word-break: normal;
+}
+html[data-locale="vi-VN"] #stage .camp .row .name i {
+  flex: 0 1 auto; min-width: 0; max-width: 100%; text-align: left;
+  margin: 0; overflow-wrap: normal; word-break: normal;
+}
+html[data-locale="vi-VN"] #stage .camp .row .name span {
+  order: 2; flex: 1 0 100%; min-width: 0;
+  white-space: normal; overflow-wrap: normal; word-break: normal;
+}
+html[data-locale="vi-VN"] #stage .camp .info > div {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 6px;
+  overflow-wrap: normal; word-break: normal;
+}
+html[data-locale="vi-VN"] #stage .camp .info > div > span {
+  flex: 0 1 auto; min-width: 0; max-width: 100%; margin: 0;
+  overflow-wrap: normal; word-break: normal;
+}
+html[data-locale="vi-VN"] #stage .camp .info .camp-value {
+  margin-left: auto; color: var(--white); text-align: right;
+}
+html[data-locale="vi-VN"] #stage .camp .info .camp-info-wide { grid-column: 1 / -1; }
+html[data-locale="vi-VN"] body.touch #stage .camp .row .name b { font-size: calc(18px / var(--stage-scale)); }
+html[data-locale="vi-VN"] body.touch #stage .camp .row .name span { font-size: calc(15px / var(--stage-scale)); }
+html[data-locale="vi-VN"] body.touch #stage .camp .row .name i { font-size: calc(14px / var(--stage-scale)); }
+html[data-locale="vi-VN"] body.touch #stage .camp .row .tog {
+  flex: 0 0 auto; width: auto; min-width: calc(78px / var(--stage-scale));
+  min-height: var(--touch-size); font-size: calc(16px / var(--stage-scale));
+  padding-inline: calc(5px / var(--stage-scale));
+}
+html[data-locale="vi-VN"] body.touch #stage #screen .card.camp {
+  width: calc(var(--stage-width) - 20px / var(--stage-scale));
+  max-width: calc(var(--stage-width) - 20px / var(--stage-scale));
+  max-height: calc(var(--stage-height) - 20px / var(--stage-scale));
+  padding: calc(10px / var(--stage-scale));
+}
+html[data-locale="vi-VN"] body.touch.portrait #stage .camp .camp-cols,
+html[data-locale="vi-VN"] body.touch.portrait #stage .camp .info {
+  grid-template-columns: minmax(0,1fr);
+}
+/* Use the actual landscape width and keep header/footer reachable. */
+@media (orientation: landscape) and (min-width: 720px) {
+  html[data-locale="vi-VN"] body.touch #stage #screen .card.camp {
+    width: min(calc(1000px / var(--stage-scale)),calc(var(--stage-width) - 20px / var(--stage-scale)));
+    height: calc(var(--stage-height) - 20px / var(--stage-scale));
+    overflow: hidden; display: flex; flex-direction: column;
+  }
+  html[data-locale="vi-VN"] body.touch #stage #screen .camp .camp-cols {
+    flex: 1 1 auto; min-height: 0; overflow: hidden; align-items: stretch;
+    grid-template-columns: minmax(0,.96fr) minmax(0,1.04fr);
+    gap: calc(10px / var(--stage-scale));
+  }
+  html[data-locale="vi-VN"] body.touch #stage #screen .camp-cols > section {
+    min-width: 0; min-height: 0; overflow: auto; overscroll-behavior: contain;
+    padding-right: calc(4px / var(--stage-scale));
+  }
+  html[data-locale="vi-VN"] body.touch #stage #screen .camp > :not(.camp-cols) { flex: none; }
+  html[data-locale="vi-VN"] body.touch #stage #screen .camp > h1 {
+    font-size: calc(21px / var(--stage-scale)) !important; line-height: 1.15 !important;
+  }
+  html[data-locale="vi-VN"] body.touch #stage #screen .camp > .sub {
+    font-size: calc(16px / var(--stage-scale)); margin: 3px 0;
+  }
+  html[data-locale="vi-VN"] body.touch #stage #screen .camp .camp-progress {
+    max-height: 20%; overflow: auto;
+  }
+  html[data-locale="vi-VN"] body.touch #stage #screen .camp .end {
+    margin: 5px 0 0; padding-top: 5px; border-top: 1px solid var(--blue);
+  }
+}
+@media (orientation: landscape) and (min-width: 720px) and (max-height: 520px) {
+  html[data-locale="vi-VN"] body:not(.touch) #stage #screen .card.camp {
+    width: min(calc(1000px / var(--stage-scale)),calc(var(--stage-width) - 24px));
+    height: calc(var(--stage-height) - 24px);
+  }
+}
+@media (orientation: landscape) and (max-width: 719px) {
+  html[data-locale="vi-VN"] body.touch #stage #screen .camp .camp-cols {
+    grid-template-columns: minmax(0,1fr);
+  }
+}
+
+/* CP17B — keep the three identity lines independent of the touch target.
+   The existing detail button spans the identity rows instead of setting
+   the height of the name row. No new control, clipping or reduced type. */
+html[data-locale="vi-VN"] body.touch:is(.compact-battle,.portrait-battle) #stage #unit .head {
+  align-items: flex-start;
+}
+html[data-locale="vi-VN"] body.touch #stage #unit .unit-identity {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) max-content;
+  grid-template-rows: auto auto auto;
+  align-items: start;
+  column-gap: calc(5px / var(--stage-scale));
+  row-gap: 0;
+  min-width: 0;
+}
+html[data-locale="vi-VN"] body.touch #stage #unit .unit-name-row { display: contents; }
+html[data-locale="vi-VN"] body.touch #stage #unit .unit-identity h2,
+html[data-locale="vi-VN"] body.touch #stage #unit .unit-affiliation,
+html[data-locale="vi-VN"] body.touch #stage #unit .unit-level {
+  grid-column: 1;
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+html[data-locale="vi-VN"] body.touch #stage #unit .unit-identity h2 { grid-row: 1; }
+html[data-locale="vi-VN"] body.touch #stage #unit .unit-affiliation { grid-row: 2; }
+html[data-locale="vi-VN"] body.touch #stage #unit .unit-level { grid-row: 3; }
+html[data-locale="vi-VN"] body.touch #stage #unit .unit-detail-open {
+  grid-column: 2;
+  grid-row: 1 / 4;
+  align-self: start;
+  justify-self: end;
+}
+
+/* CP17D — compact auxiliary action role.
+   Native .btn owns the palette, texture-free button face and interaction
+   states. Use intrinsic short-label width, not arbitrary minimum widths.
+   Touch targets stay independent of identity rows and reading areas. */
+html[data-locale="vi-VN"] .btn.vi-aux-action {
+  --vi-aux-font: var(--vi-small);
+  --vi-aux-target: 26px;
+  --vi-aux-pad-x: 8px;
+  --vi-aux-pad-y: 3px;
+  flex: none; width: auto; min-width: 0; max-width: 100%;
+  min-height: var(--vi-aux-target);
+  font: var(--vi-aux-font)/1.15 var(--vi-font);
+  padding: var(--vi-aux-pad-y) var(--vi-aux-pad-x);
+  white-space: nowrap; overflow-wrap: normal; word-break: normal;
+  text-align: center;
+}
+html[data-locale="vi-VN"] #unit-details .btn.vi-aux-action {
+  --vi-aux-target: 36px;
+}
+html[data-locale="vi-VN"] body.touch .btn.vi-aux-action {
+  --vi-aux-target: 44px; min-width: 44px;
+}
+html[data-locale="vi-VN"] body.touch #stage .btn.vi-aux-action {
+  --vi-aux-font: calc(16px / var(--stage-scale));
+  --vi-aux-target: var(--touch-size);
+  --vi-aux-pad-x: calc(7px / var(--stage-scale));
+  --vi-aux-pad-y: calc(3px / var(--stage-scale));
+  min-width: var(--touch-size);
+}
+html[data-locale="vi-VN"] body.touch #unit-details .btn.vi-aux-action {
+  --vi-aux-target: 44px;
+}
+html[data-locale="vi-VN"] #more .locale-setting { align-items: center; }
+
+/* CP18A — preserve the approved CP17E control layout and every numeric value.
+   In the native special mode hpBar() intentionally returns no HUD gauge.
+   Reserve the numeric column even in that case instead of collapsing the
+   value against the label. The normal-mode orange gauge stays unchanged. */
+html[data-locale="vi-VN"] #unit dl.unit-meters {
+  grid-template-columns: max-content minmax(0,1fr);
+  column-gap: 8px;
+}
+html[data-locale="vi-VN"] #unit dl.unit-meters dd {
+  display: grid; grid-template-columns: minmax(16px,1fr) max-content;
+  align-items: center; min-width: 0; column-gap: 6px;
+}
+html[data-locale="vi-VN"] #unit .unit-meters .bar {
+  grid-column: 1; grid-row: 1;
+}
+html[data-locale="vi-VN"] #unit .unit-meter-value {
+  grid-column: 2; grid-row: 1; justify-self: end;
+  min-width: max-content; white-space: nowrap; font-variant-numeric: tabular-nums;
+}
+html[data-locale="vi-VN"] body.touch #stage #unit dl.unit-meters {
+  column-gap: calc(6px / var(--stage-scale));
+}
+html[data-locale="vi-VN"] body.touch #stage #unit dl.unit-meters dd {
+  column-gap: calc(5px / var(--stage-scale));
+  grid-template-columns: minmax(calc(16px / var(--stage-scale)),1fr) max-content;
+}
