@@ -1,6 +1,7 @@
 // Production PWA acceptance using only real visible controls. No dev hooks.
 import assert from 'node:assert/strict';
-import { assertVietnameseSurface, watchVietnameseRuntime } from './vi-dom-audit.mjs';
+import { assertVietnameseSurface, watchVietnameseRuntime, assertReadableLines } from './vi-dom-audit.mjs';
+import { assertUnitMeters } from './vi-unit-information.mjs';
 import { mkdirSync } from 'node:fs';
 import { chromium } from 'playwright-core';
 import { executablePath } from '../tools/browser.mjs';
@@ -135,6 +136,23 @@ try {
   const auto=await page.evaluate(()=>localStorage.getItem('yjz.autosave.v1'));
   await page.screenshot({path:shots+'/offline-battle.png'});
   await assertVietnameseSurface(page,'#side,#log',shots,'offline-battle');
+  await page.locator('#turn-next').click();
+  await page.locator('#unit h2').filter({hasText:'Quan Vũ'}).waitFor();
+  const offlineMeters=await assertUnitMeters(page,shots,'offline-special','special');
+  assert.deepEqual(offlineMeters.rows.map(r=>r.value),['500/500','100','22/22']);
+  await page.locator('#unit [data-unit-details]').click();
+  await page.locator('#unit-details[open]').waitFor();
+  assert.equal(await txt('#unit-details-owner'),'Quan Vũ');
+  assert.deepEqual(await page.locator('#unit-details-content > .note').allTextContents(),['Vật phẩm: Thanh Long Yển Nguyệt Đao','Trang bị: Công +12%']);
+  assert.deepEqual(await page.locator('#unit-details [data-unit-skill]').evaluateAll(els=>els.map(el=>el.dataset.unitSkill)),['counter-double','march']);
+  assert.deepEqual(await page.locator('#unit-details [data-unit-skill] b').allTextContents(),['Phản kích liên hoàn','Tật hành']);
+  await assertReadableLines(page,'#unit-details-content',shots,'offline-complete-details');
+  await assertVietnameseSurface(page,'#unit-details',shots,'offline-complete-details');
+  await page.screenshot({path:shots+'/offline-complete-details.png'});
+  await page.locator('#unit-details form button').click();
+  await page.locator('#unit-details').waitFor({state:'hidden'});
+  await page.keyboard.press('Escape');
+  assert.equal(await page.evaluate(()=>localStorage.getItem('yjz.autosave.v1')),auto);
   await page.locator('#sys').getByRole('button',{name:'Kết thúc lượt',exact:true}).click();
   const ask=page.locator('#talk .ask button').first();
   await ask.waitFor();

@@ -6,7 +6,8 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { chromium } from 'playwright-core';
 import { executablePath } from '../tools/browser.mjs';
 import { boardPoint } from './board-point.mjs';
-import { assertVietnameseSurface, watchVietnameseRuntime, assertReachableControl } from './vi-dom-audit.mjs';
+import { assertVietnameseSurface, watchVietnameseRuntime, assertReachableControl, assertReadableLines } from './vi-dom-audit.mjs';
+import { assertUnitInformation, assertUnitDetailInformation } from './vi-unit-information.mjs';
 import { assertCampLayout } from './vi-camp-layout.mjs';
 const base=process.env.BASE??'http://127.0.0.1:5273';
 const shots=process.env.SHOTS??'artifacts/vi-mobile';
@@ -152,6 +153,7 @@ try {
     await help.tap();
     await page.locator('.brief-help[open] p').waitFor();
     await assertVietnameseSurface(page,'.brief-help',shots,tag+'-brief-help-open');
+    await assertReadableLines(page,'.brief-body',shots,tag+'-brief-instructions',{content:'.brief-help p'});
     await page.screenshot({path:shots+'/'+tag+'-brief-help-open.png'});
     await (await assertReachableControl(page,'.brief-help summary',shots,tag+'-brief-help-close',{touch:true,parent:'.brief-body'})).tap();
     assert.equal(await page.locator('.brief-help').getAttribute('open'),null);
@@ -199,12 +201,14 @@ try {
       await page.setViewportSize({width:962,height:393});
       await assertStageViewport(page,'landscape-battle-962x393');
       await assertUnitIdentity(page,'landscape-battle-962x393');
+      await assertUnitInformation(page,shots,'landscape-special-962x393','special');
       await bounds(page,'#unit [data-unit-details]',true);
       await page.screenshot({path:shots+'/landscape-battle-962x393.png'});
       // Exact dimensions of the owner's reported mobile screenshot.
       await page.setViewportSize({width:964,height:451});
       await assertStageViewport(page,'owner-battle-964x451');
       await assertUnitIdentity(page,'owner-battle-964x451');
+      await assertUnitInformation(page,shots,'owner-special-964x451','special');
       await page.screenshot({path:shots+'/owner-battle-964x451.png'});
       await page.setViewportSize({width,height});
       await assertStageViewport(page,'landscape-battle-restored');
@@ -212,6 +216,7 @@ try {
     }
     await assertVietnameseSurface(page,'#side,#touch-controls',shots,tag+'-hud');
     await assertUnitIdentity(page,tag+'-hud');
+    await assertUnitInformation(page,shots,tag+'-special-initial','special');
     assert.deepEqual(await page.locator('#unit .stats > div > span').allTextContents(),['Công','Thủ','Di chuyển','Võ lực','Trí lực','Thống ngự']);
     assert.equal(await page.locator('#unit .stats > div').count(),6);
     assert.ok(await page.locator('#unit').evaluate(el=>el.scrollWidth<=el.clientWidth+1));
@@ -248,6 +253,7 @@ try {
     await assertReachableControl(page,'#unit-details form button',shots,tag+'-detail-close',{touch:true,parent:'#unit-details'});
     await bounds(page,'#unit-details');
     await assertVietnameseSurface(page,'#unit-details',shots,tag+'-details');
+    await assertUnitDetailInformation(page,shots,tag+'-special');
     await page.screenshot({path:shots+'/'+tag+'-details.png'});
     const skill='#unit-details [data-unit-skill="counter-double"]';
     await page.locator(skill).scrollIntoViewIfNeeded();
@@ -267,6 +273,8 @@ try {
     await bounds(page,'#battle-report');
     await page.locator('#report-recent[open]').waitFor();
     assert.equal(await page.locator('#report-recent-lines p').count(),await page.locator('#log p').count());
+    assert.deepEqual(await page.locator('#report-recent-lines p').allTextContents(),await page.locator('#log p').allTextContents());
+    if(await page.locator('#report-recent-lines p').count())await assertReadableLines(page,'#report-recent-lines',shots,tag+'-recent-full');
     assert.ok(await page.locator('#report-lines').evaluate(el=>el.getBoundingClientRect().height>=47));
     await assertVietnameseSurface(page,'#battle-report',shots,tag+'-report');
     await page.screenshot({path:shots+'/'+tag+'-report.png'});
@@ -284,6 +292,8 @@ try {
     await assertVietnameseSurface(page,'#menu',shots,tag+'-item-actions');
     await page.screenshot({path:shots+'/'+tag+'-item-actions.png'});
     assert.match(await page.locator('#menu .submenu-context').innerText(),/Thanh Long Yển Nguyệt Đao/);
+    assert.match(await page.locator('#menu .submenu-effect').innerText(),/Công \+12%/);
+    await assertReadableLines(page,'#menu .submenu-context',shots,tag+'-item-context');
     await assertReachableControl(page,'#menu .menu-action:not(:disabled)',shots,tag+'-submenu-action',{touch:true,parent:'#menu'});
     await (await assertReachableControl(page,'#menu .submenu-back',shots,tag+'-submenu-back',{touch:true,parent:'#menu'})).tap();
     await page.locator('#touch-cancel').tap();
@@ -310,6 +320,25 @@ try {
     await page.waitForFunction(()=>window.__yjz.mode==='idle'&&window.__yjz.b.round===2,{},{timeout:90000});
     await assertVietnameseSurface(page,'#side,#touch-controls',shots,tag+'-round2');
     await page.screenshot({path:shots+'/'+tag+'-round2.png'});
+    // The original mode picker also works in a live battle. Verify the
+    // normal-mode HP gauge and no loss of detailed information on touch.
+    await page.locator('#touch-system').tap();
+    await page.locator('#sys [data-open-mode]').tap();
+    await page.locator('#mode-picker [data-mode-choice="normal"]').tap();
+    await page.locator('#mode-picker').waitFor({state:'hidden'});
+    await page.waitForFunction(()=>window.__yjz.b.combatMode==='normal');
+    if(await page.locator('#touch-system').getAttribute('aria-expanded')==='true')await page.locator('#touch-system').tap();
+    await page.locator('#turn-next').tap();
+    await page.waitForFunction(()=>window.__yjz.mode==='unit');
+    await assertUnitInformation(page,shots,tag+'-normal','normal');
+    await page.screenshot({path:shots+'/'+tag+'-normal-hud.png'});
+    const normalState=await state(page);
+    await (await assertReachableControl(page,'#unit [data-unit-details]',shots,tag+'-normal-detail-action',{touch:true,parent:'#unit'})).tap();
+    await assertUnitDetailInformation(page,shots,tag+'-normal');
+    await page.screenshot({path:shots+'/'+tag+'-normal-details.png'});
+    await (await assertReachableControl(page,'#unit-details form button',shots,tag+'-normal-detail-close',{touch:true,parent:'#unit-details'})).tap();
+    await page.locator('#unit-details').waitFor({state:'hidden'});
+    assert.deepEqual(await state(page),normalState);
     assert.deepEqual(errors,[]);
     console.log('PASS Vietnamese actual touch battle, detail/skill/report, item menu, wait and second round',tag);
     await finishAudit();

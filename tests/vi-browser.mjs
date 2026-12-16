@@ -1,6 +1,7 @@
 // Real frontend acceptance on title and first battle (no fake game state).
 import assert from 'node:assert/strict';
-import { assertVietnameseSurface, watchVietnameseRuntime, assertReachableControl } from './vi-dom-audit.mjs';
+import { assertVietnameseSurface, watchVietnameseRuntime, assertReachableControl, assertReadableLines } from './vi-dom-audit.mjs';
+import { assertUnitInformation, assertUnitDetailInformation } from './vi-unit-information.mjs';
 import { assertCampLayout } from './vi-camp-layout.mjs';
 import { mkdirSync } from 'node:fs';
 import { chromium } from 'playwright-core';
@@ -255,6 +256,13 @@ try {
   await assertVietnameseSurface(page,'.camp',shots,'camp-purchase-sync');
   await page.screenshot({path:shots+'/camp-insufficient-gold.png'});
   console.log('PASS native camp buy / transfer / return / insufficient gold / live price controls');
+  // Use real purchases to exercise a nontrivial inventory in battle details.
+  await page.locator('.camp [data-pick="guan_yu"]').click();
+  const swordOwnerBefore=await page.evaluate(()=>window.__yjz.story.roster.guan_yu.items.slice());
+  assert.ok(current.bag>=2&&swordOwnerBefore.length<=6);
+  await give.click();
+  await give.click();
+  assert.deepEqual(await page.evaluate(()=>window.__yjz.story.roster.guan_yu.items),[...swordOwnerBefore,30,30]);
   await page.locator('[data-go="camp-save"]').click();
   await page.locator('#save-list:not([hidden]) .save-body').waitFor();
   const saveGeometry=await page.evaluate(()=>{
@@ -281,6 +289,7 @@ try {
   const beforeHelp=await page.evaluate(()=>JSON.stringify(window.__yjz.story));
   await (await assertReachableControl(page,'.brief-help summary',shots,'desktop-brief-help',{parent:'.brief-body'})).click();
   await assertVietnameseSurface(page,'.brief-help',shots,'desktop-brief-help-open');
+  await assertReadableLines(page,'.brief-body',shots,'desktop-brief-instructions',{content:'.brief-help p'});
   await page.locator('.brief-help summary').click();
   assert.equal(await page.evaluate(()=>JSON.stringify(window.__yjz.story)),beforeHelp);
   await page.locator('.brief [data-go="guide"]').click();
@@ -332,12 +341,14 @@ try {
   assert.ok(side.unit>=180&&side.head<=160&&side.minimap,JSON.stringify(side));
   await page.screenshot({path:shots+'/battle-menu.png'});
   await assertVietnameseSurface(page,'#side,#menu,#log',shots,'battle-menu');
+  await assertUnitInformation(page,shots,'desktop-normal-initial','normal');
   const menuState=await page.evaluate(()=>JSON.stringify(window.__yjz.b));
   await page.locator('#menu').getByRole('menuitem',{name:'Vật phẩm',exact:true}).click();
   await page.locator('#menu').getByRole('menuitem',{name:'Thanh Long Yển Nguyệt Đao',exact:true}).click();
   await page.waitForFunction(()=>document.querySelector('#menu .submenu-effect')?.textContent.includes('Công +12%'));
   assert.match(await page.locator('#menu .submenu-context').innerText(),/Thanh Long Yển Nguyệt Đao/);
   await assertVietnameseSurface(page,'#menu',shots,'contextual-item-actions');
+  await assertReadableLines(page,'#menu .submenu-context',shots,'desktop-item-context');
   assert.ok(await page.locator('#menu .submenu-head').evaluate(el=>{
     const head=getComputedStyle(el), panel=getComputedStyle(el.closest('#menu'));
     return head.backgroundImage.includes('/assets/ui/blue.png')&&head.backgroundImage===panel.backgroundImage&&head.backgroundColor===panel.backgroundColor;
@@ -354,6 +365,8 @@ try {
   await page.locator('#unit-details[open]').waitFor();
   await assertReachableControl(page,'#unit-details form button',shots,'desktop-detail-close',{parent:'#unit-details'});
   assert.match(await page.locator('#unit-details-content').innerText(),/Vật phẩm|Trang bị|Chiến thuật/);
+  const normalDetails=await assertUnitDetailInformation(page,shots,'desktop-normal');
+  assert.equal(normalDetails.items.filter(id=>id===30).length,2);
   await assertVietnameseSurface(page,'#unit-details',shots,'unit-details');
   await page.screenshot({path:shots+'/unit-details.png'});
   await page.keyboard.press('Escape');
@@ -400,6 +413,7 @@ try {
     assert.equal(hud.stats,6,JSON.stringify(hud));
     assert.ok(hud.logWhole&&hud.primaryFits&&hud.turnFits&&!hud.turnOverlap&&hud.systemFits&&hud.minimapFits&&!hud.han&&hud.unitHorizontal<=1&&hud.sysHorizontal<=1,JSON.stringify({width,height,...hud}));
     await boxCheck(page,'#menu button','#menu');
+    await assertUnitInformation(page,shots,'desktop-normal-'+width+'x'+height,'normal');
     console.log('PASS Vietnamese core HUD, six stats, complete commands, status/minimap bounds, real menu',width,height);
   }
   await page.setViewportSize({width:1280,height:800});
@@ -422,6 +436,8 @@ try {
   const recentCount=await page.locator('#log p').count();
   await (await assertReachableControl(page,'#report-recent summary',shots,'desktop-recent-toggle',{parent:'#battle-report'})).click();
   assert.equal(await page.locator('#report-recent-lines p').count(),recentCount);
+  assert.deepEqual(await page.locator('#report-recent-lines p').allTextContents(),await page.locator('#log p').allTextContents());
+  if(recentCount)await assertReadableLines(page,'#report-recent-lines',shots,'desktop-recent-full');
   await assertVietnameseSurface(page,'#report-recent',shots,'recent-notifications');
   await page.screenshot({path:shots+'/recent-notifications.png'});
   await page.keyboard.press('Escape');
@@ -445,7 +461,9 @@ try {
   const gp=await boardPoint(page,guan.x,guan.y);
   await page.mouse.click(gp.x,gp.y);
   const specialBefore=await inspectorState();
+  await assertUnitInformation(page,shots,'desktop-special','special');
   await page.locator('#unit [data-unit-details]').click();
+  await assertUnitDetailInformation(page,shots,'desktop-special');
   await page.locator('#unit-details [data-unit-skill="counter-double"]').click();
   await page.locator('#unit-skill[open]').waitFor();
   await assertVietnameseSurface(page,'#unit-skill',shots,'special-skill-details');

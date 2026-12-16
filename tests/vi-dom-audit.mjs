@@ -248,3 +248,58 @@ export async function assertReachableControl(page,selector,shots,tag,{touch=fals
   console.log('PASS added control reachable / native visual style',tag,geometry.label);
   return control;
 }
+
+// Verify that every rendered line in an existing scroll surface can actually
+// be read, not just that its textContent exists somewhere in the DOM.
+// Test-only scrolling follows the real scroll container, then restores it.
+export async function assertReadableLines(page,selector,shots,tag,{content}={}){
+  const host=page.locator(selector).first();
+  await host.waitFor({state:'visible'});
+  await host.scrollIntoViewIfNeeded();
+  await page.evaluate(()=>document.fonts.ready);
+  await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+  const viewport=page.viewportSize();
+  assert.ok(viewport,tag+' viewport required');
+  const actual=await host.evaluate((root,{content,viewport})=>{
+    const scope=content?root.querySelector(content):root;
+    if(!scope)throw Error('Missing scroll content '+content);
+    const start=root.scrollTop, nodes=[];
+    const walker=document.createTreeWalker(scope,NodeFilter.SHOW_TEXT);
+    for(let n=walker.nextNode();n;n=walker.nextNode()){
+      if(n.nodeValue?.trim()&&n.parentElement?.getClientRects().length)nodes.push(n);
+    }
+    const frame=()=>{
+      const r=root.getBoundingClientRect(), sx=r.width/Math.max(1,root.offsetWidth), sy=r.height/Math.max(1,root.offsetHeight);
+      return {left:Math.max(0,r.left+root.clientLeft*sx),top:Math.max(0,r.top+root.clientTop*sy),
+        right:Math.min(viewport.width,r.left+(root.clientLeft+root.clientWidth)*sx),
+        bottom:Math.min(viewport.height,r.top+(root.clientTop+root.clientHeight)*sy),sy};
+    };
+    const rows=[];
+    const read=range=>[...range.getClientRects()].filter(r=>r.width>0&&r.height>0);
+    try{
+      for(const node of nodes){
+        const range=document.createRange();range.selectNodeContents(node);
+        const count=read(range).length;
+        for(let i=0;i<count;i++){
+          let line=read(range)[i], clip=frame();
+          if(line.top<clip.top-1||line.bottom>clip.bottom+1){
+            root.scrollTop+=(line.top+line.height/2-(clip.top+clip.bottom)/2)/clip.sy;
+            line=read(range)[i];clip=frame();
+          }
+          if(!line){rows.push({text:node.nodeValue,index:i,readable:false,reason:'line disappeared'});continue;}
+          const hit=document.elementFromPoint(line.left+line.width/2,line.top+line.height/2);
+          const fits=line.left>=clip.left-2&&line.right<=clip.right+2&&line.top>=clip.top-2&&line.bottom<=clip.bottom+2;
+          const visible=!!hit&&root.contains(hit)&&(node.parentElement.contains(hit)||hit.contains(node.parentElement));
+          rows.push({text:node.nodeValue,index:i,rect:line.toJSON(),clip,scroll:root.scrollTop,readable:fits&&visible});
+        }
+      }
+    }finally{root.scrollTop=start;}
+    return {clientWidth:root.clientWidth,scrollWidth:root.scrollWidth,rows};
+  },{content,viewport});
+  mkdirSync(shots,{recursive:true});
+  writeFileSync(shots+'/'+tag+'-lines.json',JSON.stringify(actual,null,2));
+  assert.ok(actual.rows.length>0,tag+' no readable text lines');
+  assert.ok(actual.scrollWidth<=actual.clientWidth+2,tag+' horizontal overflow '+JSON.stringify(actual));
+  assert.ok(actual.rows.every(r=>r.readable),tag+' unreadable / covered text '+JSON.stringify(actual.rows.filter(r=>!r.readable)));
+  console.log('PASS all rendered lines reachable',tag,actual.rows.length);
+}

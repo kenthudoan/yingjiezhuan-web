@@ -382,12 +382,12 @@ function renderUnit(u: Unit | null = shown) {
   const skills = battleSkillButtons(u);
   const warnings = unitWarnings(levelOf(b), u);
   $('unit').innerHTML =
-    `<div class="head"><div class="face" style="${faceStyle(u.face)}"></div><div class="unit-identity">` +
+    `<div class="head" data-unit-slot="${u.slot}"><div class="face" style="${faceStyle(u.face)}"></div><div class="unit-identity">` +
     `<div class="unit-name-row"><h2 class="side-${cls}">${esc(u.name)}</h2><button type="button" class="btn vi-aux-action unit-detail-open" data-unit-details aria-haspopup="dialog" aria-controls="unit-details" title="部队详情">详情</button></div><div class="unit-affiliation">${label}　${TB.classNames[u.cls]}</div><div class="unit-level">等级 ${u.level}　经验 ${u.exp}</div></div></div>` +
     (warnings.length ? `<div class="unit-warnings">${warnings.join(' · ')}</div>` : '') + skills +
-    `<dl><dt>兵力</dt><dd>${hpBar(u.hp, max)}${u.hp}/${max}</dd>` +
-    `<dt>士气</dt><dd>${bar('', u.morale, 100)}${u.morale}</dd>` +
-    `<dt>策略值</dt><dd>${bar('mp', u.mp, mpMax)}${u.mp}/${mpMax}</dd></dl>` +
+    `<dl class="unit-meters"><dt>兵力</dt><dd data-meter="hp">${hpBar(u.hp, max)}<span class="unit-meter-value">${u.hp}/${max}</span></dd>` +
+    `<dt>士气</dt><dd data-meter="morale">${bar('', u.morale, 100)}<span class="unit-meter-value">${u.morale}</span></dd>` +
+    `<dt>策略值</dt><dd data-meter="mp">${bar('mp', u.mp, mpMax)}<span class="unit-meter-value">${u.mp}/${mpMax}</span></dd></dl>` +
     `<div class="stats"><div><span>攻击</span>${atk(u)}</div><div><span>防御</span>${def(u)}</div><div><span>移动</span>${moveBudget(u, b)}</div>` +
     `<div><span>武力</span>${u.str}</div><div><span>智力</span>${u.int}</div><div><span>统御</span>${u.lead}</div></div>` +
     notes.map((n) => `<p class="note">${esc(n)}</p>`).join('');

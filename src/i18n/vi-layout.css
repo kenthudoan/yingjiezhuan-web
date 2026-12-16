@@ -364,14 +364,14 @@ html[data-locale="vi-VN"] #unit-details[open] { display: flex; flex-direction: c
 #unit-details .unit-skill-head { flex-shrink: 0; }
 html[data-locale="vi-VN"] #unit-details .unit-skill-head > div { min-width: 0; }
 html[data-locale="vi-VN"] #unit-details .unit-skill-head { align-items: flex-start; }
-#unit-details-content { min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #718bb6 #142344; }
+#unit-details-content { flex: 1 1 auto; min-width: 0; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #718bb6 #142344; }
 #unit-details-content .note { margin: 0; padding: 7px 0; border-bottom: 1px solid var(--blue); overflow-wrap: break-word; }
 #unit-details .unit-skill-actions { margin-top: 10px; }
 #unit-details .unit-skill-actions h3 { margin: 0 0 6px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px; font: inherit; color: var(--gold); }
 #unit-details .unit-skill-items { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,132px),1fr)); gap: 5px; }
 #unit-details .unit-skill-button { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 2px 5px; align-items: center; min-height: 36px; }
-#unit-details .unit-skill-button b { font-weight: normal; }
-#unit-details .unit-skill-button small { grid-column: 1; color: var(--blue-hi); }
+#unit-details .unit-skill-button b { font-weight: normal; min-width: 0; overflow-wrap: break-word; word-break: normal; }
+#unit-details .unit-skill-button small { grid-column: 1; min-width: 0; color: var(--blue-hi); overflow-wrap: break-word; word-break: normal; }
 #unit-details .unit-skill-button i { grid-area: 1/2/3/3; font-style: normal; }
 #unit-details .unit-skill-button small.innate { color: var(--gold); }
 #unit-details .unit-skill-button:is(:hover,:focus-visible) small { color: var(--ink); }
@@ -920,3 +920,30 @@ html[data-locale="vi-VN"] body.touch #unit-details .btn.vi-aux-action {
   --vi-aux-target: 44px;
 }
 html[data-locale="vi-VN"] #more .locale-setting { align-items: center; }
+
+/* CP18A — preserve the approved CP17E control layout and every numeric value.
+   In the native special mode hpBar() intentionally returns no HUD gauge.
+   Reserve the numeric column even in that case instead of collapsing the
+   value against the label. The normal-mode orange gauge stays unchanged. */
+html[data-locale="vi-VN"] #unit dl.unit-meters {
+  grid-template-columns: max-content minmax(0,1fr);
+  column-gap: 8px;
+}
+html[data-locale="vi-VN"] #unit dl.unit-meters dd {
+  display: grid; grid-template-columns: minmax(16px,1fr) max-content;
+  align-items: center; min-width: 0; column-gap: 6px;
+}
+html[data-locale="vi-VN"] #unit .unit-meters .bar {
+  grid-column: 1; grid-row: 1;
+}
+html[data-locale="vi-VN"] #unit .unit-meter-value {
+  grid-column: 2; grid-row: 1; justify-self: end;
+  min-width: max-content; white-space: nowrap; font-variant-numeric: tabular-nums;
+}
+html[data-locale="vi-VN"] body.touch #stage #unit dl.unit-meters {
+  column-gap: calc(6px / var(--stage-scale));
+}
+html[data-locale="vi-VN"] body.touch #stage #unit dl.unit-meters dd {
+  column-gap: calc(5px / var(--stage-scale));
+  grid-template-columns: minmax(calc(16px / var(--stage-scale)),1fr) max-content;
+}
