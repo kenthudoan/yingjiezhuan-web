@@ -179,12 +179,23 @@ export async function assertReachableControl(page,selector,shots,tag,{touch=fals
     }
     const cs=getComputedStyle(el);
     const panel=el.closest('#unit-details,#battle-report,#talk,#menu,#side,.card');
+    // The native Web baseline has two intentional surfaces. The briefing,
+    // deployment/result cards rendered by screen(..., false) sit over the
+    // original title illustration, not over the repeated blue texture.
+    // Classify by the actual screen/card role, never by a missing texture.
+    const artworkOverlay=!!panel?.matches('#screen.scroll .card:is(.brief,.deploy,.result)');
+    const panelCss=panel?getComputedStyle(panel):null;
+    const screen=artworkOverlay?panel.closest('#screen.scroll'):null;
     const palette=getComputedStyle(document.documentElement);
     const ctx=document.createElement('canvas').getContext('2d');
     const color=value=>{ctx.fillStyle=value.trim();return ctx.fillStyle;};
     const style={font:cs.fontFamily,background:color(cs.backgroundColor),ink:color(cs.color),
       border:color(cs.borderTopColor),borderWidth:parseFloat(cs.borderTopWidth),
-      image:cs.backgroundImage,panelImage:panel?getComputedStyle(panel).backgroundImage:null,
+      image:cs.backgroundImage,panelImage:panelCss?.backgroundImage??null,
+      panelBackground:panelCss?color(panelCss.backgroundColor):null,
+      panelKind:artworkOverlay?'native-artwork-overlay':'native-textured-panel',
+      screenImage:screen?getComputedStyle(screen).backgroundImage:null,
+      expectedOverlay:color('rgba(12, 20, 48, 0.94)'),
       palette:{blue:color(palette.getPropertyValue('--blue')),gold:color(palette.getPropertyValue('--gold')),
         border:color(palette.getPropertyValue('--blue-hi')),ink:color(palette.getPropertyValue('--ink'))},
       nativeAction:el.matches('.vi-aux-action,.deploy-officer'),
@@ -214,7 +225,13 @@ export async function assertReachableControl(page,selector,shots,tag,{touch=fals
   const s=geometry.style;
   if(s.nativeAction||s.disclosure||s.localeField){
     assert.ok(s.font.includes('PixelVN'),tag+' inconsistent Vietnamese control font '+JSON.stringify(evidence));
-    assert.ok(s.panelImage?.includes('/assets/ui/blue.png'),tag+' native panel texture missing '+JSON.stringify(evidence));
+    if(s.panelKind==='native-artwork-overlay'){
+      assert.equal(s.panelImage,'none',tag+' unexpected background on native artwork overlay '+JSON.stringify(evidence));
+      assert.equal(s.panelBackground,s.expectedOverlay,tag+' native translucent card background changed '+JSON.stringify(evidence));
+      assert.ok(s.screenImage?.includes('/assets/title.png'),tag+' original title artwork missing '+JSON.stringify(evidence));
+    }else{
+      assert.ok(s.panelImage?.includes('/assets/ui/blue.png'),tag+' native panel texture missing '+JSON.stringify(evidence));
+    }
   }
   if(s.nativeAction){
     assert.ok([s.palette.blue,s.palette.gold].includes(s.background)&&s.image==='none',tag+' non-native action skin '+JSON.stringify(evidence));
